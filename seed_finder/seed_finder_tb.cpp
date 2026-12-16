@@ -25,8 +25,6 @@ bool open_input(std::ifstream &in) {
     return false;
 }
 
-// jetGrid.txt sits next to this testbench, and also in the csim working
-// directory when that is somewhere else.
 std::string source_output_path() {
     std::string path = __FILE__;
     std::string::size_type slash = path.find_last_of("/\\");
