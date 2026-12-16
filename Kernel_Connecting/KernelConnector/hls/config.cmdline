@@ -1,0 +1,3 @@
+relativeroot=/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector
+original_argv=--mode hls --csim --config /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/hls_config.cfg --work_dir KernelConnector 
+

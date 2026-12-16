@@ -1,0 +1,9 @@
+11:28:51 INFO  : updated workspace path: /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector
+11:28:51 INFO  : Embedded Template List generated successfully
+11:28:51 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//repo.py -st   /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw && deactivate
+11:28:52 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/hls_kernel_connector
+11:28:53 INFO  : Successfully created repository data at /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/.wsdata
+11:28:53 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user0413359837817416512077 -r /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/.wsdata/.repo.yaml && deactivate
+11:28:54 INFO  : Embedded Template List generated successfully
+11:30:01 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user0413825766835765671045 -r /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/.wsdata/.repo.yaml && deactivate
+11:30:01 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff
