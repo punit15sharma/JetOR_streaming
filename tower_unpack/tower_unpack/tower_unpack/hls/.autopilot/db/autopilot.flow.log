@@ -1,0 +1,1041 @@
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Tue Dec 15 14:16:33 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.58 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.72 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.76 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
+INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
+    while executing
+"error "Problem running $stage: $result""
+    (procedure "::AP::hls_slx_hook" line 54)
+    invoked from within
+"::AP::hls_slx_hook csim $config_value_dict replace_flow"
+    (procedure "ap_internal_csim_design" line 104)
+    invoked from within
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 4.16 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Tue Dec 15 14:17:56 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.59 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.72 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.75 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
+INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
+    while executing
+"error "Problem running $stage: $result""
+    (procedure "::AP::hls_slx_hook" line 54)
+    invoked from within
+"::AP::hls_slx_hook csim $config_value_dict replace_flow"
+    (procedure "ap_internal_csim_design" line 104)
+    invoked from within
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 4.66 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Tue Dec 15 14:19:03 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.58 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.72 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.75 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
+INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
+    while executing
+"error "Problem running $stage: $result""
+    (procedure "::AP::hls_slx_hook" line 54)
+    invoked from within
+"::AP::hls_slx_hook csim $config_value_dict replace_flow"
+    (procedure "ap_internal_csim_design" line 104)
+    invoked from within
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 4.69 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Tue Dec 15 14:19:38 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.58 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.72 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.75 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
+INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
+    while executing
+"error "Problem running $stage: $result""
+    (procedure "::AP::hls_slx_hook" line 54)
+    invoked from within
+"::AP::hls_slx_hook csim $config_value_dict replace_flow"
+    (procedure "ap_internal_csim_design" line 104)
+    invoked from within
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 4.69 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Tue Dec 15 14:21:09 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.57 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.7 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.73 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
+INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
+    while executing
+"error "Problem running $stage: $result""
+    (procedure "::AP::hls_slx_hook" line 54)
+    invoked from within
+"::AP::hls_slx_hook csim $config_value_dict replace_flow"
+    (procedure "ap_internal_csim_design" line 104)
+    invoked from within
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 5.44 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Tue Dec 15 14:22:17 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.58 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.71 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.74 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: ::SLX::run_csim failed: child process exited abnormally
+INFO-FLOW: Caught error in csim_design: Problem running csim: child process exited abnormally
+    while executing
+"error "Problem running $stage: $result""
+    (procedure "::AP::hls_slx_hook" line 54)
+    invoked from within
+"::AP::hls_slx_hook csim $config_value_dict replace_flow"
+    (procedure "ap_internal_csim_design" line 104)
+    invoked from within
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 6.05 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Tue Dec 15 14:24:25 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.56 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.7 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.72 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: SLX proc replaces csim
+Command   csim_design done; 7.12 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Wed Dec 16 06:11:39 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.54 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.68 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.7 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: SLX proc replaces csim
+Command   csim_design done; 6.91 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Wed Dec 16 06:20:00 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.55 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.69 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.73 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: SLX proc replaces csim
+Command   csim_design done; 7.5 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls opened at Wed Dec 16 06:24:06 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+Execute     add_files /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+Execute     set_top tower_unpack 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vitis 
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_latency=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+Execute     config_interface -m_axi_latency=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_alignment_byte_size=64 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+Execute     config_interface -m_axi_alignment_byte_size=64 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_interface -m_axi_max_widen_bitwidth=512 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+Execute     config_interface -m_axi_max_widen_bitwidth=512 
+INFO-FLOW: Setting macro_cmd open_solution -flow_target vitis configuration: config_interface -default_interface=kernel
+Execute     config_interface -default_interface=kernel 
+Execute     send_msg_by_id INFO @200-435@%s%s 'open_solution -flow_target vitis' config_rtl -register_reset_num=3 
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+Execute     config_rtl -register_reset_num=3 
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.55 sec.
+Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.69 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+Execute     set_clock_uncertainty 2ns 
+Execute       ap_set_clock -name default -uncertainty 2 -unit ns 
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15) 
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+Execute     config_csim -code_analyzer=1 
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.72 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+INFO-FLOW: SLX proc replaces csim
+Command   csim_design done; 7.35 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 

@@ -1,0 +1,158 @@
+<ENTRY>
+{
+ "thisFile": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/tower_unpack.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Dec 16 06:24:02 2026",
+ "timestampMillis": "1797431042929",
+ "buildStep": {
+  "cmdId": "711885ae-43e8-4dae-9e5e-ad138f018d9f",
+  "name": "vitis-run",
+  "logFile": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/logs/tower_unpack.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg --work_dir tower_unpack ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg",
+   "--work_dir",
+   "tower_unpack"
+  ],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 06:24:02 2026",
+ "timestampMillis": "1797431042929",
+ "status": {
+  "cmdId": "711885ae-43e8-4dae-9e5e-ad138f018d9f",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Wed Dec 16 06:24:08 2026",
+ "timestampMillis": "1797431048692",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "tower_unpack",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp",
+     "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h",
+     "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Dec 16 06:24:08 2026",
+ "timestampMillis": "1797431048693",
+ "buildStep": {
+  "cmdId": "d3399dcd-c480-4c7c-a9ba-cf3d34af7da7",
+  "name": "csim_design",
+  "logFile": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/hls.log",
+  "commandLine": "csim_design",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 06:24:08 2026",
+ "timestampMillis": "1797431048693",
+ "status": {
+  "cmdId": "d3399dcd-c480-4c7c-a9ba-cf3d34af7da7",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 06:24:16 2026",
+ "timestampMillis": "1797431056045",
+ "status": {
+  "cmdId": "d3399dcd-c480-4c7c-a9ba-cf3d34af7da7",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 06:24:16 2026",
+ "timestampMillis": "1797431056221",
+ "status": {
+  "cmdId": "711885ae-43e8-4dae-9e5e-ad138f018d9f",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec 16 06:24:16 2026",
+ "timestampMillis": "1797431056222",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec 16 06:24:16 2026",
+ "timestampMillis": "1797431056222",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

@@ -1,0 +1,55 @@
+INFO: [vitis-run 60-1548] Creating build summary session with primary output /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/tower_unpack.hlsrun_csim_summary, at Tue Dec 15 14:21:05 2026
+INFO: [vitis-run 82-31] Launching vitis_hls: vitis_hls -nolog -run csim -work_dir /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack -config /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg -cmdlineconfig /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
+  **** SW Build 5069499 on May 21 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Tue Dec 15 14:21:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'ahead_user16' on host 'atlas-fpga.gp.internal' (Linux_x86_64 version 5.14.0-687.66.2.el9_8.x86_64) on Tue Dec 15 14:21:09 PST 2026
+INFO: [HLS 200-10] In directory '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack'
+INFO: [HLS 200-2005] Using work_dir /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/tower_unpack 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(12)
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(13)
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(14)
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.top=tower_unpack' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(9)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=2ns' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(8)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2ns.
+INFO: [HLS 200-1465] Applying ini 'csim.code_analyzer=1' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(15)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack/hls_config.cfg(5)
+INFO: [SIM 211-200] Executing Code Analyzer instead of classic HLS C simulation
+INFO: [SIM 211-200] Compiling source code ../tower_unpack.cpp as hardware code with instrumentation
+INFO: [SIM 211-200] Compiling source code ../tower_unpack.cpp as test bench code with instrumentation
+In file included from ../tower_unpack.cpp:1:
+In file included from ../tower_unpack.h:4:
+../jet_types.h:1:2: error: unterminated conditional directive
+#ifndef JET_TYPES_H
+ ^
+1 error generated.
+ERROR: [SIM 211-200] Code Analyzer execution failed. Consider running the classic C simulation instead by disabling the hls.csim.code_analyzer option in the config file.
+ERROR: Problem running csim: child process exited abnormally
+INFO: [HLS 200-112] Total CPU user time: 7.37 seconds. Total CPU system time: 0.8 seconds. Total elapsed time: 9.57 seconds; peak allocated memory: 351.469 MB.
