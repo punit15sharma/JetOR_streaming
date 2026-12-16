@@ -1,5 +1,5 @@
 
-set TopModule "seedFinder"
+set TopModule "jetFinder"
 set ClockPeriod 10
 set ClockList ap_clk
 set HasVivadoClockPeriod 0
@@ -13,7 +13,7 @@ set FftOrFirFlag 0
 set NbRWValue 0
 set intNbAccess 0
 set NewDSPMapping 1
-set HasDSPModule 1
+set HasDSPModule 0
 set ResetLevelFlag 1
 set ResetStyle control
 set ResetSyncFlag 1
@@ -23,7 +23,7 @@ set ResetRegisterNum 0
 set FsmEncStyle onehot
 set MaxFanout 0
 set RtlPrefix {}
-set RtlSubPrefix seedFinder_
+set RtlSubPrefix jetFinder_
 set ExtraCCFlags {}
 set ExtraCLdFlags {}
 set SynCheckOptions {}
@@ -45,12 +45,12 @@ set TargetInfo xcu250:-figd2104:-2L-e
 set SourceFiles {sc {} c ../../seed_finder.cpp}
 set SourceFlags {sc {} c {{}}}
 set DirectiveFile {}
-set TBFiles {verilog ../../seed_finder_tb.cpp bc ../../seed_finder_tb.cpp vhdl ../../seed_finder_tb.cpp sc ../../seed_finder_tb.cpp cas ../../seed_finder_tb.cpp c {}}
+set TBFiles {verilog {../../grid.txt ../../seed_finder_tb.cpp} bc {../../grid.txt ../../seed_finder_tb.cpp} sc {../../grid.txt ../../seed_finder_tb.cpp} vhdl {../../grid.txt ../../seed_finder_tb.cpp} c {} cas {../../grid.txt ../../seed_finder_tb.cpp}}
 set SpecLanguage C
 set TVInFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
 set TVOutFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
-set TBTops {verilog {} bc {} vhdl {} sc {} cas {} c {}}
-set TBInstNames {verilog {} bc {} vhdl {} sc {} cas {} c {}}
+set TBTops {verilog {} bc {} sc {} vhdl {} c {} cas {}}
+set TBInstNames {verilog {} bc {} sc {} vhdl {} c {} cas {}}
 set XDCFiles {}
 set ExtraGlobalOptions {"area_timing" 1 "clock_gate" 1 "impl_flow" map "power_gate" 0}
 set TBTVFileNotFound {}

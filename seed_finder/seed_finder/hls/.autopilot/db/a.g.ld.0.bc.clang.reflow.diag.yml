@@ -1,221 +1,328 @@
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 40, Column: 34 }
-Function:        _ZL11findHighestPA98_fPA98_iP4CellRi
+DebugLoc:        { File: seed_finder.cpp, Line: 84, Column: 26 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_40_3
+  - LoopName:        VITIS_LOOP_84_2
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 41, Column: 38 }
-Function:        _ZL11findHighestPA98_fPA98_iP4CellRi
+DebugLoc:        { File: seed_finder.cpp, Line: 88, Column: 30 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_41_4
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 39, Column: 22 }
+Function:        _ZL10isLocalMaxPA64_fii
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_39_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 43, Column: 26 }
+Function:        _ZL10isLocalMaxPA64_fii
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_43_2
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
-Function:        _ZL11findHighestPA98_fPA98_iP4CellRi
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_40_3
+  - LoopName:        VITIS_LOOP_84_2
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:40:34'
+  - LoopLoc:         'seed_finder.cpp:84:26'
   - String:          ') '
   - String:          'in function '''
-  - String:          findHighest
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 76, Column: 0 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_88_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:88:30'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          findJets
+  - String:          ''' completely with a factor of '
+  - Factor:          '9'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
+Function:        _ZL10isLocalMaxPA64_fii
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_39_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:39:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          isLocalMax
   - String:          ''' completely with a factor of '
   - Factor:          '3'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
-Function:        _ZL11findHighestPA98_fPA98_iP4CellRi
+DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
+Function:        _ZL10isLocalMaxPA64_fii
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_41_4
+  - LoopName:        VITIS_LOOP_43_2
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:41:38'
+  - LoopLoc:         'seed_finder.cpp:43:26'
   - String:          ') '
   - String:          'in function '''
-  - String:          findHighest
+  - String:          isLocalMax
   - String:          ''' completely with a factor of '
   - Factor:          '3'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
-Function:        _ZL11findHighestPA98_fPA98_iP4CellRi
+DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
+Function:        _ZL10isLocalMaxPA64_fii
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_41_4
+  - LoopName:        VITIS_LOOP_43_2
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:41:38'
+  - LoopLoc:         'seed_finder.cpp:43:26'
   - String:          ') '
   - String:          'in function '''
-  - String:          findHighest
+  - String:          isLocalMax
   - String:          ''' completely with a factor of '
   - Factor:          '3'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
-Function:        _ZL11findHighestPA98_fPA98_iP4CellRi
+DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
+Function:        _ZL10isLocalMaxPA64_fii
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_41_4
+  - LoopName:        VITIS_LOOP_43_2
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:41:38'
+  - LoopLoc:         'seed_finder.cpp:43:26'
   - String:          ') '
   - String:          'in function '''
-  - String:          findHighest
+  - String:          isLocalMax
   - String:          ''' completely with a factor of '
   - Factor:          '3'
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                   Line: 12, Column: 0 }
-Function:        _Z20generic_cast_IEEE754IiL9ap_q_mode6EfET_T1_bN3hls9enable_ifIXsr3std14numeric_limitsIS1_EE9is_signedEbE4typeE
+DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
+Function:        _ZL10isLocalMaxPA64_fii
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'fp_struct<float>::fp_struct(float)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/src/hls/utils/x_hls_utils.h, 
-                       Line: 283, Column: 0 }
+  - Callee:          'wrapPhi(int)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 3, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                       Line: 12, Column: 0 }
+  - Caller:          'isLocalMax(float (*) [64], int, int)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                   Line: 12, Column: 0 }
-Function:        _Z20generic_cast_IEEE754IiL9ap_q_mode6EfET_T1_bN3hls9enable_ifIXsr3std14numeric_limitsIS1_EE9is_signedEbE4typeE
+DebugLoc:        { File: seed_finder.cpp, Line: 109, Column: 0 }
+Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'fp_struct<float>::mantissa() const'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/src/hls/utils/x_hls_utils.h, 
-                       Line: 340, Column: 0 }
+  - Callee:          'collect(Cell*, int, float (*) [64], int (*) [64])'
+    DebugLoc:        { File: seed_finder.cpp, Line: 12, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                       Line: 12, Column: 0 }
+  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 109, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                   Line: 12, Column: 0 }
-Function:        _Z20generic_cast_IEEE754IiL9ap_q_mode6EfET_T1_bN3hls9enable_ifIXsr3std14numeric_limitsIS1_EE9is_signedEbE4typeE
+DebugLoc:        { File: seed_finder.cpp, Line: 109, Column: 0 }
+Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'fp_struct<float>::expv() const'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/src/hls/utils/x_hls_utils.h, 
-                       Line: 316, Column: 0 }
+  - Callee:          'findMaxima(float (*) [64], int (*) [64], Cell*, int&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 55, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                       Line: 12, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                   Line: 12, Column: 0 }
-Function:        _Z20generic_cast_IEEE754IiL9ap_q_mode6EfET_T1_bN3hls9enable_ifIXsr3std14numeric_limitsIS1_EE9is_signedEbE4typeE
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'fp_struct<float>::__signbit() const'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/src/hls/utils/x_hls_utils.h, 
-                       Line: 349, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                       Line: 12, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                   Line: 116, Column: 0 }
-Function:        _Z20generic_cast_IEEE754IifET_T0_b
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                       Line: 12, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'int generic_cast_IEEE754<int, float>(float, bool)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                       Line: 116, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/src/lib_floatconversion.cpp, 
-                   Line: 51, Column: 0 }
-Function:        __hls_fptosi_float_i32
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'int generic_cast_IEEE754<int, float>(float, bool)'
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h, 
-                       Line: 116, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          __hls_fptosi_float_i32
-    DebugLoc:        { File: /wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/src/lib_floatconversion.cpp, 
-                       Line: 51, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 63, Column: 0 }
-Function:        _Z10seedFinderP4CelliS0_Ri
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'collect(Cell*, int, float (*) [98], int (*) [98])'
-    DebugLoc:        { File: seed_finder.cpp, Line: 6, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'seedFinder(Cell*, int, Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 63, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 63, Column: 0 }
-Function:        _Z10seedFinderP4CelliS0_Ri
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'findHighest(float (*) [98], int (*) [98], Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'seedFinder(Cell*, int, Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 63, Column: 0 }
+  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 109, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-aggr
 Name:            AggrSucc
-Function:        apatb_seedFinder_ir
+Function:        apatb_jetFinder_ir
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        bram
+  - String:          ' variable '''
+  - Name:            jets
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=bit'
+  - String:          ' mode in '
+  - Bitwidth:        '160'
+  - String:          '-bits'
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+Function:        apatb_jetFinder_ir
 Args:            
   - String:          'Aggregating '
   - HwTyName:        bram
@@ -230,7 +337,7 @@ Args:
 --- !Passed
 Pass:            reflow-aggr
 Name:            AggrSucc
-Function:        apatb_seedFinder_ir
+Function:        apatb_jetFinder_ir
 Args:            
   - String:          'Aggregating '
   - HwTyName:        bram
@@ -245,90 +352,66 @@ Args:
 --- !Failure
 Pass:            reflow-occurrence-analysis
 Name:            CouldNotAnalyzeBBInfo
-DebugLoc:        { File: seed_finder.cpp, Line: 46, Column: 17 }
-Function:        _Z10seedFinderP4CelliS0_Ri
+DebugLoc:        { File: seed_finder.cpp, Line: 62, Column: 31 }
+Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
 Args:            
   - String:          'Could not analyze occurrence information for '''
-  - BBName:          if.then.i3
+  - BBName:          if.end.i2
   - String:          ''' living in '''
-  - LoopName:        VITIS_LOOP_36_2
+  - LoopName:        VITIS_LOOP_58_2
   - String:          '''('
-  - LoopLoc:         'seed_finder.cpp:36:30'
+  - LoopLoc:         'seed_finder.cpp:58:26'
+  - String:          ') .'
+...
+--- !Failure
+Pass:            reflow-occurrence-analysis
+Name:            CouldNotAnalyzeBBInfo
+DebugLoc:        { File: seed_finder.cpp, Line: 94, Column: 13 }
+Function:        _ZL8findJetsPA64_fPA64_iP4CellRiS4_S5_
+Args:            
+  - String:          'Could not analyze occurrence information for '''
+  - BBName:          if.then25
+  - String:          ''' living in '''
+  - LoopName:        VITIS_LOOP_78_1
+  - String:          '''('
+  - LoopLoc:         'seed_finder.cpp:78:22'
   - String:          ') .'
 ...
 --- !Passed
 Pass:            reflow-auto-array-partition
 Name:            AutoParallelPerformanceDrivenVerbosePassed
-DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 11 }
-Function:        _Z10seedFinderP4CelliS0_Ri
+DebugLoc:        { File: seed_finder.cpp, Line: 110, Column: 11 }
+Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
 Args:            
   - PragmaType:      array_partition
   - String:          ' '
-  - PragmaOptions:   'dim=1 type=cyclic factor=3 variable=A'
+  - PragmaOptions:   'dim=1 type=cyclic factor=9 variable=A'
   - String:          ' '
   - PragmaIsAuto:    '1'
   - String:          ' '
-  - PragmaFunction:  seedFinder
+  - PragmaFunction:  jetFinder
   - String:          ' '
-  - varLoc:          'seed_finder.cpp:64:11'
+  - varLoc:          'seed_finder.cpp:110:11'
   - String:          ' '
+  - PragmaSrcLoc:    'seed_finder.cpp:80:9'
+    DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 9 }
   - VarName:         A
   - String:          ' '
 ...
 --- !Passed
 Pass:            reflow-auto-array-partition
 Name:            AutoArrayXform
-DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 11 }
-Function:        _Z10seedFinderP4CelliS0_Ri
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 9 }
+Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
 Args:            
   - String:          'Inferring pragma '''
   - PragmaType:      array_partition
   - String:          ' type='
   - Mode:            cyclic
   - String:          ' factor='
-  - Factor:          '3'
+  - Factor:          '9'
   - String:          ' dim='
   - Dim:             '1'
-  - String:          ''' for array '''
-  - Name:            A
-  - String:          ''''
-  - String:          ' due to '
-  - String:          pipeline
-  - String:          ' pragma'
-...
---- !Passed
-Pass:            reflow-auto-array-partition
-Name:            AutoParallelPerformanceDrivenVerbosePassed
-DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 11 }
-Function:        _Z10seedFinderP4CelliS0_Ri
-Args:            
-  - PragmaType:      array_partition
-  - String:          ' '
-  - PragmaOptions:   'dim=2 type=cyclic factor=3 variable=A'
-  - String:          ' '
-  - PragmaIsAuto:    '1'
-  - String:          ' '
-  - PragmaFunction:  seedFinder
-  - String:          ' '
-  - varLoc:          'seed_finder.cpp:64:11'
-  - String:          ' '
-  - VarName:         A
-  - String:          ' '
-...
---- !Passed
-Pass:            reflow-auto-array-partition
-Name:            AutoArrayXform
-DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 11 }
-Function:        _Z10seedFinderP4CelliS0_Ri
-Args:            
-  - String:          'Inferring pragma '''
-  - PragmaType:      array_partition
-  - String:          ' type='
-  - Mode:            cyclic
-  - String:          ' factor='
-  - Factor:          '3'
-  - String:          ' dim='
-  - Dim:             '2'
   - String:          ''' for array '''
   - Name:            A
   - String:          ''''
@@ -339,8 +422,8 @@ Args:
 --- !Passed
 Pass:            reflow-array-partition
 Name:            ArrayXform
-DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 11 }
-Function:        _Z10seedFinderP4CelliS0_Ri
+DebugLoc:        { File: seed_finder.cpp, Line: 110, Column: 11 }
+Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
 Args:            
   - String:          'Applying '
   - String:          array_partition
@@ -351,16 +434,8 @@ Args:
   - Mode:            Cyclic
   - String:          ' partitioning'
   - String:          ' with factor '
-  - Factor:          '3'
+  - Factor:          '9'
   - String:          ' on dimension '
   - Dim:             '1'
-  - String:          .
-  - String:          ' '
-  - Mode:            Cyclic
-  - String:          ' partitioning'
-  - String:          ' with factor '
-  - Factor:          '3'
-  - String:          ' on dimension '
-  - Dim:             '2'
   - String:          .
 ...

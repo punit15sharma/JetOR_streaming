@@ -1,12 +1,31 @@
 {
     "1": {
-        "name": "seedFinder_Pipeline_VITIS_LOOP_8_1_VITIS_LOOP_9_2",
+        "name": "jetFinder_Pipeline_VITIS_LOOP_20_3",
         "file": "seed_finder.cpp",
-        "fileloc": "66",
-        "instructions": "84",
-        "total_instructions": "84",
+        "fileloc": "112",
+        "instructions": "91",
+        "total_instructions": "91",
         "calls": "",
-        "basicblocks": "20",
+        "basicblocks": "17",
+        "loads": {
+            "L": "10",
+            "T": "1"
+        },
+        "stores": {
+            "L": "12"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "2": {
+        "name": "jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2",
+        "file": "seed_finder.cpp",
+        "fileloc": "112",
+        "instructions": "69",
+        "total_instructions": "69",
+        "calls": "",
+        "basicblocks": "14",
         "loads": {
             "L": "3"
         },
@@ -17,25 +36,16 @@
             "L": "1"
         }
     },
-    "2": {
-        "name": "__hls_fptosi_float_i32",
-        "file": "lib_floatconversion.cpp",
-        "fileloc": "51",
-        "instructions": "23",
-        "total_instructions": "23",
-        "calls": "",
-        "basicblocks": "1"
-    },
     "3": {
-        "name": "seedFinder_Pipeline_VITIS_LOOP_34_1_VITIS_LOOP_36_2",
+        "name": "jetFinder_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2",
         "file": "seed_finder.cpp",
-        "fileloc": "68",
-        "instructions": "332",
-        "total_instructions": "539",
-        "calls": "2 2 2 2 2 2 2 2 2",
+        "fileloc": "113",
+        "instructions": "82",
+        "total_instructions": "396",
+        "calls": "6",
         "basicblocks": "6",
         "loads": {
-            "L": "87"
+            "L": "14"
         },
         "stores": {
             "L": "8",
@@ -45,14 +55,55 @@
             "L": "1"
         }
     },
-    "0": {
-        "name": "seedFinder",
+    "4": {
+        "name": "findJets_Pipeline_VITIS_LOOP_78_1",
         "file": "seed_finder.cpp",
-        "fileloc": "62",
-        "instructions": "44",
-        "total_instructions": "766",
-        "calls": "1 4 3",
-        "basicblocks": "6",
+        "fileloc": "77",
+        "instructions": "2074",
+        "total_instructions": "2884",
+        "calls": "5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5",
+        "basicblocks": "24",
+        "loads": {
+            "L": "732",
+            "T": "1"
+        },
+        "stores": {
+            "L": "4",
+            "T": "1"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "5": {
+        "name": "wrapPhi",
+        "file": "seed_finder.cpp",
+        "fileloc": "3",
+        "instructions": "10",
+        "total_instructions": "10",
+        "calls": "",
+        "basicblocks": "1"
+    },
+    "6": {
+        "name": "isLocalMax",
+        "file": "seed_finder.cpp",
+        "fileloc": "35",
+        "instructions": "314",
+        "total_instructions": "314",
+        "calls": "",
+        "basicblocks": "1",
+        "loads": {
+            "L": "81"
+        }
+    },
+    "7": {
+        "name": "findJets",
+        "file": "seed_finder.cpp",
+        "fileloc": "78",
+        "instructions": "19",
+        "total_instructions": "2903",
+        "calls": "4",
+        "basicblocks": "3",
         "loads": {
             "L": "1",
             "T": "1"
@@ -61,23 +112,20 @@
             "T": "1"
         }
     },
-    "4": {
-        "name": "seedFinder_Pipeline_VITIS_LOOP_16_3",
+    "0": {
+        "name": "jetFinder",
         "file": "seed_finder.cpp",
-        "fileloc": "66",
-        "instructions": "99",
-        "total_instructions": "99",
-        "calls": "",
-        "basicblocks": "23",
+        "fileloc": "108",
+        "instructions": "50",
+        "total_instructions": "3509",
+        "calls": "2 1 3 7",
+        "basicblocks": "6",
         "loads": {
             "L": "1",
             "T": "1"
         },
         "stores": {
-            "L": "12"
-        },
-        "loops": {
-            "L": "1"
+            "T": "1"
         }
     }
 }

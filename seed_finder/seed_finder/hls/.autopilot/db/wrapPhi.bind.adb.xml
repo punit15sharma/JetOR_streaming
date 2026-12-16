@@ -1,0 +1,233 @@
+<stg><name>wrapPhi</name>
+
+
+<trans_list>
+</trans_list>
+
+
+
+<state_list>
+
+<state id="1" st_id="1">
+
+<operation id="2" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="2" bw="32" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+entry_ifconv:0 %phi_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %phi
+
+]]></Node>
+<StgValue><ssdm name="phi_read"/></StgValue>
+</operation>
+
+<operation id="3" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="3" bw="10" op_0_bw="32">
+<![CDATA[
+entry_ifconv:1 %trunc_ln3 = trunc i32 %phi_read
+
+]]></Node>
+<StgValue><ssdm name="trunc_ln3"/></StgValue>
+</operation>
+
+<operation id="4" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="4" bw="1" op_0_bw="1" op_1_bw="32" op_2_bw="32">
+<![CDATA[
+entry_ifconv:2 %tmp = bitselect i1 @_ssdm_op_BitSelect.i1.i32.i32, i32 %phi_read, i32 31
+
+]]></Node>
+<StgValue><ssdm name="tmp"/></StgValue>
+</operation>
+
+<operation id="5" st_id="1" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="tmp" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="5" bw="10" op_0_bw="10" op_1_bw="10">
+<![CDATA[
+entry_ifconv:3 %add_ln5 = add i10 %trunc_ln3, i10 64
+
+]]></Node>
+<StgValue><ssdm name="add_ln5"/></StgValue>
+</operation>
+
+<operation id="6" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="tmp" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="6" bw="26" op_0_bw="26" op_1_bw="32" op_2_bw="32" op_3_bw="32">
+<![CDATA[
+entry_ifconv:4 %tmp_1 = partselect i26 @_ssdm_op_PartSelect.i26.i32.i32.i32, i32 %phi_read, i32 6, i32 31
+
+]]></Node>
+<StgValue><ssdm name="tmp_1"/></StgValue>
+</operation>
+
+<operation id="7" st_id="1" stage="1" lat="1">
+<core>Cmp</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="tmp" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="7" bw="1" op_0_bw="26" op_1_bw="26">
+<![CDATA[
+entry_ifconv:5 %icmp_ln6 = icmp_sgt  i26 %tmp_1, i26 0
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln6"/></StgValue>
+</operation>
+
+<operation id="8" st_id="1" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln6" val="1"/>
+<literal name="tmp" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="8" bw="10" op_0_bw="10" op_1_bw="10">
+<![CDATA[
+entry_ifconv:6 %add_ln7 = add i10 %trunc_ln3, i10 960
+
+]]></Node>
+<StgValue><ssdm name="add_ln7"/></StgValue>
+</operation>
+
+<operation id="9" st_id="1" stage="1" lat="1">
+<core>Sel</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="tmp" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="9" bw="10" op_0_bw="1" op_1_bw="10" op_2_bw="10">
+<![CDATA[
+entry_ifconv:7 %select_ln6 = select i1 %icmp_ln6, i10 %add_ln7, i10 %trunc_ln3
+
+]]></Node>
+<StgValue><ssdm name="select_ln6"/></StgValue>
+</operation>
+
+<operation id="10" st_id="1" stage="1" lat="1">
+<core>Sel</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="10" bw="10" op_0_bw="1" op_1_bw="10" op_2_bw="10">
+<![CDATA[
+entry_ifconv:8 %select_ln3 = select i1 %tmp, i10 %add_ln5, i10 %select_ln6
+
+]]></Node>
+<StgValue><ssdm name="select_ln3"/></StgValue>
+</operation>
+
+<operation id="11" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="11" bw="0" op_0_bw="10">
+<![CDATA[
+entry_ifconv:9 %ret_ln8 = ret i10 %select_ln3
+
+]]></Node>
+<StgValue><ssdm name="ret_ln8"/></StgValue>
+</operation>
+</state>
+</state_list>
+
+
+<ports>
+<port id="13" name="phi" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="phi"/></StgValue>
+</port>
+</ports>
+
+
+<dataflows>
+<dataflow id="15" from="_ssdm_op_Read.ap_auto.i32" to="phi_read" fromId="14" toId="2">
+</dataflow>
+<dataflow id="16" from="phi" to="phi_read" fromId="13" toId="2">
+</dataflow>
+<dataflow id="17" from="phi_read" to="trunc_ln3" fromId="2" toId="3">
+</dataflow>
+<dataflow id="19" from="_ssdm_op_BitSelect.i1.i32.i32" to="tmp" fromId="18" toId="4">
+</dataflow>
+<dataflow id="20" from="phi_read" to="tmp" fromId="2" toId="4">
+</dataflow>
+<dataflow id="22" from="StgValue_21" to="tmp" fromId="21" toId="4">
+</dataflow>
+<dataflow id="23" from="trunc_ln3" to="add_ln5" fromId="3" toId="5">
+</dataflow>
+<dataflow id="25" from="StgValue_24" to="add_ln5" fromId="24" toId="5">
+</dataflow>
+<dataflow id="27" from="_ssdm_op_PartSelect.i26.i32.i32.i32" to="tmp_1" fromId="26" toId="6">
+</dataflow>
+<dataflow id="28" from="phi_read" to="tmp_1" fromId="2" toId="6">
+</dataflow>
+<dataflow id="30" from="StgValue_29" to="tmp_1" fromId="29" toId="6">
+</dataflow>
+<dataflow id="31" from="StgValue_21" to="tmp_1" fromId="21" toId="6">
+</dataflow>
+<dataflow id="32" from="tmp_1" to="icmp_ln6" fromId="6" toId="7">
+</dataflow>
+<dataflow id="34" from="StgValue_33" to="icmp_ln6" fromId="33" toId="7">
+</dataflow>
+<dataflow id="35" from="trunc_ln3" to="add_ln7" fromId="3" toId="8">
+</dataflow>
+<dataflow id="37" from="StgValue_36" to="add_ln7" fromId="36" toId="8">
+</dataflow>
+<dataflow id="38" from="icmp_ln6" to="select_ln6" fromId="7" toId="9">
+</dataflow>
+<dataflow id="39" from="add_ln7" to="select_ln6" fromId="8" toId="9">
+</dataflow>
+<dataflow id="40" from="trunc_ln3" to="select_ln6" fromId="3" toId="9">
+</dataflow>
+<dataflow id="41" from="tmp" to="select_ln3" fromId="4" toId="10">
+</dataflow>
+<dataflow id="42" from="add_ln5" to="select_ln3" fromId="5" toId="10">
+</dataflow>
+<dataflow id="43" from="select_ln6" to="select_ln3" fromId="9" toId="10">
+</dataflow>
+<dataflow id="44" from="select_ln3" to="ret_ln8" fromId="10" toId="11">
+</dataflow>
+<dataflow id="45" from="tmp" to="StgValue_1" fromId="4" toId="1">
+</dataflow>
+<dataflow id="46" from="icmp_ln6" to="StgValue_1" fromId="7" toId="1">
+</dataflow>
+</dataflows>
+
+
+</stg>

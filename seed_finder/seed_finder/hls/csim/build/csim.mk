@@ -27,7 +27,7 @@ HLS_SOURCES = ../../../../seed_finder_tb.cpp ../../../../seed_finder.cpp
 
 override TARGET := csim.exe
 
-AUTOPILOT_ROOT := /state/opt/tools/Xilinx/Vitis_HLS/2024.1
+AUTOPILOT_ROOT := /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1
 AUTOPILOT_MACH := lnx64
 ifdef AP_GCC_M32
   AUTOPILOT_MACH := Linux_x86
@@ -35,7 +35,7 @@ ifdef AP_GCC_M32
 endif
 IFLAG += -fPIC
 ifndef AP_GCC_PATH
-  AP_GCC_PATH := /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/lnx64/gcc-8.3.0/bin
+  AP_GCC_PATH := /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/tps/lnx64/gcc-8.3.0/bin
 endif
 AUTOPILOT_TOOL := ${AUTOPILOT_ROOT}/${AUTOPILOT_MACH}/tools
 AP_CLANG_PATH := ${XILINX_VCXX}/libexec
@@ -68,11 +68,11 @@ DFLAG += -D__xilinx_ip_top= -DAESL_TB
 CCFLAG += -Werror=return-type
 CCFLAG += -Wno-abi
 CCFLAG += -fdebug-default-version=4
-CCFLAG += --gcc-toolchain=/state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/lnx64/gcc-8.3.0
+CCFLAG += --gcc-toolchain=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/tps/lnx64/gcc-8.3.0
 CCFLAG += -Werror=uninitialized
 CCFLAG += -Wno-c++11-narrowing
 CCFLAG += -Wno-error=sometimes-uninitialized
-LFLAG += --gcc-toolchain=/state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/lnx64/gcc-8.3.0
+LFLAG += --gcc-toolchain=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/tps/lnx64/gcc-8.3.0
 
 
 

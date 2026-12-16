@@ -8,19 +8,20 @@
 #include <queue>
 #include <vector>
 
-const int Rn = 64;
-const int Cm = 98;
-const int sW = 3;
-const int MAX_CELLS = Rn * Cm;
-const int MAX_SEEDS = (Rn - sW + 1) * (Cm - sW + 1);   // 62 * 96 = 5952
-const int jW = 9;
-const float jetThresh = 3000.0f;
-const float seedThresh = 1000.0f;   // placeholder
+// Eta does not wrap. Phi runs 0..63 and wraps.
+const int ETA_BINS = 98;
+const int PHI_BINS = 64;
+const int MAX_CELLS = ETA_BINS * PHI_BINS;
+// A strict 3x3 local maximum is at least two bins from the next one.
+const int MAX_SEEDS = (ETA_BINS / 2) * (PHI_BINS / 2);
+const int JET_RADIUS = 4;             // 9x9 window
+const float seedThresh = 16.f;        // 4 GeV central tower, 250 MeV counts
+const float jetThresh = 40.f;         // 10 GeV in the 9x9
 
 struct Cell
 {
     int eta;
-    int phi;   // top-left corner of the window
+    int phi;
     float pt;
     int flags;
     int last;

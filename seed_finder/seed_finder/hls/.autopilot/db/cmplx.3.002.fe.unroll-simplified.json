@@ -1,122 +1,77 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "5 2",
+    "calls": "5 1 3",
     "file": "seed_finder.cpp",
-    "fileloc": 62,
-    "instructions": 7,
-    "name": "seedFinder",
-    "total_instructions": 648
+    "fileloc": 108,
+    "instructions": 8,
+    "name": "jetFinder",
+    "total_instructions": 1714
   },
   "1": {
-    "basicblocks": 1,
-    "calls": "",
-    "file": "x_hls_utils.h",
-    "fileloc": 316,
-    "instructions": 4,
-    "loads": {
-      "L": 1
-    },
-    "name": "expv",
-    "total_instructions": 4
-  },
-  "2": {
     "basicblocks": 9,
-    "calls": "7 7 7 7 7 7 7 7 7",
+    "calls": "2",
     "file": "seed_finder.cpp",
-    "fileloc": 31,
-    "instructions": 92,
+    "fileloc": 54,
+    "instructions": 46,
     "loads": {
-      "L": 10
+      "L": 2
     },
-    "name": "findHighest",
+    "name": "findMaxima",
     "stores": {
       "L": 7
     },
-    "total_instructions": 587
+    "total_instructions": 246
+  },
+  "2": {
+    "basicblocks": 24,
+    "calls": "4 4 4 4 4 4 4 4",
+    "file": "seed_finder.cpp",
+    "fileloc": 35,
+    "instructions": 120,
+    "loads": {
+      "L": 9
+    },
+    "name": "isLocalMax",
+    "total_instructions": 200
   },
   "3": {
-    "basicblocks": 1,
-    "calls": "6",
-    "file": "hls_case_IEEE754.h",
-    "fileloc": 116,
-    "instructions": 2,
-    "name": "generic_cast_IEEE754<int, float>",
-    "total_instructions": 53
+    "basicblocks": 26,
+    "calls": "4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4",
+    "file": "seed_finder.cpp",
+    "fileloc": 75,
+    "instructions": 594,
+    "loads": {
+      "L": 85
+    },
+    "name": "findJets",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 1404
   },
   "4": {
-    "basicblocks": 1,
+    "basicblocks": 4,
     "calls": "",
-    "file": "x_hls_utils.h",
-    "fileloc": 283,
-    "instructions": 8,
-    "name": "fp_struct",
-    "stores": {
-      "L": 3
-    },
-    "total_instructions": 8
+    "file": "seed_finder.cpp",
+    "fileloc": 3,
+    "instructions": 10,
+    "name": "wrapPhi",
+    "total_instructions": 10
   },
   "5": {
     "basicblocks": 12,
     "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 5,
-    "instructions": 54,
+    "fileloc": 11,
+    "instructions": 56,
     "loads": {
-      "L": 5
+      "L": 6
     },
     "name": "collect",
     "stores": {
       "L": 4
     },
-    "total_instructions": 54
-  },
-  "6": {
-    "basicblocks": 1,
-    "calls": "4 8 1 9",
-    "file": "hls_case_IEEE754.h",
-    "fileloc": 12,
-    "instructions": 30,
-    "loads": {
-      "L": 1
-    },
-    "name": "generic_cast_IEEE754<int, AP_TRN_ZERO, float>",
-    "total_instructions": 51
-  },
-  "7": {
-    "basicblocks": 1,
-    "calls": "3",
-    "file": "lib_floatconversion.cpp",
-    "fileloc": 51,
-    "instructions": 2,
-    "name": "__hls_fptosi_float_i32",
-    "total_instructions": 55
-  },
-  "8": {
-    "basicblocks": 1,
-    "calls": "",
-    "file": "x_hls_utils.h",
-    "fileloc": 340,
-    "instructions": 6,
-    "loads": {
-      "L": 1
-    },
-    "name": "mantissa",
-    "stores": {
-      "L": 1
-    },
-    "total_instructions": 6
-  },
-  "9": {
-    "basicblocks": 1,
-    "calls": "",
-    "file": "x_hls_utils.h",
-    "fileloc": 349,
-    "instructions": 3,
-    "loads": {
-      "L": 1
-    },
-    "name": "__signbit",
-    "total_instructions": 3
+    "total_instructions": 56
   }
 }

@@ -1,5 +1,5 @@
 <root versionMajor = "1" versionMinor = "5">
-  <kernel src_name="seedFinder" language="c" hwCtrl="ap_ctrl_hs" mem_layout="fpga64-xilinx-none">
+  <kernel src_name="jetFinder" language="c" hwCtrl="ap_ctrl_hs" mem_layout="fpga64-xilinx-none">
     <args>
       <arg id="0" access_type="r" src_name="cells" src_type="Cell*" src_isptr="1" src_bitwidth="160" src_size_or_depth="6272">
         <hw hw_usage="data" hw_interface="BRAM" hw_name="cells" hw_bitwidth="160" hw_size_or_depth="6272" hw_kernel_support="false">
@@ -11,13 +11,23 @@
           <constraint constraint_type="pragma interface" mode="ap_none" register_option="0"/>
         </hw>
       </arg>
-      <arg id="2" access_type="rw" src_name="seeds" src_type="Cell*" src_isptr="1" src_bitwidth="160" src_size_or_depth="5952">
-        <hw hw_usage="data" hw_interface="BRAM" hw_name="seeds" hw_bitwidth="160" hw_size_or_depth="5952" hw_kernel_support="false">
+      <arg id="2" access_type="rw" src_name="seeds" src_type="Cell*" src_isptr="1" src_bitwidth="160" src_size_or_depth="1568">
+        <hw hw_usage="data" hw_interface="BRAM" hw_name="seeds" hw_bitwidth="160" hw_size_or_depth="1568" hw_kernel_support="false">
           <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0"/>
         </hw>
       </arg>
       <arg id="3" access_type="w" src_name="numSeeds" src_type="int&amp;" src_isptr="1" src_bitwidth="32" src_size_or_depth="1">
         <hw hw_usage="data" hw_interface="Register" hw_name="numSeeds" hw_bitwidth="32" hw_size_or_depth="1" hw_kernel_support="false">
+          <constraint constraint_type="pragma interface" mode="ap_none" register_option="0"/>
+        </hw>
+      </arg>
+      <arg id="4" access_type="rw" src_name="jets" src_type="Cell*" src_isptr="1" src_bitwidth="160" src_size_or_depth="1568">
+        <hw hw_usage="data" hw_interface="BRAM" hw_name="jets" hw_bitwidth="160" hw_size_or_depth="1568" hw_kernel_support="false">
+          <constraint constraint_type="pragma interface" mode="ap_memory" register_option="0"/>
+        </hw>
+      </arg>
+      <arg id="5" access_type="w" src_name="numJets" src_type="int&amp;" src_isptr="1" src_bitwidth="32" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="Register" hw_name="numJets" hw_bitwidth="32" hw_size_or_depth="1" hw_kernel_support="false">
           <constraint constraint_type="pragma interface" mode="ap_none" register_option="0"/>
         </hw>
       </arg>

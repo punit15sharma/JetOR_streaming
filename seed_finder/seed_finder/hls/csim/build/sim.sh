@@ -7,4 +7,4 @@
 # 
 # ==============================================================
 # The next line restarts using autoesl tclsh \
-    exec /state/opt/tools/Xilinx/Vitis_HLS/2024.1/bin/vitis_hls run_sim.tcl
+    exec /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/bin/vitis_hls run_sim.tcl
