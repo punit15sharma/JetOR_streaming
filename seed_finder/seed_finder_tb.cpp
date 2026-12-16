@@ -6,7 +6,8 @@ int main()
 {
     static Cell cells[MAX_CELLS];
     static Cell seeds[MAX_SEEDS];
-    int numCells = 0, numSeeds = 0;
+    static Cell jets[MAX_SEEDS];
+    int numCells = 0, numSeeds = 0, numJets = 0;
 
     std::ifstream file("grid.txt");
     if (!file)
@@ -34,9 +35,17 @@ int main()
                 << ", first: " << cells[0].eta << " " << cells[0].phi << " "
                 << cells[0].pt << " " << cells[0].last << " "
                 << cells[0].flags << std::endl;
-            seedFinder(cells, numCells, seeds, numSeeds);
+            jetFinder(cells, numCells, seeds, numSeeds, jets, numJets);
+            
+            std::cout << "Event " << event << ": " << numSeeds << " seeds, "
+                    << numJets << " jets\n";
+
             for (int k = 0; k < numSeeds; k++)
-                std::cout << seeds[k].eta << " " << seeds[k].phi << " " << seeds[k].pt << " " << seeds[k].flags << "\n";
+                std::cout << "  seed " << seeds[k].eta << " " << seeds[k].phi << " "
+                        << seeds[k].pt << " " << seeds[k].flags << "\n";
+            for (int k = 0; k < numJets; k++)
+                std::cout << "  jet  " << jets[k].eta << " " << jets[k].phi << " "
+                        << jets[k].pt << " " << jets[k].flags << "\n";
             event++;
             numCells = 0;
         }

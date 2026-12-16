@@ -1,29 +1,13 @@
 INFO: [SIM 2] *************** CSIM start ***************
 INFO: [SIM 4] CSIM will launch CLANG as the compiler.
    Compiling ../../../../seed_finder_tb.cpp in debug mode
-   Generating csim.exe
-numCells = 110, first: 0 55 8 0 0
-made it here
-52 4 1568 0
-52 5 1631 0
-52 6 1566 0
-53 4 2351 0
-53 5 2426 0
-53 6 1693 0
-54 3 1010 0
-54 4 2421 0
-54 5 2548 0
-54 6 1628 0
-55 4 1108 0
-55 5 1403 0
-57 36 2423 0
-57 37 2671 0
-57 38 2523 0
-58 36 2475 0
-58 37 2757 0
-58 38 2797 0
-59 36 1897 0
-59 37 2168 0
-59 38 2270 0
-INFO: [SIM 1] CSim done with 0 errors.
+../../../../seed_finder_tb.cpp:38:13: error: no matching function for call to 'jetFinder'
+            jetFinder(cells, numCells, seeds, numSeeds, jets, numJets);
+            ^~~~~~~~~
+../../../../seed_finder.h:30:6: note: candidate function not viable: requires 4 arguments, but 6 were provided
+void jetFinder(Cell cells[MAX_CELLS], int numCells,
+     ^
+1 error generated.
+make: *** [csim.mk:87: obj/seed_finder_tb.o] Error 1
+ERR: [SIM 100] 'csim_design' failed: compilation error(s).
 INFO: [SIM 3] *************** CSIM finish ***************

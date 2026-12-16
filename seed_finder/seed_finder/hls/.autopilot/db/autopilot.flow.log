@@ -816,3 +816,1400 @@ Execute   close_project
 Execute     close_solution 
 Execute       cleanup_all 
 Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:41:24 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=seedFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=seedFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top seedFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.78 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+INFO-FLOW: AESL_CSIM::c_sim errorInfo:
+
+    while executing
+"::AESL_CSIM::c_sim "$argn" "
+ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s).
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO-FLOW: AESL_CSIM::csim_cmd_wrap errorInfo:
+4
+    while executing
+"::AESL_CSIM::csim_cmd_wrap $args"
+INFO-FLOW: Caught error in csim_design: 4
+    while executing
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 0.73 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:42:22 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.79 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+INFO-FLOW: AESL_CSIM::c_sim errorInfo:
+
+    while executing
+"::AESL_CSIM::c_sim "$argn" "
+ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s).
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO-FLOW: AESL_CSIM::csim_cmd_wrap errorInfo:
+4
+    while executing
+"::AESL_CSIM::csim_cmd_wrap $args"
+INFO-FLOW: Caught error in csim_design: 4
+    while executing
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 0.74 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:46:04 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.64 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.77 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+INFO-FLOW: AESL_CSIM::c_sim errorInfo:
+
+    while executing
+"::AESL_CSIM::c_sim "$argn" "
+ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s).
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO-FLOW: AESL_CSIM::csim_cmd_wrap errorInfo:
+4
+    while executing
+"::AESL_CSIM::csim_cmd_wrap $args"
+INFO-FLOW: Caught error in csim_design: 4
+    while executing
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 1.14 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:47:11 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.79 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.81 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+INFO-FLOW: AESL_CSIM::c_sim errorInfo:
+
+    while executing
+"::AESL_CSIM::c_sim "$argn" "
+ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s).
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO-FLOW: AESL_CSIM::csim_cmd_wrap errorInfo:
+4
+    while executing
+"::AESL_CSIM::csim_cmd_wrap $args"
+INFO-FLOW: Caught error in csim_design: 4
+    while executing
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 0.7 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:47:48 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.66 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.79 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 0.81 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:53:34 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.66 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.8 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.82 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.23 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:55:20 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.78 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 0.81 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:56:27 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.79 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.81 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+INFO-FLOW: AESL_CSIM::c_sim errorInfo:
+
+    while executing
+"::AESL_CSIM::c_sim "$argn" "
+ERROR: [SIM 211-100] 'csim_design' failed: compilation error(s).
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO-FLOW: AESL_CSIM::csim_cmd_wrap errorInfo:
+4
+    while executing
+"::AESL_CSIM::csim_cmd_wrap $args"
+INFO-FLOW: Caught error in csim_design: 4
+    while executing
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 0.74 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:57:14 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.66 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.8 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.82 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.22 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 11:58:06 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.72 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.85 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.87 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.25 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 12:00:14 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.79 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.24 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 12:01:16 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Command       ap_source done; 0.11 sec.
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.78 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.81 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.23 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 12:02:34 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.78 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.22 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 12:03:06 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.78 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.23 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 12:03:35 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.65 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.78 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.8 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+Command   csim_design done; 1.24 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 
+INFO-FLOW: Workspace /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls opened at Wed Dec 16 12:09:17 PST 2026
+Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
+Execute     add_files /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
+Execute     add_files -tb /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
+Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4) 
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Execute     send_msg_by_id INFO @200-1465@%s 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1) 
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+Execute     set_part xcu250-figd2104-2L-e 
+Execute       create_platform xcu250-figd2104-2L-e -board  
+DBG:HLSDevice: Trying to load device library: /state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/libxv_hlsvwrap.so
+DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /state/opt/tools/Xilinx/Vivado/2024.1/data/parts/arch.xml
+DBG:HLSDevice: init success
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+Command       create_platform done; 1.66 sec.
+Execute       source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
+Execute           source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
+Execute         source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
+Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute       config_compile -quiet -complex-mul-dsp=0 
+Command     set_part done; 1.79 sec.
+Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7) 
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+Execute     create_clock -period 10ns 
+Execute       ap_set_clock -name default -period 10 -unit ns -default=false 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5) 
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+Execute     config_export -format=ip_catalog 
+Command   apply_ini done; 1.81 sec.
+Execute   apply_ini /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline 
+Execute   csim_design 
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
+INFO-FLOW: Running SLX 'csim' proc: ::SLX::run_csim
+Execute     source /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+Execute     source csim/.lst_opt.tcl 
+Execute     send_msg_by_id INFO @200-2036@%s debug 
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
+Execute     source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
+Execute     ap_part_info -name xcu250-figd2104-2L-e -data info 
+Execute     source run_sim.tcl 
+Command     ap_source done; error code: 1; 
+INFO-FLOW: AESL_CSIM::c_sim errorInfo:
+
+    while executing
+"::AESL_CSIM::c_sim "$argn" "
+ERROR: [SIM 211-100] 'csim_design' failed: nonzero return value.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO-FLOW: AESL_CSIM::csim_cmd_wrap errorInfo:
+4
+    while executing
+"::AESL_CSIM::csim_cmd_wrap $args"
+INFO-FLOW: Caught error in csim_design: 4
+    while executing
+"ap_internal_csim_design "
+Command   csim_design done; error code: 2; 1.23 sec.
+Execute   close_project 
+Execute     close_solution 
+Execute       cleanup_all 
+Execute       cleanup_all 

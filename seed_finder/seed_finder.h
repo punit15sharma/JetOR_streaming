@@ -10,11 +10,12 @@
 
 const int Rn = 64;
 const int Cm = 98;
-const int W = 3;
+const int sW = 3;
 const int MAX_CELLS = Rn * Cm;
-const int MAX_SEEDS = (Rn - W + 1) * (Cm - W + 1);   // 62 * 96 = 5952
-
-const float thresh = 1000.0f;   // placeholder
+const int MAX_SEEDS = (Rn - sW + 1) * (Cm - sW + 1);   // 62 * 96 = 5952
+const int jW = 9;
+const float jetThresh = 3000.0f;
+const float seedThresh = 1000.0f;   // placeholder
 
 struct Cell
 {
@@ -25,7 +26,8 @@ struct Cell
     int last;
 };
 
-void seedFinder(Cell cells[MAX_CELLS], int numCells,
-                Cell seeds[MAX_SEEDS], int &numSeeds);
+void jetFinder(Cell cells[MAX_CELLS], int numCells,
+                Cell seeds[MAX_SEEDS], int &numSeeds,
+                Cell jets[MAX_SEEDS], int &numJets);
 
 #endif
