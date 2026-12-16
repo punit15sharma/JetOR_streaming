@@ -21,7 +21,7 @@ const Port_Property HLS_Design_Meta::port_props[]={
 	Port_Property("jets_ce0", 1, hls_out, 4, "ap_memory", "mem_ce", 1),
 	Port_Property("jets_we0", 1, hls_out, 4, "ap_memory", "mem_we", 1),
 	Port_Property("jets_d0", 160, hls_out, 4, "ap_memory", "mem_din", 1),
-	Port_Property("jets_q0", 160, hls_in, 4, "ap_memory", "mem_dout", 1),
+	Port_Property("jets_q0", 160, hls_in, 4, "ap_memory", "in_data", 1),
 	Port_Property("numJets", 32, hls_out, 5, "ap_vld", "out_data", 1),
 	Port_Property("numJets_ap_vld", 1, hls_out, 5, "ap_vld", "out_vld", 1),
 };

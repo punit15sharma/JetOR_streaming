@@ -22,7 +22,7 @@ int main()
         return 1;
     }
     int eta, phi, last, flags;
-    float pt;
+    int pt;
     int event = 0;
     
     while (file >> pt >> eta >> phi >> flags >> last)

@@ -1,55 +1,19 @@
 {
   "0": {
-    "basicblocks": 47,
-    "calls": "1 2",
+    "basicblocks": 108,
+    "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 108,
-    "instructions": 286,
+    "fileloc": 106,
+    "instructions": 482,
     "loads": {
-      "L": 19,
-      "T": 2
+      "L": 21,
+      "T": 4
     },
     "name": "jetFinder",
     "stores": {
-      "L": 20,
-      "T": 3
+      "L": 4,
+      "T": 7
     },
-    "total_instructions": 3390
-  },
-  "1": {
-    "basicblocks": 41,
-    "calls": "",
-    "file": "seed_finder.cpp",
-    "fileloc": 35,
-    "instructions": 319,
-    "loads": {
-      "L": 81
-    },
-    "name": "isLocalMax",
-    "total_instructions": 319
-  },
-  "2": {
-    "basicblocks": 26,
-    "calls": "3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3",
-    "file": "seed_finder.cpp",
-    "fileloc": 75,
-    "instructions": 1975,
-    "loads": {
-      "L": 732
-    },
-    "name": "findJets",
-    "stores": {
-      "L": 3
-    },
-    "total_instructions": 2785
-  },
-  "3": {
-    "basicblocks": 4,
-    "calls": "",
-    "file": "seed_finder.cpp",
-    "fileloc": 3,
-    "instructions": 10,
-    "name": "wrapPhi",
-    "total_instructions": 10
+    "total_instructions": 482
   }
 }

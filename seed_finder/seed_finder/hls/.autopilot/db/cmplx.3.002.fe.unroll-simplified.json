@@ -1,16 +1,16 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "5 1 3",
+    "calls": "2 1 3",
     "file": "seed_finder.cpp",
-    "fileloc": 108,
+    "fileloc": 106,
     "instructions": 8,
     "name": "jetFinder",
-    "total_instructions": 1714
+    "total_instructions": 248
   },
   "1": {
     "basicblocks": 9,
-    "calls": "2",
+    "calls": "4",
     "file": "seed_finder.cpp",
     "fileloc": 54,
     "instructions": 46,
@@ -21,45 +21,9 @@
     "stores": {
       "L": 7
     },
-    "total_instructions": 246
+    "total_instructions": 103
   },
   "2": {
-    "basicblocks": 24,
-    "calls": "4 4 4 4 4 4 4 4",
-    "file": "seed_finder.cpp",
-    "fileloc": 35,
-    "instructions": 120,
-    "loads": {
-      "L": 9
-    },
-    "name": "isLocalMax",
-    "total_instructions": 200
-  },
-  "3": {
-    "basicblocks": 26,
-    "calls": "4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4",
-    "file": "seed_finder.cpp",
-    "fileloc": 75,
-    "instructions": 594,
-    "loads": {
-      "L": 85
-    },
-    "name": "findJets",
-    "stores": {
-      "L": 7
-    },
-    "total_instructions": 1404
-  },
-  "4": {
-    "basicblocks": 4,
-    "calls": "",
-    "file": "seed_finder.cpp",
-    "fileloc": 3,
-    "instructions": 10,
-    "name": "wrapPhi",
-    "total_instructions": 10
-  },
-  "5": {
     "basicblocks": 12,
     "calls": "",
     "file": "seed_finder.cpp",
@@ -73,5 +37,41 @@
       "L": 4
     },
     "total_instructions": 56
+  },
+  "3": {
+    "basicblocks": 13,
+    "calls": "5",
+    "file": "seed_finder.cpp",
+    "fileloc": 74,
+    "instructions": 71,
+    "loads": {
+      "L": 5
+    },
+    "name": "findJets",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 81
+  },
+  "4": {
+    "basicblocks": 12,
+    "calls": "5",
+    "file": "seed_finder.cpp",
+    "fileloc": 35,
+    "instructions": 47,
+    "loads": {
+      "L": 2
+    },
+    "name": "isLocalMax",
+    "total_instructions": 57
+  },
+  "5": {
+    "basicblocks": 4,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 3,
+    "instructions": 10,
+    "name": "wrapPhi",
+    "total_instructions": 10
   }
 }

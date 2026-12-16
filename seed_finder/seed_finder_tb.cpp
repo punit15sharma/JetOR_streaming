@@ -79,7 +79,7 @@ int main() {
     }
 
     int eta, phi, last, flags;
-    float pt;
+    int pt;
     int event = 0;
     std::vector<std::string> dumped;
     while (file >> pt >> eta >> phi >> flags >> last) {

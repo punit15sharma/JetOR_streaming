@@ -15,14 +15,14 @@ const int MAX_CELLS = ETA_BINS * PHI_BINS;
 // A strict 3x3 local maximum is at least two bins from the next one.
 const int MAX_SEEDS = (ETA_BINS / 2) * (PHI_BINS / 2);
 const int JET_RADIUS = 4;             // 9x9 window
-const float seedThresh = 16.f;        // 4 GeV central tower, 250 MeV counts
-const float jetThresh = 40.f;         // 10 GeV in the 9x9
+const int seedThresh = 16;            // 4 GeV central tower, 250 MeV counts
+const int jetThresh = 40;             // 10 GeV in the 9x9
 
 struct Cell
 {
     int eta;
     int phi;
-    float pt;
+    int pt;
     int flags;
     int last;
 };

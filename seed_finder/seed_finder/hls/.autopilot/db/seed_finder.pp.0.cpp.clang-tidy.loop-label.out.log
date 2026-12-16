@@ -33,18 +33,18 @@
         ^~~
         VITIS_LOOP_58_2: 
 /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46679:9: note: FIX-IT applied suggested code changes
-/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46699:5: warning: Added loop label VITIS_LOOP_78_1:   [xilinx-label-all-loops]
+/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46698:5: warning: Added loop label VITIS_LOOP_77_1:   [xilinx-label-all-loops]
     for (int s = 0; s < numSeeds; s++)
     ^~~
-    VITIS_LOOP_78_1: 
-/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46699:5: note: FIX-IT applied suggested code changes
-/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46705:9: warning: Added loop label VITIS_LOOP_84_2:   [xilinx-label-all-loops]
+    VITIS_LOOP_77_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46698:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46703:9: warning: Added loop label VITIS_LOOP_82_2:   [xilinx-label-all-loops]
         for (int r = -JET_RADIUS; r <= JET_RADIUS; r++) {
         ^~~
-        VITIS_LOOP_84_2: 
-/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46705:9: note: FIX-IT applied suggested code changes
-/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46709:13: warning: Added loop label VITIS_LOOP_88_3:   [xilinx-label-all-loops]
+        VITIS_LOOP_82_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46703:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46707:13: warning: Added loop label VITIS_LOOP_86_3:   [xilinx-label-all-loops]
             for (int c = -JET_RADIUS; c <= JET_RADIUS; c++)
             ^~~
-            VITIS_LOOP_88_3: 
-/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46709:13: note: FIX-IT applied suggested code changes
+            VITIS_LOOP_86_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46707:13: note: FIX-IT applied suggested code changes

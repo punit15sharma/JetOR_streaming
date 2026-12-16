@@ -46604,14 +46604,14 @@ const int MAX_CELLS = ETA_BINS * PHI_BINS;
 
 const int MAX_SEEDS = (ETA_BINS / 2) * (PHI_BINS / 2);
 const int JET_RADIUS = 4;
-const float seedThresh = 16.f;
-const float jetThresh = 40.f;
+const int seedThresh = 16;
+const int jetThresh = 40;
 
 struct Cell
 {
     int eta;
     int phi;
-    float pt;
+    int pt;
     int flags;
     int last;
 };
@@ -46629,7 +46629,7 @@ static int wrapPhi(int phi) {
     return phi;
 }
 
-static void collect(Cell cells[MAX_CELLS], int numCells, float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS])
+static void collect(Cell cells[MAX_CELLS], int numCells, int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS])
 {
     VITIS_LOOP_13_1: for (int eta = 0; eta < ETA_BINS; eta++)
         VITIS_LOOP_14_2: for (int phi = 0; phi < PHI_BINS; phi++)
@@ -46640,7 +46640,7 @@ static void collect(Cell cells[MAX_CELLS], int numCells, float A[ETA_BINS][PHI_B
         }
     VITIS_LOOP_20_3: for (int k = 0; k < numCells; k++)
     {
-#pragma HLS PIPELINE II=1
+#pragma HLS PIPELINE II=3
  Cell cell = cells[k];
         if (cell.eta >= 0 && cell.eta < ETA_BINS && cell.phi >= 0 && cell.phi < PHI_BINS)
         {
@@ -46653,8 +46653,8 @@ static void collect(Cell cells[MAX_CELLS], int numCells, float A[ETA_BINS][PHI_B
 }
 
 
-static bool isLocalMax(float A[ETA_BINS][PHI_BINS], int eta, int phi) {
-    float et = A[eta][phi];
+static bool isLocalMax(int A[ETA_BINS][PHI_BINS], int eta, int phi) {
+    int et = A[eta][phi];
     if (et < seedThresh)
         return false;
     VITIS_LOOP_39_1: for (int de = -1; de <= 1; de++) {
@@ -46672,13 +46672,12 @@ static bool isLocalMax(float A[ETA_BINS][PHI_BINS], int eta, int phi) {
     return true;
 }
 
-static void findMaxima(float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds)
+static void findMaxima(int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds)
 {
     int count = 0;
     VITIS_LOOP_57_1: for (int eta = 0; eta < ETA_BINS; eta++) {
         VITIS_LOOP_58_2: for (int phi = 0; phi < PHI_BINS; phi++) {
-#pragma HLS PIPELINE
- if (!isLocalMax(A, eta, phi) || count >= MAX_SEEDS)
+            if (!isLocalMax(A, eta, phi) || count >= MAX_SEEDS)
                 continue;
             seeds[count].pt = A[eta][phi];
             seeds[count].eta = eta;
@@ -46693,20 +46692,19 @@ static void findMaxima(float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], C
     numSeeds = count;
 }
 
-static void findJets(float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
+static void findJets(int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
 {
     int count = 0;
-    VITIS_LOOP_78_1: for (int s = 0; s < numSeeds; s++)
+    VITIS_LOOP_77_1: for (int s = 0; s < numSeeds; s++)
     {
-#pragma HLS PIPELINE
- int etaC = seeds[s].eta;
+        int etaC = seeds[s].eta;
         int phiC = seeds[s].phi;
-        float sum = 0;
-        VITIS_LOOP_84_2: for (int r = -JET_RADIUS; r <= JET_RADIUS; r++) {
+        int sum = 0;
+        VITIS_LOOP_82_2: for (int r = -JET_RADIUS; r <= JET_RADIUS; r++) {
             int row = etaC + r;
             if (row < 0 || row >= ETA_BINS)
                 continue;
-            VITIS_LOOP_88_3: for (int c = -JET_RADIUS; c <= JET_RADIUS; c++)
+            VITIS_LOOP_86_3: for (int c = -JET_RADIUS; c <= JET_RADIUS; c++)
                 sum += A[row][wrapPhi(phiC + c)];
         }
 
@@ -46730,9 +46728,9 @@ __attribute__((sdx_kernel("jetFinder", 0))) void jetFinder(Cell cells[MAX_CELLS]
 {
 #line 1 "directive"
 #pragma HLSDIRECTIVE TOP name=jetFinder
-# 109 "seed_finder.cpp"
+# 107 "seed_finder.cpp"
 
-    float A[ETA_BINS][PHI_BINS];
+    int A[ETA_BINS][PHI_BINS];
     int F[ETA_BINS][PHI_BINS];
     collect(cells, numCells, A, F);
     findMaxima(A, F, seeds, numSeeds);

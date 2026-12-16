@@ -1,6 +1,7 @@
 INFO: [SIM 2] *************** CSIM start ***************
 INFO: [SIM 4] CSIM will launch CLANG as the compiler.
    Compiling ../../../../seed_finder_tb.cpp in debug mode
+   Compiling ../../../../seed_finder.cpp in debug mode
    Generating csim.exe
 Reading grid.txt
 numCells = 110, first: 0 55 8 0 0

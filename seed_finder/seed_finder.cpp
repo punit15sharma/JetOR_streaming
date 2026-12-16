@@ -8,7 +8,7 @@ static int wrapPhi(int phi) {
     return phi;
 }
 
-static void collect(Cell cells[MAX_CELLS], int numCells, float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS])
+static void collect(Cell cells[MAX_CELLS], int numCells, int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS])
 {
     for (int eta = 0; eta < ETA_BINS; eta++)
         for (int phi = 0; phi < PHI_BINS; phi++)
@@ -19,7 +19,7 @@ static void collect(Cell cells[MAX_CELLS], int numCells, float A[ETA_BINS][PHI_B
         }
     for (int k = 0; k < numCells; k++)
     {
-        #pragma HLS PIPELINE II=1
+        #pragma HLS PIPELINE II=3
         Cell cell = cells[k];
         if (cell.eta >= 0 && cell.eta < ETA_BINS && cell.phi >= 0 && cell.phi < PHI_BINS)
         {
@@ -32,8 +32,8 @@ static void collect(Cell cells[MAX_CELLS], int numCells, float A[ETA_BINS][PHI_B
 }
 
 // Center must be strictly above every neighbor. Phi wraps, eta does not.
-static bool isLocalMax(float A[ETA_BINS][PHI_BINS], int eta, int phi) {
-    float et = A[eta][phi];
+static bool isLocalMax(int A[ETA_BINS][PHI_BINS], int eta, int phi) {
+    int et = A[eta][phi];
     if (et < seedThresh)
         return false;
     for (int de = -1; de <= 1; de++) {
@@ -51,12 +51,11 @@ static bool isLocalMax(float A[ETA_BINS][PHI_BINS], int eta, int phi) {
     return true;
 }
 
-static void findMaxima(float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds)
+static void findMaxima(int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds)
 {
     int count = 0;
     for (int eta = 0; eta < ETA_BINS; eta++) {
         for (int phi = 0; phi < PHI_BINS; phi++) {
-            #pragma HLS PIPELINE
             if (!isLocalMax(A, eta, phi) || count >= MAX_SEEDS)
                 continue;
             seeds[count].pt = A[eta][phi];
@@ -72,15 +71,14 @@ static void findMaxima(float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], C
     numSeeds = count;
 }
 
-static void findJets(float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
+static void findJets(int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
 {
     int count = 0;
     for (int s = 0; s < numSeeds; s++)
     {
-        #pragma HLS PIPELINE
         int etaC = seeds[s].eta;
         int phiC = seeds[s].phi;
-        float sum = 0;
+        int sum = 0;
         for (int r = -JET_RADIUS; r <= JET_RADIUS; r++) {
             int row = etaC + r;
             if (row < 0 || row >= ETA_BINS)
@@ -107,7 +105,7 @@ static void findJets(float A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cel
 
 void jetFinder(Cell cells[MAX_CELLS], int numCells, Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
 {
-    float A[ETA_BINS][PHI_BINS];
+    int A[ETA_BINS][PHI_BINS];
     int F[ETA_BINS][PHI_BINS];
     collect(cells, numCells, A, F);
     findMaxima(A, F, seeds, numSeeds);

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'jetFinder'" level="0">
-<item name = "Date">Wed Dec 16 14:31:41 2026
+<item name = "Date">Wed Dec 16 14:47:18 2026
 </item>
 <item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
 <item name = "Project">seed_finder</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">10.00 ns, 8.122 ns, 2.70 ns</column>
+<column name="ap_clk">10.00 ns, 6.573 ns, 2.70 ns</column>
 </table>
 </item>
 </section>
@@ -35,6 +35,8 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- VITIS_LOOP_57_1">6860, 6860, 70, -, -, 98, no</column>
+<column name="- VITIS_LOOP_77_1">16, ?, 16, -, -, 1 ~ ?, no</column>
 </table>
 </item>
 </section>

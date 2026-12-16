@@ -3,7 +3,7 @@ source_filename = "llvm-link"
 target datalayout = "e-m:e-i64:64-i128:128-i256:256-i512:512-i1024:1024-i2048:2048-i4096:4096-n8:16:32:64-S128-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024"
 target triple = "fpga64-xilinx-none"
 
-%struct.Cell = type { i32, i32, float, i32, i32 }
+%struct.Cell = type { i32, i32, i32, i32, i32 }
 
 ; Function Attrs: noinline
 define void @apatb_jetFinder_ir(%struct.Cell* noalias nocapture nonnull readonly "fpga.decayed.dim.hint"="6272" %cells, i32 %numCells, %struct.Cell* noalias nocapture nonnull "fpga.decayed.dim.hint"="1568" %seeds, i32* noalias nocapture nonnull dereferenceable(4) %numSeeds, %struct.Cell* noalias nocapture nonnull "fpga.decayed.dim.hint"="1568" %jets, i32* noalias nocapture nonnull dereferenceable(4) %numJets) local_unnamed_addr #0 {
@@ -34,9 +34,9 @@ declare noalias i8* @malloc(i64) local_unnamed_addr
 define internal fastcc void @copy_in([6272 x %struct.Cell]* noalias readonly, [6272 x i160]* noalias, [1568 x %struct.Cell]* noalias readonly, [1568 x i160]* noalias, i32* noalias readonly, i32* noalias align 512, [1568 x %struct.Cell]* noalias readonly, [1568 x i160]* noalias, i32* noalias readonly, i32* noalias align 512) unnamed_addr #1 {
 entry:
   call fastcc void @onebyonecpy_hls.p0a6272struct.Cell([6272 x i160]* %1, [6272 x %struct.Cell]* %0)
-  call fastcc void @onebyonecpy_hls.p0a1568struct.Cell.16([1568 x i160]* %3, [1568 x %struct.Cell]* %2)
+  call fastcc void @onebyonecpy_hls.p0a1568struct.Cell.13([1568 x i160]* %3, [1568 x %struct.Cell]* %2)
   call fastcc void @onebyonecpy_hls.p0i32(i32* align 512 %5, i32* %4)
-  call fastcc void @onebyonecpy_hls.p0a1568struct.Cell.16([1568 x i160]* %7, [1568 x %struct.Cell]* %6)
+  call fastcc void @onebyonecpy_hls.p0a1568struct.Cell.13([1568 x i160]* %7, [1568 x %struct.Cell]* %6)
   call fastcc void @onebyonecpy_hls.p0i32(i32* align 512 %9, i32* %8)
   ret void
 }
@@ -90,26 +90,25 @@ for.loop:                                         ; preds = %for.loop, %for.loop
   %.partset3 = or i160 %11, %10
   store i160 %.partset3, i160* %3, align 4
   %src.addr.25 = getelementptr [6272 x %struct.Cell], [6272 x %struct.Cell]* %src, i64 0, i64 %for.loop.idx12, i32 2
-  %12 = load float, float* %src.addr.25, align 4
-  %13 = call i32 @_llvm.fpga.pack.bits.i32.f32(float %12)
-  %14 = zext i32 %13 to i160
-  %15 = shl i160 %14, 64
-  %16 = and i160 %.partset3, -79228162495817593519834398721
-  %.partset2 = or i160 %16, %15
+  %12 = load i32, i32* %src.addr.25, align 4
+  %13 = zext i32 %12 to i160
+  %14 = shl i160 %13, 64
+  %15 = and i160 %.partset3, -79228162495817593519834398721
+  %.partset2 = or i160 %15, %14
   store i160 %.partset2, i160* %3, align 4
   %src.addr.37 = getelementptr [6272 x %struct.Cell], [6272 x %struct.Cell]* %src, i64 0, i64 %for.loop.idx12, i32 3
-  %17 = load i32, i32* %src.addr.37, align 4
-  %18 = zext i32 %17 to i160
-  %19 = shl i160 %18, 96
-  %20 = and i160 %.partset2, -340282366841710300949110269838224261121
-  %.partset1 = or i160 %20, %19
+  %16 = load i32, i32* %src.addr.37, align 4
+  %17 = zext i32 %16 to i160
+  %18 = shl i160 %17, 96
+  %19 = and i160 %.partset2, -340282366841710300949110269838224261121
+  %.partset1 = or i160 %19, %18
   store i160 %.partset1, i160* %3, align 4
   %src.addr.49 = getelementptr [6272 x %struct.Cell], [6272 x %struct.Cell]* %src, i64 0, i64 %for.loop.idx12, i32 4
-  %21 = load i32, i32* %src.addr.49, align 4
-  %22 = zext i32 %21 to i160
-  %23 = shl i160 %22, 128
-  %24 = and i160 %.partset1, 340282366920938463463374607431768211455
-  %.partset = or i160 %24, %23
+  %20 = load i32, i32* %src.addr.49, align 4
+  %21 = zext i32 %20 to i160
+  %22 = shl i160 %21, 128
+  %23 = and i160 %.partset1, 340282366920938463463374607431768211455
+  %.partset = or i160 %23, %22
   store i160 %.partset, i160* %3, align 4
   %for.loop.idx.next = add nuw nsw i64 %for.loop.idx12, 1
   %exitcond = icmp ne i64 %for.loop.idx.next, %num
@@ -142,7 +141,7 @@ ret:                                              ; preds = %copy, %entry
 ; Function Attrs: argmemonly noinline norecurse willreturn
 define internal fastcc void @copy_out([6272 x %struct.Cell]* noalias, [6272 x i160]* noalias readonly, [1568 x %struct.Cell]* noalias, [1568 x i160]* noalias readonly, i32* noalias, i32* noalias readonly align 512, [1568 x %struct.Cell]* noalias, [1568 x i160]* noalias readonly, i32* noalias, i32* noalias readonly align 512) unnamed_addr #4 {
 entry:
-  call fastcc void @onebyonecpy_hls.p0a6272struct.Cell.29([6272 x %struct.Cell]* %0, [6272 x i160]* %1)
+  call fastcc void @onebyonecpy_hls.p0a6272struct.Cell.25([6272 x %struct.Cell]* %0, [6272 x i160]* %1)
   call fastcc void @onebyonecpy_hls.p0a1568struct.Cell([1568 x %struct.Cell]* %2, [1568 x i160]* %3)
   call fastcc void @onebyonecpy_hls.p0i32(i32* %4, i32* align 512 %5)
   call fastcc void @onebyonecpy_hls.p0a1568struct.Cell([1568 x %struct.Cell]* %6, [1568 x i160]* %7)
@@ -151,12 +150,6 @@ entry:
 }
 
 declare void @free(i8*) local_unnamed_addr
-
-; Function Attrs: alwaysinline nounwind readnone willreturn
-define internal i32 @_llvm.fpga.pack.bits.i32.f32(float %A) #5 {
-  %A.cast = bitcast float %A to i32
-  ret i32 %A.cast
-}
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
 define internal fastcc void @onebyonecpy_hls.p0a1568struct.Cell([1568 x %struct.Cell]* noalias %dst, [1568 x i160]* noalias readonly %src) unnamed_addr #2 {
@@ -167,7 +160,7 @@ entry:
   br i1 %2, label %ret, label %copy
 
 copy:                                             ; preds = %entry
-  call void @arraycpy_hls.p0a1568struct.Cell.12([1568 x %struct.Cell]* nonnull %dst, [1568 x i160]* nonnull %src, i64 1568)
+  call void @arraycpy_hls.p0a1568struct.Cell.9([1568 x %struct.Cell]* nonnull %dst, [1568 x i160]* nonnull %src, i64 1568)
   br label %ret
 
 ret:                                              ; preds = %copy, %entry
@@ -175,7 +168,7 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define void @arraycpy_hls.p0a1568struct.Cell.12([1568 x %struct.Cell]* %dst, [1568 x i160]* readonly %src, i64 %num) local_unnamed_addr #3 {
+define void @arraycpy_hls.p0a1568struct.Cell.9([1568 x %struct.Cell]* %dst, [1568 x i160]* readonly %src, i64 %num) local_unnamed_addr #3 {
 entry:
   %0 = icmp eq [1568 x i160]* %src, null
   %1 = icmp eq [1568 x %struct.Cell]* %dst, null
@@ -205,17 +198,16 @@ for.loop:                                         ; preds = %for.loop, %for.loop
   %7 = load i160, i160* %3, align 4
   %8 = lshr i160 %7, 64
   %.partselect2 = trunc i160 %8 to i32
-  %9 = call float @_llvm.fpga.unpack.bits.f32.i32(i32 %.partselect2)
-  store float %9, float* %dst.addr.26, align 4
+  store i32 %.partselect2, i32* %dst.addr.26, align 4
   %dst.addr.38 = getelementptr [1568 x %struct.Cell], [1568 x %struct.Cell]* %dst, i64 0, i64 %for.loop.idx12, i32 3
-  %10 = load i160, i160* %3, align 4
-  %11 = lshr i160 %10, 96
-  %.partselect1 = trunc i160 %11 to i32
+  %9 = load i160, i160* %3, align 4
+  %10 = lshr i160 %9, 96
+  %.partselect1 = trunc i160 %10 to i32
   store i32 %.partselect1, i32* %dst.addr.38, align 4
   %dst.addr.410 = getelementptr [1568 x %struct.Cell], [1568 x %struct.Cell]* %dst, i64 0, i64 %for.loop.idx12, i32 4
-  %12 = load i160, i160* %3, align 4
-  %13 = lshr i160 %12, 128
-  %.partselect = trunc i160 %13 to i32
+  %11 = load i160, i160* %3, align 4
+  %12 = lshr i160 %11, 128
+  %.partselect = trunc i160 %12 to i32
   store i32 %.partselect, i32* %dst.addr.410, align 4
   %for.loop.idx.next = add nuw nsw i64 %for.loop.idx12, 1
   %exitcond = icmp ne i64 %for.loop.idx.next, %num
@@ -228,14 +220,8 @@ ret:                                              ; preds = %copy.split, %entry
   ret void
 }
 
-; Function Attrs: alwaysinline nounwind readnone willreturn
-define internal float @_llvm.fpga.unpack.bits.f32.i32(i32 %A) #5 {
-  %A.cast = bitcast i32 %A to float
-  ret float %A.cast
-}
-
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @onebyonecpy_hls.p0a1568struct.Cell.16([1568 x i160]* noalias %dst, [1568 x %struct.Cell]* noalias readonly %src) unnamed_addr #2 {
+define internal fastcc void @onebyonecpy_hls.p0a1568struct.Cell.13([1568 x i160]* noalias %dst, [1568 x %struct.Cell]* noalias readonly %src) unnamed_addr #2 {
 entry:
   %0 = icmp eq [1568 x i160]* %dst, null
   %1 = icmp eq [1568 x %struct.Cell]* %src, null
@@ -243,7 +229,7 @@ entry:
   br i1 %2, label %ret, label %copy
 
 copy:                                             ; preds = %entry
-  call void @arraycpy_hls.p0a1568struct.Cell.19([1568 x i160]* nonnull %dst, [1568 x %struct.Cell]* nonnull %src, i64 1568)
+  call void @arraycpy_hls.p0a1568struct.Cell.16([1568 x i160]* nonnull %dst, [1568 x %struct.Cell]* nonnull %src, i64 1568)
   br label %ret
 
 ret:                                              ; preds = %copy, %entry
@@ -251,7 +237,7 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define void @arraycpy_hls.p0a1568struct.Cell.19([1568 x i160]* %dst, [1568 x %struct.Cell]* readonly %src, i64 %num) local_unnamed_addr #3 {
+define void @arraycpy_hls.p0a1568struct.Cell.16([1568 x i160]* %dst, [1568 x %struct.Cell]* readonly %src, i64 %num) local_unnamed_addr #3 {
 entry:
   %0 = icmp eq [1568 x %struct.Cell]* %src, null
   %1 = icmp eq [1568 x i160]* %dst, null
@@ -283,26 +269,25 @@ for.loop:                                         ; preds = %for.loop, %for.loop
   %.partset3 = or i160 %11, %10
   store i160 %.partset3, i160* %3, align 4
   %src.addr.25 = getelementptr [1568 x %struct.Cell], [1568 x %struct.Cell]* %src, i64 0, i64 %for.loop.idx12, i32 2
-  %12 = load float, float* %src.addr.25, align 4
-  %13 = call i32 @_llvm.fpga.pack.bits.i32.f32(float %12)
-  %14 = zext i32 %13 to i160
-  %15 = shl i160 %14, 64
-  %16 = and i160 %.partset3, -79228162495817593519834398721
-  %.partset2 = or i160 %16, %15
+  %12 = load i32, i32* %src.addr.25, align 4
+  %13 = zext i32 %12 to i160
+  %14 = shl i160 %13, 64
+  %15 = and i160 %.partset3, -79228162495817593519834398721
+  %.partset2 = or i160 %15, %14
   store i160 %.partset2, i160* %3, align 4
   %src.addr.37 = getelementptr [1568 x %struct.Cell], [1568 x %struct.Cell]* %src, i64 0, i64 %for.loop.idx12, i32 3
-  %17 = load i32, i32* %src.addr.37, align 4
-  %18 = zext i32 %17 to i160
-  %19 = shl i160 %18, 96
-  %20 = and i160 %.partset2, -340282366841710300949110269838224261121
-  %.partset1 = or i160 %20, %19
+  %16 = load i32, i32* %src.addr.37, align 4
+  %17 = zext i32 %16 to i160
+  %18 = shl i160 %17, 96
+  %19 = and i160 %.partset2, -340282366841710300949110269838224261121
+  %.partset1 = or i160 %19, %18
   store i160 %.partset1, i160* %3, align 4
   %src.addr.49 = getelementptr [1568 x %struct.Cell], [1568 x %struct.Cell]* %src, i64 0, i64 %for.loop.idx12, i32 4
-  %21 = load i32, i32* %src.addr.49, align 4
-  %22 = zext i32 %21 to i160
-  %23 = shl i160 %22, 128
-  %24 = and i160 %.partset1, 340282366920938463463374607431768211455
-  %.partset = or i160 %24, %23
+  %20 = load i32, i32* %src.addr.49, align 4
+  %21 = zext i32 %20 to i160
+  %22 = shl i160 %21, 128
+  %23 = and i160 %.partset1, 340282366920938463463374607431768211455
+  %.partset = or i160 %23, %22
   store i160 %.partset, i160* %3, align 4
   %for.loop.idx.next = add nuw nsw i64 %for.loop.idx12, 1
   %exitcond = icmp ne i64 %for.loop.idx.next, %num
@@ -316,7 +301,7 @@ ret:                                              ; preds = %copy.split, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @onebyonecpy_hls.p0a6272struct.Cell.29([6272 x %struct.Cell]* noalias %dst, [6272 x i160]* noalias readonly %src) unnamed_addr #2 {
+define internal fastcc void @onebyonecpy_hls.p0a6272struct.Cell.25([6272 x %struct.Cell]* noalias %dst, [6272 x i160]* noalias readonly %src) unnamed_addr #2 {
 entry:
   %0 = icmp eq [6272 x %struct.Cell]* %dst, null
   %1 = icmp eq [6272 x i160]* %src, null
@@ -324,7 +309,7 @@ entry:
   br i1 %2, label %ret, label %copy
 
 copy:                                             ; preds = %entry
-  call void @arraycpy_hls.p0a6272struct.Cell.32([6272 x %struct.Cell]* nonnull %dst, [6272 x i160]* nonnull %src, i64 6272)
+  call void @arraycpy_hls.p0a6272struct.Cell.28([6272 x %struct.Cell]* nonnull %dst, [6272 x i160]* nonnull %src, i64 6272)
   br label %ret
 
 ret:                                              ; preds = %copy, %entry
@@ -332,7 +317,7 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define void @arraycpy_hls.p0a6272struct.Cell.32([6272 x %struct.Cell]* %dst, [6272 x i160]* readonly %src, i64 %num) local_unnamed_addr #3 {
+define void @arraycpy_hls.p0a6272struct.Cell.28([6272 x %struct.Cell]* %dst, [6272 x i160]* readonly %src, i64 %num) local_unnamed_addr #3 {
 entry:
   %0 = icmp eq [6272 x i160]* %src, null
   %1 = icmp eq [6272 x %struct.Cell]* %dst, null
@@ -362,17 +347,16 @@ for.loop:                                         ; preds = %for.loop, %for.loop
   %7 = load i160, i160* %3, align 4
   %8 = lshr i160 %7, 64
   %.partselect2 = trunc i160 %8 to i32
-  %9 = call float @_llvm.fpga.unpack.bits.f32.i32(i32 %.partselect2)
-  store float %9, float* %dst.addr.26, align 4
+  store i32 %.partselect2, i32* %dst.addr.26, align 4
   %dst.addr.38 = getelementptr [6272 x %struct.Cell], [6272 x %struct.Cell]* %dst, i64 0, i64 %for.loop.idx12, i32 3
-  %10 = load i160, i160* %3, align 4
-  %11 = lshr i160 %10, 96
-  %.partselect1 = trunc i160 %11 to i32
+  %9 = load i160, i160* %3, align 4
+  %10 = lshr i160 %9, 96
+  %.partselect1 = trunc i160 %10 to i32
   store i32 %.partselect1, i32* %dst.addr.38, align 4
   %dst.addr.410 = getelementptr [6272 x %struct.Cell], [6272 x %struct.Cell]* %dst, i64 0, i64 %for.loop.idx12, i32 4
-  %12 = load i160, i160* %3, align 4
-  %13 = lshr i160 %12, 128
-  %.partselect = trunc i160 %13 to i32
+  %11 = load i160, i160* %3, align 4
+  %12 = lshr i160 %11, 128
+  %.partselect = trunc i160 %12 to i32
   store i32 %.partselect, i32* %dst.addr.410, align 4
   %for.loop.idx.next = add nuw nsw i64 %for.loop.idx12, 1
   %exitcond = icmp ne i64 %for.loop.idx.next, %num
@@ -397,7 +381,7 @@ entry:
   ret void
 }
 
-define void @jetFinder_hw_stub_wrapper([6272 x i160]*, i32, [1568 x i160]*, i32*, [1568 x i160]*, i32*) #6 {
+define void @jetFinder_hw_stub_wrapper([6272 x i160]*, i32, [1568 x i160]*, i32*, [1568 x i160]*, i32*) #5 {
 entry:
   %malloccall = tail call i8* @malloc(i64 125440)
   %6 = bitcast i8* %malloccall to [6272 x %struct.Cell]*
@@ -421,8 +405,7 @@ attributes #1 = { argmemonly noinline norecurse willreturn "fpga.wrapper.func"="
 attributes #2 = { argmemonly noinline norecurse willreturn "fpga.wrapper.func"="onebyonecpy_hls" }
 attributes #3 = { argmemonly noinline norecurse willreturn "fpga.wrapper.func"="arraycpy_hls" }
 attributes #4 = { argmemonly noinline norecurse willreturn "fpga.wrapper.func"="copyout" }
-attributes #5 = { alwaysinline nounwind readnone willreturn }
-attributes #6 = { "fpga.wrapper.func"="stub" }
+attributes #5 = { "fpga.wrapper.func"="stub" }
 
 !llvm.dbg.cu = !{}
 !llvm.ident = !{!0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0, !0}

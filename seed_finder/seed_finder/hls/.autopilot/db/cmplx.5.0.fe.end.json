@@ -1,131 +1,96 @@
 {
     "1": {
-        "name": "jetFinder_Pipeline_VITIS_LOOP_20_3",
+        "name": "jetFinder_Pipeline_VITIS_LOOP_58_2",
         "file": "seed_finder.cpp",
-        "fileloc": "112",
-        "instructions": "91",
-        "total_instructions": "91",
+        "fileloc": "111",
+        "instructions": "123",
+        "total_instructions": "123",
         "calls": "",
-        "basicblocks": "17",
+        "basicblocks": "6",
         "loads": {
-            "L": "10",
-            "T": "1"
+            "L": "12"
         },
         "stores": {
-            "L": "12"
+            "L": "5",
+            "T": "1"
         },
         "loops": {
             "L": "1"
         }
     },
     "2": {
-        "name": "jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2",
+        "name": "jetFinder_Pipeline_VITIS_LOOP_20_3",
         "file": "seed_finder.cpp",
-        "fileloc": "112",
-        "instructions": "69",
-        "total_instructions": "69",
+        "fileloc": "110",
+        "instructions": "41",
+        "total_instructions": "41",
         "calls": "",
-        "basicblocks": "14",
+        "basicblocks": "7",
         "loads": {
-            "L": "3"
+            "L": "2",
+            "T": "1"
         },
         "stores": {
-            "L": "16"
+            "L": "4"
         },
         "loops": {
             "L": "1"
         }
     },
     "3": {
-        "name": "jetFinder_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2",
+        "name": "jetFinder_Pipeline_VITIS_LOOP_82_2",
         "file": "seed_finder.cpp",
-        "fileloc": "113",
-        "instructions": "82",
-        "total_instructions": "396",
-        "calls": "6",
-        "basicblocks": "6",
+        "fileloc": "112",
+        "instructions": "107",
+        "total_instructions": "107",
+        "calls": "",
+        "basicblocks": "4",
         "loads": {
-            "L": "14"
+            "L": "12"
         },
         "stores": {
-            "L": "8",
-            "T": "1"
+            "L": "4"
         },
         "loops": {
             "L": "1"
         }
     },
     "4": {
-        "name": "findJets_Pipeline_VITIS_LOOP_78_1",
+        "name": "jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2",
         "file": "seed_finder.cpp",
-        "fileloc": "77",
-        "instructions": "2074",
-        "total_instructions": "2884",
-        "calls": "5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5",
-        "basicblocks": "24",
+        "fileloc": "110",
+        "instructions": "34",
+        "total_instructions": "34",
+        "calls": "",
+        "basicblocks": "4",
         "loads": {
-            "L": "732",
-            "T": "1"
+            "L": "3"
         },
         "stores": {
-            "L": "4",
-            "T": "1"
+            "L": "8"
         },
         "loops": {
             "L": "1"
         }
     },
-    "5": {
-        "name": "wrapPhi",
-        "file": "seed_finder.cpp",
-        "fileloc": "3",
-        "instructions": "10",
-        "total_instructions": "10",
-        "calls": "",
-        "basicblocks": "1"
-    },
-    "6": {
-        "name": "isLocalMax",
-        "file": "seed_finder.cpp",
-        "fileloc": "35",
-        "instructions": "314",
-        "total_instructions": "314",
-        "calls": "",
-        "basicblocks": "1",
-        "loads": {
-            "L": "81"
-        }
-    },
-    "7": {
-        "name": "findJets",
-        "file": "seed_finder.cpp",
-        "fileloc": "78",
-        "instructions": "19",
-        "total_instructions": "2903",
-        "calls": "4",
-        "basicblocks": "3",
-        "loads": {
-            "L": "1",
-            "T": "1"
-        },
-        "stores": {
-            "T": "1"
-        }
-    },
     "0": {
         "name": "jetFinder",
         "file": "seed_finder.cpp",
-        "fileloc": "108",
-        "instructions": "50",
-        "total_instructions": "3509",
-        "calls": "2 1 3 7",
-        "basicblocks": "6",
+        "fileloc": "106",
+        "instructions": "188",
+        "total_instructions": "493",
+        "calls": "4 2 1 3",
+        "basicblocks": "17",
         "loads": {
-            "L": "1",
-            "T": "1"
+            "L": "7",
+            "T": "3"
         },
         "stores": {
-            "T": "1"
+            "L": "7",
+            "T": "3"
+        },
+        "loops": {
+            "L": "2"
         }
     }
 }
