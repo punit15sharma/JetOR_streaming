@@ -1,0 +1,11 @@
+{
+  "name": "seed_finder",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "hls_config.cfg"
+    ],
+    "work_dir": "seed_finder"
+  }
+}

@@ -1,0 +1,158 @@
+<ENTRY>
+{
+ "thisFile": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/seed_finder.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Dec 16 08:49:48 2026",
+ "timestampMillis": "1797439788486",
+ "buildStep": {
+  "cmdId": "ab8b4ca8-9d08-413b-9213-c7135d1224db",
+  "name": "vitis-run",
+  "logFile": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/logs/seed_finder.steps.log",
+  "commandLine": "/state/opt/tools/Xilinx/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg --work_dir seed_finder ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg",
+   "--work_dir",
+   "seed_finder"
+  ],
+  "iniFiles": [],
+  "cwd": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 08:49:48 2026",
+ "timestampMillis": "1797439788486",
+ "status": {
+  "cmdId": "ab8b4ca8-9d08-413b-9213-c7135d1224db",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Wed Dec 16 08:49:54 2026",
+ "timestampMillis": "1797439794353",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "seedFinder",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp",
+     "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h",
+     "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Dec 16 08:49:54 2026",
+ "timestampMillis": "1797439794354",
+ "buildStep": {
+  "cmdId": "8f8bc53f-4d62-4d72-b22a-09520bbc9f76",
+  "name": "csim_design",
+  "logFile": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/hls.log",
+  "commandLine": "csim_design",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 08:49:54 2026",
+ "timestampMillis": "1797439794355",
+ "status": {
+  "cmdId": "8f8bc53f-4d62-4d72-b22a-09520bbc9f76",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 08:49:55 2026",
+ "timestampMillis": "1797439795194",
+ "status": {
+  "cmdId": "8f8bc53f-4d62-4d72-b22a-09520bbc9f76",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 08:49:55 2026",
+ "timestampMillis": "1797439795347",
+ "status": {
+  "cmdId": "ab8b4ca8-9d08-413b-9213-c7135d1224db",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec 16 08:49:55 2026",
+ "timestampMillis": "1797439795348",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Wed Dec 16 08:49:55 2026",
+ "timestampMillis": "1797439795348",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

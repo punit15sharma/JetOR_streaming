@@ -1,0 +1,35 @@
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46630:5: warning: Added loop label VITIS_LOOP_8_1:   [xilinx-label-all-loops]
+    for (int i=0; i<Rn; i++)
+    ^~~
+    VITIS_LOOP_8_1: 
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46630:5: note: FIX-IT applied suggested code changes
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46631:9: warning: Added loop label VITIS_LOOP_9_2:   [xilinx-label-all-loops]
+        for (int j=0; j<Cm; j++)
+        ^~~
+        VITIS_LOOP_9_2: 
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46631:9: note: FIX-IT applied suggested code changes
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46638:5: warning: Added loop label VITIS_LOOP_16_3:   [xilinx-label-all-loops]
+    for (int k = 0; k<numCells; k++)
+    ^~~
+    VITIS_LOOP_16_3: 
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46638:5: note: FIX-IT applied suggested code changes
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46656:5: warning: Added loop label VITIS_LOOP_34_1:   [xilinx-label-all-loops]
+    for (int i = 0; i < Rn - W + 1; i++)
+    ^~~
+    VITIS_LOOP_34_1: 
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46656:5: note: FIX-IT applied suggested code changes
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46658:13: warning: Added loop label VITIS_LOOP_36_2:   [xilinx-label-all-loops]
+            for (int j = 0; j < Cm - W + 1; j++)
+            ^~~
+            VITIS_LOOP_36_2: 
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46658:13: note: FIX-IT applied suggested code changes
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46662:17: warning: Added loop label VITIS_LOOP_40_3:   [xilinx-label-all-loops]
+                for (int r = 0; r < W; r++)
+                ^~~
+                VITIS_LOOP_40_3: 
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46662:17: note: FIX-IT applied suggested code changes
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46663:21: warning: Added loop label VITIS_LOOP_41_4:   [xilinx-label-all-loops]
+                    for (int c = 0; c < W; c++)
+                    ^~~
+                    VITIS_LOOP_41_4: 
+/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp:46663:21: note: FIX-IT applied suggested code changes

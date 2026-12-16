@@ -1,0 +1,26 @@
+[
+  {
+    "directory": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder",
+    "arguments": [
+      "/state/opt/tools/Xilinx/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "-fhls",
+      "-hls-syn-headers-dir=/state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/autopilot",
+      "",
+      "-c",
+      "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp"
+    ],
+    "file": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp"
+  },
+  {
+    "directory": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder",
+    "arguments": [
+      "/state/opt/tools/Xilinx/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=/state/opt/tools/Xilinx/Vitis_HLS/2024.1/include",
+      "",
+      "-c",
+      "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp"
+    ],
+    "file": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp"
+  }
+]

@@ -1,0 +1,67 @@
+---
+MainSourceFile:  /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+Diagnostics:     
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_8_1:  '
+    FileOffset:      8
+    FilePath:        seed_finder.cpp
+    Replacements:    
+      - FilePath:        /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1314952
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_8_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_9_2:  '
+    FileOffset:      9
+    FilePath:        seed_finder.cpp
+    Replacements:    
+      - FilePath:        /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1314985
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_9_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_16_3:  '
+    FileOffset:      16
+    FilePath:        seed_finder.cpp
+    Replacements:    
+      - FilePath:        /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1315100
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_16_3: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_34_1:  '
+    FileOffset:      34
+    FilePath:        seed_finder.cpp
+    Replacements:    
+      - FilePath:        /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1315555
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_34_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_36_2:  '
+    FileOffset:      36
+    FilePath:        seed_finder.cpp
+    Replacements:    
+      - FilePath:        /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1315614
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_36_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_40_3:  '
+    FileOffset:      40
+    FilePath:        seed_finder.cpp
+    Replacements:    
+      - FilePath:        /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1315716
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_40_3: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_41_4:  '
+    FileOffset:      41
+    FilePath:        seed_finder.cpp
+    Replacements:    
+      - FilePath:        /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1315764
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_41_4: '
+...
