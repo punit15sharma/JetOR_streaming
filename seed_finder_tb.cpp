@@ -15,7 +15,7 @@ int main()
         std::cerr << "Could not open file\n";
         return 1;
     }
-    std::ofstream out("/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/jetGrid.txt");
+    std::ofstream out("/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/jetGrid.txt");
     if (!out)
     {
         std::cerr << "Could not create jetGrid.txt\n";
