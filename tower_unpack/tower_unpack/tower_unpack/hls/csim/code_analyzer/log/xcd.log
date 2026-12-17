@@ -1,3 +1,0 @@
-XILINX_HLS=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1
-XILINX_VITIS=/ssd/tools/AMD_FPGA/Vitis/2024.1
-cmdline: /ssd/tools/AMD_FPGA/Vitis/2024.1/bin/xcd -p 43959 -t f339b416-f98e-11f1-acdf-a0369f8cd488

@@ -1,0 +1,254 @@
+<profile>
+<RunData>
+  <RUN_TYPE>impl</RUN_TYPE>
+  <VIVADO_VERSION>v.2024.1</VIVADO_VERSION>
+  <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+</RunData>
+<TimingReport>
+  <TargetClockPeriod>10.000</TargetClockPeriod>
+  <AchievedClockPeriod>6.356</AchievedClockPeriod>
+  <CLOCK_NAME>ap_clk</CLOCK_NAME>
+  <CP_FINAL>6.356</CP_FINAL>
+  <CP_ROUTE>6.356</CP_ROUTE>
+  <CP_SYNTH>3.814</CP_SYNTH>
+  <CP_TARGET>10.000</CP_TARGET>
+  <SLACK_FINAL>3.644</SLACK_FINAL>
+  <SLACK_ROUTE>3.644</SLACK_ROUTE>
+  <SLACK_SYNTH>6.186</SLACK_SYNTH>
+  <TIMING_MET>TRUE</TIMING_MET>
+  <TNS_FINAL>0.000</TNS_FINAL>
+  <TNS_ROUTE>0.000</TNS_ROUTE>
+  <TNS_SYNTH>0.000</TNS_SYNTH>
+  <WNS_FINAL>3.644</WNS_FINAL>
+  <WNS_ROUTE>3.644</WNS_ROUTE>
+  <WNS_SYNTH>6.186</WNS_SYNTH>
+</TimingReport>
+<AreaReport>
+  <Resources>
+    <BRAM>164</BRAM>
+    <CLB>830</CLB>
+    <DSP>0</DSP>
+    <FF>2079</FF>
+    <LATCH>0</LATCH>
+    <LUT>4251</LUT>
+    <SRL>0</SRL>
+    <URAM>0</URAM>
+  </Resources>
+  <AvailableResources>
+    <BRAM>5376</BRAM>
+    <CLB>216000</CLB>
+    <DSP>12288</DSP>
+    <FF>3456000</FF>
+    <LUT>1728000</LUT>
+    <URAM>1280</URAM>
+  </AvailableResources>
+</AreaReport>
+<RtlModules>
+  <RtlModule CELL="inst" DEPTH="0" FILE_NAME="bd_0_hls_inst_0.v" ORIG_REF_NAME="Kernel_Connector_4x" TOP_CELL="bd_0_i/hls_inst/inst">
+    <SubModules count="23">cells_eta_U cells_flags_U cells_last_U cells_phi_U cells_pt_U cleanJets_eta_U cleanJets_flags_U cleanJets_last_U cleanJets_phi_U cleanJets_pt_U control_s_axi_U grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167 grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101 grp_jetFinder_fu_117 grp_overlapRemover_fu_144 grp_tower_unpack_fu_94 jets_eta_U jets_flags_U jets_phi_U jets_pt_U regslice_both_in_r_U regslice_both_out_r_U towers_fifo_U</SubModules>
+    <Resources BRAM="164" FF="2079" LUT="4251" LUTRAM="65" LogicLUT="4186" RAMB18="16" RAMB36="74"/>
+    <LocalResources FF="85" LUT="1" LogicLUT="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cells_eta_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W">
+    <Resources BRAM="5" LUT="8" LogicLUT="8" RAMB18="1" RAMB36="2"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cells_flags_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cells_flags_RAM_AUTO_1R1W">
+    <Resources BRAM="2" RAMB36="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cells_last_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cells_last_RAM_AUTO_1R1W">
+    <Resources BRAM="1" RAMB18="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cells_phi_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W">
+    <Resources BRAM="4" LUT="5" LogicLUT="5" RAMB36="2"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cells_pt_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cells_pt_RAM_AUTO_1R1W">
+    <Resources BRAM="6" RAMB36="3"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cleanJets_eta_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W">
+    <Resources FF="32" LUT="16" LUTRAM="16"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cleanJets_flags_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W">
+    <Resources FF="32" LUT="16" LUTRAM="16"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cleanJets_last_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cleanJets_last_RAM_AUTO_1R1W">
+    <Resources FF="1" LUT="1" LUTRAM="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cleanJets_phi_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W">
+    <Resources FF="32" LUT="17" LUTRAM="17"/>
+  </RtlModule>
+  <RtlModule CELL="inst/cleanJets_pt_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W">
+    <Resources FF="32" LUT="17" LUTRAM="17"/>
+  </RtlModule>
+  <RtlModule CELL="inst/control_s_axi_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_control_s_axi">
+    <Resources FF="28" LUT="24" LogicLUT="24"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="34" LUT="74" LogicLUT="74"/>
+    <LocalResources FF="32" LUT="1" LogicLUT="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167/flow_control_loop_pipe_sequential_init_U" DEPTH="2" FILE_NAME="Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="73" LogicLUT="73"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="48" LUT="48" LogicLUT="48"/>
+    <LocalResources FF="46" LUT="42" LogicLUT="42"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101/flow_control_loop_pipe_sequential_init_U" DEPTH="2" FILE_NAME="Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="7" LogicLUT="7"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder">
+    <SubModules count="8">A_U F_U grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244 grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252 grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269 grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286 seeds_eta_U seeds_phi_U</SubModules>
+    <Resources BRAM="124" FF="579" LUT="961" LogicLUT="961" RAMB18="10" RAMB36="57"/>
+    <LocalResources FF="376" LUT="80" LogicLUT="80"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/A_U" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W">
+    <Resources BRAM="120" LUT="211" LogicLUT="211" RAMB18="8" RAMB36="56"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/F_U" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_F_RAM_AUTO_1R1W">
+    <Resources BRAM="2" LUT="2" LogicLUT="2" RAMB36="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="29" LUT="64" LogicLUT="64"/>
+    <LocalResources FF="27" LUT="13" LogicLUT="13"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="52" LogicLUT="52"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="82" LUT="125" LogicLUT="125"/>
+    <LocalResources FF="80" LUT="57" LogicLUT="57"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="68" LogicLUT="68"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_58_2">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="52" LUT="118" LogicLUT="118"/>
+    <LocalResources FF="50" LUT="28" LogicLUT="28"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_58_2.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="90" LogicLUT="90"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_82_2">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="40" LUT="318" LogicLUT="318"/>
+    <LocalResources FF="38" LUT="166" LogicLUT="166"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_82_2.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="152" LogicLUT="152"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/seeds_eta_U" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W">
+    <Resources BRAM="1" LUT="19" LogicLUT="19" RAMB18="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_jetFinder_fu_117/seeds_phi_U" DEPTH="2" FILE_NAME="Kernel_Connector_4x_jetFinder.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W">
+    <Resources BRAM="1" LUT="26" LogicLUT="26" RAMB18="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_overlapRemover_fu_144" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_overlapRemover">
+    <SubModules count="2">grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260 grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299</SubModules>
+    <Resources FF="735" LUT="1026" LogicLUT="1026"/>
+    <LocalResources FF="597" LUT="36" LogicLUT="36"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_overlapRemover_fu_144/grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260" DEPTH="2" FILE_NAME="Kernel_Connector_4x_overlapRemover.v" ORIG_REF_NAME="Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_34_2">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="132" LUT="805" LogicLUT="805"/>
+    <LocalResources FF="130" LUT="722" LogicLUT="722"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_overlapRemover_fu_144/grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_34_2.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="83" LogicLUT="83"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_overlapRemover_fu_144/grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299" DEPTH="2" FILE_NAME="Kernel_Connector_4x_overlapRemover.v" ORIG_REF_NAME="Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_58_4">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="6" LUT="185" LogicLUT="185"/>
+    <LocalResources FF="4" LUT="14" LogicLUT="14"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_overlapRemover_fu_144/grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299/flow_control_loop_pipe_sequential_init_U" DEPTH="3" FILE_NAME="Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_58_4.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="171" LogicLUT="171"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_tower_unpack_fu_94" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_tower_unpack">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="52" LUT="40" LogicLUT="40"/>
+    <LocalResources FF="50" LUT="3" LogicLUT="3"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_tower_unpack_fu_94/flow_control_loop_pipe_sequential_init_U" DEPTH="2" FILE_NAME="Kernel_Connector_4x_tower_unpack.v" ORIG_REF_NAME="Kernel_Connector_4x_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="37" LogicLUT="37"/>
+  </RtlModule>
+  <RtlModule CELL="inst/jets_eta_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W">
+    <Resources BRAM="1" LUT="559" LogicLUT="559" RAMB18="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/jets_flags_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_jets_flags_RAM_AUTO_1R1W">
+    <Resources BRAM="1" RAMB18="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/jets_phi_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W">
+    <Resources BRAM="1" LUT="1180" LogicLUT="1180" RAMB18="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/jets_pt_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_jets_pt_RAM_AUTO_1R1W">
+    <Resources BRAM="4" LUT="16" LogicLUT="16" RAMB36="2"/>
+  </RtlModule>
+  <RtlModule CELL="inst/regslice_both_in_r_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_regslice_both">
+    <Resources FF="69" LUT="37" LogicLUT="37"/>
+  </RtlModule>
+  <RtlModule CELL="inst/regslice_both_out_r_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_regslice_both">
+    <Resources FF="263" LUT="139" LogicLUT="139"/>
+  </RtlModule>
+  <RtlModule CELL="inst/towers_fifo_U" DEPTH="1" FILE_NAME="Kernel_Connector_4x.v" ORIG_REF_NAME="Kernel_Connector_4x_fifo_w37_d8192_A">
+    <Resources BRAM="15" FF="57" LUT="87" LogicLUT="87" RAMB18="1" RAMB36="7"/>
+    <LocalResources FF="57" LUT="76" LogicLUT="76"/>
+  </RtlModule>
+</RtlModules>
+<TimingPaths>
+  <TPATH DATAPATH_DELAY="5.989" DATAPATH_LOGIC_DELAY="1.634" DATAPATH_NET_DELAY="4.355" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_4/ADDRARDADDR[11]" LOGIC_LEVELS="4" MAX_FANOUT="64" SLACK="3.644" STARTPOINT_PIN="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0/CLKARDCLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_1" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/A_addr_1_reg_323[8]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" LINE_NUMBER="418"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252/ram0_reg_bram_0_i_51" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="800"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286/flow_control_loop_pipe_sequential_init_U/ram0_reg_bram_0_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="422"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_4" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W.v" LINE_NUMBER="183"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="5.906" DATAPATH_LOGIC_DELAY="1.734" DATAPATH_NET_DELAY="4.172" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_5/ADDRARDADDR[12]" LOGIC_LEVELS="5" MAX_FANOUT="64" SLACK="3.742" STARTPOINT_PIN="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0/CLKARDCLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_1" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/A_addr_1_reg_323[11]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" LINE_NUMBER="418"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/A_addr_1_reg_323[9]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" LINE_NUMBER="418"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252/ram0_reg_bram_0_i_50" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="800"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286/flow_control_loop_pipe_sequential_init_U/ram0_reg_bram_0_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="422"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_5" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W.v" LINE_NUMBER="183"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="5.886" DATAPATH_LOGIC_DELAY="1.634" DATAPATH_NET_DELAY="4.252" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_5/ADDRARDADDR[11]" LOGIC_LEVELS="4" MAX_FANOUT="64" SLACK="3.748" STARTPOINT_PIN="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0/CLKARDCLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_1" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/A_addr_1_reg_323[8]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" LINE_NUMBER="418"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252/ram0_reg_bram_0_i_51" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="800"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286/flow_control_loop_pipe_sequential_init_U/ram0_reg_bram_0_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="422"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_5" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W.v" LINE_NUMBER="183"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="5.789" DATAPATH_LOGIC_DELAY="1.309" DATAPATH_NET_DELAY="4.480" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram3_reg_bram_7/ADDRARDADDR[3]" LOGIC_LEVELS="3" MAX_FANOUT="64" SLACK="3.818" STARTPOINT_PIN="bd_0_i/hls_inst/inst/cells_phi_U/ram_reg_bram_0/CLKARDCLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/ram_reg_bram_0" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/ram_reg_bram_1" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252/ram0_reg_bram_0_i_59" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="800"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269/flow_control_loop_pipe_sequential_init_U/ram0_reg_bram_0_i_11" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="422"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram3_reg_bram_7" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB18E2" FILE_NAME="Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W.v" LINE_NUMBER="151"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="5.803" DATAPATH_LOGIC_DELAY="1.734" DATAPATH_NET_DELAY="4.069" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_4/ADDRARDADDR[12]" LOGIC_LEVELS="5" MAX_FANOUT="64" SLACK="3.845" STARTPOINT_PIN="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0/CLKARDCLK">
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_0" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_eta_U/ram_reg_bram_1" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" LINE_NUMBER="45"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/A_addr_1_reg_323[11]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" LINE_NUMBER="418"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/cells_phi_U/A_addr_1_reg_323[9]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" LINE_NUMBER="418"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252/ram0_reg_bram_0_i_50" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="800"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286/flow_control_loop_pipe_sequential_init_U/ram0_reg_bram_0_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT5" FILE_NAME="Kernel_Connector_4x_jetFinder.v" LINE_NUMBER="422"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/grp_jetFinder_fu_117/A_U/ram7_reg_bram_4" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" FILE_NAME="Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W.v" LINE_NUMBER="183"/>
+  </TPATH>
+</TimingPaths>
+<VivadoReportFiles>
+  <ReportFile TYPE="design_analysis" PATH="verilog/report/Kernel_Connector_4x_design_analysis_routed.rpt"/>
+  <ReportFile TYPE="failfast" PATH="verilog/report/Kernel_Connector_4x_failfast_routed.rpt"/>
+  <ReportFile TYPE="status" PATH="verilog/report/Kernel_Connector_4x_status_routed.rpt"/>
+  <ReportFile TYPE="timing" PATH="verilog/report/Kernel_Connector_4x_timing_routed.rpt"/>
+  <ReportFile TYPE="timing_paths" PATH="verilog/report/Kernel_Connector_4x_timing_paths_routed.rpt"/>
+  <ReportFile TYPE="utilization" PATH="verilog/report/Kernel_Connector_4x_utilization_routed.rpt"/>
+  <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/Kernel_Connector_4x_utilization_hierarchical_routed.rpt"/>
+</VivadoReportFiles>
+</profile>

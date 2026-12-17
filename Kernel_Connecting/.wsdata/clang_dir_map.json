@@ -1,0 +1,10 @@
+{
+  "workspaceRoot": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting",
+  "mapping": {
+    "/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp": "kernel_connecting_final",
+    "/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp": "kernel_connecting_final",
+    "/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x_test.cpp": "kernel_connecting_final",
+    "/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp": "kernel_connecting_final",
+    "/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x.cpp": "kernel_connecting_final"
+  }
+}

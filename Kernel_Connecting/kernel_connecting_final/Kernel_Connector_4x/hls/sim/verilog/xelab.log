@@ -1,0 +1,142 @@
+Vivado Simulator v2024.1
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /ssd/tools/AMD_FPGA/Vivado/2024.1/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_Kernel_Connector_4x_top glbl -Oenable_linking_all_libraries -prj Kernel_Connector_4x.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_0_23 -L floating_point_v7_1_18 --lib ieee_proposed=./ieee_proposed -s Kernel_Connector_4x 
+Multi-threading is on. Using 62 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_Kernel_Connector_4x_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/AESL_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/AESL_axi_s_in_r.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_in_r
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/AESL_axi_s_out_r.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_out_r
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_tower_unpack.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_tower_unpack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_58_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_58_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_82_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_82_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_overlaps.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_overlaps
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_34_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_34_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_58_4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_58_4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_overlapRemover.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_overlapRemover
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jetFinder_F_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jetFinder_F_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_sparsemux_21_4_32_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_sparsemux_21_4_32_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_cells_pt_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_cells_pt_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_cells_flags_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_cells_flags_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_cells_last_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_cells_last_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jets_pt_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jets_pt_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_jets_flags_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_jets_flags_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_cleanJets_last_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_cleanJets_last_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_fifo_w37_d8192_A.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_fifo_w37_d8192_A
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_fifo_w37_d8192_A_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_regslice_both
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/Kernel_Connector_4x_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module Kernel_Connector_4x_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.Kernel_Connector_4x_cells_pt_RAM...
+Compiling module xil_defaultlib.Kernel_Connector_4x_cells_eta_RA...
+Compiling module xil_defaultlib.Kernel_Connector_4x_cells_phi_RA...
+Compiling module xil_defaultlib.Kernel_Connector_4x_cells_flags_...
+Compiling module xil_defaultlib.Kernel_Connector_4x_cells_last_R...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jets_pt_RAM_...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_se...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_se...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jets_flags_R...
+Compiling module xil_defaultlib.Kernel_Connector_4x_cleanJets_et...
+Compiling module xil_defaultlib.Kernel_Connector_4x_cleanJets_la...
+Compiling module xil_defaultlib.Kernel_Connector_4x_flow_control...
+Compiling module xil_defaultlib.Kernel_Connector_4x_tower_unpack
+Compiling module xil_defaultlib.Kernel_Connector_4x_Kernel_Conne...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_A_...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_F_...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_Pi...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_Pi...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_Pi...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder_Pi...
+Compiling module xil_defaultlib.Kernel_Connector_4x_jetFinder
+Compiling module xil_defaultlib.Kernel_Connector_4x_overlaps
+Compiling module xil_defaultlib.Kernel_Connector_4x_overlapRemov...
+Compiling module xil_defaultlib.Kernel_Connector_4x_sparsemux_21...
+Compiling module xil_defaultlib.Kernel_Connector_4x_overlapRemov...
+Compiling module xil_defaultlib.Kernel_Connector_4x_overlapRemov...
+Compiling module xil_defaultlib.Kernel_Connector_4x_Kernel_Conne...
+Compiling module xil_defaultlib.Kernel_Connector_4x_control_s_ax...
+Compiling module xil_defaultlib.Kernel_Connector_4x_fifo_w37_d81...
+Compiling module xil_defaultlib.Kernel_Connector_4x_fifo_w37_d81...
+Compiling module xil_defaultlib.Kernel_Connector_4x_regslice_bot...
+Compiling module xil_defaultlib.Kernel_Connector_4x_regslice_bot...
+Compiling module xil_defaultlib.Kernel_Connector_4x
+Compiling module xil_defaultlib.fifo(DEPTH=110,WIDTH=128)
+Compiling module xil_defaultlib.AESL_axi_s_in_r
+Compiling module xil_defaultlib.fifo(DEPTH=4,WIDTH=160)
+Compiling module xil_defaultlib.AESL_axi_s_out_r
+Compiling module xil_defaultlib.AESL_axi_slave_control
+Compiling module xil_defaultlib.AESL_deadlock_idx0_monitor
+Compiling module xil_defaultlib.AESL_deadlock_kernel_monitor_top...
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=13)
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=5)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=3)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_Kernel_Connector_4x_top
+Compiling module work.glbl
+Built simulation snapshot Kernel_Connector_4x

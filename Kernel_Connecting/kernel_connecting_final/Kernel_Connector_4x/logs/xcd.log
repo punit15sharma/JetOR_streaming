@@ -1,0 +1,171 @@
+Thu Dec 17 11:32:48 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 11:32:48 2026: Server was asked to start on port: '46415'
+Thu Dec 17 11:32:48 2026: Server is using token UUID: '99fe7324-dd6c-42c3-a5cc-72d56c79e698'
+Thu Dec 17 11:32:48 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 11:32:48 2026: Attempting to start server on port '46415'
+Thu Dec 17 11:32:48 2026: XCD main fifo: created main fifo '/tmp/xcdmain99fe7324-dd6c-42c3-a5cc-72d56c79e698', fd read = 12
+Thu Dec 17 11:32:48 2026: Running Dispatch Server
+Thu Dec 17 11:32:48 2026: Version 2.2.0
+Thu Dec 17 11:32:49 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:32:49 2026: Starting Socket connection
+Thu Dec 17 11:32:49 2026: EXCHANGE_TOKEN received, server token: 99fe7324-dd6c-42c3-a5cc-72d56c79e698, passed token: 99fe7324-dd6c-42c3-a5cc-72d56c79e698
+Thu Dec 17 11:32:49 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Dec 17 11:32:49 2026: SESSION_MGR: creating session with session uuid: 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:32:49 2026: KERNEL_SVC: creating session with uuid: 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:32:49 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:32:49 2026: SYSTEM_DIAGRAM: creating session with uuid: 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:32:55 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:32:55 2026: Starting Socket connection
+Thu Dec 17 11:33:03 2026: SESSION_MGR: closing session for UUID 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:03 2026: KERNEL_SVC: closing session for UUID 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:03 2026: GUIDANCE_SMGR: closing session for UUID 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:03 2026: SYSTEM_DIAGRAM: closing session for UUID 'f52f0718-da4f-4ca4-acaf-e6c2536f19bb' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:03 2026: STOP_SERVER received, server token: 99fe7324-dd6c-42c3-a5cc-72d56c79e698, passed token: 99fe7324-dd6c-42c3-a5cc-72d56c79e698
+Thu Dec 17 11:33:03 2026: Socket received request to stop server.
+Thu Dec 17 11:33:03 2026: Dispatch Server: do_await_stop
+Thu Dec 17 11:33:03 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 11:33:03 2026: XCD main fifo: Stopping
+Thu Dec 17 11:33:03 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 11:33:03 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 11:33:03 2026: SERVER: destructor for server bound to port 46415
+Thu Dec 17 11:33:03 2026: XCD main fifo: Good unlink of /tmp/xcdmain99fe7324-dd6c-42c3-a5cc-72d56c79e698
+Thu Dec 17 11:33:03 2026: Server exiting with status 0.
+Thu Dec 17 11:33:03 2026: Closing log file.
+Thu Dec 17 11:33:11 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 11:33:11 2026: Server was asked to start on port: '38861'
+Thu Dec 17 11:33:11 2026: Server is using token UUID: 'af17f4ac-d335-442d-896d-250005df7ff0'
+Thu Dec 17 11:33:11 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 11:33:11 2026: Attempting to start server on port '38861'
+Thu Dec 17 11:33:11 2026: XCD main fifo: created main fifo '/tmp/xcdmainaf17f4ac-d335-442d-896d-250005df7ff0', fd read = 12
+Thu Dec 17 11:33:11 2026: Running Dispatch Server
+Thu Dec 17 11:33:11 2026: Version 2.2.0
+Thu Dec 17 11:33:12 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:33:12 2026: Starting Socket connection
+Thu Dec 17 11:33:12 2026: EXCHANGE_TOKEN received, server token: af17f4ac-d335-442d-896d-250005df7ff0, passed token: af17f4ac-d335-442d-896d-250005df7ff0
+Thu Dec 17 11:33:12 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Dec 17 11:33:12 2026: SESSION_MGR: creating session with session uuid: '73ca64fc-6864-401a-9852-1352a7d06082' and name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:12 2026: KERNEL_SVC: creating session with uuid: '73ca64fc-6864-401a-9852-1352a7d06082' and name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:12 2026: GUIDANCE_SMGR: creating guidance session with uuid: '73ca64fc-6864-401a-9852-1352a7d06082' and name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:12 2026: SYSTEM_DIAGRAM: creating session with uuid: '73ca64fc-6864-401a-9852-1352a7d06082' and name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:18 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:33:18 2026: Starting Socket connection
+Thu Dec 17 11:33:45 2026: SESSION_MGR: closing session for UUID '73ca64fc-6864-401a-9852-1352a7d06082' with name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:45 2026: KERNEL_SVC: closing session for UUID '73ca64fc-6864-401a-9852-1352a7d06082' with name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:45 2026: GUIDANCE_SMGR: closing session for UUID '73ca64fc-6864-401a-9852-1352a7d06082' with name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:45 2026: SYSTEM_DIAGRAM: closing session for UUID '73ca64fc-6864-401a-9852-1352a7d06082' with name 'v++_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:45 2026: STOP_SERVER received, server token: af17f4ac-d335-442d-896d-250005df7ff0, passed token: af17f4ac-d335-442d-896d-250005df7ff0
+Thu Dec 17 11:33:45 2026: Socket received request to stop server.
+Thu Dec 17 11:33:45 2026: Dispatch Server: do_await_stop
+Thu Dec 17 11:33:45 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 11:33:45 2026: XCD main fifo: Stopping
+Thu Dec 17 11:33:45 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 11:33:45 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 11:33:45 2026: SERVER: destructor for server bound to port 38861
+Thu Dec 17 11:33:45 2026: XCD main fifo: Good unlink of /tmp/xcdmainaf17f4ac-d335-442d-896d-250005df7ff0
+Thu Dec 17 11:33:45 2026: Server exiting with status 0.
+Thu Dec 17 11:33:45 2026: Closing log file.
+Thu Dec 17 11:33:54 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 11:33:54 2026: Server was asked to start on port: '41733'
+Thu Dec 17 11:33:54 2026: Server is using token UUID: 'e3b981b2-05a0-4ab6-a2ee-f3f6ae468bdb'
+Thu Dec 17 11:33:54 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 11:33:54 2026: Attempting to start server on port '41733'
+Thu Dec 17 11:33:54 2026: XCD main fifo: created main fifo '/tmp/xcdmaine3b981b2-05a0-4ab6-a2ee-f3f6ae468bdb', fd read = 12
+Thu Dec 17 11:33:54 2026: Running Dispatch Server
+Thu Dec 17 11:33:54 2026: Version 2.2.0
+Thu Dec 17 11:33:55 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:33:55 2026: Starting Socket connection
+Thu Dec 17 11:33:55 2026: EXCHANGE_TOKEN received, server token: e3b981b2-05a0-4ab6-a2ee-f3f6ae468bdb, passed token: e3b981b2-05a0-4ab6-a2ee-f3f6ae468bdb
+Thu Dec 17 11:33:56 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Dec 17 11:33:56 2026: SESSION_MGR: creating session with session uuid: '966fd330-58c7-475c-b676-717c6afd2f7b' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:56 2026: KERNEL_SVC: creating session with uuid: '966fd330-58c7-475c-b676-717c6afd2f7b' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:56 2026: GUIDANCE_SMGR: creating guidance session with uuid: '966fd330-58c7-475c-b676-717c6afd2f7b' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:33:56 2026: SYSTEM_DIAGRAM: creating session with uuid: '966fd330-58c7-475c-b676-717c6afd2f7b' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:02 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:34:02 2026: Starting Socket connection
+Thu Dec 17 11:34:39 2026: SESSION_MGR: closing session for UUID '966fd330-58c7-475c-b676-717c6afd2f7b' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:39 2026: KERNEL_SVC: closing session for UUID '966fd330-58c7-475c-b676-717c6afd2f7b' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:39 2026: GUIDANCE_SMGR: closing session for UUID '966fd330-58c7-475c-b676-717c6afd2f7b' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:39 2026: SYSTEM_DIAGRAM: closing session for UUID '966fd330-58c7-475c-b676-717c6afd2f7b' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:39 2026: STOP_SERVER received, server token: e3b981b2-05a0-4ab6-a2ee-f3f6ae468bdb, passed token: e3b981b2-05a0-4ab6-a2ee-f3f6ae468bdb
+Thu Dec 17 11:34:39 2026: Socket received request to stop server.
+Thu Dec 17 11:34:39 2026: Dispatch Server: do_await_stop
+Thu Dec 17 11:34:39 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 11:34:39 2026: XCD main fifo: Stopping
+Thu Dec 17 11:34:39 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 11:34:39 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 11:34:39 2026: SERVER: destructor for server bound to port 41733
+Thu Dec 17 11:34:39 2026: XCD main fifo: Good unlink of /tmp/xcdmaine3b981b2-05a0-4ab6-a2ee-f3f6ae468bdb
+Thu Dec 17 11:34:39 2026: Server exiting with status 0.
+Thu Dec 17 11:34:39 2026: Closing log file.
+Thu Dec 17 11:34:48 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 11:34:48 2026: Server was asked to start on port: '36641'
+Thu Dec 17 11:34:48 2026: Server is using token UUID: '8cda4139-f03d-43df-9d6e-506022b2847d'
+Thu Dec 17 11:34:48 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 11:34:48 2026: Attempting to start server on port '36641'
+Thu Dec 17 11:34:48 2026: XCD main fifo: created main fifo '/tmp/xcdmain8cda4139-f03d-43df-9d6e-506022b2847d', fd read = 12
+Thu Dec 17 11:34:48 2026: Running Dispatch Server
+Thu Dec 17 11:34:48 2026: Version 2.2.0
+Thu Dec 17 11:34:49 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:34:49 2026: Starting Socket connection
+Thu Dec 17 11:34:49 2026: EXCHANGE_TOKEN received, server token: 8cda4139-f03d-43df-9d6e-506022b2847d, passed token: 8cda4139-f03d-43df-9d6e-506022b2847d
+Thu Dec 17 11:34:50 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Dec 17 11:34:50 2026: SESSION_MGR: creating session with session uuid: 'd486b3cb-1280-4b65-9410-904324923058' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:50 2026: KERNEL_SVC: creating session with uuid: 'd486b3cb-1280-4b65-9410-904324923058' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:50 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'd486b3cb-1280-4b65-9410-904324923058' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:50 2026: SYSTEM_DIAGRAM: creating session with uuid: 'd486b3cb-1280-4b65-9410-904324923058' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:34:56 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:34:56 2026: Starting Socket connection
+Thu Dec 17 11:35:15 2026: SESSION_MGR: closing session for UUID 'd486b3cb-1280-4b65-9410-904324923058' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:15 2026: KERNEL_SVC: closing session for UUID 'd486b3cb-1280-4b65-9410-904324923058' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:15 2026: GUIDANCE_SMGR: closing session for UUID 'd486b3cb-1280-4b65-9410-904324923058' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:15 2026: SYSTEM_DIAGRAM: closing session for UUID 'd486b3cb-1280-4b65-9410-904324923058' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:15 2026: STOP_SERVER received, server token: 8cda4139-f03d-43df-9d6e-506022b2847d, passed token: 8cda4139-f03d-43df-9d6e-506022b2847d
+Thu Dec 17 11:35:15 2026: Socket received request to stop server.
+Thu Dec 17 11:35:15 2026: Dispatch Server: do_await_stop
+Thu Dec 17 11:35:15 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 11:35:15 2026: XCD main fifo: Stopping
+Thu Dec 17 11:35:15 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 11:35:15 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 11:35:15 2026: SERVER: destructor for server bound to port 36641
+Thu Dec 17 11:35:15 2026: XCD main fifo: Good unlink of /tmp/xcdmain8cda4139-f03d-43df-9d6e-506022b2847d
+Thu Dec 17 11:35:15 2026: Server exiting with status 0.
+Thu Dec 17 11:35:15 2026: Closing log file.
+Thu Dec 17 11:35:33 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 11:35:33 2026: Server was asked to start on port: '37765'
+Thu Dec 17 11:35:33 2026: Server is using token UUID: '16db756d-3a7f-48f6-941f-f8ab39f39dec'
+Thu Dec 17 11:35:33 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 11:35:33 2026: Attempting to start server on port '37765'
+Thu Dec 17 11:35:33 2026: XCD main fifo: created main fifo '/tmp/xcdmain16db756d-3a7f-48f6-941f-f8ab39f39dec', fd read = 12
+Thu Dec 17 11:35:33 2026: Running Dispatch Server
+Thu Dec 17 11:35:33 2026: Version 2.2.0
+Thu Dec 17 11:35:34 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:35:34 2026: Starting Socket connection
+Thu Dec 17 11:35:34 2026: EXCHANGE_TOKEN received, server token: 16db756d-3a7f-48f6-941f-f8ab39f39dec, passed token: 16db756d-3a7f-48f6-941f-f8ab39f39dec
+Thu Dec 17 11:35:34 2026: DISPATCH_HANDLER: Adding handler from function makeHandler in library libxv_system_diagram
+Thu Dec 17 11:35:34 2026: SESSION_MGR: creating session with session uuid: '37fd2391-82d2-4aae-89d4-375e3cf1b08c' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:34 2026: KERNEL_SVC: creating session with uuid: '37fd2391-82d2-4aae-89d4-375e3cf1b08c' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:34 2026: GUIDANCE_SMGR: creating guidance session with uuid: '37fd2391-82d2-4aae-89d4-375e3cf1b08c' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:34 2026: SYSTEM_DIAGRAM: creating session with uuid: '37fd2391-82d2-4aae-89d4-375e3cf1b08c' and name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:35:40 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:35:40 2026: Starting Socket connection
+Thu Dec 17 11:36:30 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:36:30 2026: Starting Socket connection
+Thu Dec 17 11:38:03 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:38:03 2026: Starting Socket connection
+Thu Dec 17 11:40:09 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 11:40:09 2026: Starting Socket connection
+Thu Dec 17 11:46:02 2026: SESSION_MGR: closing session for UUID '37fd2391-82d2-4aae-89d4-375e3cf1b08c' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:46:02 2026: KERNEL_SVC: closing session for UUID '37fd2391-82d2-4aae-89d4-375e3cf1b08c' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:46:02 2026: GUIDANCE_SMGR: closing session for UUID '37fd2391-82d2-4aae-89d4-375e3cf1b08c' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:46:02 2026: SYSTEM_DIAGRAM: closing session for UUID '37fd2391-82d2-4aae-89d4-375e3cf1b08c' with name 'vitis-run_compile_Kernel_Connector_4x'
+Thu Dec 17 11:46:02 2026: STOP_SERVER received, server token: 16db756d-3a7f-48f6-941f-f8ab39f39dec, passed token: 16db756d-3a7f-48f6-941f-f8ab39f39dec
+Thu Dec 17 11:46:02 2026: Socket received request to stop server.
+Thu Dec 17 11:46:02 2026: Dispatch Server: do_await_stop
+Thu Dec 17 11:46:02 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 11:46:02 2026: XCD main fifo: Stopping
+Thu Dec 17 11:46:02 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 11:46:02 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 11:46:02 2026: SERVER: destructor for server bound to port 37765
+Thu Dec 17 11:46:02 2026: XCD main fifo: Good unlink of /tmp/xcdmain16db756d-3a7f-48f6-941f-f8ab39f39dec
+Thu Dec 17 11:46:02 2026: Server exiting with status 0.
+Thu Dec 17 11:46:02 2026: Closing log file.

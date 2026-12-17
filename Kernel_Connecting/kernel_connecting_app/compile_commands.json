@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_app/_ide/_build",
+    "command": "/usr/bin/g++ -DVITIS_MAJOR_VERSION\u003d2024 -DVITIS_MINOR_VERSION\u003d1 -DVITIS_VERSION\u003d2024.1 -D__USE_XOPEN2K8 -I/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include -I/opt/xilinx/xrt/include -g -Wall -Wextra -O0 -g3 -std\u003dc++14 -o CMakeFiles/kernel_connecting_app.dir/dummy_source.cpp.o -c /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_app/_ide/_build/dummy_source.cpp",
+    "file": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_app/_ide/_build/dummy_source.cpp"
+  }
+]

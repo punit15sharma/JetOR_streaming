@@ -1,0 +1,7 @@
+Running: xsim.dir/Kernel_Connector_4x/xsimk -simmode gui -wdb Kernel_Connector_4x.wdb -simrunnum 0 -socket 37207
+Design successfully loaded
+Design Loading Memory Usage: 19684 KB (Peak: 19684 KB)
+Design Loading CPU Usage: 10 ms
+Simulation completed
+Simulation Memory Usage: 102388 KB (Peak: 158952 KB)
+Simulation CPU Usage: 230 ms

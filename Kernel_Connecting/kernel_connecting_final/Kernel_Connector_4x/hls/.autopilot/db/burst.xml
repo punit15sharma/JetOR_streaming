@@ -1,0 +1,6 @@
+<VitisHLS:BurstInfo>
+    <burst group="BURST_VERBOSE_MISSED" fe_name="CouldNotAnalyzeBoundsPatternMissed" src_info="../../primitive_or/or.cpp:24:22" msg_id="214-252" msg_severity="INFO" msg_body="Could not analyze the loop bounds" resolution="214-252" LoopLoc="../../primitive_or/or.cpp:24:22" LoopName="VITIS_LOOP_24_1" ParentFunc="overlapRemover(Cell*, int, Cell*, int&amp;)"/>
+    <burst group="BURST_VERBOSE_MISSED" fe_name="CouldNotAnalyzeBoundsPatternMissed" src_info="../../tower_unpack/tower_unpack.cpp:7:21" msg_id="214-252" msg_severity="INFO" msg_body="Could not analyze the loop bounds" resolution="214-252" LoopLoc="../../tower_unpack/tower_unpack.cpp:7:21" LoopName="VITIS_LOOP_7_1" ParentFunc="tower_unpack(hls::stream&lt;tower_word_t, 0&gt;&amp;, hls::stream&lt;tower_t, 0&gt;&amp;)"/>
+    <burst group="BURST_VERBOSE_MISSED" fe_name="CouldNotAnalyzeBoundsPatternMissed" src_info="../Kernel_Connector_4x.cpp:6:21" msg_id="214-252" msg_severity="INFO" msg_body="Could not analyze the loop bounds" resolution="214-252" LoopLoc="../Kernel_Connector_4x.cpp:6:21" LoopName="VITIS_LOOP_6_1" ParentFunc="Kernel_Connector_4x(hls::stream&lt;tower_word_t, 0&gt;&amp;, hls::stream&lt;Cell, 0&gt;&amp;)"/>
+</VitisHLS:BurstInfo>
+

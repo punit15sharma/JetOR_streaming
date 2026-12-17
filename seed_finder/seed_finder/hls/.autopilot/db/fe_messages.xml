@@ -5,50 +5,5 @@
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:22:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="collect" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=3" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="directive:1:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaContext="directive" ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=jetFinder" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="seed_finder.cpp:35:0" msg_body="Inlining function 'wrapPhi(int)' into 'isLocalMax(int (*) [64], int, int)'">
-        <args Callee="wrapPhi(int)" Callee-DebugLoc="File seed_finder.cpp Line 3 Column 0" Caller="isLocalMax(int (*) [64], int, int)" Caller-DebugLoc="File seed_finder.cpp Line 35 Column 0"/>
-    </msg>
-    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="seed_finder.cpp:55:0" msg_body="Inlining function 'isLocalMax(int (*) [64], int, int)' into 'findMaxima(int (*) [64], int (*) [64], Cell*, int&amp;)'">
-        <args Callee="isLocalMax(int (*) [64], int, int)" Callee-DebugLoc="File seed_finder.cpp Line 35 Column 0" Caller="findMaxima(int (*) [64], int (*) [64], Cell*, int&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 55 Column 0"/>
-    </msg>
-    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="seed_finder.cpp:75:0" msg_body="Inlining function 'wrapPhi(int)' into 'findJets(int (*) [64], int (*) [64], Cell*, int&amp;, Cell*, int&amp;)'">
-        <args Callee="wrapPhi(int)" Callee-DebugLoc="File seed_finder.cpp Line 3 Column 0" Caller="findJets(int (*) [64], int (*) [64], Cell*, int&amp;, Cell*, int&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 75 Column 0"/>
-    </msg>
-    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="seed_finder.cpp:107:0" msg_body="Inlining function 'collect(Cell*, int, int (*) [64], int (*) [64])' into 'jetFinder(Cell*, int, Cell*, int&amp;, Cell*, int&amp;)'">
-        <args Callee="collect(Cell*, int, int (*) [64], int (*) [64])" Callee-DebugLoc="File seed_finder.cpp Line 12 Column 0" Caller="jetFinder(Cell*, int, Cell*, int&amp;, Cell*, int&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 107 Column 0"/>
-    </msg>
-    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="seed_finder.cpp:107:0" msg_body="Inlining function 'findMaxima(int (*) [64], int (*) [64], Cell*, int&amp;)' into 'jetFinder(Cell*, int, Cell*, int&amp;, Cell*, int&amp;)'">
-        <args Callee="findMaxima(int (*) [64], int (*) [64], Cell*, int&amp;)" Callee-DebugLoc="File seed_finder.cpp Line 55 Column 0" Caller="jetFinder(Cell*, int, Cell*, int&amp;, Cell*, int&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 107 Column 0"/>
-    </msg>
-    <msg msg_groups="PRAGMA_INLINE" msg_id="214-178" msg_severity="INFO" msg_loc="seed_finder.cpp:107:0" msg_body="Inlining function 'findJets(int (*) [64], int (*) [64], Cell*, int&amp;, Cell*, int&amp;)' into 'jetFinder(Cell*, int, Cell*, int&amp;, Cell*, int&amp;)'">
-        <args Callee="findJets(int (*) [64], int (*) [64], Cell*, int&amp;, Cell*, int&amp;)" Callee-DebugLoc="File seed_finder.cpp Line 75 Column 0" Caller="jetFinder(Cell*, int, Cell*, int&amp;, Cell*, int&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 107 Column 0"/>
-    </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:86:30" msg_body="Loop 'VITIS_LOOP_86_3' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_86_3"/>
-    </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:39:22" msg_body="Loop 'VITIS_LOOP_39_1' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_39_1"/>
-    </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:43:26" msg_body="Loop 'VITIS_LOOP_43_2' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_43_2"/>
-    </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:107:0" msg_body="Unrolling loop 'VITIS_LOOP_86_3' (seed_finder.cpp:86:30) in function 'jetFinder' completely with a factor of 9">
-        <args Factor="9" LoopLoc="seed_finder.cpp:86:30" LoopName="VITIS_LOOP_86_3"/>
-    </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:107:0" msg_body="Unrolling loop 'VITIS_LOOP_39_1' (seed_finder.cpp:39:22) in function 'jetFinder' completely with a factor of 3">
-        <args Factor="3" LoopLoc="seed_finder.cpp:39:22" LoopName="VITIS_LOOP_39_1"/>
-    </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:107:0" msg_body="Unrolling loop 'VITIS_LOOP_43_2' (seed_finder.cpp:43:26) in function 'jetFinder' completely with a factor of 3">
-        <args Factor="3" LoopLoc="seed_finder.cpp:43:26" LoopName="VITIS_LOOP_43_2"/>
-    </msg>
-    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-437" msg_severity="INFO" msg_loc="seed_finder.cpp:57:22" msg_body="Automatically disabling loop flattening for loop 'VITIS_LOOP_57_1'.">
-        <args LoopName="VITIS_LOOP_57_1"/>
-    </msg>
-    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="seed_finder.cpp:57:22" msg_body="loop_flatten 0 1 jetFinder seed_finder.cpp:57:22VITIS_LOOP_57_1 seed_finder.cpp:57:22">
-        <args LoopLoc="seed_finder.cpp:57:22" LoopLoc-DebugLoc="File seed_finder.cpp Line 57 Column 22" LoopName="VITIS_LOOP_57_1" PragmaFunction="jetFinder" PragmaIsAuto="1" PragmaOptions="0" PragmaSrcLoc="seed_finder.cpp:57:22" PragmaSrcLoc-DebugLoc="File seed_finder.cpp Line 57 Column 22" PragmaType="loop_flatten"/>
-    </msg>
 </xilinx:hls_fe_msgs>
 

@@ -1,10 +1,7 @@
 {
-  "workspaceRoot": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack",
+  "workspaceRoot": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack",
   "mapping": {
-    "/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp": "tower_unpack",
     "tower_unpack_test.cpp": "tower_unpack",
-    "/ssd/bnl_home/ahead_user16/far_ahead/tower_unpack/tower_unpack.cpp": "tower_unpack",
-    "tower_unpack.cpp": "tower_unpack",
-    "/ssd/bnl_home/ahead_user16/far_ahead/tower_unpack/tower_unpack_test.cpp": "tower_unpack"
+    "tower_unpack.cpp": "tower_unpack"
   }
 }

@@ -1,0 +1,587 @@
+
+
+================================================================
+== Synthesis Summary Report of 'Kernel_Connector_4x'
+================================================================
++ General Information: 
+    * Date:           Thu Dec 17 10:57:51 2026
+    * Version:        2024.1 (Build 5069499 on May 21 2024)
+    * Project:        Kernel_Connecting
+    * Solution:       hls (Vitis Kernel Flow Target)
+    * Product family: virtexuplus
+    * Target device:  xcu250-figd2104-2L-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +--------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+----+------------+-------------+-----+
+    |                         Modules                        | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |          |    |            |             |     |
+    |                         & Loops                        | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|   BRAM   | DSP|     FF     |     LUT     | URAM|
+    +--------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+----+------------+-------------+-----+
+    |+ Kernel_Connector_4x                                   |     -|  1.98|        -|          -|         -|        -|     -|        no|  168 (3%)|   -|  4153 (~0%)|  12677 (~0%)|    -|
+    | + tower_unpack                                         |     -|  5.20|     8194|  8.194e+04|         -|     8194|     -|        no|         -|   -|    52 (~0%)|    157 (~0%)|    -|
+    |  o VITIS_LOOP_7_1                                      |     -|  7.30|     8192|  8.192e+04|         2|        1|  8192|       yes|         -|   -|           -|            -|    -|
+    | + Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1          |     -|  4.84|     8193|  8.193e+04|         -|     8193|     -|        no|         -|   -|    48 (~0%)|    150 (~0%)|    -|
+    |  o VITIS_LOOP_6_1                                      |     -|  7.30|     8191|  8.191e+04|         1|        1|  8192|       yes|         -|   -|           -|            -|    -|
+    | + jetFinder                                            |     -|  2.40|        -|          -|         -|        -|     -|        no|  132 (2%)|   -|   704 (~0%)|   2908 (~0%)|    -|
+    |  + jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2  |     -|  3.90|     6274|  6.274e+04|         -|     6274|     -|        no|         -|   -|    29 (~0%)|    180 (~0%)|    -|
+    |   o VITIS_LOOP_13_1_VITIS_LOOP_14_2                    |     -|  7.30|     6272|  6.272e+04|         1|        1|  6272|       yes|         -|   -|           -|            -|    -|
+    |  + jetFinder_Pipeline_VITIS_LOOP_20_3                  |     -|  3.92|        -|          -|         -|        -|     -|        no|         -|   -|    97 (~0%)|    243 (~0%)|    -|
+    |   o VITIS_LOOP_20_3                                    |     -|  7.30|        -|          -|         3|        3|     -|       yes|         -|   -|           -|            -|    -|
+    |  o VITIS_LOOP_57_1                                     |     -|  7.30|     6860|  6.860e+04|        70|        -|    98|        no|         -|   -|           -|            -|    -|
+    |   + jetFinder_Pipeline_VITIS_LOOP_58_2                 |     -|  3.75|       67|    670.000|         -|       67|     -|        no|         -|   -|    52 (~0%)|    760 (~0%)|    -|
+    |    o VITIS_LOOP_58_2                                   |     -|  7.30|       65|    650.000|         2|        1|    64|       yes|         -|   -|           -|            -|    -|
+    |  o VITIS_LOOP_77_1                                     |     -|  7.30|        -|          -|        16|        -|     -|        no|         -|   -|           -|            -|    -|
+    |   + jetFinder_Pipeline_VITIS_LOOP_82_2                 |     -|  3.10|       11|    110.000|         -|       11|     -|        no|         -|   -|    40 (~0%)|    622 (~0%)|    -|
+    |    o VITIS_LOOP_82_2                                   |     -|  7.30|        9|     90.000|         2|        1|     9|       yes|         -|   -|           -|            -|    -|
+    | + overlapRemover                                       |     -|  1.98|        -|          -|         -|        -|     -|        no|         -|   -|  2905 (~0%)|   8428 (~0%)|    -|
+    |  + overlapRemover_Pipeline_VITIS_LOOP_58_4             |     -|  5.33|        -|          -|         -|        -|     -|        no|         -|   -|     6 (~0%)|    333 (~0%)|    -|
+    |   o VITIS_LOOP_58_4                                    |     -|  7.30|        -|          -|         1|        1|     -|       yes|         -|   -|           -|            -|    -|
+    |  o VITIS_LOOP_24_1                                     |     -|  7.30|        -|          -|         -|        -|     -|        no|         -|   -|           -|            -|    -|
+    |   + overlapRemover_Pipeline_VITIS_LOOP_34_2            |     -|  1.98|        -|          -|         -|        -|     -|        no|         -|   -|   232 (~0%)|   4983 (~0%)|    -|
+    |    o VITIS_LOOP_34_2                                   |     -|  7.30|        -|          -|         3|        1|     -|       yes|         -|   -|           -|            -|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    |     + overlaps                                         |    II|  3.43|        0|      0.000|         -|        1|     -|       yes|         -|   -|           -|    410 (~0%)|    -|
+    | + Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1         |     -|  5.65|        -|          -|         -|        -|     -|        no|         -|   -|    34 (~0%)|    128 (~0%)|    -|
+    |  o VITIS_LOOP_25_1                                     |     -|  7.30|        -|          -|         2|        1|     -|       yes|         -|   -|           -|            -|    -|
+    +--------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+----------+----+------------+-------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++---------------+------------+---------------+
+| Interface     | Data Width | Address Width |
++---------------+------------+---------------+
+| s_axi_control | 32         | 4             |
++---------------+------------+---------------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                                         |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 4=AP_CONTINUE 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                                           |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                                      |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                                      |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+
+* AXIS
++-----------+-----------+---------------+-------+--------+--------+
+| Interface | Direction | Register Mode | TDATA | TREADY | TVALID |
++-----------+-----------+---------------+-------+--------+--------+
+| in_r      | in        | both          | 128   | 1      | 1      |
+| out_r     | out       | both          | 160   | 1      | 1      |
++-----------+-----------+---------------+-------+--------+--------+
+
+* TOP LEVEL CONTROL
++-----------+---------------+-----------+
+| Interface | Type          | Ports     |
++-----------+---------------+-----------+
+| ap_clk    | clock         | ap_clk    |
+| ap_rst_n  | reset         | ap_rst_n  |
+| interrupt | interrupt     | interrupt |
+| ap_ctrl   | ap_ctrl_chain |           |
++-----------+---------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------------------+
+| Argument | Direction | Datatype                 |
++----------+-----------+--------------------------+
+| in       | in        | stream<tower_word_t, 0>& |
+| out      | out       | stream<Cell, 0>&         |
++----------+-----------+--------------------------+
+
+* SW-to-HW Mapping
++----------+--------------+-----------+
+| Argument | HW Interface | HW Type   |
++----------+--------------+-----------+
+| in       | in_r         | interface |
+| out      | out_r        | interface |
++----------+--------------+-----------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------------------------+-----+--------+--------------------+-----------+----------+---------+
+| Name                                                   | DSP | Pragma | Variable           | Op        | Impl     | Latency |
++--------------------------------------------------------+-----+--------+--------------------+-----------+----------+---------+
+| + Kernel_Connector_4x                                  | 0   |        |                    |           |          |         |
+|  + tower_unpack                                        | 0   |        |                    |           |          |         |
+|    icmp_ln7_fu_110_p2                                  |     |        | icmp_ln7           | seteq     | auto     | 0       |
+|    n_2_fu_116_p2                                       |     |        | n_2                | add       | fabric   | 0       |
+|    icmp_ln23_fu_150_p2                                 |     |        | icmp_ln23          | setne     | auto     | 0       |
+|    or_ln23_fu_156_p2                                   |     |        | or_ln23            | or        | auto     | 0       |
+|  + Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1         | 0   |        |                    |           |          |         |
+|    icmp_ln9_fu_220_p2                                  |     |        | icmp_ln9           | setlt     | auto     | 0       |
+|    count_11_fu_235_p2                                  |     |        | count_11           | add       | fabric   | 0       |
+|    n_6_fu_253_p2                                       |     |        | n_6                | add       | fabric   | 0       |
+|    or_cond_i_demorgan_fu_271_p2                        |     |        | or_cond_i_demorgan | or        | auto     | 0       |
+|  + jetFinder                                           | 0   |        |                    |           |          |         |
+|    icmp_ln20_fu_319_p2                                 |     |        | icmp_ln20          | setgt     | auto     | 0       |
+|    icmp_ln57_fu_338_p2                                 |     |        | icmp_ln57          | seteq     | auto     | 0       |
+|    empty_36_fu_344_p2                                  |     |        | empty_36           | add       | fabric   | 0       |
+|    empty_37_fu_386_p2                                  |     |        | empty_37           | add       | fabric   | 0       |
+|    icmp_ln69_fu_355_p2                                 |     |        | icmp_ln69          | setgt     | auto     | 0       |
+|    icmp_ln77_fu_420_p2                                 |     |        | icmp_ln77          | seteq     | auto     | 0       |
+|    add_ln77_fu_425_p2                                  |     |        | add_ln77           | add       | fabric   | 0       |
+|    phi_assign_fu_441_p2                                |     |        | phi_assign         | add       | fabric   | 0       |
+|    phi_assign_1_fu_457_p2                              |     |        | phi_assign_1       | add       | fabric   | 0       |
+|    phi_assign_12_fu_464_p2                             |     |        | phi_assign_12      | add       | fabric   | 0       |
+|    phi_assign_16_fu_480_p2                             |     |        | phi_assign_16      | add       | fabric   | 0       |
+|    phi_assign_13_fu_487_p2                             |     |        | phi_assign_13      | add       | fabric   | 0       |
+|    phi_assign_19_fu_503_p2                             |     |        | phi_assign_19      | add       | fabric   | 0       |
+|    phi_assign_14_fu_510_p2                             |     |        | phi_assign_14      | add       | fabric   | 0       |
+|    phi_assign_21_fu_526_p2                             |     |        | phi_assign_21      | add       | fabric   | 0       |
+|    phi_assign_23_fu_533_p2                             |     |        | phi_assign_23      | add       | fabric   | 0       |
+|    phi_assign_24_fu_539_p2                             |     |        | phi_assign_24      | add       | fabric   | 0       |
+|    sub_i_i_5_fu_553_p2                                 |     |        | sub_i_i_5          | add       | fabric   | 0       |
+|    phi_assign_6_fu_559_p3                              |     |        | phi_assign_6       | select    | auto_sel | 0       |
+|    phi_assign_25_fu_568_p2                             |     |        | phi_assign_25      | add       | fabric   | 0       |
+|    sub_i_i_6_fu_582_p2                                 |     |        | sub_i_i_6          | add       | fabric   | 0       |
+|    phi_assign_7_fu_588_p3                              |     |        | phi_assign_7       | select    | auto_sel | 0       |
+|    phi_assign_26_fu_597_p2                             |     |        | phi_assign_26      | add       | fabric   | 0       |
+|    sub_i_i_7_fu_611_p2                                 |     |        | sub_i_i_7          | add       | fabric   | 0       |
+|    phi_assign_8_fu_617_p3                              |     |        | phi_assign_8       | select    | auto_sel | 0       |
+|    sub_i_i_8_fu_634_p2                                 |     |        | sub_i_i_8          | add       | fabric   | 0       |
+|    phi_assign_9_fu_640_p3                              |     |        | phi_assign_9       | select    | auto_sel | 0       |
+|    icmp_ln90_fu_653_p2                                 |     |        | icmp_ln90          | setgt     | auto     | 0       |
+|    icmp_ln90_1_fu_659_p2                               |     |        | icmp_ln90_1        | setlt     | auto     | 0       |
+|    and_ln90_fu_664_p2                                  |     |        | and_ln90           | and       | auto     | 0       |
+|    count_8_fu_687_p2                                   |     |        | count_8            | add       | fabric   | 0       |
+|   + jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 | 0   |        |                    |           |          |         |
+|     icmp_ln13_fu_98_p2                                 |     |        | icmp_ln13          | seteq     | auto     | 0       |
+|     add_ln13_1_fu_104_p2                               |     |        | add_ln13_1         | add       | fabric   | 0       |
+|     add_ln13_fu_116_p2                                 |     |        | add_ln13           | add       | fabric   | 0       |
+|     icmp_ln14_fu_122_p2                                |     |        | icmp_ln14          | seteq     | auto     | 0       |
+|     select_ln13_fu_128_p3                              |     |        | select_ln13        | select    | auto_sel | 0       |
+|     select_ln13_1_fu_136_p3                            |     |        | select_ln13_1      | select    | auto_sel | 0       |
+|     add_ln17_fu_156_p2                                 |     |        | add_ln17           | add       | fabric   | 0       |
+|     add_ln14_fu_168_p2                                 |     |        | add_ln14           | add       | fabric   | 0       |
+|   + jetFinder_Pipeline_VITIS_LOOP_20_3                 | 0   |        |                    |           |          |         |
+|     icmp_ln20_fu_178_p2                                |     |        | icmp_ln20          | setlt     | auto     | 0       |
+|     add_ln20_fu_184_p2                                 |     |        | add_ln20           | add       | fabric   | 0       |
+|     icmp_ln24_fu_207_p2                                |     |        | icmp_ln24          | setlt     | auto     | 0       |
+|     icmp_ln24_1_fu_223_p2                              |     |        | icmp_ln24_1        | seteq     | auto     | 0       |
+|     and_ln24_fu_229_p2                                 |     |        | and_ln24           | and       | auto     | 0       |
+|     add_ln26_1_fu_247_p2                               |     |        | add_ln26_1         | add       | fabric   | 0       |
+|     add_ln26_fu_259_p2                                 |     |        | add_ln26           | add       | fabric   | 0       |
+|   + jetFinder_Pipeline_VITIS_LOOP_58_2                 | 0   |        |                    |           |          |         |
+|     icmp_ln58_fu_286_p2                                |     |        | icmp_ln58          | seteq     | auto     | 0       |
+|     add_ln58_fu_292_p2                                 |     |        | add_ln58           | add       | fabric   | 0       |
+|     icmp_ln37_fu_505_p2                                |     |        | icmp_ln37          | setlt     | auto     | 0       |
+|     add_ln46_fu_345_p2                                 |     |        | add_ln46           | add       | fabric   | 0       |
+|     add_ln5_fu_359_p2                                  |     |        | add_ln5            | add       | fabric   | 0       |
+|     pp_fu_365_p3                                       |     |        | pp                 | select    | auto_sel | 0       |
+|     add_ln47_fu_377_p2                                 |     |        | add_ln47           | add       | fabric   | 0       |
+|     add_ln47_1_fu_388_p2                               |     |        | add_ln47_1         | add       | fabric   | 0       |
+|     add_ln47_2_fu_399_p2                               |     |        | add_ln47_2         | add       | fabric   | 0       |
+|     add_ln46_1_fu_410_p2                               |     |        | add_ln46_1         | add       | fabric   | 0       |
+|     add_ln7_fu_424_p2                                  |     |        | add_ln7            | add       | fabric   | 0       |
+|     pp_2_fu_430_p3                                     |     |        | pp_2               | select    | auto_sel | 0       |
+|     add_ln47_3_fu_442_p2                               |     |        | add_ln47_3         | add       | fabric   | 0       |
+|     add_ln47_4_fu_453_p2                               |     |        | add_ln47_4         | add       | fabric   | 0       |
+|     add_ln47_5_fu_464_p2                               |     |        | add_ln47_5         | add       | fabric   | 0       |
+|     icmp_ln47_fu_511_p2                                |     |        | icmp_ln47          | setlt     | auto     | 0       |
+|     xor_ln47_fu_517_p2                                 |     |        | xor_ln47           | xor       | auto     | 0       |
+|     icmp_ln47_1_fu_523_p2                              |     |        | icmp_ln47_1        | setlt     | auto     | 0       |
+|     xor_ln47_1_fu_529_p2                               |     |        | xor_ln47_1         | xor       | auto     | 0       |
+|     icmp_ln47_2_fu_535_p2                              |     |        | icmp_ln47_2        | setlt     | auto     | 0       |
+|     xor_ln47_2_fu_541_p2                               |     |        | xor_ln47_2         | xor       | auto     | 0       |
+|     icmp_ln47_3_fu_547_p2                              |     |        | icmp_ln47_3        | setlt     | auto     | 0       |
+|     xor_ln47_3_fu_553_p2                               |     |        | xor_ln47_3         | xor       | auto     | 0       |
+|     icmp_ln47_4_fu_559_p2                              |     |        | icmp_ln47_4        | setlt     | auto     | 0       |
+|     xor_ln47_4_fu_565_p2                               |     |        | xor_ln47_4         | xor       | auto     | 0       |
+|     or_ln47_fu_571_p2                                  |     |        | or_ln47            | or        | auto     | 0       |
+|     or_ln47_1_fu_577_p2                                |     |        | or_ln47_1          | or        | auto     | 0       |
+|     sel_tmp9_fu_475_p2                                 |     |        | sel_tmp9           | setlt     | auto     | 0       |
+|     and_ln47_fu_583_p2                                 |     |        | and_ln47           | and       | auto     | 0       |
+|     icmp_ln47_5_fu_588_p2                              |     |        | icmp_ln47_5        | setlt     | auto     | 0       |
+|     xor_ln47_5_fu_594_p2                               |     |        | xor_ln47_5         | xor       | auto     | 0       |
+|     icmp_ln47_6_fu_600_p2                              |     |        | icmp_ln47_6        | setlt     | auto     | 0       |
+|     xor_ln47_6_fu_606_p2                               |     |        | xor_ln47_6         | xor       | auto     | 0       |
+|     icmp_ln47_7_fu_612_p2                              |     |        | icmp_ln47_7        | setlt     | auto     | 0       |
+|     xor_ln47_7_fu_618_p2                               |     |        | xor_ln47_7         | xor       | auto     | 0       |
+|     or_ln47_2_fu_624_p2                                |     |        | or_ln47_2          | or        | auto     | 0       |
+|     or_ln47_3_fu_630_p2                                |     |        | or_ln47_3          | or        | auto     | 0       |
+|     sel_tmp17_fu_481_p2                                |     |        | sel_tmp17          | setlt     | auto     | 0       |
+|     and_ln47_1_fu_636_p2                               |     |        | and_ln47_1         | and       | auto     | 0       |
+|     or_ln47_4_fu_641_p2                                |     |        | or_ln47_4          | or        | auto     | 0       |
+|     or_ln47_5_fu_647_p2                                |     |        | or_ln47_5          | or        | auto     | 0       |
+|     icmp_ln59_fu_653_p2                                |     |        | icmp_ln59          | setgt     | auto     | 0       |
+|     or_ln47_6_fu_659_p2                                |     |        | or_ln47_6          | or        | auto     | 0       |
+|     empty_35_fu_665_p2                                 |     |        | empty_35           | or        | auto     | 0       |
+|     or_ln59_fu_671_p2                                  |     |        | or_ln59            | or        | auto     | 0       |
+|     count_6_fu_683_p2                                  |     |        | count_6            | add       | fabric   | 0       |
+|   + jetFinder_Pipeline_VITIS_LOOP_82_2                 | 0   |        |                    |           |          |         |
+|     icmp_ln82_fu_377_p2                                |     |        | icmp_ln82          | seteq     | auto     | 0       |
+|     add_ln83_fu_387_p2                                 |     |        | add_ln83           | add       | fabric   | 0       |
+|     add_ln87_8_fu_418_p2                               |     |        | add_ln87_8         | add       | fabric   | 0       |
+|     add_ln87_9_fu_429_p2                               |     |        | add_ln87_9         | add       | fabric   | 0       |
+|     add_ln87_10_fu_440_p2                              |     |        | add_ln87_10        | add       | fabric   | 0       |
+|     add_ln87_11_fu_451_p2                              |     |        | add_ln87_11        | add       | fabric   | 0       |
+|     icmp_ln84_fu_462_p2                                |     |        | icmp_ln84          | setgt     | auto     | 0       |
+|     select_ln4_fu_468_p3                               |     |        | select_ln4         | select    | auto_sel | 0       |
+|     add_ln87_12_fu_480_p2                              |     |        | add_ln87_12        | add       | fabric   | 0       |
+|     select_ln4_1_fu_491_p3                             |     |        | select_ln4_1       | select    | auto_sel | 0       |
+|     add_ln87_13_fu_503_p2                              |     |        | add_ln87_13        | add       | fabric   | 0       |
+|     select_ln4_2_fu_514_p3                             |     |        | select_ln4_2       | select    | auto_sel | 0       |
+|     add_ln87_14_fu_526_p2                              |     |        | add_ln87_14        | add       | fabric   | 0       |
+|     select_ln4_3_fu_537_p3                             |     |        | select_ln4_3       | select    | auto_sel | 0       |
+|     add_ln87_15_fu_549_p2                              |     |        | add_ln87_15        | add       | fabric   | 0       |
+|     add_ln87_4_fu_598_p2                               |     |        | add_ln87_4         | add       | fabric   | 0       |
+|     sum_2_fu_628_p3                                    |     |        | sum_2              | select    | auto_sel | 0       |
+|     add_ln82_fu_560_p2                                 |     |        | add_ln82           | add       | fabric   | 0       |
+|  + overlapRemover                                      | 0   |        |                    |           |          |         |
+|    n_5_fu_512_p2                                       |     |        | n_5                | add       | fabric   | 0       |
+|    icmp_ln54_fu_533_p2                                 |     |        | icmp_ln54          | seteq     | auto     | 0       |
+|    icmp_ln54_1_fu_538_p2                               |     |        | icmp_ln54_1        | seteq     | auto     | 0       |
+|    icmp_ln54_2_fu_543_p2                               |     |        | icmp_ln54_2        | seteq     | auto     | 0       |
+|    icmp_ln54_3_fu_548_p2                               |     |        | icmp_ln54_3        | seteq     | auto     | 0       |
+|    icmp_ln54_4_fu_553_p2                               |     |        | icmp_ln54_4        | seteq     | auto     | 0       |
+|    icmp_ln54_5_fu_558_p2                               |     |        | icmp_ln54_5        | seteq     | auto     | 0       |
+|    icmp_ln54_6_fu_563_p2                               |     |        | icmp_ln54_6        | seteq     | auto     | 0       |
+|    icmp_ln54_7_fu_568_p2                               |     |        | icmp_ln54_7        | seteq     | auto     | 0       |
+|    icmp_ln54_8_fu_573_p2                               |     |        | icmp_ln54_8        | seteq     | auto     | 0       |
+|    or_ln54_fu_578_p2                                   |     |        | or_ln54            | or        | auto     | 0       |
+|    or_ln54_1_fu_584_p2                                 |     |        | or_ln54_1          | or        | auto     | 0       |
+|    or_ln54_2_fu_590_p2                                 |     |        | or_ln54_2          | or        | auto     | 0       |
+|    or_ln54_3_fu_596_p2                                 |     |        | or_ln54_3          | or        | auto     | 0       |
+|    or_ln54_4_fu_602_p2                                 |     |        | or_ln54_4          | or        | auto     | 0       |
+|    or_ln54_5_fu_608_p2                                 |     |        | or_ln54_5          | or        | auto     | 0       |
+|    or_ln54_6_fu_614_p2                                 |     |        | or_ln54_6          | or        | auto     | 0       |
+|    or_ln54_7_fu_620_p2                                 |     |        | or_ln54_7          | or        | auto     | 0       |
+|    kept_flags_20_fu_626_p3                             |     |        | kept_flags_20      | select    | auto_sel | 0       |
+|    kept_flags_19_fu_634_p3                             |     |        | kept_flags_19      | select    | auto_sel | 0       |
+|    kept_flags_18_fu_642_p3                             |     |        | kept_flags_18      | select    | auto_sel | 0       |
+|    kept_flags_17_fu_650_p3                             |     |        | kept_flags_17      | select    | auto_sel | 0       |
+|    kept_flags_16_fu_658_p3                             |     |        | kept_flags_16      | select    | auto_sel | 0       |
+|    kept_flags_15_fu_666_p3                             |     |        | kept_flags_15      | select    | auto_sel | 0       |
+|    kept_flags_14_fu_674_p3                             |     |        | kept_flags_14      | select    | auto_sel | 0       |
+|    kept_flags_13_fu_682_p3                             |     |        | kept_flags_13      | select    | auto_sel | 0       |
+|    kept_flags_12_fu_690_p3                             |     |        | kept_flags_12      | select    | auto_sel | 0       |
+|    kept_flags_11_fu_698_p3                             |     |        | kept_flags_11      | select    | auto_sel | 0       |
+|    kept_pt_20_fu_706_p3                                |     |        | kept_pt_20         | select    | auto_sel | 0       |
+|    kept_pt_19_fu_714_p3                                |     |        | kept_pt_19         | select    | auto_sel | 0       |
+|    kept_pt_18_fu_722_p3                                |     |        | kept_pt_18         | select    | auto_sel | 0       |
+|    kept_pt_17_fu_730_p3                                |     |        | kept_pt_17         | select    | auto_sel | 0       |
+|    kept_pt_16_fu_738_p3                                |     |        | kept_pt_16         | select    | auto_sel | 0       |
+|    kept_pt_15_fu_746_p3                                |     |        | kept_pt_15         | select    | auto_sel | 0       |
+|    kept_pt_14_fu_754_p3                                |     |        | kept_pt_14         | select    | auto_sel | 0       |
+|    kept_pt_13_fu_762_p3                                |     |        | kept_pt_13         | select    | auto_sel | 0       |
+|    kept_pt_12_fu_770_p3                                |     |        | kept_pt_12         | select    | auto_sel | 0       |
+|    kept_pt_11_fu_778_p3                                |     |        | kept_pt_11         | select    | auto_sel | 0       |
+|    kept_phi_20_fu_786_p3                               |     |        | kept_phi_20        | select    | auto_sel | 0       |
+|    kept_phi_19_fu_793_p3                               |     |        | kept_phi_19        | select    | auto_sel | 0       |
+|    kept_phi_18_fu_800_p3                               |     |        | kept_phi_18        | select    | auto_sel | 0       |
+|    kept_phi_17_fu_807_p3                               |     |        | kept_phi_17        | select    | auto_sel | 0       |
+|    kept_phi_16_fu_814_p3                               |     |        | kept_phi_16        | select    | auto_sel | 0       |
+|    kept_phi_15_fu_821_p3                               |     |        | kept_phi_15        | select    | auto_sel | 0       |
+|    kept_phi_14_fu_828_p3                               |     |        | kept_phi_14        | select    | auto_sel | 0       |
+|    kept_phi_13_fu_835_p3                               |     |        | kept_phi_13        | select    | auto_sel | 0       |
+|    kept_phi_12_fu_842_p3                               |     |        | kept_phi_12        | select    | auto_sel | 0       |
+|    kept_phi_11_fu_849_p3                               |     |        | kept_phi_11        | select    | auto_sel | 0       |
+|    kept_eta_20_fu_856_p3                               |     |        | kept_eta_20        | select    | auto_sel | 0       |
+|    kept_eta_19_fu_863_p3                               |     |        | kept_eta_19        | select    | auto_sel | 0       |
+|    kept_eta_18_fu_870_p3                               |     |        | kept_eta_18        | select    | auto_sel | 0       |
+|    kept_eta_17_fu_877_p3                               |     |        | kept_eta_17        | select    | auto_sel | 0       |
+|    kept_eta_16_fu_884_p3                               |     |        | kept_eta_16        | select    | auto_sel | 0       |
+|    kept_eta_15_fu_891_p3                               |     |        | kept_eta_15        | select    | auto_sel | 0       |
+|    kept_eta_14_fu_898_p3                               |     |        | kept_eta_14        | select    | auto_sel | 0       |
+|    kept_eta_13_fu_905_p3                               |     |        | kept_eta_13        | select    | auto_sel | 0       |
+|    kept_eta_12_fu_912_p3                               |     |        | kept_eta_12        | select    | auto_sel | 0       |
+|    kept_eta_11_fu_919_p3                               |     |        | kept_eta_11        | select    | auto_sel | 0       |
+|    count_4_fu_926_p2                                   |     |        | count_4            | add       | fabric   | 0       |
+|    kept_flags_30_fu_931_p3                             |     |        | kept_flags_30      | select    | auto_sel | 0       |
+|    kept_flags_29_fu_940_p3                             |     |        | kept_flags_29      | select    | auto_sel | 0       |
+|    kept_flags_28_fu_949_p3                             |     |        | kept_flags_28      | select    | auto_sel | 0       |
+|    kept_flags_27_fu_958_p3                             |     |        | kept_flags_27      | select    | auto_sel | 0       |
+|    kept_flags_26_fu_967_p3                             |     |        | kept_flags_26      | select    | auto_sel | 0       |
+|    kept_flags_25_fu_976_p3                             |     |        | kept_flags_25      | select    | auto_sel | 0       |
+|    kept_flags_24_fu_985_p3                             |     |        | kept_flags_24      | select    | auto_sel | 0       |
+|    kept_flags_23_fu_994_p3                             |     |        | kept_flags_23      | select    | auto_sel | 0       |
+|    kept_flags_22_fu_1003_p3                            |     |        | kept_flags_22      | select    | auto_sel | 0       |
+|    kept_flags_21_fu_1012_p3                            |     |        | kept_flags_21      | select    | auto_sel | 0       |
+|    kept_pt_30_fu_1021_p3                               |     |        | kept_pt_30         | select    | auto_sel | 0       |
+|    kept_pt_29_fu_1030_p3                               |     |        | kept_pt_29         | select    | auto_sel | 0       |
+|    kept_pt_28_fu_1039_p3                               |     |        | kept_pt_28         | select    | auto_sel | 0       |
+|    kept_pt_27_fu_1048_p3                               |     |        | kept_pt_27         | select    | auto_sel | 0       |
+|    kept_pt_26_fu_1057_p3                               |     |        | kept_pt_26         | select    | auto_sel | 0       |
+|    kept_pt_25_fu_1066_p3                               |     |        | kept_pt_25         | select    | auto_sel | 0       |
+|    kept_pt_24_fu_1075_p3                               |     |        | kept_pt_24         | select    | auto_sel | 0       |
+|    kept_pt_23_fu_1084_p3                               |     |        | kept_pt_23         | select    | auto_sel | 0       |
+|    kept_pt_22_fu_1093_p3                               |     |        | kept_pt_22         | select    | auto_sel | 0       |
+|    kept_pt_21_fu_1102_p3                               |     |        | kept_pt_21         | select    | auto_sel | 0       |
+|    kept_phi_30_fu_1111_p3                              |     |        | kept_phi_30        | select    | auto_sel | 0       |
+|    kept_phi_29_fu_1119_p3                              |     |        | kept_phi_29        | select    | auto_sel | 0       |
+|    kept_phi_28_fu_1127_p3                              |     |        | kept_phi_28        | select    | auto_sel | 0       |
+|    kept_phi_27_fu_1135_p3                              |     |        | kept_phi_27        | select    | auto_sel | 0       |
+|    kept_phi_26_fu_1143_p3                              |     |        | kept_phi_26        | select    | auto_sel | 0       |
+|    kept_phi_25_fu_1151_p3                              |     |        | kept_phi_25        | select    | auto_sel | 0       |
+|    kept_phi_24_fu_1159_p3                              |     |        | kept_phi_24        | select    | auto_sel | 0       |
+|    kept_phi_23_fu_1167_p3                              |     |        | kept_phi_23        | select    | auto_sel | 0       |
+|    kept_phi_22_fu_1175_p3                              |     |        | kept_phi_22        | select    | auto_sel | 0       |
+|    kept_phi_21_fu_1183_p3                              |     |        | kept_phi_21        | select    | auto_sel | 0       |
+|    kept_eta_30_fu_1191_p3                              |     |        | kept_eta_30        | select    | auto_sel | 0       |
+|    kept_eta_29_fu_1199_p3                              |     |        | kept_eta_29        | select    | auto_sel | 0       |
+|    kept_eta_28_fu_1207_p3                              |     |        | kept_eta_28        | select    | auto_sel | 0       |
+|    kept_eta_27_fu_1215_p3                              |     |        | kept_eta_27        | select    | auto_sel | 0       |
+|    kept_eta_26_fu_1223_p3                              |     |        | kept_eta_26        | select    | auto_sel | 0       |
+|    kept_eta_25_fu_1231_p3                              |     |        | kept_eta_25        | select    | auto_sel | 0       |
+|    kept_eta_24_fu_1239_p3                              |     |        | kept_eta_24        | select    | auto_sel | 0       |
+|    kept_eta_23_fu_1247_p3                              |     |        | kept_eta_23        | select    | auto_sel | 0       |
+|    kept_eta_22_fu_1255_p3                              |     |        | kept_eta_22        | select    | auto_sel | 0       |
+|    kept_eta_21_fu_1263_p3                              |     |        | kept_eta_21        | select    | auto_sel | 0       |
+|    count_2_fu_1271_p3                                  |     |        | count_2            | select    | auto_sel | 0       |
+|    icmp_ln24_fu_1279_p2                                |     |        | icmp_ln24          | setlt     | auto     | 0       |
+|    or_cond36_fu_1285_p2                                |     |        | or_cond36          | and       | auto     | 0       |
+|    sub_fu_1501_p2                                      |     |        | sub                | add       | fabric   | 0       |
+|   + overlapRemover_Pipeline_VITIS_LOOP_34_2            | 0   |        |                    |           |          |         |
+|     icmp_ln34_fu_605_p2                                |     |        | icmp_ln34          | setlt     | auto     | 0       |
+|     add_ln34_fu_611_p2                                 |     |        | add_ln34           | add       | fabric   | 0       |
+|     cmp910_fu_623_p2                                   |     |        | cmp910             | setgt     | auto     | 0       |
+|     icmp_fu_643_p2                                     |     |        | icmp               | setgt     | auto     | 0       |
+|     or_ln41_fu_719_p2                                  |     |        | or_ln41            | or        | auto     | 0       |
+|     cmp9_28_fu_649_p2                                  |     |        | cmp9_28            | setgt     | auto     | 0       |
+|     or_ln41_1_fu_725_p2                                |     |        | or_ln41_1          | or        | auto     | 0       |
+|     icmp13_fu_663_p2                                   |     |        | icmp13             | setgt     | auto     | 0       |
+|     or_ln41_2_fu_731_p2                                |     |        | or_ln41_2          | or        | auto     | 0       |
+|     cmp9_46_fu_669_p2                                  |     |        | cmp9_46            | setgt     | auto     | 0       |
+|     or_ln41_3_fu_737_p2                                |     |        | or_ln41_3          | or        | auto     | 0       |
+|     cmp9_55_fu_674_p2                                  |     |        | cmp9_55            | setgt     | auto     | 0       |
+|     or_ln41_4_fu_743_p2                                |     |        | or_ln41_4          | or        | auto     | 0       |
+|     cmp9_64_fu_679_p2                                  |     |        | cmp9_64            | setgt     | auto     | 0       |
+|     or_ln41_5_fu_749_p2                                |     |        | or_ln41_5          | or        | auto     | 0       |
+|     icmp16_fu_693_p2                                   |     |        | icmp16             | setgt     | auto     | 0       |
+|     or_ln41_6_fu_755_p2                                |     |        | or_ln41_6          | or        | auto     | 0       |
+|     cmp9_82_fu_699_p2                                  |     |        | cmp9_82            | setgt     | auto     | 0       |
+|     or_ln41_7_fu_761_p2                                |     |        | or_ln41_7          | or        | auto     | 0       |
+|     cmp9_91_fu_704_p2                                  |     |        | cmp9_91            | setgt     | auto     | 0       |
+|     or_ln41_8_fu_767_p2                                |     |        | or_ln41_8          | or        | auto     | 0       |
+|     xor_ln44_fu_785_p2                                 |     |        | xor_ln44           | xor       | auto     | 0       |
+|     icmp_ln44_fu_791_p2                                |     |        | icmp_ln44          | setgt     | auto     | 0       |
+|     and_ln44_fu_797_p2                                 |     |        | and_ln44           | and       | auto     | 0       |
+|     best_flags_fu_803_p3                               |     |        | best_flags         | select    | auto_sel | 0       |
+|     best_pt_fu_811_p3                                  |     |        | best_pt            | select    | auto_sel | 0       |
+|     best_phi_fu_819_p3                                 |     |        | best_phi           | select    | auto_sel | 0       |
+|     best_eta_fu_827_p3                                 |     |        | best_eta           | select    | auto_sel | 0       |
+|     found_1_fu_835_p2                                  |     |        | found_1            | or        | auto     | 0       |
+|    + overlaps (tmp_overlaps_fu_473)                    | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_4_overlaps_fu_483)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_5_overlaps_fu_493)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_6_overlaps_fu_503)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_7_overlaps_fu_513)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_8_overlaps_fu_523)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_s_overlaps_fu_533)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_1_overlaps_fu_543)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_2_overlaps_fu_553)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|    + overlaps (tmp_3_overlaps_fu_563)                  | 0   |        |                    |           |          |         |
+|      dEta_fu_58_p2                                     |     |        | dEta               | sub       | fabric   | 0       |
+|      sub_ln6_fu_72_p2                                  |     |        | sub_ln6            | sub       | fabric   | 0       |
+|      dEta_1_fu_78_p3                                   |     |        | dEta_1             | select    | auto_sel | 0       |
+|      dPhi_fu_86_p2                                     |     |        | dPhi               | sub       | fabric   | 0       |
+|      dPhi_1_fu_100_p2                                  |     |        | dPhi_1             | sub       | fabric   | 0       |
+|      dPhi_2_fu_106_p3                                  |     |        | dPhi_2             | select    | auto_sel | 0       |
+|      icmp_ln10_fu_114_p2                               |     |        | icmp_ln10          | setgt     | auto     | 0       |
+|      sub_ln10_fu_120_p2                                |     |        | sub_ln10           | sub       | fabric   | 0       |
+|      dPhi_3_fu_126_p3                                  |     |        | dPhi_3             | select    | auto_sel | 0       |
+|      icmp_ln12_fu_134_p2                               |     |        | icmp_ln12          | setlt     | auto     | 0       |
+|      icmp_ln12_1_fu_140_p2                             |     |        | icmp_ln12_1        | setlt     | auto     | 0       |
+|      ap_return                                         |     |        | and_ln12           | and       | auto     | 0       |
+|   + overlapRemover_Pipeline_VITIS_LOOP_58_4            | 0   |        |                    |           |          |         |
+|     icmp_ln58_fu_469_p2                                |     |        | icmp_ln58          | setlt     | auto     | 0       |
+|     add_ln58_fu_475_p2                                 |     |        | add_ln58           | add       | fabric   | 0       |
+|     sparsemux_21_4_32_1_1_U100                         |     |        | out_eta            | sparsemux | auto     | 0       |
+|     sparsemux_21_4_32_1_1_U101                         |     |        | out_phi            | sparsemux | auto     | 0       |
+|     sparsemux_21_4_32_1_1_U102                         |     |        | out_pt             | sparsemux | auto     | 0       |
+|     sparsemux_21_4_32_1_1_U103                         |     |        | out_flags          | sparsemux | auto     | 0       |
+|     out_last_fu_686_p2                                 |     |        | out_last           | seteq     | auto     | 0       |
+|  + Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1        | 0   |        |                    |           |          |         |
+|    icmp_ln25_fu_140_p2                                 |     |        | icmp_ln25          | setlt     | auto     | 0       |
+|    add_ln25_fu_146_p2                                  |     |        | add_ln25           | add       | fabric   | 0       |
++--------------------------------------------------------+-----+--------+--------------------+-----------+----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-----------------------+--------------+-----------+------+------+--------+-----------------+--------+---------+------------------+
+| Name                  | Usage        | Type      | BRAM | URAM | Pragma | Variable        | Impl   | Latency | Bitwidth, Depth, |
+|                       |              |           |      |      |        |                 |        |         | Banks            |
++-----------------------+--------------+-----------+------+------+--------+-----------------+--------+---------+------------------+
+| + Kernel_Connector_4x |              |           | 168  | 0    |        |                 |        |         |                  |
+|   control_s_axi_U     | interface    | s_axilite |      |      |        |                 |        |         |                  |
+|   towers_fifo_U       | fifo array   |           | 2    |      |        | towers          | memory | 0       | 37, 8192, 1      |
+|   cells_pt_U          | ram_1p       |           | 8    |      |        | cells_pt        | auto   | 1       | 13, 6272, 1      |
+|   cells_eta_U         | ram_1p       |           | 8    |      |        | cells_eta       | auto   | 1       | 10, 6272, 1      |
+|   cells_phi_U         | ram_1p       |           | 8    |      |        | cells_phi       | auto   | 1       | 9, 6272, 1       |
+|   cells_flags_U       | ram_1p       |           | 2    |      |        | cells_flags     | auto   | 1       | 4, 6272, 1       |
+|   cells_last_U        | ram_1p       |           | 1    |      |        | cells_last      | auto   | 1       | 1, 6272, 1       |
+|   jets_pt_U           | ram_1p       |           | 4    |      |        | jets_pt         | auto   | 1       | 32, 1568, 1      |
+|   jets_eta_U          | ram_1p       |           | 1    |      |        | jets_eta        | auto   | 1       | 7, 1568, 1       |
+|   jets_phi_U          | ram_1p       |           | 1    |      |        | jets_phi        | auto   | 1       | 6, 1568, 1       |
+|   jets_flags_U        | ram_1p       |           | 1    |      |        | jets_flags      | auto   | 1       | 4, 1568, 1       |
+|   cleanJets_eta_U     | ram_1p       |           |      |      |        | cleanJets_eta   | auto   | 1       | 32, 10, 1        |
+|   cleanJets_phi_U     | ram_1p       |           |      |      |        | cleanJets_phi   | auto   | 1       | 32, 10, 1        |
+|   cleanJets_pt_U      | ram_1p       |           |      |      |        | cleanJets_pt    | auto   | 1       | 32, 10, 1        |
+|   cleanJets_flags_U   | ram_1p       |           |      |      |        | cleanJets_flags | auto   | 1       | 32, 10, 1        |
+|   cleanJets_last_U    | ram_1p       |           |      |      |        | cleanJets_last  | auto   | 1       | 1, 10, 1         |
+|  + jetFinder          |              |           | 132  | 0    |        |                 |        |         |                  |
+|    A_U                | rom_np array |           | 16   |      |        | A               | auto   | 1       | 32, 6272, 1      |
+|    F_U                | ram_1p array |           | 2    |      |        | F               | auto   | 1       | 4, 6272, 1       |
+|    seeds_eta_U        | ram_1p       |           | 1    |      |        | seeds_eta       | auto   | 1       | 7, 1568, 1       |
+|    seeds_phi_U        | ram_1p       |           | 1    |      |        | seeds_phi       | auto   | 1       | 6, 1568, 1       |
++-----------------------+--------------+-----------+------+------+--------+-----------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+----------------------------------+-----------------------------------------------------------+
+| Type            | Options                          | Location                                                  |
++-----------------+----------------------------------+-----------------------------------------------------------+
+| array_partition | variable=kept complete           | ../primitive_or/or.cpp:19 in overlapremover, kept         |
+| pipeline        |                                  | ../primitive_or/or.cpp:36 in overlapremover               |
+| pipeline        |                                  | ../primitive_or/or.cpp:60 in overlapremover               |
+| pipeline        | II=1                             | ../seed_finder/seed_finder.cpp:16 in collect              |
+| pipeline        | II=3                             | ../seed_finder/seed_finder.cpp:22 in collect              |
+| inline          | off                              | ../tower_unpack/tower_unpack.cpp:4 in tower_unpack        |
+| pipeline        | II=1                             | ../tower_unpack/tower_unpack.cpp:8 in tower_unpack        |
+| pipeline        | II=1                             | Kernel_Connector_4x.cpp:7 in towers_to_cells              |
+| pipeline        | II=1                             | Kernel_Connector_4x.cpp:26 in write_clean_jets            |
+| interface       | axis port=in                     | Kernel_Connector_4x.cpp:32 in kernel_connector_4x, in     |
+| interface       | axis port=out                    | Kernel_Connector_4x.cpp:33 in kernel_connector_4x, out    |
+| stream          | variable=towers depth=MAX_TOWERS | Kernel_Connector_4x.cpp:36 in kernel_connector_4x, towers |
++-----------------+----------------------------------+-----------------------------------------------------------+
+
+

@@ -5,168 +5,174 @@
 #       are not expected to be able to run independently.
 # 
 
-# The following environment variables are set when running v++
+# The following environment variables are set when running vitis-run
 Environment variables :
 ------------------------------------------
 SHELL=/bin/bash
-SESSION_MANAGER=local/unix:@/tmp/.ICE-unix/1440485,unix/unix:/tmp/.ICE-unix/1440485
-COLORTERM=truecolor
-XDG_CONFIG_DIRS=/etc/xdg
+UV_CACHE_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/uv
+__CURSOR_SANDBOX_ENV_RESTORE=builtin unset CURSOR_CONVERSATION_ID CURSOR_REQUEST_ID CURSOR_AGENT_STORE_FILES_DIR CURSOR_AGENT_STORE_SHARED_PATHS 2>/dev/null || true; builtin export CURSOR_CONVERSATION_ID='eb6e6f69-5e27-4e89-8b51-f5efff84524d'; builtin export CURSOR_REQUEST_ID='e1a5192c-8f0a-4226-bffe-7cfb5d1e8907'; builtin export CURSOR_AGENT_STORE_FILES_DIR='/tmp/cursor-13016/cursor_agent_stores/eb6e6f69-5e27-4e89-8b51-f5efff84524d/files'; builtin export CURSOR_AGENT_STORE_SHARED_PATHS='{"user":{"path":"/tmp/cursor-13016/cursor_agent_stores/u327824198/files","readOnly":false}}'
+AGENT_TRANSCRIPTS=/bnl_home/ahead_user16/.cursor/projects/bnl-home-ahead-user16-JetOR-streaming/agent-transcripts
 HISTCONTROL=ignoredups
-XDG_MENU_PREFIX=xfce-
-CONDA_EXE=/state/opt/tools/miniforge3/bin/conda
-RDI_APPROOT=/state/opt/tools/Xilinx/Vitis/2024.1
-_CE_M=
+_ZO_DOCTOR=0
+RDI_APPROOT=/ssd/tools/AMD_FPGA/Vitis/2024.1
 RDI_JAVA_PLATFORM=
-SHARED_DATA_HOME=/state/opt/tools/Xilinx/SharedData/2024.1
-TK_LIBRARY=/state/opt/tools/Xilinx/Vitis/2024.1/tps/tk/tk8.5
+HOSTNAME=atlas-fpga
 HISTSIZE=1000
-HOSTNAME=uceftrk01.ps.uci.edu
 LANGUAGE=en_US:en
-FREETYPE_PROPERTIES=truetype:interpreter-version=35
+NPM_CONFIG_CACHE=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/npm
+FPATH=/usr/share/lmod/lmod/init/ksh_funcs
 XIL_SUPPRESS_OVERRIDE_WARNINGS=1
-RDI_BINROOT=/state/opt/tools/Xilinx/Vitis/2024.1/bin
-JAVA_HOME=/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/jre11.0.16_1/
-XILINX_VIVADO=/state/opt/tools/Xilinx/Vivado/2024.1
-SSH_AUTH_SOCK=/tmp/ssh-XXXXXXGt4fU2/agent.1440527
+RDI_BINROOT=/ssd/tools/AMD_FPGA/Vitis/2024.1/bin
+XILINX_VIVADO=/ssd/tools/AMD_FPGA/Vivado/2024.1
+VSCODE_SERVER_SHUTDOWN_TIMEOUT=300
 RDI_OPT_EXT=.o
 RDI_INSTALLVER=2024.1
-RDI_INSTALLROOT=/state/opt/tools/Xilinx
-THEIA_DEFAULT_PLUGINS=local-dir:/state/opt/tools/Xilinx/Vitis/2024.1/ide/electron-app/lnx64/resources/app/plugins
+RDI_INSTALLROOT=/ssd/tools/AMD_FPGA
 RDI_PATCHROOT=
-DESKTOP_SESSION=xfce
-SSH_AGENT_PID=1440528
-XILINX_XRT=/opt/xilinx/xrt
-XILINX_VITIS_AIETOOLS=/state/opt/tools/Xilinx/Vitis/2024.1/aietools
+PNPM_STORE_PATH=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/pnpm-store
+YARN_CACHE_FOLDER=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/yarn
+LMOD_DIR=/usr/share/lmod/lmod/libexec
+TURBO_CACHE_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/turbo
+CARGO_TARGET_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/cargo-target
 XIL_NO_OVERRIDE=0
-RDI_LIBDIR=/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o
-PWD=/state/bnl_home/ahead_user20/far_ahead_26/primitive_or
-LOGNAME=ahead_user20
-THEIA_ELECTRON_VERSION=15.5.7
-XDG_SESSION_TYPE=tty
+RDI_LIBDIR=/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel/9:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o
+PWD=/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or
+LOGNAME=ahead_user16
 _RDI_DONT_SET_XILINX_AS_PATH=True
-MODULESHOME=/usr/share/Modules
-PANEL_GDK_CORE_DEVICE_EVENTS=0
-CXX=/usr/bin/g++
-XAUTHORITY=/bnl_home/ahead_user20/.vnc/Xauthority-70
-RDI_PREPEND_PATH=/state/opt/tools/Xilinx/Vitis/2024.1/bin
+MODULESHOME=/usr/share/lmod/lmod
+CCACHE_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/ccache
+MANPATH=/opt/slurm/current/share/man:/opt/pmix/current/share/man:/opt/libfabric/current/share/man:/opt/hwloc/current/share/man:/opt/slurm/current/share/man:/opt/pmix/current/share/man:/opt/libfabric/current/share/man:/opt/hwloc/current/share/man:/opt/slurm/current/share/man:/opt/pmix/current/share/man:/opt/libfabric/current/share/man:/opt/hwloc/current/share/man:/opt/slurm/current/share/man:/opt/pmix/current/share/man:/usr/share/lmod/lmod/share/man:/opt/libfabric/current/share/man:/opt/hwloc/current/share/man:
+VSCODE_ESM_ENTRYPOINT=vs/workbench/api/node/extensionHostProcess
+NODE_DISABLE_COMPILE_CACHE=1
+RDI_PREPEND_PATH=/ssd/tools/AMD_FPGA/Vitis/2024.1/bin
 XILINX_DSP=
-THEIA_PLUGINS=local-dir:/bnl_home/ahead_user20/.theia/plugins
 MOTD_SHOWN=pam
-LD_PRELOAD=/usr/lib64/libstdc++.so.6 /lib64/libtinfo.so.5
-HOME=/bnl_home/ahead_user20
-SYNTH_COMMON=/state/opt/tools/Xilinx/Vitis/2024.1/scripts/rt/data
+HOME=/bnl_home/ahead_user16
+SYNTH_COMMON=/ssd/tools/AMD_FPGA/Vitis/2024.1/scripts/rt/data
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 LANG=en_US.UTF-8
-LS_COLORS=rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;37;41:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=01;36:*.au=01;36:*.flac=01;36:*.m4a=01;36:*.mid=01;36:*.midi=01;36:*.mka=01;36:*.mp3=01;36:*.mpc=01;36:*.ogg=01;36:*.ra=01;36:*.wav=01;36:*.oga=01;36:*.opus=01;36:*.spx=01;36:*.xspf=01;36:
-XDG_CURRENT_DESKTOP=XFCE
-PLATFORM_REPO_PATHS=/opt/xilinx/platforms
-VTE_VERSION=6402
-XILINX_HLS=/state/opt/tools/Xilinx/Vitis_HLS/2024.1
-HDI_PROCESSOR=x86_64
+npm_config_devdir=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/node-gyp
+CURSOR_CONVERSATION_ID=eb6e6f69-5e27-4e89-8b51-f5efff84524d
+CURSOR_RIPGREP_PATH=/ssd/bnl_home/ahead_user16/.cursor-server/bin/linux-x64/212f328bc5d0111a7380463c78912885b648b440/node_modules/@cursor/ripgrep-linux-x64/bin/rg
+LMOD_SETTARG_FULL_SUPPORT=no
+XILINX_HLS=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1
+FORCE_COLOR=0
 RDI_BUILD=yes
-GNOME_TERMINAL_SCREEN=/org/gnome/Terminal/screen/b8070404_8c65_423b_ab03_eb53169a44ee
-XILINXD_LICENSE_FILE=2100@uceftrk01.ps.uci.edu
-RDI_PROG=/state/opt/tools/Xilinx/Vitis/2024.1/bin/unwrapped/lnx64.o/v++
-SSH_CONNECTION=192.5.19.44 35018 192.5.19.28 22
-RDI_SESSION_INFO=/bnl_home/ahead_user20:uceftrk01.ps.uci.edu_1797364586_2667360
-CHROME_DESKTOP=Vitis Unified IDE.desktop
-RT_TCL_PATH=/state/opt/tools/Xilinx/Vitis/2024.1/scripts/rt/base_tcl/tcl
-XILINX_SDK=/state/opt/tools/Xilinx/Vitis/2024.1
-RDI_SHARED_DATA=/state/opt/tools/Xilinx/SharedData/2024.1/data
-VSCODE_API_VERSION=1.53.2
-_CONDA_EXE=/state/opt/tools/miniforge3/bin/conda
-XDG_SESSION_CLASS=user
-_CONDA_ROOT=/state/opt/tools/miniforge3
+VSCODE_AGENT_FOLDER=/bnl_home/ahead_user16/.cursor-server
+RDI_PROG=/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run
+POETRY_CACHE_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/poetry
+PLAYWRIGHT_BROWSERS_PATH=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/playwright
+LMOD_VERSION=9.4.2
+CURSOR_AGENT_STORE_SHARED_PATHS={"user":{"path":"/tmp/cursor-13016/cursor_agent_stores/u327824198/files","readOnly":false}}
+CURSOR_LAYOUT=unifiedAgent
+SSH_CONNECTION=10.201.0.16 44256 10.201.10.13 22
+PUPPETEER_CACHE_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/puppeteer
+CP_HOME_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/cocoapods
+PIP_CACHE_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/pip
+GOMODCACHE=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/go-mod
+RDI_SESSION_INFO=/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or:atlas-fpga_1797526975_3889515
+GEM_SPEC_CACHE=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/gem-specs
+RT_TCL_PATH=/ssd/tools/AMD_FPGA/Vitis/2024.1/scripts/rt/base_tcl/tcl
+XILINX_SDK=/ssd/tools/AMD_FPGA/Vitis/2024.1
+MODULEPATH_ROOT=/usr/share/modulefiles
+CURSOR_AGENT=1
+RDI_SHARED_DATA=/ssd/tools/AMD_FPGA/SharedData/2024.1/data
+CURSOR_REQUEST_ID=e1a5192c-8f0a-4226-bffe-7cfb5d1e8907
+GRADLE_USER_HOME=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/gradle
+VSCODE_HANDLES_SIGPIPE=true
+LMOD_PKG=/usr/share/lmod/lmod
+CYPRESS_CACHE_FOLDER=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/cypress
 SELINUX_ROLE_REQUESTED=
-PYTHONPATH=/state/opt/tools/Xilinx/Vitis/2024.1/cli/:/state/opt/tools/Xilinx/Vitis/2024.1/cli/python-packages/site-packages:/state/opt/tools/Xilinx/Vitis/2024.1/cli/proto:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib/python3.8/lib-dynload/:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib/python3.8/:/opt/xilinx/xrt/python:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib/python3.8/lib-dynload/:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib/python3.8:/state/opt/tools/Xilinx/Vitis/2024.1/cli/:/state/opt/tools/Xilinx/Vitis/2024.1/cli/python-packages/site-packages:/state/opt/tools/Xilinx/Vitis/2024.1/cli/python-packages/lnx64:/state/opt/tools/Xilinx/Vitis/2024.1/cli/proto:/state/opt/tools/Xilinx/Vitis/2024.1/scripts/python_pkg
-TERM=xterm-256color
-_CE_CONDA=
-PYTHONHOME=/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/
+TERM=dumb
+LMOD_SITE_MODULEPATH=/sopt/modulefiles/Core
 LESSOPEN=||/usr/bin/lesspipe.sh %s
-USER=ahead_user20
-XILINX_PLANAHEAD=/state/opt/tools/Xilinx/Vitis/2024.1
-GNOME_TERMINAL_SERVICE=:1.1056
-CONDA_SHLVL=0
-MODULES_RUN_QUARANTINE=LD_LIBRARY_PATH LD_PRELOAD
-RDI_BASEROOT=/state/opt/tools/Xilinx/Vitis
-LOPPER_DTC_FLAGS=-b 0 -@
-RDI_TPS_ROOT=/state/opt/tools/Xilinx/Vivado/2024.1/tps/lnx64
-RDI_JAVA_VERSION=11.0.16_1
-IDE_SKIP_SERVER_LICENSE=1
-LOADEDMODULES=
-RDI_DATADIR=/state/opt/tools/Xilinx/SharedData/2024.1/data:/state/opt/tools/Xilinx/Vitis/2024.1/data
+USER=ahead_user16
+XILINX_PLANAHEAD=/ssd/tools/AMD_FPGA/Vitis/2024.1
+NX_CACHE_DIRECTORY=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/nx
+GIT_CONFIG_VALUE_0=false
+RDI_BASEROOT=/ssd/tools/AMD_FPGA/Vitis
+RDI_TPS_ROOT=/ssd/tools/AMD_FPGA/Vivado/2024.1/tps/lnx64
+RDI_JAVA_VERSION=21.0.1_12
+RDI_DATADIR=/ssd/tools/AMD_FPGA/SharedData/2024.1/data:/ssd/tools/AMD_FPGA/Vitis/2024.1/data
 SELINUX_USE_CURRENT_RANGE=
-THEIA_ELECTRON_TOKEN={"value":"7050bc42-103f-41f6-a347-afdf7511c559"}
-DISPLAY=:70.0
-SHLVL=5
-RDI_USE_JDK11=1
-XILINX_VIVADO_HLS=/state/opt/tools/Xilinx/Vivado/2024.1
+LMOD_ROOT=/usr/share/lmod
+SHLVL=4
+BASH_ENV=/usr/share/lmod/lmod/init/bash
+LMOD_sys=Linux
+GIT_CONFIG_COUNT=1
+VSCODE_CWD=/ssd/bnl_home/ahead_user16
+XILINX_VIVADO_HLS=/ssd/tools/AMD_FPGA/Vivado/2024.1
 XIL_CHECK_TCL_DEBUG=False
-XDG_SESSION_ID=174
-LM_LICENSE_FILE=1717@license01.eecs.uci.edu:2100@uceftrk01.ps.uci.edu
-CONDA_PYTHON_EXE=/state/opt/tools/miniforge3/bin/python
-LD_LIBRARY_PATH=/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/java-cef-95.0.4638.69/bin/lib/linux64:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/javafx-sdk-11.0.2/lib:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/jre11.0.16_1/lib/:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/jre11.0.16_1/lib//server:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib:/state/opt/tools/Xilinx/Vitis/2024.1/aietools/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o:/opt/xilinx/xrt/lib:/state/opt/tools/Xilinx/Vitis/2024.1/bin/../lnx64/tools/dot/lib
-HDIPRELDPATH=/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/libs:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3/lib:/state/opt/tools/Xilinx/Vitis/2024.1/aietools/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/Rhel/9:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o/Rhel:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/lib/lnx64.o:/opt/xilinx/xrt/lib:/state/opt/tools/Xilinx/Vitis/2024.1/bin/../lnx64/tools/dot/lib
-XDG_RUNTIME_DIR=/run/user/13020
+GOCACHE=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/go-build
+NO_COLOR=1
+NUGET_PACKAGES=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/nuget
+LD_LIBRARY_PATH=/ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/java-cef-95.0.4638.69/bin/lib/linux64:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel/9:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o:/ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/jre21.0.1_12/lib/:/ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/jre21.0.1_12/lib//server:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel/9:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o:/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/../lnx64/tools/dot/lib
+HDIPRELDPATH=/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel/9:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o/Rhel:/ssd/tools/AMD_FPGA/Vitis/2024.1/lib/lnx64.o:/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/../lnx64/tools/dot/lib
 S_COLORS=auto
 TCMALLOC_LARGE_ALLOC_REPORT_THRESHOLD=4294967296
-SSH_CLIENT=192.5.19.44 35018 22
-__MODULES_LMINIT=module use --append /usr/share/Modules/modulefiles:module use --append /etc/modulefiles:module use --append /usr/share/modulefiles
-DEBUGINFOD_URLS=%{dist_debuginfod_url} 
+CURSOR_AGENT_STORE_FILES_DIR=/tmp/cursor-13016/cursor_agent_stores/eb6e6f69-5e27-4e89-8b51-f5efff84524d/files
+CONDA_PKGS_DIRS=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/conda
 DEBUGINFOD_IMA_CERT_PATH=/etc/keys/ima:
-TCL_LIBRARY=/state/opt/tools/Xilinx/Vitis/2024.1/tps/tcl/tcl8.6
+TCL_LIBRARY=/ssd/tools/AMD_FPGA/Vitis/2024.1/tps/tcl/tcl8.6
 which_declare=declare -f
 LC_ALL=en_US.UTF-8
-KDEDIRS=/usr
-XDG_DATA_DIRS=/bnl_home/ahead_user20/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
-PATH=/state/opt/tools/Xilinx/Vivado/2024.1/tps/lnx64/binutils-2.26/bin:/state/opt/tools/Xilinx/Vitis/2024.1/bin/../gnu/aarch64/lin/aarch64-linux/bin:/state/opt/tools/Xilinx/Vitis/2024.1/bin/../gnu/ppc64le/4.9.3/lnx64/bin:/state/opt/tools/Xilinx/Vitis/2024.1/bin/../gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/state/opt/tools/Xilinx/Vivado/2024.1/tps/lnx64/gcc-8.3.0/bin:/state/opt/tools/Xilinx/Vivado/2024.1/gnu/microblaze/lin/bin:/state/opt/tools/Xilinx/Vitis/2024.1/bin:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/jre11.0.16_1/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/microblaze/lin/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/arm/lin/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/microblaze/linux_toolchain/nt64_be/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/microblaze/linux_toolchain/nt64_le/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/aarch32/lin/gcc-arm-none-eabi/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/aarch64/lin/aarch64-linux/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/aarch64/lin/aarch64-none/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/armr5/lin/gcc-arm-none-eabi/bin:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/cmake-3.24.2/bin:/state/opt/tools/Xilinx/Vitis/2024.1/lnx64/tools/clang/bin:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/python-3.8.3//bin:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/jre11.0.16_1//bin:/state/opt/tools/Xilinx/Vitis/2024.1/aietools/bin:/state/opt/tools/Xilinx/Vivado/2024.1/bin:/state/opt/tools/Xilinx/Vitis/2024.1/tps/lnx64/git-2.16.2/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/riscv/lin/riscv64-unknown-elf/bin:/state/opt/tools/Xilinx/Vitis_HLS/2024.1/bin:/state/opt/tools/miniforge3/condabin:/opt/xilinx/xrt/bin:/state/opt/tools/Xilinx/Model_Composer/2024.1/bin:/state/opt/tools/Xilinx/Vitis/2024.1/gnu/microblaze/linux_toolchain/lin64_le/bin:/bnl_home/ahead_user20/.local/bin:/bnl_home/ahead_user20/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+BROWSER=/ssd/bnl_home/ahead_user16/.cursor-server/bin/linux-x64/212f328bc5d0111a7380463c78912885b648b440/bin/helpers/browser.sh
+PATH=/ssd/tools/AMD_FPGA/Vivado/2024.1/tps/lnx64/binutils-2.26/bin:/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/../gnu/aarch64/lin/aarch64-linux/bin:/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/../gnu/ppc64le/4.9.3/lnx64/bin:/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/../gnu/aarch32/lin/gcc-arm-linux-gnueabi/bin:/ssd/tools/AMD_FPGA/Vivado/2024.1/tps/lnx64/gcc-8.3.0/bin:/ssd/tools/AMD_FPGA/Vivado/2024.1/gnu/microblaze/lin/bin:/ssd/tools/AMD_FPGA/Vitis/2024.1/bin:/ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/jre21.0.1_12/bin:/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/bin:/ssd/tools/AMD_FPGA/Vivado/2024.1/bin:/opt/ucx/current/bin:/opt/slurm/current/bin:/opt/pmix/current/bin:/opt/nhc/current/sbin:/opt/libfabric/current/bin:/opt/hwloc/current/bin:/opt/hwloc/current/sbin:/ssd/bnl_home/ahead_user16/.cursor-server/bin/linux-x64/212f328bc5d0111a7380463c78912885b648b440/node_modules/@cursor/ripgrep-linux-x64/bin:/ssd/bnl_home/ahead_user16/.cursor-server/bin/linux-x64/212f328bc5d0111a7380463c78912885b648b440/bin/remote-cli:/bnl_home/ahead_user16/.cursor-server/bin/linux-x64/212f328bc5d0111a7380463c78912885b648b440/bin/remote-cli:/bnl_home/ahead_user16/.local/bin:/bnl_home/ahead_user16/bin:/usr/sue/bin:/usr/lib64/ccache:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
 SELINUX_LEVEL_REQUESTED=
-RT_LIBPATH=/state/opt/tools/Xilinx/Vitis/2024.1/scripts/rt/data
-MODULEPATH=/etc/scl/modulefiles:/etc/scl/modulefiles:/usr/share/Modules/modulefiles:/etc/modulefiles:/usr/share/modulefiles
-CC=/usr/bin/gcc
-ORIGINAL_XDG_CURRENT_DESKTOP=XFCE
-HDI_APPROOT=/state/opt/tools/Xilinx/Vitis/2024.1
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-2mPlWXaoJi,guid=395038d002f34040e6053dc76b16bf9c
+RT_LIBPATH=/ssd/tools/AMD_FPGA/Vitis/2024.1/scripts/rt/data
+MODULEPATH=/etc/scl/modulefiles:/etc/scl/modulefiles:/etc/scl/modulefiles:/etc/scl/modulefiles:/sopt/modulefiles/Core:/etc/modulefiles:/usr/share/modulefiles:/usr/share/modulefiles/Linux:/usr/share/modulefiles/Core:/usr/share/lmod/lmod/modulefiles/Core
+HDI_APPROOT=/ssd/tools/AMD_FPGA/Vitis/2024.1
 RDI_PLATFORM=lnx64
-THEIA_APP_PROJECT_PATH=/state/opt/tools/Xilinx/Vitis/2024.1/ide/electron-app/lnx64/resources/app
+VSCODE_NLS_CONFIG={"userLocale":"en","osLocale":"en","resolvedLanguage":"en","defaultMessagesFile":"/ssd/bnl_home/ahead_user16/.cursor-server/bin/linux-x64/212f328bc5d0111a7380463c78912885b648b440/out/nls.messages.json","locale":"en","availableLanguages":{}}
+LMOD_CMD=/usr/share/lmod/lmod/libexec/lmod
 MYVIVADO=
-BUILDINFO=SW Build 5074859 on 2024-05-20-23:21:20
-MAIL=/var/spool/mail/ahead_user20
-SSH_TTY=/dev/pts/8
-ISL_IOSTREAMS_RSA=/state/opt/tools/Xilinx/Vitis/2024.1/tps/isl
-LC_NUMERIC=C
-XILINX_VITIS=/state/opt/tools/Xilinx/Vitis/2024.1
-OLDPWD=/state/opt/tools/Xilinx/Vitis/2024.1/bin
-MODULES_CMD=/usr/share/Modules/libexec/modulecmd.tcl
-BASH_FUNC_ml%%=() {  module ml "$@"
+MAIL=/var/spool/mail/ahead_user16
+ISL_IOSTREAMS_RSA=/ssd/tools/AMD_FPGA/Vitis/2024.1/tps/isl
+HOMEBREW_CACHE=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/homebrew
+GIT_CONFIG_KEY_0=core.quotePath
+COMPOSER_HOME=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/composer
+VSCODE_HANDLES_UNCAUGHT_ERRORS=true
+XILINX_VITIS=/ssd/tools/AMD_FPGA/Vitis/2024.1
+BUN_INSTALL_CACHE_DIR=/tmp/cursor-sandbox-cache/be77b9cd1ac40220513525eeb3b9ac42/bun
+OLDPWD=/ssd/tools/AMD_FPGA/Vitis/2024.1/bin
+VSCODE_IPC_HOOK_CLI=/tmp/vscode-ipc-ddead157-d04e-415f-9d56-8116c537bd2e.sock
+BASH_FUNC_ml%%=() {  eval "$($LMOD_DIR/ml_cmd "$@")"
 }
 BASH_FUNC_which%%=() {  ( alias;
  eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@
 }
-BASH_FUNC_module%%=() {  local _mlredir=1;
- if [ -n "${MODULES_REDIRECT_OUTPUT+x}" ]; then
- if [ "$MODULES_REDIRECT_OUTPUT" = '0' ]; then
- _mlredir=0;
- else
- if [ "$MODULES_REDIRECT_OUTPUT" = '1' ]; then
- _mlredir=1;
- fi;
- fi;
- fi;
- case " $@ " in 
- *' --no-redirect '*)
- _mlredir=0
+BASH_FUNC_clearLmod%%=() {  module --force purge;
+ eval $($LMOD_DIR/clearLMOD_cmd --shell bash --full "$@")
+}
+BASH_FUNC_module%%=() {  if [ -z "${LMOD_SH_DBG_ON+x}" ]; then
+ case "$-" in 
+ *v*x*)
+ __lmod_sh_dbg='vx'
  ;;
- *' --redirect '*)
- _mlredir=1
+ *v*)
+ __lmod_sh_dbg='v'
+ ;;
+ *x*)
+ __lmod_sh_dbg='x'
  ;;
  esac;
- if [ $_mlredir -eq 0 ]; then
- _module_raw "$@";
- else
- _module_raw "$@" 2>&1;
- fi
+ fi;
+ if [ -n "${__lmod_sh_dbg:-}" ]; then
+ set +$__lmod_sh_dbg;
+ echo "Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod's output" 1>&2;
+ fi;
+ __lmod_internal_module_cmd "$@";
+ __lmod_my_status=$?;
+ if [ -n "${__lmod_sh_dbg:-}" ]; then
+ echo "Shell debugging restarted" 1>&2;
+ set -$__lmod_sh_dbg;
+ fi;
+ unset __lmod_sh_dbg;
+ return $__lmod_my_status
+}
+BASH_FUNC___lmod_internal_module_cmd%%=() {  eval "$( __LMOD_PROTECTED_LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}            __LMOD_PROTECTED_LD_PRELOAD=${LD_PRELOAD:-}                      LD_LIBRARY_PATH=                                LD_PRELOAD=                                      $LMOD_CMD bash --protected_vars "$@")" && eval $( LD_LIBRARY_PATH=                                LD_PRELOAD=                             ${LMOD_SETTARG_CMD:-:} -s sh)
+}
+BASH_FUNC_clearMT%%=() {  eval $($LMOD_DIR/clearLMOD_cmd --shell bash --simple)
 }
 BASH_FUNC_scl%%=() {  if [ "$1" = "load" -o "$1" = "unload" ]; then
  eval "module $@";
@@ -174,114 +180,85 @@ BASH_FUNC_scl%%=() {  if [ "$1" = "load" -o "$1" = "unload" ]; then
  /usr/bin/scl "$@";
  fi
 }
-BASH_FUNC__module_raw%%=() {  eval "$(/usr/bin/tclsh '/usr/share/Modules/libexec/modulecmd.tcl' bash "$@")";
- _mlstatus=$?;
- return $_mlstatus
-}
-_=/state/opt/tools/Xilinx/Vitis/2024.1/bin/unwrapped/lnx64.o/v++
-XILINX_CD_CONNECT_ID=34931
-XILINX_CD_SESSION=6c53121b-4352-4d95-bdc5-1ea83d2215ab
+_=/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run
+XILINX_CD_CONNECT_ID=46225
+XILINX_CD_SESSION=c5f3cba0-1676-4cfb-ad0b-6bf14c5dcb9c
 
 
-V++ command line:
+VITIS-RUN command line:
 ------------------------------------------
-/state/opt/tools/Xilinx/Vitis/2024.1/bin/unwrapped/lnx64.o/v++ -c --mode hls --config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg --work_dir primitive_or 
+/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run --mode hls --csim --config /bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg --work_dir primitive_or 
 
 FINAL PROGRAM OPTIONS
---compile
---config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg
+--config /bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg
+--csim
 --hls.clock 10ns
 --hls.flow_target vivado
 --hls.package.output.format ip_catalog
 --hls.package.output.syn false
---hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h
---hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/compile_commands.json
---hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/jetGrid.txt
---hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or.cpp
---hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or.h
+--hls.syn.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp
+--hls.syn.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.h
+--hls.syn.file /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h
 --hls.syn.top overlapRemover
---hls.tb.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or_tb.cpp
+--hls.tb.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or_tb.cpp
+--hls.tb.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/jetGrid.txt
 --mode hls
 --part xcu250-figd2104-2L-e
---target hw
 --work_dir primitive_or
 
 PARSED COMMAND LINE OPTIONS
--c 
 --mode hls 
---config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg 
+--csim 
+--config /bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg 
 --work_dir primitive_or 
 
 PARSED CONFIG FILE (1) OPTIONS
-file: /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg
+file: /bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg
 part xcu250-figd2104-2L-e 
 hls.flow_target vivado 
 hls.package.output.format ip_catalog 
 hls.package.output.syn false 
 hls.clock 10ns 
-hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h 
-hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/compile_commands.json 
-hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/jetGrid.txt 
-hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or.cpp 
-hls.syn.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or.h 
-hls.tb.file /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or_tb.cpp 
 hls.syn.top overlapRemover 
+hls.syn.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp 
+hls.syn.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.h 
+hls.syn.file /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h 
+hls.tb.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or_tb.cpp 
+hls.tb.file /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/jetGrid.txt 
 
 
 ==========================================
 new:  steps log generated by v++ for new launch 
-timestamp: 17 Dec 2026 06:41:02
+timestamp: 17 Dec 2026 09:02:59
 ------------------------------------------
-V++ internal step: writing a config file for vitis_hls: /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/hls/config.cmdline
-timestamp: 17 Dec 2026 06:41:02
-V++ internal step status: success
+VITIS-RUN internal step: writing a config file for vitis_hls: /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or/hls/config.cmdline
+timestamp: 17 Dec 2026 09:02:59
+VITIS-RUN internal step status: success
 ------------------------------------------
-V++ internal step: running vitis_hls
-timestamp: 17 Dec 2026 06:41:02
-working dir: /state/bnl_home/ahead_user20/far_ahead_26/primitive_or
-cmd: vitis_hls -nolog -run csynth -work_dir /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or -config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg -cmdlineconfig /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/hls/config.cmdline
-V++ internal step status: fail
+VITIS-RUN internal step: running vitis_hls
+timestamp: 17 Dec 2026 09:02:59
+working dir: /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or
+cmd: vitis_hls -nolog -run csim -work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or -config /bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg -cmdlineconfig /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or/hls/config.cmdline
+VITIS-RUN internal step status: success
 
 ------------------------------------------
 VITIS-RUN command line :
 ------------------------------------------
-/state/opt/tools/Xilinx/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run --mode hls --csim --config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg --work_dir primitive_or 
+/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run --mode hls --csim --config /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg --work_dir primitive_or 
   Options from -O    : 
   Options from *.ini : 
   Options from Hw Platform : 
 
 ==========================================
 new:  steps log generated by v++ for new launch 
-timestamp: 17 Dec 2026 06:41:18
+timestamp: 17 Dec 2026 09:14:57
 ------------------------------------------
-VITIS-RUN internal step: writing a config file for vitis_hls: /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/hls/config.cmdline
-timestamp: 17 Dec 2026 06:41:18
+VITIS-RUN internal step: writing a config file for vitis_hls: /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or/hls/config.cmdline
+timestamp: 17 Dec 2026 09:14:57
 VITIS-RUN internal step status: success
 ------------------------------------------
 VITIS-RUN internal step: running vitis_hls
-timestamp: 17 Dec 2026 06:41:18
-working dir: /state/bnl_home/ahead_user20/far_ahead_26/primitive_or
-cmd: vitis_hls -nolog -run csim -work_dir /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or -config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg -cmdlineconfig /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/hls/config.cmdline
-VITIS-RUN internal step status: fail
-
-------------------------------------------
-VITIS-RUN command line :
-------------------------------------------
-/state/opt/tools/Xilinx/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run --mode hls --csim --config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg --work_dir primitive_or 
-  Options from -O    : 
-  Options from *.ini : 
-  Options from Hw Platform : 
-
-==========================================
-new:  steps log generated by v++ for new launch 
-timestamp: 17 Dec 2026 06:42:30
-------------------------------------------
-VITIS-RUN internal step: writing a config file for vitis_hls: /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/hls/config.cmdline
-timestamp: 17 Dec 2026 06:42:30
-VITIS-RUN internal step status: success
-------------------------------------------
-VITIS-RUN internal step: running vitis_hls
-timestamp: 17 Dec 2026 06:42:30
-working dir: /state/bnl_home/ahead_user20/far_ahead_26/primitive_or
-cmd: vitis_hls -nolog -run csim -work_dir /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or -config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg -cmdlineconfig /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/hls/config.cmdline
+timestamp: 17 Dec 2026 09:14:57
+working dir: /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or
+cmd: vitis_hls -nolog -run csim -work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or -config /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg -cmdlineconfig /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or/hls/config.cmdline
 VITIS-RUN internal step status: success

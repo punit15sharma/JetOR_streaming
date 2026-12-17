@@ -1,9 +1,177 @@
-11:28:51 INFO  : updated workspace path: /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector
-11:28:51 INFO  : Embedded Template List generated successfully
-11:28:51 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//repo.py -st   /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw && deactivate
-11:28:52 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/hls_kernel_connector
-11:28:53 INFO  : Successfully created repository data at /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/.wsdata
-11:28:53 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user0413359837817416512077 -r /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/.wsdata/.repo.yaml && deactivate
-11:28:54 INFO  : Embedded Template List generated successfully
-11:30:01 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user0413825766835765671045 -r /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/.wsdata/.repo.yaml && deactivate
-11:30:01 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff
+11:27:41 INFO  : updated workspace path: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
+11:27:41 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
+11:27:43 INFO  : Successfully created repository data at /tmp/rigel_lopper_ahead_user161562180682364238175
+11:27:43 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user169006361824204812700 -r /tmp/rigel_lopper_ahead_user161562180682364238175/.repo.yaml && deactivate
+11:27:44 INFO  : Embedded Template List generated successfully
+11:27:44 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//repo.py -st   /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw && deactivate
+11:27:46 INFO  : Successfully created repository data at /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/.wsdata
+11:27:46 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user16437375076090025396 -r /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/.wsdata/.repo.yaml && deactivate
+11:27:46 INFO  : Embedded Template List generated successfully
+11:28:26 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user163031116591883409681 -r /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/.wsdata/.repo.yaml && deactivate
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:247) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:241) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:175) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:247) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:241) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:181) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:247) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:241) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:187) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:247) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:241) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:193) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:247) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createPeerWithAttrs(PeerUtil.java:241) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:199) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) ~[rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.lambda$modifyPeer$1(TCFUserDefPeer.java:68) ~[rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.protocol.Protocol.invokeAndWait(Protocol.java:220) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.modifyPeer(TCFUserDefPeer.java:70) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:205) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 INFO  : Marking the target connection as default Local
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) ~[rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.lambda$modifyPeer$1(TCFUserDefPeer.java:68) ~[rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.protocol.Protocol.invokeAndWait(Protocol.java:220) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.modifyPeer(TCFUserDefPeer.java:70) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:206) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 INFO  : Marking the target connection as default Linux Agent
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) ~[rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.lambda$modifyPeer$1(TCFUserDefPeer.java:68) ~[rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.protocol.Protocol.invokeAndWait(Protocol.java:220) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.modifyPeer(TCFUserDefPeer.java:70) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:207) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 INFO  : Marking the target connection as default XRTServer
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) ~[rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.lambda$modifyPeer$1(TCFUserDefPeer.java:68) ~[rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.protocol.Protocol.invokeAndWait(Protocol.java:220) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.modifyPeer(TCFUserDefPeer.java:70) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:209) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 INFO  : Marking the target connection as default LinuxEmulation
+11:28:26 ERROR : Cannot save peer list
+java.io.FileNotFoundException: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/.wsdata/.peers.ini (No such file or directory)
+	at java.io.FileOutputStream.open0(Native Method) ~[?:?]
+	at java.io.FileOutputStream.open(FileOutputStream.java:298) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:237) ~[?:?]
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:187) ~[?:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.savePeers(TCFUserDefPeer.java:151) ~[rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.lambda$modifyPeer$1(TCFUserDefPeer.java:68) ~[rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.protocol.Protocol.invokeAndWait(Protocol.java:220) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.modifyPeer(TCFUserDefPeer.java:70) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.PeerUtil.createDefaultPeers(PeerUtil.java:211) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.debug.tcf.targets.TCFUserDefPeer.loadPeers(TCFUserDefPeer.java:116) [rigel_server-1.0.0-161.jar:?]
+	at com.xilinx.rigel.services.debugger.DebuggerService$4.run(DebuggerService.java:371) [rigel_server-1.0.0-161.jar:?]
+	at org.eclipse.tcf.init.EventQueue.run(EventQueue.java:68) [rigel_server-1.0.0-161.jar:?]
+	at java.lang.Thread.run(Thread.java:829) [?:?]
+11:28:26 INFO  : Marking the target connection as default QEMU
+11:28:57 INFO  : updated workspace path: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
+11:28:57 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
+11:28:57 INFO  : Embedded Template List generated successfully
+11:28:58 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user1611558325196635612215 -r /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/.wsdata/.repo.yaml && deactivate
+11:28:58 INFO  : Embedded Template List generated successfully
+11:29:30 INFO  : Terminating Vitis C++ Server
+11:32:37 INFO  : updated workspace path: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
+11:32:38 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final
+11:32:39 INFO  : Successfully created repository data at /tmp/rigel_lopper_ahead_user1615260553801349590250
+11:32:39 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user1611938772019960982743 -r /tmp/rigel_lopper_ahead_user1615260553801349590250/.repo.yaml && deactivate
+11:32:39 INFO  : Embedded Template List generated successfully
+11:32:39 INFO  : bash, -c, source /ssd/tools/AMD_FPGA/Vitis/2024.1/tps/lnx64/lopper-1.1.0/env/bin/activate && python /ssd/tools/AMD_FPGA/Vitis/2024.1/data/embeddedsw/scripts/pyesw//get_template_data.py -d /tmp/rigel_lopper_ahead_user164352226334415507344 -r /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/.wsdata/.repo.yaml && deactivate
+11:32:40 INFO  : Embedded Template List generated successfully
+11:54:42 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_app
+11:54:43 INFO  :  Found compiledb at /ssd/tools/AMD_FPGA/Vitis/2024.1/vitisng-server/scripts/compiledb
+11:54:43 INFO  : Generated compile_commands.json at /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_app/_ide/_build
+11:57:16 INFO  : created .gitignore file for the project /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_system_project

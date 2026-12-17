@@ -1,0 +1,20 @@
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46661:5: warning: Added loop label VITIS_LOOP_24_1:   [xilinx-label-all-loops]
+    for (int n = 0; n < MAX_CLEAN; n++)
+    ^~~
+    VITIS_LOOP_24_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46661:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46671:9: warning: Added loop label VITIS_LOOP_34_2:   [xilinx-label-all-loops]
+        for (int k = 0; k < numJets; k++)
+        ^~~
+        VITIS_LOOP_34_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46671:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46677:13: warning: Added loop label VITIS_LOOP_40_3:   [xilinx-label-all-loops]
+            for (int c = 0; c < MAX_CLEAN; c++)
+            ^~~
+            VITIS_LOOP_40_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46677:13: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46695:5: warning: Added loop label VITIS_LOOP_58_4:   [xilinx-label-all-loops]
+    for (int n = 0; n < count; n++)
+    ^~~
+    VITIS_LOOP_58_4: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/or.pp.0.cpp:46695:5: note: FIX-IT applied suggested code changes

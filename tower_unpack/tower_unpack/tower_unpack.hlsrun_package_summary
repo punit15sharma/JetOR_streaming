@@ -1,0 +1,161 @@
+<ENTRY>
+{
+ "thisFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/tower_unpack.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Dec 17 11:01:31 2026",
+ "timestampMillis": "1797534091723",
+ "buildStep": {
+  "cmdId": "c18cfbbe-78cc-48b6-8707-ceaa317f76e7",
+  "name": "vitis-run",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/logs/tower_unpack.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --package --config /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/hls_config.cfg --work_dir tower_unpack ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/hls_config.cfg",
+   "--work_dir",
+   "tower_unpack"
+  ],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:01:31 2026",
+ "timestampMillis": "1797534091723",
+ "status": {
+  "cmdId": "c18cfbbe-78cc-48b6-8707-ceaa317f76e7",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Thu Dec 17 11:01:37 2026",
+ "timestampMillis": "1797534097900",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_XO",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "tower_unpack",
+     "file": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/tower_unpack.xo",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/jet_types.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Dec 17 11:01:37 2026",
+ "timestampMillis": "1797534097901",
+ "buildStep": {
+  "cmdId": "e0ffa15a-257a-4748-a7c4-ccbbf272c59b",
+  "name": "export_design",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/hls.log",
+  "commandLine": "export_design -flow none",
+  "args": [
+   "-flow",
+   "none"
+  ],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:01:37 2026",
+ "timestampMillis": "1797534097901",
+ "status": {
+  "cmdId": "e0ffa15a-257a-4748-a7c4-ccbbf272c59b",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:01:53 2026",
+ "timestampMillis": "1797534113351",
+ "status": {
+  "cmdId": "e0ffa15a-257a-4748-a7c4-ccbbf272c59b",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:01:53 2026",
+ "timestampMillis": "1797534113551",
+ "status": {
+  "cmdId": "c18cfbbe-78cc-48b6-8707-ceaa317f76e7",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 11:01:53 2026",
+ "timestampMillis": "1797534113551",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 11:01:53 2026",
+ "timestampMillis": "1797534113551",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

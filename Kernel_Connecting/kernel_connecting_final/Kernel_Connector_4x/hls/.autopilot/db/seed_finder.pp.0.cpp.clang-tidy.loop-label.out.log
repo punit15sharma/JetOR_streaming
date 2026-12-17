@@ -1,0 +1,50 @@
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46638:5: warning: Added loop label VITIS_LOOP_13_1:   [xilinx-label-all-loops]
+    for (int eta = 0; eta < ETA_BINS; eta++)
+    ^~~
+    VITIS_LOOP_13_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46638:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46639:9: warning: Added loop label VITIS_LOOP_14_2:   [xilinx-label-all-loops]
+        for (int phi = 0; phi < PHI_BINS; phi++)
+        ^~~
+        VITIS_LOOP_14_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46639:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46645:5: warning: Added loop label VITIS_LOOP_20_3:   [xilinx-label-all-loops]
+    for (int k = 0; k < numCells; k++)
+    ^~~
+    VITIS_LOOP_20_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46645:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46664:5: warning: Added loop label VITIS_LOOP_39_1:   [xilinx-label-all-loops]
+    for (int de = -1; de <= 1; de++) {
+    ^~~
+    VITIS_LOOP_39_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46664:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46668:9: warning: Added loop label VITIS_LOOP_43_2:   [xilinx-label-all-loops]
+        for (int dp = -1; dp <= 1; dp++) {
+        ^~~
+        VITIS_LOOP_43_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46668:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46682:5: warning: Added loop label VITIS_LOOP_57_1:   [xilinx-label-all-loops]
+    for (int eta = 0; eta < ETA_BINS; eta++) {
+    ^~~
+    VITIS_LOOP_57_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46682:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46683:9: warning: Added loop label VITIS_LOOP_58_2:   [xilinx-label-all-loops]
+        for (int phi = 0; phi < PHI_BINS; phi++) {
+        ^~~
+        VITIS_LOOP_58_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46683:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46702:5: warning: Added loop label VITIS_LOOP_77_1:   [xilinx-label-all-loops]
+    for (int s = 0; s < numSeeds; s++)
+    ^~~
+    VITIS_LOOP_77_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46702:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46707:9: warning: Added loop label VITIS_LOOP_82_2:   [xilinx-label-all-loops]
+        for (int r = -JET_RADIUS; r <= JET_RADIUS; r++) {
+        ^~~
+        VITIS_LOOP_82_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46707:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46711:13: warning: Added loop label VITIS_LOOP_86_3:   [xilinx-label-all-loops]
+            for (int c = -JET_RADIUS; c <= JET_RADIUS; c++)
+            ^~~
+            VITIS_LOOP_86_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/.autopilot/db/seed_finder.pp.0.cpp:46711:13: note: FIX-IT applied suggested code changes

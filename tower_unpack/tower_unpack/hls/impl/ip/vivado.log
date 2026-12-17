@@ -1,0 +1,48 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Thu Dec 17 11:02:10 2026
+# Process ID: 4048385
+# Current directory: /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip
+# Command line: vivado -notrace -mode batch -source run_ippack.tcl
+# Log file: /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/vivado.log
+# Journal file: /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/vivado.jou
+# Running On        :atlas-fpga
+# Platform          :unknown
+# Operating System  :unknown
+# Processor Detail  :AMD EPYC 7502P 32-Core Processor
+# CPU Frequency     :3340.104 MHz
+# CPU Physical cores:32
+# CPU Logical cores :64
+# Host memory       :134911 MB
+# Swap memory       :6442 MB
+# Total Virtual     :141354 MB
+# Available Virtual :64030 MB
+#-----------------------------------------------------------
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/hls_data.json outdir=/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip srcdir=/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls sort_interfaces_ports=false
+INFO: Copied 1 ipmisc file(s) to /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/misc
+INFO: Copied 6 verilog file(s) to /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/hdl/verilog
+INFO: Copied 4 vhdl file(s) to /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/hdl/vhdl
+INFO: Copied 10 swdriver file(s) to /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/drivers
+ipx::create_core: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1494.195 ; gain = 57.836 ; free physical = 26940 ; free virtual = 60752
+INFO: Import ports from HDL: /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/hdl/vhdl/tower_unpack.vhd (tower_unpack)
+INFO: Add axi4lite interface s_axi_control
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Add interrupt interface interrupt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/ssd/tools/AMD_FPGA/Vivado/2024.1/data/ip'.
+INFO: Add axi4stream interface in_r
+INFO: Add axi4stream interface out_r
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/component.xml
+Generating XO file: tower_unpack.xo in directory /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/..
+Running: package_xo -xo_path /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/../tower_unpack.xo -kernel_xml /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/kernel.xml -kernel_name tower_unpack -ip_directory /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip -kernel_files {/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/../../tower_unpack.cpp /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/../../jet_types.h /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/../../tower_unpack.h} -hls_directory /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/misc/hls_files -kernel_json /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/hls_data.json
+INFO: Created IP archive /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/impl/ip/xilinx_com_hls_tower_unpack_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 17 11:02:23 2026...

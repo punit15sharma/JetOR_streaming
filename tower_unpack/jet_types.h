@@ -6,8 +6,11 @@
 #include "ap_int.h"
 
 
+#ifndef JET_GEOMETRY_H
+#define JET_GEOMETRY_H
 static const int ETA_BINS = 98;
 static const int PHI_BINS = 64;
+#endif
 static const int MAX_TOWERS = 8192;
 
 

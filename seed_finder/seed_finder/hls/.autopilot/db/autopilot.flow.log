@@ -1,26 +1,26 @@
-INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls opened at Wed Dec 16 14:47:02 PST 2026
+INFO-FLOW: Workspace /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls opened at Thu Dec 17 10:59:11 PST 2026
 Execute     send_msg_by_id INFO @200-1505@%s%s default  vivado 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Execute   apply_ini /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg 
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(9) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(9)
-Execute     add_files /bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp 
-INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(10) 
-INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(10)
-Execute     add_files /bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h 
-INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(11) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(11)
-Execute     add_files -tb /bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp 
-INFO: [HLS 200-10] Adding test bench file '/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(12) 
-INFO: [HLS 200-1465] Applying ini 'tb.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(12)
-Execute     add_files -tb /bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt 
-INFO: [HLS 200-10] Adding test bench file '/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' to the project
-Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=jetFinder' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(8) 
-INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(8)
-Execute     set_top jetFinder 
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(9) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(9)
+Execute     add_files /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(10) 
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(10)
+Execute     add_files /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h 
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(11) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(11)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(12) 
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(12)
+Execute     add_files -tb /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt 
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' to the project
+Execute     send_msg_by_id INFO @200-1465@%s 'syn.top=seedFinder' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(8) 
+INFO: [HLS 200-1465] Applying ini 'syn.top=seedFinder' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(8)
+Execute     set_top seedFinder 
 Execute     send_msg_by_id INFO @200-1465@%s 'flow_target=vivado' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(4) 
 INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(4)
 Execute     send_msg_by_id INFO @200-1505@%s%s  vivado 
@@ -33,7 +33,7 @@ DBG:HLSDevice: Trying to load device library: /ssd/tools/AMD_FPGA/Vitis_HLS/2024
 DBG:HLSDevice: first parts/arch.xml in RDI_DATADIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/data/parts/arch.xml
 DBG:HLSDevice: init success
 INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
-Command       create_platform done; 1.55 sec.
+Command       create_platform done; 1.58 sec.
 Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
 Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
 Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
@@ -46,10 +46,9 @@ Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xi
 Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
 Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
 Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
-Command       ap_source done; 0.11 sec.
 Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
 Execute       config_compile -quiet -complex-mul-dsp=0 
-Command     set_part done; 1.69 sec.
+Command     set_part done; 1.72 sec.
 Execute     send_msg_by_id INFO @200-1465@%s 'clock=10ns' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(7) 
 INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(7)
 Execute     create_clock -period 10ns 
@@ -58,15 +57,16 @@ INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
 Execute     send_msg_by_id INFO @200-1465@%s 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(5) 
 INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(5)
 Execute     config_export -format=ip_catalog 
-Command   apply_ini done; 1.71 sec.
+Command   apply_ini done; 1.74 sec.
+Execute   apply_ini /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/config.cmdline 
 Execute   csynth_design 
 Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
 Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
 Execute     AP::app_get_file_relativeroot [AP::app_get_root] {}
 INFO-FLOW: Running SLX 'csynth' proc: ::SLX::run_csynth
 Execute     elaborate -effort=medium -skip_syncheck=0 -keep_printf=0 -skip_cdt=0 -skip_transform=0 -ng=0 -g=0 -opt_fp=0 -from_csynth_design=1 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 3.97 seconds. CPU system time: 0.44 seconds. Elapsed time: 6.75 seconds; current allocated memory: 351.289 MB.
-Execute       set_directive_top jetFinder -name=jetFinder 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 3.99 seconds. CPU system time: 0.43 seconds. Elapsed time: 4.26 seconds; current allocated memory: 357.238 MB.
+Execute       set_directive_top seedFinder -name=seedFinder 
 Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/huddle.tcl 
 Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/json2huddle.tcl 
 INFO: [HLS 200-10] Analyzing design file 'seed_finder.cpp' ... 
@@ -85,19 +85,21 @@ Command       clang_tidy done; 0.26 sec.
 INFO-FLOW: Running: clang-tidy CDT preprocess 39
 Execute       clang_tidy xilinx-directive2pragma -desc directive2pragma /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp std=gnu++14 -target fpga  -directive=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/all.directive.json 
 INFO-FLOW: exec /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -header-filter=.* --checks=-*,xilinx-directive2pragma -import-directive=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/all.directive.json -fix-errors /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0
-Command       clang_tidy done; 0.5 sec.
-INFO-FLOW: Done: clang-tidy CDT preprocess 39 time: 0.5 seconds per iteration
+Command       clang_tidy done; 0.26 sec.
+INFO-FLOW: Done: clang-tidy CDT preprocess 39 time: 0.3 seconds per iteration
 INFO-FLOW: Calling xilinx-label-all-loops ... 
 INFO-FLOW: Calling xilinx-aggregate-on-hls-vector ... 
 Execute       clang_tidy -errorcheck -desc loop-label xilinx-label-all-loops,xilinx-aggregate-on-hls-vector,,xilinx-warn-mayneed-no-ctor-attribute /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp std=gnu++14 -target fpga  
 INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/clang-tidy -export-fixes=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.clang-tidy.loop-label.diag.yml -header-filter=.* --checks=-*,xilinx-label-all-loops,xilinx-aggregate-on-hls-vector,,xilinx-warn-mayneed-no-ctor-attribute -fix-errors /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0 > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.clang-tidy.loop-label.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.clang-tidy.loop-label.err.log
 Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/tps/tcl/tcllib1.11.1/yaml/yaml.tcl 
-Command       clang_tidy done; 0.63 sec.
+Command       clang_tidy done; 0.64 sec.
 INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/xilinx-dataflow-lawyer -export-fixes=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.xilinx-dataflow-lawyer.diag.yml /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp -- -std=gnu++14 -target fpga -fhls -ferror-limit=0 -fstrict-dataflow > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.xilinx-dataflow-lawyer.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.xilinx-dataflow-lawyer.err.log
 Execute       ap_part_info -name xcu250-figd2104-2L-e -data info 
 INFO-FLOW: compiling source code to llvm bc
 INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.clang.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fno-limit-debug-info -fhls -flto -fno-exceptions -Wno-error=c++11-narrowing -hls-emit-hint-scope /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp -fno-math-errno -c -emit-llvm -mllvm -disable-llvm-optzns -Werror=implicit-function-declaration -Werror=implicit-hls-streams -Werror=return-type -Wpragmas -Wunused-parameter -Wdump-hls-pragmas -Wno-error=dump-hls-pragmas -hls-clock-period=10 -fno-threadsafe-statics -fno-use-cxa-atexit -std=gnu++14 -target fpga64-xilinx-linux-gnu -D__VITIS_HLS__ -DAESL_SYN -D__SYNTHESIS__ -D__HLS_SYN__ -I /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot -I /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/ap_sysc -include etc/autopilot_ssdm_op.h -D__DSP48E2__ -g -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.bc -hls-platform-db-name=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium -device-resource-info=BRAM_5376.000000_DSP_12288.000000_FF_3456000.000000_LUT_1728000.000000_SLICE_216000.000000_SLR_4.000000_URAM_1280.000000 -device-name-info=xcu250-figd2104-2L-e > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.clang.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.pp.0.cpp.clang.err.log
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 2.08 seconds. CPU system time: 0.86 seconds. Elapsed time: 2.96 seconds; current allocated memory: 353.098 MB.
+Execute       send_msg_by_id WARNING @200-1986@%s%s TOP :0 
+WARNING: [HLS 200-1986] Could not apply TOP directive, invalid function, label, or variable (:0)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1.94 seconds. CPU system time: 0.77 seconds. Elapsed time: 2.72 seconds; current allocated memory: 358.984 MB.
 INFO-FLOW: Linking Debug ...
 INFO-FLOW: Linking dut bc code.
 Execute       run_link_or_opt -out /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.0.bc -args  "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/seed_finder.g.bc"  
@@ -112,611 +114,37 @@ INFO-FLOW: Linking math bc lib
 Execute       run_link_or_opt -out /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc -args /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.1.lower.bc -only-needed /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/lib/libhlsm_39.bc /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/lib/libhlsmc++_39.bc 
 INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/llvm-link /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.1.lower.bc -only-needed /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/lib/libhlsm_39.bc /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/lib/libhlsmc++_39.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc.llvm-link.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc.llvm-link.err.log
 INFO-FLOW: 
-Command       run_link_or_opt done; 1.48 sec.
-Execute       run_link_or_opt -opt -out /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc -args /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=jetFinder -reflow-float-conversion 
-INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc.opt.diag.yml /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=jetFinder -reflow-float-conversion -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc.opt.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc.opt.err.log
-INFO-FLOW: 
+Command       run_link_or_opt done; 1.56 sec.
+Execute       run_link_or_opt -opt -out /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc -args /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=seedFinder -reflow-float-conversion 
+INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc.opt.diag.yml /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.2.m1.bc -reflow-globaldce -hls-top-function-name=seedFinder -reflow-float-conversion -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc.opt.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc.opt.err.log
+ERROR: [HLS 214-157] Top function not found: there is no function named 'seedFinder'
+INFO-FLOW: {error: Top function not found: there is no function named 'seedFinder'}
 INFO-FLOW: Running: gen_design_size_report post-opt
 INFO-FLOW: Done: gen_design_size_report post-opt time: 0 seconds per iteration
-Command       run_link_or_opt done; 0.63 sec.
-Execute       run_link_or_opt -out /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.4.m2.bc -args /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc -only-needed /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/lib/libfloatconversion_39.bc 
-INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/llvm-link /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.3.fpc.bc -only-needed /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/lib/libfloatconversion_39.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.4.m2.bc > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.4.m2.bc.llvm-link.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.4.m2.bc.llvm-link.err.log
-INFO-FLOW: 
-Execute       run_link_or_opt -opt -out /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.5.gdce.bc -args /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.4.m2.bc -reflow-globaldce -hls-top-function-name=jetFinder 
-INFO-FLOW: run_clang exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/opt -pass-remarks-missed=reflow|pasta|unroll -pass-remarks=reflow|pasta|unroll|inline -pass-remarks-output=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.5.gdce.bc.opt.diag.yml /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.4.m2.bc -reflow-globaldce -hls-top-function-name=jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.5.gdce.bc > /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.5.gdce.bc.opt.out.log 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.5.gdce.bc.opt.err.log
-INFO-FLOW: 
-INFO-FLOW: Running: gen_design_size_report post-opt
-INFO-FLOW: Done: gen_design_size_report post-opt time: 0 seconds per iteration
-Execute       send_msg_by_id INFO @200-777@%s Vivado 
-INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
-Execute       is_m_axi_addr64 
-INFO-FLOW: Doing LTO.
-INFO-FLOW: run_clang (background poll_ms 5000) exec: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/lnx64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.0.bc.clang.reflow.diag.yml -mllvm -pass-remarks-missed=reflow|pasta|unroll -mllvm -pass-remarks=reflow|pasta|unroll|inline -fhls -mllvm -hls-top-function-name=jetFinder -mllvm -hls-db-dir -mllvm /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db -emit-llvm -c -target fpga64-xilinx-none -mllvm -xcl-xmlinfo=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/kernel.internal.xml -mllvm -top-io-mapping-info=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/top-io-fe.xml -mllvm -hls-bitcode-version=3.1 -mllvm -reflow-enable-slave-interface-default-setting=true -mllvm -gen-kernel-xml=false -mllvm -default-maxi-offset=slave -mllvm -maxi-latency=0 -mllvm -hls-maxi-data-size-in-bits=8 -mllvm -hls-maxi-max-data-size-in-bits=1024 -mllvm -hls-max-widen-size-in-bits=0 -mllvm -xcl-kernel-max-mem-ports=0 -mllvm -maxi-read-trans=16 -mllvm -maxi-write-trans=16 -mllvm -maxi-read-burst-len=16 -mllvm -maxi-write-burst-len=16 -mllvm -reflow-enable-saxi-64bits=0 -mllvm -reflow-basic-block-instr-threshold=200000 -mllvm -reflow-auto-pipeline-threshold=64 -mllvm -reflow-enable-maxi-auto-id-channel=0 -mllvm -enable-fp-thr=0 -mllvm -reflow-bdd-simplify-threshold=1048576 -mllvm -reflow-fanout-threshold=16 -mllvm -reflow-complete-threshold=4 -mllvm -reflow-array-promotion-threshold=64 -mllvm -assume-maxi-align=1 -mllvm -reflow-enable-dataflow-strict-mode-checking=1 -ftime-report -mllvm -time-passes -mllvm -reflow-auto-array-partition-mode=default -mllvm -reflow-enable-auto-small-array-partition=true -mllvm -reflow-enable-auto-array-partition-for-flatten=true -mllvm -reflow-enable-auto-parallel-performance-driven=true -mllvm -reflow-enable-partition-for-automation=true -mllvm -reflow-aggregate-bitwidth-threshold=4096 -mllvm -reflow-reserved-saxilite-registers=0 -mllvm -enable-reflow-auto-loop-pipeline -mllvm -reflow-max-unroll-threshold=409600 -mllvm -auto-unroll-tripcount-threshold=0 -mllvm -reflow-assume-no-address-wrap=true -mllvm -reflow-enable-occurrence-inference=true -mllvm -reflow-emit-hint-scope=true -mllvm -reflow-enable-codegen-with-if=true -mllvm -hls -mllvm -disable-inlined-alloca-merging=true -mllvm -default-clock-period=10 -mllvm -use_read_first_ram_in_loop=1 -mllvm -default-clock-uncertainty=2.7 -x ir /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.5.gdce.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.lto.bc -hls-platform-db-name=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/platform.db -hls-platform-name=virtexuplus_medium -device-resource-info=BRAM_5376.000000_DSP_12288.000000_FF_3456000.000000_LUT_1728000.000000_SLICE_216000.000000_SLR_4.000000_URAM_1280.000000 -device-name-info=xcu250-figd2104-2L-e 2> /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.ld.0.bc.clang.reflow.err.log bg_poll_cmd: ::AP::poll_clang_39_closed_source
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 375 Compile/Link /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 375 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 316 Unroll/Inline (step 1) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 316 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 248 Unroll/Inline (step 2) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 248 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 230 Unroll/Inline (step 3) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 230 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 224 Unroll/Inline (step 4) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 224 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 210 Array/Struct (step 1) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 210 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 210 Array/Struct (step 2) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 210 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 303 Array/Struct (step 3) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 303 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 284 Array/Struct (step 4) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 284 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 282 Array/Struct (step 5) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 282 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 234 Performance (step 1) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 234 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 445 Performance (step 2) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 445 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 442 Performance (step 3) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 442 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 442 Performance (step 4) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 442 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 454 HW Transforms (step 1) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 454 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-Execute       send_msg_by_id INFO @200-1995@%s%s%s 482 HW Transforms (step 2) /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt 
-INFO: [HLS 200-1995] There were 482 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 214-178] Inlining function 'wrapPhi(int)' into 'isLocalMax(int (*) [64], int, int)' (seed_finder.cpp:35:0)
-INFO: [HLS 214-178] Inlining function 'isLocalMax(int (*) [64], int, int)' into 'findMaxima(int (*) [64], int (*) [64], Cell*, int&)' (seed_finder.cpp:55:0)
-INFO: [HLS 214-178] Inlining function 'wrapPhi(int)' into 'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)' (seed_finder.cpp:75:0)
-INFO: [HLS 214-178] Inlining function 'collect(Cell*, int, int (*) [64], int (*) [64])' into 'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)' (seed_finder.cpp:107:0)
-INFO: [HLS 214-178] Inlining function 'findMaxima(int (*) [64], int (*) [64], Cell*, int&)' into 'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)' (seed_finder.cpp:107:0)
-INFO: [HLS 214-178] Inlining function 'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)' into 'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)' (seed_finder.cpp:107:0)
-INFO: [HLS 214-241] Aggregating bram variable 'jets' with compact=bit mode in 160-bits
-INFO: [HLS 214-241] Aggregating bram variable 'seeds' with compact=bit mode in 160-bits
-INFO: [HLS 214-241] Aggregating bram variable 'cells' with compact=bit mode in 160-bits
-INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_58_2> at seed_finder.cpp:58:26 
-INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_82_2> at seed_finder.cpp:82:26 
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_86_3' is marked as complete unroll implied by the pipeline pragma (seed_finder.cpp:86:30)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_39_1' is marked as complete unroll implied by the pipeline pragma (seed_finder.cpp:39:22)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_43_2' is marked as complete unroll implied by the pipeline pragma (seed_finder.cpp:43:26)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_86_3' (seed_finder.cpp:86:30) in function 'jetFinder' completely with a factor of 9 (seed_finder.cpp:107:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_39_1' (seed_finder.cpp:39:22) in function 'jetFinder' completely with a factor of 3 (seed_finder.cpp:107:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_43_2' (seed_finder.cpp:43:26) in function 'jetFinder' completely with a factor of 3 (seed_finder.cpp:107:0)
-INFO: [HLS 214-437] Automatically disabling loop flattening for loop 'VITIS_LOOP_57_1'. (seed_finder.cpp:57:22)
-INFO-FLOW: DBG:PUTS: copy_raw_kernel_xml ap_link_39: kernel.xml not generated: /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/kernel.internal.xml
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.55 seconds. CPU system time: 0.62 seconds. Elapsed time: 7.45 seconds; current allocated memory: 362.781 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 362.781 MB.
-Execute       opt_and_import_c a -opt_level=2 -skip_syncheck=0 -ng=0 -keep_printf=0 
-Execute         cleanup_all_models 
-INFO: [HLS 200-10] Starting code transformations ...
-INFO-FLOW: Running Standard Transforms...
-Execute         transform -hls -share-std-xform -demangle-name -inline-byval-memcpy -always-inline -promote-dbg-pointer -interface-preproc -mem2reg -scalarrepl -mem2reg -keep-read-access -instcombine -dce -promote-dbg-pointer -bitop-raise -loop-simplify -indvarspre -indvars -loop-simplify -constprop -instcombine -simplifycfg -indvars -simplifycfg -dce -globaldce -basicaa -simplifycfg -mem2reg -globalopt -global-constprop -deadargelim -instcombine -simplifycfg -scalarrepl -instcombine -reassociate -licm -simplifycfg -loop-simplify -indvars -instcombine -simplifycfg -mem2reg -loop-simplify -indvars -instcombine -gvn -gvn -instcombine -adce -break-crit-edges -simplifycfg -loop-delete -global-array-opt -dce -dse -adce -find-syn-modules -top jetFinder -deadargelim -mem2reg -instcombine -dce -presyn-prepare -interface-preproc -syn-check -check-rec-only -find-region -simplifycfg -func-extr -function-inline -globaldce -mem2reg -instcombine -dce -gvn -globaldce -adce -adse -constprop -instcombine -bit-constprop -instcombine -dce -simplifycfg -bitop-raise -simplifycfg -dce -loop-delete -reassociate -globalopt -global-privatize -mem2reg -dce -global-constprop -pointer-simplify -constprop -dce -promote-dbg-pointer -norm-name /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.0.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.1.bc -f -phase std-opt 
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 364.027 MB.
-INFO: [HLS 200-10] Checking synthesizability ...
-INFO-FLOW: Checking Synthesizability 1/2..
-Execute         transform -hls -syn-check -check-rec-only -scalarrepl -norm-name -dce -mem2reg -instcombine -directive-preproc -mem2reg -dse -dce -dce -pag -array-normalize -instcombine -dce -array-seg-normalize -instcombine -dce -data-pack -instcombine -dce -inst-simplify -array-flatten -instcombine -dce -array-burst -dce -deadargelim -promote-global-argument -simplifycfg -mem2reg -globaldce -dce -deadargelim -dce -instcombine -function-inline -globaldce -dce -doublePtrSimplify -doublePtrElim -dce -doublePtrSimplify -promote-dbg-pointer -dce -scalarrepl -dse -adse -instcombine -ptrLegalization -simplifycfg -dce -instcombine -pointer-simplify -ptrArgReplace -dce -instcombine -resolve-double-ptr -scalarrepl -norm-name -dce -mem2reg -instcombine -ptrLegalization -simplifycfg -deadargelim -instcombine -dce -inst-simplify -directive-preproc -mem2reg -dse -dce -globaldce /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.1.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.2.prechk.bc -f 
-INFO-FLOW: Checking Synthesizability 2/2..
-Execute         transform -syn-check /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.2.prechk.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.2.bc -f -phase syn-check 
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 365.223 MB.
-INFO-FLOW: Compiler optimizing ...
-INFO-FLOW: Share syncheck's 1.bc for syn flow: copy /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.g.1.bc to /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.1.bc
-INFO-FLOW: Presyn 1...
-Execute         transform -hls -tmp /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db -interface-port-rename -directive-preproc -mem2reg -dse -dce -scalarrepl -norm-name -deadargelim -mem2reg -instcombine -dce -simplifycfg -dce -resource-proc -clib-intrinsic-prepare -dce -func-buffer -dce -pag -array-normalize -func-legal -instcombine -gvn -constprop -dce -simplifycfg -mem2reg -globaldce -resolve-double-ptr -dce -deadargelim -dce -instcombine -ptrArgReplace -mem2reg -dce -array-seg-normalize -deadargelim -instcombine -dce -directive-preproc -mem2reg -dse -dce -pointer-simplify -dce -port-alignment -dce -interface-preproc -data-pack -instcombine -dce -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -gvn -gvn -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -adse -adce -loop-simplify -indvars -instcombine -gvn -loop-simplify -mem2reg -dce -find-region -instcombine -inst-simplify -interface-preproc -cfgopt -instcombine -indvars -loop-simplify -loop-bound -constprop -instcombine -simplifycfg -indvars -simplifycfg -dce -globaldce -clean-region -attach-range -gvn -inst-simplify -constprop -simplifycfg -dce -pointer-simplify -dce -globalopt -constprop -dce -array-promote -constprop -dce -ptrArgReplace -mem2reg -simplifycfg -dce -instcombine -dce -array-transform-check -array-reshape -instcombine -simplifycfg -dce -ptrArgReplace -deadargelim -mem2reg -instcombine -simplifycfg -dce -indvars -loop-simplify -loop-bound -constprop -instcombine -simplifycfg -indvars -simplifycfg -dce -globaldce -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -duplicate-dataflow-processes -globaldce -instcombine -array-partition -prepare-dynamic-array-partition -instcombine -simplifycfg -dce -ptrArgReplace -global-constprop -deadargelim -mem2reg -func-legal -dce -global-constprop -deadargelim -mem2reg -simplifycfg -dce -merge-param -deadargelim -globalopt -constprop -dce -array-promote -constprop -dce -ptrArgReplace -mem2reg -simplifycfg -dce -mem-intrinsic-preproc -dce -global-internalize -global-privatize -mem2reg -globaldce -lcssa -loop-simplify -phi-select-elim -promote-global-argument -ptrArgReplace -mem2reg -dce -globalopt -mergereturn -simplify-global-access -mem2reg -dce -pointer-simplify -dce -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -functionattrs -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -gvn -gvn -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -adse -adce -dce -norm-name -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -accesses-merge -function-inline -complex-op-raise -inst-simplify -globaldce -func-legal -dce -loop-bound -arraycheck -bitwidthmin2 -bitwidthmin2 -on-by-dataflow -loop-delete -instcombine -simplifycfg -globaldce -dce -gvn -deadargelim -dce -loop-simplify -clean-region -simplifycfg -propagate-stable-arguments -loop-stream -instcombine -simplifycfg -dce -globaldce -duplicate-dataflow-processes -stream-intrinsic-preproc -dce -check-ap-stream -loop-simplify -eliminate-keepreads -extract-dataflow-in-loop -loop-simplify -dce -gvn -deadargelim -dse -duplicate-dataflow-processes -check-dataflow-syntax -legalize-stream-variable -globaldce -legalize-global -extract-subproc -dce -dead-channel-elimination -canonicalize-gep -globaldce -dce -gvn -hls-dead-arg-elim -deadargelim -directive-preproc -canonicalize-dataflow -dce -globaldce -scalar-preprocessing -scalar-propagation2 -scalar-stream -deadargelim -globaldce -mem2reg -check-dataflow-channels -function-stream -dce -globaldce -prop-fifo-spec -internal-stream-gen -canonicalize-gep -globaldce -dce -gvn -deadargelim -mergereturn -indvars -loop-simplify -instcombine -array-stream -array-seg-normalize -array-partition -clean-array-spec -func-legal -instcombine -simplifycfg -dce -bundle-memfifo-ops -deadargelim -directive-preproc -mem2reg -dse -dce -group-axi-access -licm -simplifycfg -dce -loop-delete -hls-display -norm-name /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.1.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.1.tmp.bc -f 
-WARNING: [XFORM 203-561] Updating loop lower bound from 0 to 9 for loop 'VITIS_LOOP_82_2' (seed_finder.cpp:81:13) in function 'jetFinder'.
-INFO-FLOW: Presyn 2...
-Execute         transform -hls -keep-callgraph -scalarrepl -mem2reg -port-alignment -attach-range -dce -pipe-mux-gen -indvars -loop-bound -inst-simplify -instcombine -dce -merge-array-access -mem2reg -dce -clean-region -mergereturn -if-conv -instcombine -dce -constprop -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -gvn -gvn -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -dse -adse -adce -scalarrepl -mem2reg -global-constprop -deadargelim -deadargelim -instcombine -dce -simplifycfg -ptrArgReplace -mem2reg -function-inline -globaldce -mem2reg -instcombine -dce -expr-balance -instcombine -dce -bitwidthmin2 -bitwidthmin2 -interface-preproc -directive-preproc -inst-rectify -instcombine -dce -basicaa -aggr-aa -aggrmodref-aa -aggr-aa -functionattrs -constprop -instcombine -bit-constprop -simplify-global-access -globalopt -globaldce -inst-simplify -instcombine -elimdeaddata -dce -loop-delete -simplifycfg -loop-simplify -barrier -norm-name /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.1.tmp.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.2.bc -f -phase presyn 
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (seed_finder.cpp:56:9) to (seed_finder.cpp:59:42) in function 'jetFinder'... converting 17 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (seed_finder.cpp:81:13) to (seed_finder.cpp:82:26) in function 'jetFinder'... converting 3 basic blocks.
-INFO: [XFORM 203-11] Balancing expressions in function 'jetFinder' (seed_finder.cpp:4:22)...13 expression(s) balanced.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.15 seconds; current allocated memory: 390.352 MB.
-Execute         transform -hls -auto-function-inline -globaldce -ptrArgReplace -mem2reg -dce -reset-lda -loop-simplify -indvars -aggr-aa -licm -loop-dep -loop-bound -licm -loop-simplify -loop-sink-hoist -flattenloopnest -array-flatten -gvn -instcombine -dce -array-map -dce -func-legal -gvn -adce -instcombine -cfgopt -simplifycfg-lite -loop-simplify -array-burst -promote-global-argument -dce -array-seg-normalize -basicaa -aggrmodref-aa -globalsmodref-aa -aggr-aa -gvn -gvn -basicaa -aggrmodref-aa -globalsmodref-aa -aggr-aa -dse -adse -adce -licm -inst-simplify -dce -globaldce -instcombine -array-stream -eliminate-keepreads -instcombine -dce -deadargelim -doublePtrSimplify -doublePtrElim -dce -doublePtrSimplify -promote-dbg-pointer -dce -scalarrepl -mem2reg -norm-name -mem2reg -instcombine -dse -adse -adce -ptrLegalization -dce -array-flatten -dce -instcombine -check-doubleptr -loop-rot -constprop -inst-simplify -cfgopt -simplifycfg-lite -loop-simplify -indvars -pointer-simplify -dce -loop-bound -loop-simplify -loop-preproc -constprop -global-constprop -gvn -mem2reg -instcombine -dce -loop-bound -loop-merge -dce -deadargelim -dce -canonicalize-dataflow -dce -deadargelim -globaldce -mem2reg -bram-byte-enable -inst-simplify -inst-rectify -instcombine -adce -deadargelim -load-elim -read-loop-dep -loop-simplify -loop-extract-inner -directive-preproc -bitwidthmin2 -bitwidthmin2 -read-loop-dep -interface-preproc -directive-preproc -interface-gen -bram-byte-enable-spec-prop -mul2addshift -deadargelim -inst-simplify -dce -mem2reg -instcombine -gvn -dce -adse -loop-bound -instcombine -cfgopt -simplifycfg-lite -loop-simplify -clean-region -io-protocol -find-region -mem2reg -bitop-raise -complex-op-raise -inst-simplify -inst-rectify -instcombine -adce -deadargelim -float-op-raise -loop-simplify -phi-opt -bitop-raise -cfgopt -simplifycfg-lite -strip-dead-prototypes -interface-lower -bitop-lower -intrinsic-lower -auto-function-inline -basicaa -aggrmodref-aa -globalsmodref-aa -aggr-aa -inst-simplify -simplifycfg-lite -loop-simplify -mergereturn -inst-simplify -inst-rectify -globaldce -dce -load-elim -bitop-lower -float-op-raise -fma-raise -loop-rewind -pointer-simplify -dce -cfgopt -dce -loop-bound -loop-dep -read-loop-dep -dce -dyn-mem-reuse -dce -recurrence-min -dce -share-scalar-alloca -deadargelim -dce -check-stream -norm-name -legalize -inst-clarity -bitwidth -dce -validate-dataflow -dump-loop-dep-to-ir -check-all-ssdm -dump-complexity-metric /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.2.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.3.bc -f -phase build-ssdm 
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_13_1'(seed_finder.cpp:13:22) and 'VITIS_LOOP_14_2'(seed_finder.cpp:14:26) in function 'jetFinder' into perfectly nested loops.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_13_1' (seed_finder.cpp:13:22) in function 'jetFinder'.
-WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_77_1' (seed_finder.cpp:77:22) in function 'jetFinder' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
-Execute           auto_get_db
-INFO-FLOW: Building ssdm...
-Execute         transform -hls -cdfg-build /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.3.bc -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/a.o.3.bc -f -phase build-ssdm 
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 420.469 MB.
-INFO-FLOW: Finish building internal data model.
-Command       opt_and_import_c done; 0.35 sec.
-Command     elaborate done; 10.77 sec.
-Execute     ap_eval exec zip -j /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/dut.hcp $dbDir/a.o.3.bc $dbDir/${topname}.rtl_wrap.cfg.tcl $dbDir/apatb_${topname}.cpp $dbDir/apatb_${topname}_util.cpp $dbDir/apatb_${topname}_ir.ll $dbDir/mapper_${topname}.cpp $dbDir/top-io-fe.xml $dbDir/kernel.internal.xml $workdir/../hls.app 
-Execute     autosyn -from_csynth_design=1 
-INFO: [HLS 200-10] Starting hardware synthesis ...
-INFO-FLOW: Synthesizing C/C++ design ...
-INFO: [HLS 200-10] Synthesizing 'jetFinder' ...
-Execute       ap_set_top_model jetFinder 
-Execute       get_model_list jetFinder -filter all-wo-channel -topdown 
-Execute       preproc_iomode -model jetFinder 
-Execute       preproc_iomode -model jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       preproc_iomode -model jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       preproc_iomode -model jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       preproc_iomode -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       get_model_list jetFinder -filter all-wo-channel 
-INFO-FLOW: Model list for configure: jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 jetFinder_Pipeline_VITIS_LOOP_20_3 jetFinder_Pipeline_VITIS_LOOP_58_2 jetFinder_Pipeline_VITIS_LOOP_82_2 jetFinder
-INFO-FLOW: Configuring Module : jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       apply_spec_resource_limit jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-INFO-FLOW: Configuring Module : jetFinder_Pipeline_VITIS_LOOP_20_3 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       apply_spec_resource_limit jetFinder_Pipeline_VITIS_LOOP_20_3 
-INFO-FLOW: Configuring Module : jetFinder_Pipeline_VITIS_LOOP_58_2 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       apply_spec_resource_limit jetFinder_Pipeline_VITIS_LOOP_58_2 
-INFO-FLOW: Configuring Module : jetFinder_Pipeline_VITIS_LOOP_82_2 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       apply_spec_resource_limit jetFinder_Pipeline_VITIS_LOOP_82_2 
-INFO-FLOW: Configuring Module : jetFinder ...
-Execute       set_default_model jetFinder 
-Execute       apply_spec_resource_limit jetFinder 
-INFO-FLOW: Model list for preprocess: jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 jetFinder_Pipeline_VITIS_LOOP_20_3 jetFinder_Pipeline_VITIS_LOOP_58_2 jetFinder_Pipeline_VITIS_LOOP_82_2 jetFinder
-INFO-FLOW: Preprocessing Module: jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       cdfg_preprocess -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-INFO-FLOW: Preprocessing Module: jetFinder_Pipeline_VITIS_LOOP_20_3 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       cdfg_preprocess -model jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_20_3 
-INFO-FLOW: Preprocessing Module: jetFinder_Pipeline_VITIS_LOOP_58_2 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       cdfg_preprocess -model jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_58_2 
-INFO-FLOW: Preprocessing Module: jetFinder_Pipeline_VITIS_LOOP_82_2 ...
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       cdfg_preprocess -model jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_82_2 
-INFO-FLOW: Preprocessing Module: jetFinder ...
-Execute       set_default_model jetFinder 
-Execute       cdfg_preprocess -model jetFinder 
-Execute       rtl_gen_preprocess jetFinder 
-INFO-FLOW: Model list for synthesis: jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 jetFinder_Pipeline_VITIS_LOOP_20_3 jetFinder_Pipeline_VITIS_LOOP_58_2 jetFinder_Pipeline_VITIS_LOOP_82_2 jetFinder
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       schedule -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_13_1_VITIS_LOOP_14_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_13_1_VITIS_LOOP_14_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.1 seconds; current allocated memory: 421.504 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.verbose.sched.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.sched.adb -f 
-INFO-FLOW: Finish scheduling jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       bind -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 421.504 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.verbose.bind.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.bind.adb -f 
-INFO-FLOW: Finish binding jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_20_3' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       schedule -model jetFinder_Pipeline_VITIS_LOOP_20_3 
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_20_3'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 3, Final II = 3, Depth = 3, loop 'VITIS_LOOP_20_3'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 421.512 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.verbose.sched.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.sched.adb -f 
-INFO-FLOW: Finish scheduling jetFinder_Pipeline_VITIS_LOOP_20_3.
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       bind -model jetFinder_Pipeline_VITIS_LOOP_20_3 
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 421.512 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.verbose.bind.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.bind.adb -f 
-INFO-FLOW: Finish binding jetFinder_Pipeline_VITIS_LOOP_20_3.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_58_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       schedule -model jetFinder_Pipeline_VITIS_LOOP_58_2 
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_58_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_58_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 421.598 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.verbose.sched.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.sched.adb -f 
-INFO-FLOW: Finish scheduling jetFinder_Pipeline_VITIS_LOOP_58_2.
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       bind -model jetFinder_Pipeline_VITIS_LOOP_58_2 
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 421.598 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.verbose.bind.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.bind.adb -f 
-INFO-FLOW: Finish binding jetFinder_Pipeline_VITIS_LOOP_58_2.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_82_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       schedule -model jetFinder_Pipeline_VITIS_LOOP_82_2 
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_82_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_82_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 421.598 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.verbose.sched.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.sched.adb -f 
-INFO-FLOW: Finish scheduling jetFinder_Pipeline_VITIS_LOOP_82_2.
-Execute       set_default_model jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       bind -model jetFinder_Pipeline_VITIS_LOOP_82_2 
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 421.598 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.verbose.bind.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.bind.adb -f 
-INFO-FLOW: Finish binding jetFinder_Pipeline_VITIS_LOOP_82_2.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'jetFinder' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       set_default_model jetFinder 
-Execute       schedule -model jetFinder 
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 423.137 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.verbose.sched.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.sched.adb -f 
-INFO-FLOW: Finish scheduling jetFinder.
-Execute       set_default_model jetFinder 
-Execute       bind -model jetFinder 
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 423.137 MB.
-Execute       syn_report -verbosereport -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.verbose.bind.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.bind.adb -f 
-INFO-FLOW: Finish binding jetFinder.
-Execute       get_model_list jetFinder -filter all-wo-channel 
-INFO-FLOW: Preprocessing for RTLGen ...
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       rtl_gen_preprocess jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       rtl_gen_preprocess jetFinder 
-INFO-FLOW: Model list for RTL generation: jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 jetFinder_Pipeline_VITIS_LOOP_20_3 jetFinder_Pipeline_VITIS_LOOP_58_2 jetFinder_Pipeline_VITIS_LOOP_82_2 jetFinder
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       create_rtl_model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -top_prefix jetFinder_ -sub_prefix jetFinder_ -mg_file /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.compgen.tcl 
-INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 423.137 MB.
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.rtl_wrap.cfg.tcl 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -style xilinx -f -lang vhdl -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/vhdl/jetFinder_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -style xilinx -f -lang vlog -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/verilog/jetFinder_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-Execute       syn_report -csynth -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_csynth.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -rtlxml -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_csynth.xml 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -verbosereport -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.verbose.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -f -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.adb 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -bindview -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/design.bindinfo.xml 
-Execute       gen_tb_info jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 -p /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_20_3' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       create_rtl_model jetFinder_Pipeline_VITIS_LOOP_20_3 -top_prefix jetFinder_ -sub_prefix jetFinder_ -mg_file /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.compgen.tcl 
-INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_20_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 423.547 MB.
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.rtl_wrap.cfg.tcl 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_20_3 -style xilinx -f -lang vhdl -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/vhdl/jetFinder_jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_20_3 -style xilinx -f -lang vlog -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/verilog/jetFinder_jetFinder_Pipeline_VITIS_LOOP_20_3 
-Execute       syn_report -csynth -model jetFinder_Pipeline_VITIS_LOOP_20_3 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_20_3_csynth.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -rtlxml -model jetFinder_Pipeline_VITIS_LOOP_20_3 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_20_3_csynth.xml 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -verbosereport -model jetFinder_Pipeline_VITIS_LOOP_20_3 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.verbose.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_20_3 -f -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.adb 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_20_3 -bindview -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/design.bindinfo.xml 
-Execute       gen_tb_info jetFinder_Pipeline_VITIS_LOOP_20_3 -p /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_58_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       create_rtl_model jetFinder_Pipeline_VITIS_LOOP_58_2 -top_prefix jetFinder_ -sub_prefix jetFinder_ -mg_file /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.compgen.tcl 
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'jetFinder_Pipeline_VITIS_LOOP_58_2' pipeline 'VITIS_LOOP_58_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_58_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 425.289 MB.
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.rtl_wrap.cfg.tcl 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_58_2 -style xilinx -f -lang vhdl -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/vhdl/jetFinder_jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_58_2 -style xilinx -f -lang vlog -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/verilog/jetFinder_jetFinder_Pipeline_VITIS_LOOP_58_2 
-Execute       syn_report -csynth -model jetFinder_Pipeline_VITIS_LOOP_58_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_58_2_csynth.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -rtlxml -model jetFinder_Pipeline_VITIS_LOOP_58_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_58_2_csynth.xml 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -verbosereport -model jetFinder_Pipeline_VITIS_LOOP_58_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.verbose.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_58_2 -f -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.adb 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_58_2 -bindview -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/design.bindinfo.xml 
-Execute       gen_tb_info jetFinder_Pipeline_VITIS_LOOP_58_2 -p /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_82_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       create_rtl_model jetFinder_Pipeline_VITIS_LOOP_82_2 -top_prefix jetFinder_ -sub_prefix jetFinder_ -mg_file /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.compgen.tcl 
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'jetFinder_Pipeline_VITIS_LOOP_82_2' pipeline 'VITIS_LOOP_82_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_82_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 428.172 MB.
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.rtl_wrap.cfg.tcl 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_82_2 -style xilinx -f -lang vhdl -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/vhdl/jetFinder_jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       gen_rtl jetFinder_Pipeline_VITIS_LOOP_82_2 -style xilinx -f -lang vlog -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/verilog/jetFinder_jetFinder_Pipeline_VITIS_LOOP_82_2 
-Execute       syn_report -csynth -model jetFinder_Pipeline_VITIS_LOOP_82_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_82_2_csynth.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -rtlxml -model jetFinder_Pipeline_VITIS_LOOP_82_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_Pipeline_VITIS_LOOP_82_2_csynth.xml 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -verbosereport -model jetFinder_Pipeline_VITIS_LOOP_82_2 -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.verbose.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_82_2 -f -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.adb 
-Execute       db_write -model jetFinder_Pipeline_VITIS_LOOP_82_2 -bindview -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/design.bindinfo.xml 
-Execute       gen_tb_info jetFinder_Pipeline_VITIS_LOOP_82_2 -p /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-Execute       create_rtl_model jetFinder -top_prefix  -sub_prefix jetFinder_ -mg_file /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.compgen.tcl 
-INFO: [RTGEN 206-500] Setting interface mode on port 'jetFinder/cells' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'jetFinder/numCells' to 'ap_none'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'jetFinder/seeds' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'jetFinder/numSeeds' to 'ap_vld'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'jetFinder/jets' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'jetFinder/numJets' to 'ap_vld'.
-INFO: [RTGEN 206-500] Setting interface mode on function 'jetFinder' to 'ap_ctrl_hs'.
-INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder'.
-INFO: [RTMG 210-278] Implementing memory 'jetFinder_A_RAM_1WNR_AUTO_1R1W' using auto RAMs.
-INFO: [RTMG 210-278] Implementing memory 'jetFinder_F_RAM_AUTO_1R1W' using auto RAMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.13 seconds; current allocated memory: 432.004 MB.
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.rtl_wrap.cfg.tcl 
-Execute       gen_rtl jetFinder -istop -style xilinx -f -lang vhdl -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/vhdl/jetFinder 
-Execute       gen_rtl jetFinder -istop -style xilinx -f -lang vlog -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/verilog/jetFinder 
-Execute       syn_report -csynth -model jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_csynth.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -rtlxml -model jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/jetFinder_csynth.xml 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -verbosereport -model jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.verbose.rpt 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       db_write -model jetFinder -f -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.adb 
-Execute       db_write -model jetFinder -bindview -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/design.bindinfo.xml 
-Execute       gen_tb_info jetFinder -p /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder 
-Execute       export_constraint_db -f -tool general -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.constraint.tcl 
-Execute       syn_report -designview -model jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.design.xml 
-Execute       syn_report -csynthDesign -model jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth.rpt -MHOut /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/kernel_module_hierarchy.tcl 
-Execute         list_part -family xcu250-figd2104-2L-e 
-Execute           ap_family_info -name xcu250-figd2104-2L-e -data names 
-Execute           ap_part_info -quiet -name xcu250-figd2104-2L-e -data family 
-Execute       syn_report -wcfg -model jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_dataflow_ana.wcfg 
-Execute       syn_report -protoinst -model jetFinder -o /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.protoinst 
-Execute       sc_get_clocks jetFinder 
-Execute       sc_get_portdomain jetFinder 
-INFO-FLOW: Model list for RTL component generation: jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 jetFinder_Pipeline_VITIS_LOOP_20_3 jetFinder_Pipeline_VITIS_LOOP_58_2 jetFinder_Pipeline_VITIS_LOOP_82_2 jetFinder
-INFO-FLOW: Handling components in module [jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2] ... 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.compgen.tcl 
-INFO-FLOW: Found component jetFinder_flow_control_loop_pipe_sequential_init.
-INFO-FLOW: Append model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: Handling components in module [jetFinder_Pipeline_VITIS_LOOP_20_3] ... 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.compgen.tcl 
-INFO-FLOW: Found component jetFinder_flow_control_loop_pipe_sequential_init.
-INFO-FLOW: Append model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: Handling components in module [jetFinder_Pipeline_VITIS_LOOP_58_2] ... 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.compgen.tcl 
-INFO-FLOW: Found component jetFinder_flow_control_loop_pipe_sequential_init.
-INFO-FLOW: Append model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: Handling components in module [jetFinder_Pipeline_VITIS_LOOP_82_2] ... 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.compgen.tcl 
-INFO-FLOW: Found component jetFinder_flow_control_loop_pipe_sequential_init.
-INFO-FLOW: Append model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: Handling components in module [jetFinder] ... 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.compgen.tcl 
-INFO-FLOW: Found component jetFinder_A_RAM_1WNR_AUTO_1R1W.
-INFO-FLOW: Append model jetFinder_A_RAM_1WNR_AUTO_1R1W
-INFO-FLOW: Found component jetFinder_F_RAM_AUTO_1R1W.
-INFO-FLOW: Append model jetFinder_F_RAM_AUTO_1R1W
-INFO-FLOW: Append model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2
-INFO-FLOW: Append model jetFinder_Pipeline_VITIS_LOOP_20_3
-INFO-FLOW: Append model jetFinder_Pipeline_VITIS_LOOP_58_2
-INFO-FLOW: Append model jetFinder_Pipeline_VITIS_LOOP_82_2
-INFO-FLOW: Append model jetFinder
-INFO-FLOW: Generating RTL model list ...
-INFO-FLOW: All models in this session: jetFinder_flow_control_loop_pipe_sequential_init jetFinder_flow_control_loop_pipe_sequential_init jetFinder_flow_control_loop_pipe_sequential_init jetFinder_flow_control_loop_pipe_sequential_init jetFinder_A_RAM_1WNR_AUTO_1R1W jetFinder_F_RAM_AUTO_1R1W jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 jetFinder_Pipeline_VITIS_LOOP_20_3 jetFinder_Pipeline_VITIS_LOOP_58_2 jetFinder_Pipeline_VITIS_LOOP_82_2 jetFinder
-INFO-FLOW: Generating /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/autopilot.rtl.models.txt file...
-INFO-FLOW: To file: write model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: To file: write model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: To file: write model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: To file: write model jetFinder_flow_control_loop_pipe_sequential_init
-INFO-FLOW: To file: write model jetFinder_A_RAM_1WNR_AUTO_1R1W
-INFO-FLOW: To file: write model jetFinder_F_RAM_AUTO_1R1W
-INFO-FLOW: To file: write model jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2
-INFO-FLOW: To file: write model jetFinder_Pipeline_VITIS_LOOP_20_3
-INFO-FLOW: To file: write model jetFinder_Pipeline_VITIS_LOOP_58_2
-INFO-FLOW: To file: write model jetFinder_Pipeline_VITIS_LOOP_82_2
-INFO-FLOW: To file: write model jetFinder
-INFO-FLOW: Generating /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/autopilot.rtl.models.tcl file...
-INFO-FLOW: Finished generating RTL model list.
-
-
-INFO-FLOW: RTL Generation done.
-INFO-FLOW: CAS Generation done.
-INFO-FLOW: CBC Generation done.
-INFO-FLOW: DBG:PROC: ::AESL_AUTOMG::auto_generate_csynth_design
-INFO-FLOW: DBG:PUTS: read_platform_lib /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl
-Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/generic/autopilot/common.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/generic/autopilot/APCoreGen.gen 
-Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/generic/autopilot/op.gen 
-Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/generic/autopilot/op_simcore.gen 
-Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/generic/autopilot/interface.gen 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-Execute       source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/common/xilinx.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/plb46.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/axi4.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/nativeAXI4.gen 
-Execute           source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/saxilite.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/scripts/xilinxcoregen.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/interface/XilEDKCoreGen.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/dds_compiler.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/util.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfft.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/ip/xfir.gen 
-Execute         source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/xilinx/DSP48/dsp48.gen 
-INFO-FLOW: DBG:PUTS:   using AESL_AUTOCG::g_clock_period=10.000 (was NA)
-INFO-FLOW: DBG:PROC: ::AESL_AUTOMG::generate_ip_cores gen_sim_model='1' gen_fp_models='0' gen_for_export='0' dstSCDir='' dstVhdlDir='/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/vhdl' dstVlogDir='/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/vlog' tclDir='/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db' modelList='jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_A_RAM_1WNR_AUTO_1R1W
-jetFinder_F_RAM_AUTO_1R1W
-jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2
-jetFinder_Pipeline_VITIS_LOOP_20_3
-jetFinder_Pipeline_VITIS_LOOP_58_2
-jetFinder_Pipeline_VITIS_LOOP_82_2
-jetFinder
-' expOnly='0'
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-Execute       ap_part_info -name xcu250-figd2104-2L-e -data names -quiet 
-Execute       ap_part_info -name xcu250-figd2104-2L-e -data info -quiet 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.compgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.compgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.compgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.compgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.compgen.tcl 
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.28 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.31 seconds; current allocated memory: 437.770 MB.
-INFO-FLOW: DBG:PROC: ::HLSREPORTS::create_csynth_xml bind_info_var='bind_info' RtlSubPrefix='jetFinder_' outfile=''
-INFO-FLOW: Running: create_csynth_xml read xml data
-INFO-FLOW: Done: create_csynth_xml read xml data time: 0 seconds per iteration
-INFO-FLOW: Running: create_csynth_xml bind info
-INFO-FLOW: Done: create_csynth_xml bind info time: 0 seconds per iteration
-INFO-FLOW: Running: create_csynth_xml config info
-INFO-FLOW: Done: create_csynth_xml config info time: 0.1 seconds per iteration
-INFO-FLOW: Running: create_csynth_xml write xml
-INFO-FLOW: Done: create_csynth_xml write xml time: 0 seconds per iteration
-INFO-FLOW: DBG:PUTS:      create_csynth_xml wrote csynth_xml=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth.xml
-INFO-FLOW: DBG:PROC: ::AP::DESIGN_DATA::generate_json generate_bd_files='0' generate_xo_files='0' modelList='jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_flow_control_loop_pipe_sequential_init
-jetFinder_A_RAM_1WNR_AUTO_1R1W
-jetFinder_F_RAM_AUTO_1R1W
-jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2
-jetFinder_Pipeline_VITIS_LOOP_20_3
-jetFinder_Pipeline_VITIS_LOOP_58_2
-jetFinder_Pipeline_VITIS_LOOP_82_2
-jetFinder
-' rtl_lang='both' bootstrap_tcl='false' outdir='' outfilename=''
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/top-io-be.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.tbgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.rtl_wrap.cfg.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.compgen.dataonly.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2.tbgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_20_3.tbgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_58_2.tbgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder_Pipeline_VITIS_LOOP_82_2.tbgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.tbgen.tcl 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-Execute       ap_part_info -name xcu250-figd2104-2L-e -data names -quiet 
-Execute       ap_part_info -name xcu250-figd2104-2L-e -data info -quiet 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/jetFinder.constraint.tcl 
-Execute       sc_get_clocks jetFinder 
-Execute       source /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/.autopilot/db/global.setting.tcl 
-INFO-FLOW: DBG:PROC: ::HLSREPORTS::add_csynth_report_sections bind_info_dict='adapter_nodes {} cache_nodes {} report_dict {TOPINST jetFinder MODULE2INSTS {jetFinder jetFinder jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277 jetFinder_Pipeline_VITIS_LOOP_20_3 grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285 jetFinder_Pipeline_VITIS_LOOP_58_2 grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294 jetFinder_Pipeline_VITIS_LOOP_82_2 grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311} INST2MODULE {jetFinder jetFinder grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277 jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285 jetFinder_Pipeline_VITIS_LOOP_20_3 grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294 jetFinder_Pipeline_VITIS_LOOP_58_2 grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311 jetFinder_Pipeline_VITIS_LOOP_82_2} INSTDATA {jetFinder {DEPTH 1 CHILDREN {grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277 grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285 grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294 grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311}} grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277 {DEPTH 2 CHILDREN {}} grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285 {DEPTH 2 CHILDREN {}} grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294 {DEPTH 2 CHILDREN {}} grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311 {DEPTH 2 CHILDREN {}}} MODULEDATA {jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 {BINDINFO {{BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln13_fu_96_p2 SOURCE seed_finder.cpp:13 VARIABLE icmp_ln13 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln13_1_fu_102_p2 SOURCE seed_finder.cpp:13 VARIABLE add_ln13_1 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln13_fu_114_p2 SOURCE seed_finder.cpp:13 VARIABLE add_ln13 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln14_fu_120_p2 SOURCE seed_finder.cpp:14 VARIABLE icmp_ln14 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln13_fu_126_p3 SOURCE seed_finder.cpp:13 VARIABLE select_ln13 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln13_1_fu_134_p3 SOURCE seed_finder.cpp:13 VARIABLE select_ln13_1 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln17_fu_154_p2 SOURCE seed_finder.cpp:17 VARIABLE add_ln17 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln14_fu_166_p2 SOURCE seed_finder.cpp:14 VARIABLE add_ln14 LOOP VITIS_LOOP_13_1_VITIS_LOOP_14_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true}} AREA {DSP 0 BRAM 0 URAM 0}} jetFinder_Pipeline_VITIS_LOOP_20_3 {BINDINFO {{BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln20_fu_143_p2 SOURCE seed_finder.cpp:20 VARIABLE icmp_ln20 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln20_fu_149_p2 SOURCE seed_finder.cpp:20 VARIABLE add_ln20 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln24_fu_199_p2 SOURCE seed_finder.cpp:24 VARIABLE icmp_ln24 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln24_1_fu_215_p2 SOURCE seed_finder.cpp:24 VARIABLE icmp_ln24_1 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE and PRAGMA {} RTLNAME and_ln24_fu_221_p2 SOURCE seed_finder.cpp:24 VARIABLE and_ln24 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op and} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln26_1_fu_245_p2 SOURCE seed_finder.cpp:26 VARIABLE add_ln26_1 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln26_fu_257_p2 SOURCE seed_finder.cpp:26 VARIABLE add_ln26 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln29_fu_263_p2 SOURCE seed_finder.cpp:29 VARIABLE icmp_ln29 LOOP VITIS_LOOP_20_3 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false}} AREA {DSP 0 BRAM 0 URAM 0}} jetFinder_Pipeline_VITIS_LOOP_58_2 {BINDINFO {{BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln58_fu_304_p2 SOURCE seed_finder.cpp:58 VARIABLE icmp_ln58 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln58_fu_310_p2 SOURCE seed_finder.cpp:58 VARIABLE add_ln58 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln64_fu_516_p2 SOURCE seed_finder.cpp:64 VARIABLE add_ln64 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln37_fu_536_p2 SOURCE seed_finder.cpp:37 VARIABLE icmp_ln37 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln46_fu_363_p2 SOURCE seed_finder.cpp:46 VARIABLE add_ln46 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln5_fu_377_p2 SOURCE seed_finder.cpp:5 VARIABLE add_ln5 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME pp_fu_383_p3 SOURCE seed_finder.cpp:4 VARIABLE pp LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln47_fu_395_p2 SOURCE seed_finder.cpp:47 VARIABLE add_ln47 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln47_1_fu_406_p2 SOURCE seed_finder.cpp:47 VARIABLE add_ln47_1 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln47_2_fu_417_p2 SOURCE seed_finder.cpp:47 VARIABLE add_ln47_2 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln46_1_fu_428_p2 SOURCE seed_finder.cpp:46 VARIABLE add_ln46_1 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln7_fu_442_p2 SOURCE seed_finder.cpp:7 VARIABLE add_ln7 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME pp_2_fu_448_p3 SOURCE seed_finder.cpp:6 VARIABLE pp_2 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln47_3_fu_460_p2 SOURCE seed_finder.cpp:47 VARIABLE add_ln47_3 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln47_4_fu_471_p2 SOURCE seed_finder.cpp:47 VARIABLE add_ln47_4 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln47_5_fu_482_p2 SOURCE seed_finder.cpp:47 VARIABLE add_ln47_5 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_fu_542_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_fu_548_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_1_fu_554_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47_1 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_1_fu_560_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47_1 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_2_fu_566_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47_2 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_2_fu_572_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47_2 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_3_fu_578_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47_3 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_3_fu_584_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47_3 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_4_fu_590_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47_4 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_4_fu_596_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47_4 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln47_fu_602_p2 SOURCE seed_finder.cpp:47 VARIABLE or_ln47 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln47_1_fu_608_p2 SOURCE seed_finder.cpp:47 VARIABLE or_ln47_1 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME sel_tmp9_fu_493_p2 SOURCE {} VARIABLE sel_tmp9 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE and PRAGMA {} RTLNAME and_ln47_fu_614_p2 SOURCE seed_finder.cpp:47 VARIABLE and_ln47 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op and} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_5_fu_619_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47_5 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_5_fu_625_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47_5 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_6_fu_631_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47_6 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_6_fu_637_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47_6 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln47_7_fu_643_p2 SOURCE seed_finder.cpp:47 VARIABLE icmp_ln47_7 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE xor PRAGMA {} RTLNAME xor_ln47_7_fu_649_p2 SOURCE seed_finder.cpp:47 VARIABLE xor_ln47_7 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op xor} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln47_2_fu_655_p2 SOURCE seed_finder.cpp:47 VARIABLE or_ln47_2 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln47_3_fu_661_p2 SOURCE seed_finder.cpp:47 VARIABLE or_ln47_3 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME sel_tmp17_fu_499_p2 SOURCE {} VARIABLE sel_tmp17 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE and PRAGMA {} RTLNAME and_ln47_1_fu_667_p2 SOURCE seed_finder.cpp:47 VARIABLE and_ln47_1 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op and} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln47_4_fu_672_p2 SOURCE seed_finder.cpp:47 VARIABLE or_ln47_4 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln47_5_fu_678_p2 SOURCE seed_finder.cpp:47 VARIABLE or_ln47_5 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp_ln59_fu_684_p2 SOURCE seed_finder.cpp:59 VARIABLE icmp_ln59 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln47_6_fu_690_p2 SOURCE seed_finder.cpp:47 VARIABLE or_ln47_6 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME empty_26_fu_696_p2 SOURCE seed_finder.cpp:47 VARIABLE empty_26 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE or PRAGMA {} RTLNAME or_ln59_fu_702_p2 SOURCE seed_finder.cpp:59 VARIABLE or_ln59 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op or} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME count_3_fu_708_p2 SOURCE seed_finder.cpp:66 VARIABLE count_3 LOOP VITIS_LOOP_58_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true}} AREA {DSP 0 BRAM 0 URAM 0}} jetFinder_Pipeline_VITIS_LOOP_82_2 {BINDINFO {{BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln82_fu_405_p2 SOURCE seed_finder.cpp:82 VARIABLE icmp_ln82 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln84_fu_415_p2 SOURCE seed_finder.cpp:84 VARIABLE add_ln84 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp_ln84_fu_433_p2 SOURCE seed_finder.cpp:84 VARIABLE icmp_ln84 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_fu_439_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_8_fu_447_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_8 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_1_fu_458_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_1 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_9_fu_466_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_9 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_2_fu_477_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_2 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_10_fu_485_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_10 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_3_fu_496_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_3 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_11_fu_504_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_11 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_4_fu_515_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_4 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_12_fu_523_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_12 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_5_fu_534_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_5 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_13_fu_542_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_13 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_6_fu_553_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_6 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_14_fu_561_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_14 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_7_fu_572_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_7 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_15_fu_580_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_15 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME select_ln4_8_fu_591_p3 SOURCE seed_finder.cpp:4 VARIABLE select_ln4_8 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_16_fu_599_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_16 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln87_4_fu_648_p2 SOURCE seed_finder.cpp:87 VARIABLE add_ln87_4 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME sum_2_fu_678_p3 SOURCE seed_finder.cpp:84 VARIABLE sum_2 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln82_fu_610_p2 SOURCE seed_finder.cpp:82 VARIABLE add_ln82 LOOP VITIS_LOOP_82_2 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true}} AREA {DSP 0 BRAM 0 URAM 0}} jetFinder {BINDINFO {{BINDTYPE storage ID {} IMPL auto LATENCY 1 OPTYPE rom_np PRAGMA {} RTLNAME A_U SOURCE seed_finder.cpp:108 VARIABLE A LOOP {} BUNDLEDNAME {} DSP 0 BRAM 16 URAM 0 STORAGESUBTYPE {} STORAGESIZE {32 6272 1} STORAGEUSAGE {rom_np array} DISPNAME {bind_storage rom_np} VISIBLE true} {BINDTYPE storage ID {} IMPL auto LATENCY 1 OPTYPE ram_1p PRAGMA {} RTLNAME F_U SOURCE seed_finder.cpp:109 VARIABLE F LOOP {} BUNDLEDNAME {} DSP 0 BRAM 16 URAM 0 STORAGESUBTYPE {} STORAGESIZE {32 6272 1} STORAGEUSAGE {ram_1p array} DISPNAME {bind_storage ram_1p} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp_ln20_fu_353_p2 SOURCE seed_finder.cpp:20 VARIABLE icmp_ln20 LOOP {} BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln57_fu_372_p2 SOURCE seed_finder.cpp:57 VARIABLE icmp_ln57 LOOP VITIS_LOOP_57_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME empty_27_fu_378_p2 SOURCE {} VARIABLE empty_27 LOOP VITIS_LOOP_57_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME empty_28_fu_435_p2 SOURCE {} VARIABLE empty_28 LOOP VITIS_LOOP_57_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp_ln69_fu_393_p2 SOURCE seed_finder.cpp:69 VARIABLE icmp_ln69 LOOP {} BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln70_fu_399_p2 SOURCE seed_finder.cpp:70 VARIABLE add_ln70 LOOP {} BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE seteq PRAGMA {} RTLNAME icmp_ln77_fu_486_p2 SOURCE seed_finder.cpp:77 VARIABLE icmp_ln77 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op seteq} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln77_fu_491_p2 SOURCE seed_finder.cpp:77 VARIABLE add_ln77 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_fu_531_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_1_fu_550_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_1 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_15_fu_557_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_15 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp30_fu_586_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp30 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_fu_592_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_13_fu_598_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_13 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_16_fu_607_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_16 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_18_fu_614_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_18 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp35_fu_643_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp35 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_1_fu_649_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_1 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_2_fu_655_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_2 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_19_fu_664_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_19 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_21_fu_671_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_21 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp40_fu_700_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp40 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_2_fu_706_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_2 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_3_fu_712_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_3 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_22_fu_721_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_22 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp45_fu_747_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp45 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_3_fu_753_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_3 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_4_fu_759_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_4 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_25_fu_768_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_25 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_27_fu_775_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_27 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp50_fu_804_p2 SOURCE seed_finder.cpp:79 VARIABLE icmp50 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_4_fu_810_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_4 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_5_fu_816_p3 SOURCE seed_finder.cpp:79 VARIABLE phi_assign_5 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_28_fu_825_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_28 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_30_fu_832_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_30 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp55_fu_861_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp55 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_5_fu_867_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_5 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_6_fu_873_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_6 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_31_fu_882_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_31 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_33_fu_889_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_33 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp60_fu_918_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp60 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_6_fu_924_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_6 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_7_fu_930_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_7 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_34_fu_939_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_34 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_36_fu_946_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_36 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp65_fu_975_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp65 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_7_fu_981_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_7 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_8_fu_987_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_8 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME phi_assign_37_fu_996_p2 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_37 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp68_fu_1013_p2 SOURCE seed_finder.cpp:80 VARIABLE icmp68 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME sub_i_i_8_fu_1019_p2 SOURCE seed_finder.cpp:80 VARIABLE sub_i_i_8 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto_sel LATENCY 0 OPTYPE select PRAGMA {} RTLNAME phi_assign_9_fu_1025_p3 SOURCE seed_finder.cpp:80 VARIABLE phi_assign_9 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op select} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp_ln90_fu_1044_p2 SOURCE seed_finder.cpp:90 VARIABLE icmp_ln90 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setlt PRAGMA {} RTLNAME icmp_ln90_1_fu_1050_p2 SOURCE seed_finder.cpp:90 VARIABLE icmp_ln90_1 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setlt} VISIBLE false} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE and PRAGMA {} RTLNAME and_ln90_fu_1055_p2 SOURCE seed_finder.cpp:90 VARIABLE and_ln90 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op and} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln95_fu_1061_p2 SOURCE seed_finder.cpp:95 VARIABLE add_ln95 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME count_5_fu_1074_p2 SOURCE seed_finder.cpp:97 VARIABLE count_5 LOOP VITIS_LOOP_77_1 BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true} {BINDTYPE op ID {} IMPL auto LATENCY 0 OPTYPE setgt PRAGMA {} RTLNAME icmp_ln100_fu_1109_p2 SOURCE seed_finder.cpp:100 VARIABLE icmp_ln100 LOOP {} BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op setgt} VISIBLE false} {BINDTYPE op ID {} IMPL fabric LATENCY 0 OPTYPE add PRAGMA {} RTLNAME add_ln101_fu_1115_p2 SOURCE seed_finder.cpp:101 VARIABLE add_ln101 LOOP {} BUNDLEDNAME {} DSP 0 BRAM 0 URAM 0 STORAGESUBTYPE {} DISPNAME {bind_op add} VISIBLE true}} AREA {DSP 0 BRAM 144 URAM 0}}}}'
-INFO-FLOW: DBG:PUTS:      update_csynth_reports json2rpt_hw_sw_interfaces
-INFO-FLOW: Running: gen_csynth_sec_pragma
-INFO-FLOW: Done: gen_csynth_sec_pragma time: 0 seconds per iteration
-INFO-FLOW: DBG:PUTS:      update_csynth_reports wrote xml
-INFO-FLOW: DBG:PUTS:      update_csynth_reports appended to csynth rpt file
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.41 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.46 seconds; current allocated memory: 443.082 MB.
-INFO: [VHDL 208-304] Generating VHDL RTL for jetFinder.
-INFO: [VLOG 209-307] Generating Verilog RTL for jetFinder.
-Execute       syn_report -model jetFinder -printsummary 
-INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
-INFO: [HLS 200-789] **** Estimated Fmax: 152.14 MHz
-Command     autosyn done; 1.82 sec.
-Command   csynth_design done; 12.73 sec.
+INFO-FLOW: Caught error in run_link_or_opt: Error in opt
+    while executing
+"ap_internal_run_link_or_opt "
+Command       run_link_or_opt done; error code: 2; 0.54 sec.
+INFO-FLOW: Caught error in elaborate: Error in opt
+    while executing
+"::AP::ap_link_math_libs $link39 $output_name"
+    (procedure "AP::ap_link_39" line 37)
+    invoked from within
+"AP::ap_link_39 [::AP::get_bc_list  $dbgInfo] $skip_transform $LLVMFlags $dbgInfo"
+    (procedure "AP::compile_dut_files_39" line 58)
+    invoked from within
+"AP::compile_dut_files_39 $dut_files $dbgInfo $skip_cdt $skip_transform"
+    (procedure "AP::compile" line 108)
+    invoked from within
+"AP::compile 1 $skip_cdt $skip_transform"
+    (procedure "ap_internal_elaborate" line 83)
+    invoked from within
+"ap_internal_elaborate "
+Command     elaborate done; error code: 2; 4.89 sec.
+INFO-FLOW: Caught error in csynth_design: Error in opt
+    while executing
+"ap_internal_csynth_design "
+Command   csynth_design done; error code: 2; 4.99 sec.
 Execute   close_project 
 Execute     close_solution 
 Execute       cleanup_all 

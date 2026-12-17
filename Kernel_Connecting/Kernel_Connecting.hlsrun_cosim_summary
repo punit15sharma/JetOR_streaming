@@ -1,0 +1,82 @@
+<ENTRY>
+{
+ "thisFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting.hlsrun_cosim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Dec 17 11:08:10 2026",
+ "timestampMillis": "1797534490684",
+ "buildStep": {
+  "cmdId": "88b86ce9-cc66-4bac-91ea-99840bcb11dd",
+  "name": "vitis-run",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/logs/Kernel_Connecting.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --cosim --config /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg --work_dir ./ ",
+  "args": [
+   "--mode",
+   "hls",
+   "--cosim",
+   "--config",
+   "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg",
+   "--work_dir",
+   "./"
+  ],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:08:10 2026",
+ "timestampMillis": "1797534490684",
+ "status": {
+  "cmdId": "88b86ce9-cc66-4bac-91ea-99840bcb11dd",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:08:14 2026",
+ "timestampMillis": "1797534494731",
+ "status": {
+  "cmdId": "88b86ce9-cc66-4bac-91ea-99840bcb11dd",
+  "state": "CS_FAILED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 11:08:14 2026",
+ "timestampMillis": "1797534494731",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 11:08:14 2026",
+ "timestampMillis": "1797534494732",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

@@ -1,0 +1,187 @@
+
+
+================================================================
+== Vitis HLS Report for 'jetFinder_Pipeline_VITIS_LOOP_20_3'
+================================================================
+* Date:           Thu Dec 17 11:33:42 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        Kernel_Connector_4x
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  3.376 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                   |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                     |
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |        ?|        ?|         ?|         ?|    0|    0|  loop auto-rewind stp(delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_20_3  |        ?|        ?|         3|          3|          3|     ?|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 3, depth = 3
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 3
+* Pipeline : 1
+  Pipeline-0 : II = 3, D = 3, States = { 1 2 3 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.64>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%k = alloca i32 1" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 6 'alloca' 'k' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%numCells_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %numCells"   --->   Operation 7 'read' 'numCells_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.38ns)   --->   "%store_ln20 = store i31 0, i31 %k" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 8 'store' 'store_ln20' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.body17.i"   --->   Operation 9 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%k_2 = load i31 %k" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 10 'load' 'k_2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.87ns)   --->   "%icmp_ln20 = icmp_ult  i31 %k_2, i31 %numCells_read" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 11 'icmp' 'icmp_ln20' <Predicate = true> <Delay = 0.87> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.87> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 12 [1/1] (0.87ns)   --->   "%add_ln20 = add i31 %k_2, i31 1" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 12 'add' 'add_ln20' <Predicate = true> <Delay = 0.87> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.87> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 13 [1/1] (0.38ns)   --->   "%br_ln20 = br i1 %icmp_ln20, void %for.cond.cleanup16.i.loopexit.exitStub, void %for.body17.i.split" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 13 'br' 'br_ln20' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%zext_ln20 = zext i31 %k_2" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 14 'zext' 'zext_ln20' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%cells_eta_addr = getelementptr i10 %cells_eta, i64 0, i64 %zext_ln20" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 15 'getelementptr' 'cells_eta_addr' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%cells_phi_addr = getelementptr i9 %cells_phi, i64 0, i64 %zext_ln20" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 16 'getelementptr' 'cells_phi_addr' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%cells_pt_addr = getelementptr i13 %cells_pt, i64 0, i64 %zext_ln20" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 17 'getelementptr' 'cells_pt_addr' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%cells_flags_addr = getelementptr i4 %cells_flags, i64 0, i64 %zext_ln20" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 18 'getelementptr' 'cells_flags_addr' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%cells_last_addr = getelementptr i1 %cells_last, i64 0, i64 %zext_ln20" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 19 'getelementptr' 'cells_last_addr' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_1 : Operation 20 [2/2] (1.24ns)   --->   "%cell_eta = load i13 %cells_eta_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 20 'load' 'cell_eta' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 10> <Depth = 6272> <RAM>
+ST_1 : Operation 21 [2/2] (1.24ns)   --->   "%cell_phi = load i13 %cells_phi_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 21 'load' 'cell_phi' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 6272> <RAM>
+ST_1 : Operation 22 [2/2] (1.24ns)   --->   "%cell_pt = load i13 %cells_pt_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 22 'load' 'cell_pt' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 6272> <RAM>
+ST_1 : Operation 23 [2/2] (1.24ns)   --->   "%cell_flags = load i13 %cells_flags_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 23 'load' 'cell_flags' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 4> <Depth = 6272> <RAM>
+ST_1 : Operation 24 [2/2] (1.21ns)   --->   "%cell_last = load i13 %cells_last_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 24 'load' 'cell_last' <Predicate = (icmp_ln20)> <Delay = 1.21> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.21> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 6272> <RAM>
+
+State 2 <SV = 1> <Delay = 3.34>
+ST_2 : Operation 25 [1/1] (0.00ns)   --->   "%specpipeline_ln22 = specpipeline void @_ssdm_op_SpecPipeline, i32 3, i32 0, i32 0, i32 0, void @empty_11" [../../seed_finder/seed_finder.cpp:22->../../seed_finder/seed_finder.cpp:110]   --->   Operation 25 'specpipeline' 'specpipeline_ln22' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_2 : Operation 26 [1/1] (0.00ns)   --->   "%specloopname_ln20 = specloopname void @_ssdm_op_SpecLoopName, void @empty_12" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 26 'specloopname' 'specloopname_ln20' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_2 : Operation 27 [1/2] (1.24ns)   --->   "%cell_eta = load i13 %cells_eta_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 27 'load' 'cell_eta' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 10> <Depth = 6272> <RAM>
+ST_2 : Operation 28 [1/1] (0.00ns)   --->   "%trunc_ln23 = trunc i10 %cell_eta" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 28 'trunc' 'trunc_ln23' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_2 : Operation 29 [1/2] (1.24ns)   --->   "%cell_phi = load i13 %cells_phi_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 29 'load' 'cell_phi' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 6272> <RAM>
+ST_2 : Operation 30 [1/2] (1.24ns)   --->   "%cell_pt = load i13 %cells_pt_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 30 'load' 'cell_pt' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 6272> <RAM>
+ST_2 : Operation 31 [1/1] (0.00ns)   --->   "%zext_ln23 = zext i13 %cell_pt" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 31 'zext' 'zext_ln23' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_2 : Operation 32 [1/2] (1.24ns)   --->   "%cell_flags = load i13 %cells_flags_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 32 'load' 'cell_flags' <Predicate = (icmp_ln20)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 4> <Depth = 6272> <RAM>
+ST_2 : Operation 33 [1/2] (1.21ns)   --->   "%cell_last = load i13 %cells_last_addr" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 33 'load' 'cell_last' <Predicate = (icmp_ln20)> <Delay = 1.21> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.21> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 6272> <RAM>
+ST_2 : Operation 34 [1/1] (0.72ns)   --->   "%icmp_ln24 = icmp_ult  i10 %cell_eta, i10 98" [../../seed_finder/seed_finder.cpp:24->../../seed_finder/seed_finder.cpp:110]   --->   Operation 34 'icmp' 'icmp_ln24' <Predicate = (icmp_ln20)> <Delay = 0.72> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 35 [1/1] (0.00ns)   --->   "%tmp = partselect i3 @_ssdm_op_PartSelect.i3.i9.i32.i32, i9 %cell_phi, i32 6, i32 8" [../../seed_finder/seed_finder.cpp:24->../../seed_finder/seed_finder.cpp:110]   --->   Operation 35 'partselect' 'tmp' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_2 : Operation 36 [1/1] (0.57ns)   --->   "%icmp_ln24_1 = icmp_eq  i3 %tmp, i3 0" [../../seed_finder/seed_finder.cpp:24->../../seed_finder/seed_finder.cpp:110]   --->   Operation 36 'icmp' 'icmp_ln24_1' <Predicate = (icmp_ln20)> <Delay = 0.57> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.57> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 37 [1/1] (0.12ns)   --->   "%and_ln24 = and i1 %icmp_ln24_1, i1 %icmp_ln24" [../../seed_finder/seed_finder.cpp:24->../../seed_finder/seed_finder.cpp:110]   --->   Operation 37 'and' 'and_ln24' <Predicate = (icmp_ln20)> <Delay = 0.12> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.12> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 38 [1/1] (0.00ns)   --->   "%br_ln24 = br i1 %and_ln24, void %if.end.i, void %if.then.i" [../../seed_finder/seed_finder.cpp:24->../../seed_finder/seed_finder.cpp:110]   --->   Operation 38 'br' 'br_ln24' <Predicate = (icmp_ln20)> <Delay = 0.00>
+ST_2 : Operation 39 [1/1] (0.00ns)   --->   "%tmp_3 = bitconcatenate i13 @_ssdm_op_BitConcatenate.i13.i7.i6, i7 %trunc_ln23, i6 0" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 39 'bitconcatenate' 'tmp_3' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.00>
+ST_2 : Operation 40 [1/1] (0.00ns)   --->   "%zext_ln26 = zext i9 %cell_phi" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 40 'zext' 'zext_ln26' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.00>
+ST_2 : Operation 41 [1/1] (0.75ns)   --->   "%add_ln26_1 = add i13 %tmp_3, i13 %zext_ln26" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 41 'add' 'add_ln26_1' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.75> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.75> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 42 [1/1] (0.00ns)   --->   "%zext_ln26_1 = zext i13 %add_ln26_1" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 42 'zext' 'zext_ln26_1' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.00>
+ST_2 : Operation 43 [1/1] (0.00ns)   --->   "%A_addr_1 = getelementptr i32 %A, i64 0, i64 %zext_ln26_1" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 43 'getelementptr' 'A_addr_1' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.00>
+ST_2 : Operation 44 [1/1] (0.00ns)   --->   "%F_addr = getelementptr i4 %F, i64 0, i64 %zext_ln26_1" [../../seed_finder/seed_finder.cpp:27->../../seed_finder/seed_finder.cpp:110]   --->   Operation 44 'getelementptr' 'F_addr' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.00>
+ST_2 : Operation 45 [2/2] (1.24ns)   --->   "%A_load = load i13 %A_addr_1" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 45 'load' 'A_load' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 1.24> <CoreInst = "RAM_1WnR">   --->   Core 83 'RAM_1WnR' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 17> <Width = 32> <Depth = 6272> <RAM>
+ST_2 : Operation 46 [1/1] (1.24ns)   --->   "%store_ln27 = store i4 %cell_flags, i13 %F_addr" [../../seed_finder/seed_finder.cpp:27->../../seed_finder/seed_finder.cpp:110]   --->   Operation 46 'store' 'store_ln27' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 1.24> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 4> <Depth = 6272> <RAM>
+
+State 3 <SV = 2> <Delay = 3.37>
+ST_3 : Operation 47 [1/2] (1.24ns)   --->   "%A_load = load i13 %A_addr_1" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 47 'load' 'A_load' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 1.24> <CoreInst = "RAM_1WnR">   --->   Core 83 'RAM_1WnR' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 17> <Width = 32> <Depth = 6272> <RAM>
+ST_3 : Operation 48 [1/1] (0.88ns)   --->   "%add_ln26 = add i32 %A_load, i32 %zext_ln23" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 48 'add' 'add_ln26' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.88> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 49 [1/1] (1.24ns)   --->   "%store_ln26 = store i32 %add_ln26, i13 %A_addr_1" [../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110]   --->   Operation 49 'store' 'store_ln26' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 1.24> <CoreInst = "RAM_1WnR">   --->   Core 83 'RAM_1WnR' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 17> <Width = 32> <Depth = 6272> <RAM>
+ST_3 : Operation 50 [1/1] (0.00ns)   --->   "%br_ln28 = br void %if.end.i" [../../seed_finder/seed_finder.cpp:28->../../seed_finder/seed_finder.cpp:110]   --->   Operation 50 'br' 'br_ln28' <Predicate = (icmp_ln20 & and_ln24)> <Delay = 0.00>
+ST_3 : Operation 51 [1/1] (0.38ns)   --->   "%br_ln23 = br i1 %cell_last, void %for.cond14.i, void %for.cond.cleanup16.i.loopexit.exitStub" [../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110]   --->   Operation 51 'br' 'br_ln23' <Predicate = (icmp_ln20)> <Delay = 0.38>
+ST_3 : Operation 52 [1/1] (0.38ns)   --->   "%store_ln20 = store i31 %add_ln20, i31 %k" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 52 'store' 'store_ln20' <Predicate = (icmp_ln20 & !cell_last)> <Delay = 0.38>
+ST_3 : Operation 53 [1/1] (0.00ns)   --->   "%br_ln20 = br void %for.body17.i" [../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110]   --->   Operation 53 'br' 'br_ln20' <Predicate = (icmp_ln20 & !cell_last)> <Delay = 0.00>
+ST_3 : Operation 54 [1/1] (0.00ns) (grouped into LUT with out node ret_ln0)   --->   "%merge = phi i1 1, void %for.body17.i, i1 0, void %if.end.i"   --->   Operation 54 'phi' 'merge' <Predicate = (cell_last) | (!icmp_ln20)> <Delay = 0.00>
+ST_3 : Operation 55 [1/1] (0.38ns) (out node of the LUT)   --->   "%ret_ln0 = ret i1 %merge"   --->   Operation 55 'ret' 'ret_ln0' <Predicate = (cell_last) | (!icmp_ln20)> <Delay = 0.38>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 1.648ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln20', ../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110) of constant 0 on local variable 'k', ../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110 [11]  (0.387 ns)
+	'load' operation 31 bit ('k', ../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110) on local variable 'k', ../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110 [14]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln20', ../../seed_finder/seed_finder.cpp:20->../../seed_finder/seed_finder.cpp:110) [15]  (0.874 ns)
+	multiplexor before 'phi' operation 1 bit ('merge') [57]  (0.387 ns)
+
+ <State 2>: 3.343ns
+The critical path consists of the following:
+	'load' operation 10 bit ('cell.eta', ../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110) on array 'cells_eta' [27]  (1.248 ns)
+	'icmp' operation 1 bit ('icmp_ln24', ../../seed_finder/seed_finder.cpp:24->../../seed_finder/seed_finder.cpp:110) [34]  (0.725 ns)
+	'and' operation 1 bit ('and_ln24', ../../seed_finder/seed_finder.cpp:24->../../seed_finder/seed_finder.cpp:110) [37]  (0.122 ns)
+	'store' operation 0 bit ('store_ln27', ../../seed_finder/seed_finder.cpp:27->../../seed_finder/seed_finder.cpp:110) of variable 'cell.flags', ../../seed_finder/seed_finder.cpp:23->../../seed_finder/seed_finder.cpp:110 on array 'F' [49]  (1.248 ns)
+
+ <State 3>: 3.376ns
+The critical path consists of the following:
+	'load' operation 32 bit ('A_load', ../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110) on array 'A' [46]  (1.248 ns)
+	'add' operation 32 bit ('add_ln26', ../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110) [47]  (0.880 ns)
+	'store' operation 0 bit ('store_ln26', ../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110) of variable 'add_ln26', ../../seed_finder/seed_finder.cpp:26->../../seed_finder/seed_finder.cpp:110 on array 'A' [48]  (1.248 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

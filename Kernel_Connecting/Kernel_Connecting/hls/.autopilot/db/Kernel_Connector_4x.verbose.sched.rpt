@@ -1,0 +1,213 @@
+
+
+================================================================
+== Vitis HLS Report for 'Kernel_Connector_4x'
+================================================================
+* Date:           Thu Dec 17 10:57:50 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        Kernel_Connecting
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  5.317 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 1
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 12
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%count_11_loc = alloca i64 1"   --->   Operation 13 'alloca' 'count_11_loc' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%towers = alloca i64 1"   --->   Operation 14 'alloca' 'towers' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO">   --->   Core 77 'FIFO' <Latency = 0> <II = 1> <Delay = 1.20> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 37> <Depth = 8192> <FIFO>
+
+State 2 <SV = 1> <Delay = 0.94>
+ST_2 : Operation 15 [2/2] (0.94ns)   --->   "%call_ln47 = call void @tower_unpack, i128 %in_r, i37 %towers" [Kernel_Connector_4x.cpp:47]   --->   Operation 15 'call' 'call_ln47' <Predicate = true> <Delay = 0.94> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 3 <SV = 2> <Delay = 1.53>
+ST_3 : Operation 16 [1/2] (1.53ns)   --->   "%call_ln47 = call void @tower_unpack, i128 %in_r, i37 %towers" [Kernel_Connector_4x.cpp:47]   --->   Operation 16 'call' 'call_ln47' <Predicate = true> <Delay = 1.53> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 17 [1/1] (0.00ns)   --->   "%empty_112 = wait i32 @_ssdm_op_Wait"   --->   Operation 17 'wait' 'empty_112' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 18 [2/2] (0.00ns)   --->   "%call_ln0 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1, i37 %towers, i32 %count_11_loc, i13 %cells_pt, i10 %cells_eta, i9 %cells_phi, i4 %cells_flags, i1 %cells_last"   --->   Operation 18 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 5 <SV = 4> <Delay = 1.71>
+ST_5 : Operation 19 [1/2] (1.71ns)   --->   "%call_ln0 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1, i37 %towers, i32 %count_11_loc, i13 %cells_pt, i10 %cells_eta, i9 %cells_phi, i4 %cells_flags, i1 %cells_last"   --->   Operation 19 'call' 'call_ln0' <Predicate = true> <Delay = 1.71> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 6 <SV = 5> <Delay = 0.88>
+ST_6 : Operation 20 [1/1] (0.00ns)   --->   "%count_11_loc_load = load i32 %count_11_loc"   --->   Operation 20 'load' 'count_11_loc_load' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 21 [1/1] (0.00ns)   --->   "%empty_113 = wait i32 @_ssdm_op_Wait"   --->   Operation 21 'wait' 'empty_113' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 22 [2/2] (0.88ns)   --->   "%numJets = call i32 @jetFinder, i32 %count_11_loc_load, i10 %cells_eta, i9 %cells_phi, i13 %cells_pt, i4 %cells_flags, i1 %cells_last, i7 %seeds_eta, i6 %seeds_phi, i32 %jets_pt, i7 %jets_eta, i6 %jets_phi, i4 %jets_flags" [Kernel_Connector_4x.cpp:49]   --->   Operation 22 'call' 'numJets' <Predicate = true> <Delay = 0.88> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 7 <SV = 6> <Delay = 0.00>
+ST_7 : Operation 23 [1/2] (0.00ns)   --->   "%numJets = call i32 @jetFinder, i32 %count_11_loc_load, i10 %cells_eta, i9 %cells_phi, i13 %cells_pt, i4 %cells_flags, i1 %cells_last, i7 %seeds_eta, i6 %seeds_phi, i32 %jets_pt, i7 %jets_eta, i6 %jets_phi, i4 %jets_flags" [Kernel_Connector_4x.cpp:49]   --->   Operation 23 'call' 'numJets' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 8 <SV = 7> <Delay = 0.00>
+ST_8 : Operation 24 [2/2] (0.00ns)   --->   "%numClean = call i32 @overlapRemover, i32 %numJets, i7 %jets_eta, i6 %jets_phi, i32 %jets_pt, i4 %jets_flags, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [Kernel_Connector_4x.cpp:50]   --->   Operation 24 'call' 'numClean' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 9 <SV = 8> <Delay = 0.00>
+ST_9 : Operation 25 [1/2] (0.00ns)   --->   "%numClean = call i32 @overlapRemover, i32 %numJets, i7 %jets_eta, i6 %jets_phi, i32 %jets_pt, i4 %jets_flags, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [Kernel_Connector_4x.cpp:50]   --->   Operation 25 'call' 'numClean' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 10 <SV = 9> <Delay = 1.26>
+ST_10 : Operation 26 [1/1] (0.00ns)   --->   "%empty_114 = wait i32 @_ssdm_op_Wait"   --->   Operation 26 'wait' 'empty_114' <Predicate = true> <Delay = 0.00>
+ST_10 : Operation 27 [2/2] (1.26ns)   --->   "%call_ln50 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1, i32 %numClean, i160 %out_r, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [Kernel_Connector_4x.cpp:50]   --->   Operation 27 'call' 'call_ln50' <Predicate = true> <Delay = 1.26> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 11 <SV = 10> <Delay = 1.65>
+ST_11 : Operation 28 [1/2] (1.65ns)   --->   "%call_ln50 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1, i32 %numClean, i160 %out_r, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [Kernel_Connector_4x.cpp:50]   --->   Operation 28 'call' 'call_ln50' <Predicate = true> <Delay = 1.65> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 12 <SV = 11> <Delay = 0.00>
+ST_12 : Operation 29 [1/1] (0.00ns)   --->   "%spectopmodule_ln31 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_13" [Kernel_Connector_4x.cpp:31]   --->   Operation 29 'spectopmodule' 'spectopmodule_ln31' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 30 [1/1] (0.00ns)   --->   "%specinterface_ln31 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_14, i32 0, i32 0, void @empty_11, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0" [Kernel_Connector_4x.cpp:31]   --->   Operation 30 'specinterface' 'specinterface_ln31' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 31 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %in_r, void @empty_8, i32 1, i32 1, void @empty_7, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 31 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 32 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %in_r"   --->   Operation 32 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 33 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i160 %out_r, void @empty_8, i32 1, i32 1, void @empty_7, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 33 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 34 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i160 %out_r"   --->   Operation 34 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 35 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_5, i32 0, i32 0, void @empty_11, i32 0, i32 0, void @empty_4, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 35 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 36 [1/1] (0.00ns)   --->   "%empty = specchannel i32 @_ssdm_op_SpecChannel, void @towers_str, i32 1, void @p_str, void @p_str, i32 8192, i32 8192, i37 %towers, i37 %towers"   --->   Operation 36 'specchannel' 'empty' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 37 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i37 %towers, void @empty_3, i32 0, i32 0, void @empty_11, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 37 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_12 : Operation 38 [1/1] (0.00ns)   --->   "%ret_ln52 = ret" [Kernel_Connector_4x.cpp:52]   --->   Operation 38 'ret' 'ret_ln52' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 0.000ns
+The critical path consists of the following:
+
+ <State 2>: 0.945ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln47', Kernel_Connector_4x.cpp:47) to 'tower_unpack' [30]  (0.945 ns)
+
+ <State 3>: 1.539ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln47', Kernel_Connector_4x.cpp:47) to 'tower_unpack' [30]  (1.539 ns)
+
+ <State 4>: 0.000ns
+The critical path consists of the following:
+
+ <State 5>: 1.716ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln0') to 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1' [32]  (1.716 ns)
+
+ <State 6>: 0.880ns
+The critical path consists of the following:
+	'load' operation 32 bit ('count_11_loc_load') on local variable 'count_11_loc' [33]  (0.000 ns)
+	'call' operation 32 bit ('numJets', Kernel_Connector_4x.cpp:49) to 'jetFinder' [35]  (0.880 ns)
+
+ <State 7>: 0.000ns
+The critical path consists of the following:
+
+ <State 8>: 0.000ns
+The critical path consists of the following:
+
+ <State 9>: 0.000ns
+The critical path consists of the following:
+
+ <State 10>: 1.267ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln50', Kernel_Connector_4x.cpp:50) to 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1' [38]  (1.267 ns)
+
+ <State 11>: 1.654ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln50', Kernel_Connector_4x.cpp:50) to 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1' [38]  (1.654 ns)
+
+ <State 12>: 0.000ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

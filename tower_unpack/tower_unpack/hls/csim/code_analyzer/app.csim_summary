@@ -1,0 +1,80 @@
+<ENTRY>
+{
+ "thisFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack/hls/csim/code_analyzer/app.csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Thu Dec 17 09:03:06 2026",
+ "timestampMillis": "1797526986799",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [],
+  "toolVersion": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Dec 17 09:03:06 2026",
+ "timestampMillis": "1797526986799",
+ "buildStep": {
+  "cmdId": "baba6f7e-fa3b-11f1-9056-a0369f8cd488",
+  "name": "vitis_c++",
+  "logFile": "",
+  "commandLine": "vitis_c++ code_analyzer",
+  "args": [
+   "code_analyzer"
+  ],
+  "iniFiles": [],
+  "cwd": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 09:03:06 2026",
+ "timestampMillis": "1797526986799",
+ "status": {
+  "cmdId": "baba6f7e-fa3b-11f1-9056-a0369f8cd488",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 09:03:11 2026",
+ "timestampMillis": "1797526991632",
+ "status": {
+  "cmdId": "baba6f7e-fa3b-11f1-9056-a0369f8cd488",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 09:03:11 2026",
+ "timestampMillis": "1797526991632",
+ "report": {
+  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "VCXX_CODE_ANALYZER",
+  "cmdId": "baba6f7e-fa3b-11f1-9056-a0369f8cd488"
+ }
+}
+</ENTRY>

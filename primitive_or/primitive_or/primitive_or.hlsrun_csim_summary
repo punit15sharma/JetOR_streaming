@@ -1,6 +1,6 @@
 <ENTRY>
 {
- "thisFile": "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/primitive_or.hlsrun_csim_summary",
+ "thisFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or/primitive_or.hlsrun_csim_summary",
  "connectId": "",
  "serverToken": "",
  "timestamp": "0"
@@ -9,34 +9,34 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Thu Dec 17 06:42:30 2026",
- "timestampMillis": "1797518550043",
+ "dateTimestamp": "Thu Dec 17 09:14:56 2026",
+ "timestampMillis": "1797527696883",
  "buildStep": {
-  "cmdId": "b96b1b7a-7bf2-4ff6-ac3f-2c2ba19b157e",
+  "cmdId": "936d0b1f-4d1c-42ad-bb84-7de6d3cd14e9",
   "name": "vitis-run",
-  "logFile": "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/logs/primitive_or.steps.log",
-  "commandLine": "/state/opt/tools/Xilinx/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg --work_dir primitive_or ",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or/logs/primitive_or.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg --work_dir primitive_or ",
   "args": [
    "--mode",
    "hls",
    "--csim",
    "--config",
-   "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg",
+   "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/hls_config.cfg",
    "--work_dir",
    "primitive_or"
   ],
   "iniFiles": [],
-  "cwd": "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or"
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Thu Dec 17 06:42:30 2026",
- "timestampMillis": "1797518550043",
+ "dateTimestamp": "Thu Dec 17 09:14:56 2026",
+ "timestampMillis": "1797527696883",
  "status": {
-  "cmdId": "b96b1b7a-7bf2-4ff6-ac3f-2c2ba19b157e",
+  "cmdId": "936d0b1f-4d1c-42ad-bb84-7de6d3cd14e9",
   "state": "CS_RUNNING"
  }
 }
@@ -44,8 +44,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Thu Dec 17 06:42:35 2026",
- "timestampMillis": "1797518555953",
+ "dateTimestamp": "Thu Dec 17 09:15:02 2026",
+ "timestampMillis": "1797527702863",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -64,11 +64,9 @@
      "uuid": ""
     },
     "sources": [
-     "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h",
-     "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/compile_commands.json",
-     "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/jetGrid.txt",
-     "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or.cpp",
-     "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/or.h"
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h"
     ],
     "psSources": [],
     "cuNames": [],
@@ -84,26 +82,26 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Thu Dec 17 06:42:35 2026",
- "timestampMillis": "1797518555954",
+ "dateTimestamp": "Thu Dec 17 09:15:02 2026",
+ "timestampMillis": "1797527702864",
  "buildStep": {
-  "cmdId": "ecee6a7c-9e88-4247-a0ea-9ea1a00c129d",
+  "cmdId": "0bd90f2e-ef08-4b8a-958b-e94b0c7b1d96",
   "name": "csim_design",
-  "logFile": "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or/primitive_or/hls/hls.log",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/primitive_or/hls/hls.log",
   "commandLine": "csim_design",
   "args": [],
   "iniFiles": [],
-  "cwd": "/state/bnl_home/ahead_user20/far_ahead_26/primitive_or"
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Thu Dec 17 06:42:35 2026",
- "timestampMillis": "1797518555954",
+ "dateTimestamp": "Thu Dec 17 09:15:02 2026",
+ "timestampMillis": "1797527702864",
  "status": {
-  "cmdId": "ecee6a7c-9e88-4247-a0ea-9ea1a00c129d",
+  "cmdId": "0bd90f2e-ef08-4b8a-958b-e94b0c7b1d96",
   "state": "CS_RUNNING"
  }
 }
@@ -111,10 +109,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Thu Dec 17 06:42:38 2026",
- "timestampMillis": "1797518558657",
+ "dateTimestamp": "Thu Dec 17 09:15:03 2026",
+ "timestampMillis": "1797527703289",
  "status": {
-  "cmdId": "ecee6a7c-9e88-4247-a0ea-9ea1a00c129d",
+  "cmdId": "0bd90f2e-ef08-4b8a-958b-e94b0c7b1d96",
   "state": "CS_PASSED"
  }
 }
@@ -122,10 +120,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Thu Dec 17 06:42:38 2026",
- "timestampMillis": "1797518558809",
+ "dateTimestamp": "Thu Dec 17 09:15:03 2026",
+ "timestampMillis": "1797527703475",
  "status": {
-  "cmdId": "b96b1b7a-7bf2-4ff6-ac3f-2c2ba19b157e",
+  "cmdId": "936d0b1f-4d1c-42ad-bb84-7de6d3cd14e9",
   "state": "CS_PASSED"
  }
 }
@@ -133,8 +131,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Thu Dec 17 06:42:38 2026",
- "timestampMillis": "1797518558810",
+ "dateTimestamp": "Thu Dec 17 09:15:03 2026",
+ "timestampMillis": "1797527703475",
  "report": {
   "path": "",
   "name": "",
@@ -147,8 +145,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Thu Dec 17 06:42:38 2026",
- "timestampMillis": "1797518558810",
+ "dateTimestamp": "Thu Dec 17 09:15:03 2026",
+ "timestampMillis": "1797527703476",
  "report": {
   "path": "",
   "name": "",

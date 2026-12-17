@@ -1,46 +1,66 @@
-INFO: [vitis-run 60-1548] Creating build summary session with primary output /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/seed_finder.hlsrun_csim_summary, at Wed Dec 16 12:09:13 2026
-INFO: [vitis-run 82-31] Launching vitis_hls: vitis_hls -nolog -run csim -work_dir /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder -config /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg -cmdlineconfig /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline
+INFO: [vitis-run 60-1548] Creating build summary session with primary output /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/seed_finder.hlsrun_csim_summary, at Thu Dec 17 09:04:13 2026
+INFO: [vitis-run 82-31] Launching vitis_hls: vitis_hls -nolog -run csim -work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder -config /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg -cmdlineconfig /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/config.cmdline
 
 ****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
   **** SW Build 5069499 on May 21 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Wed Dec 16 12:09:15 2026
+  **** Start of session at: Thu Dec 17 09:04:15 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
-source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
-INFO: [HLS 200-10] For user 'ahead_user20' on host 'uceftrk01.ps.uci.edu' (Linux_x86_64 version 5.14.0-427.42.1.el9_4.x86_64) on Wed Dec 16 12:09:17 PST 2026
-INFO: [HLS 200-10] In directory '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder'
-INFO: [HLS 200-2005] Using work_dir /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder 
+source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'ahead_user16' on host 'atlas-fpga.gp.internal' (Linux_x86_64 version 5.14.0-687.66.2.el9_8.x86_64) on Thu Dec 17 09:04:17 PST 2026
+INFO: [HLS 200-10] In directory '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder'
+INFO: [HLS 200-2005] Using work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
-INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
-INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
-INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
-INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
-INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
-INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
-INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
-INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
-INFO: [HLS 200-1465] Applying ini 'syn.top=jetFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
-INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(12)
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.top=seedFinder' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(4)
 INFO: [HLS 200-1505] Using flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
-INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(1)
 INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
-INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(7)
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
-INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(5)
 INFO: [SIM 211-2] *************** CSIM start ***************
 INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
 INFO: [HLS 200-2036] Building debug C Simulation binaries
-   Compiling ../../../../seed_finder_tb.cpp in debug mode
-   Compiling ../../../../seed_finder.cpp in debug mode
-   Generating csim.exe
-Could not create jetGrid.txt
-@E Simulation failed: Function 'main' returns nonzero value '1'.
-ERROR: [SIM 211-100] 'csim_design' failed: nonzero return value.
+make: 'csim.exe' is up to date.
+Reading grid.txt
+numCells = 110, first: 0 55 8 0 0
+Event 0: 13 seeds, 6 jets
+  seed 14 49 35 0
+  seed 33 38 20 0
+  seed 40 44 21 0
+  seed 47 48 18 0
+  seed 51 57 16 0
+  seed 54 6 1280 0
+  seed 58 7 232 0
+  seed 59 34 25 0
+  seed 59 38 1629 0
+  seed 60 32 22 0
+  seed 66 18 20 0
+  seed 69 13 19 0
+  seed 69 47 23 0
+  jet  14 49 51 0
+  jet  54 6 3489 0
+  jet  58 7 3200 0
+  jet  59 34 2642 0
+  jet  59 38 3261 0
+  jet  60 32 159 0
+Wrote 1 events to jetGrid.txt
+Wrote 1 events to ../../../../jetGrid.txt
+INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-ERROR: 4
-INFO: [HLS 200-112] Total CPU user time: 4.63 seconds. Total CPU system time: 1.01 seconds. Total elapsed time: 5.44 seconds; peak allocated memory: 343.000 MB.
+INFO: [HLS 200-112] Total CPU user time: 4.14 seconds. Total CPU system time: 0.67 seconds. Total elapsed time: 4.64 seconds; peak allocated memory: 357.230 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 9s

@@ -1,0 +1,24 @@
+
+
+Implementation tool: Xilinx Vivado v.2024.1
+Project:             Kernel_Connecting
+Solution:            hls
+Device target:       xcu250-figd2104-2L-e
+Report date:         Thu Dec 17 11:25:21 PST 2026
+
+#=== Post-Implementation Resource usage ===
+SLICE:            0
+LUT:           4251
+FF:            2079
+DSP:              0
+BRAM:           164
+URAM:             0
+LATCH:            0
+SRL:              0
+CLB:            830
+
+#=== Final timing ===
+CP required:                     10.000
+CP achieved post-synthesis:      3.814
+CP achieved post-implementation: 6.356
+Timing met

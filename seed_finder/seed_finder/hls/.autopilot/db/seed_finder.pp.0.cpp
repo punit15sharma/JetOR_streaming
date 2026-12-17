@@ -46598,8 +46598,12 @@ namespace std __attribute__ ((__visibility__ ("default")))
 
 
 
+
+
+
 const int ETA_BINS = 98;
 const int PHI_BINS = 64;
+
 const int MAX_CELLS = ETA_BINS * PHI_BINS;
 
 const int MAX_SEEDS = (ETA_BINS / 2) * (PHI_BINS / 2);
@@ -46616,7 +46620,7 @@ struct Cell
     int last;
 };
 
-__attribute__((sdx_kernel("jetFinder", 0))) void jetFinder(Cell cells[MAX_CELLS], int numCells,
+void jetFinder(Cell cells[MAX_CELLS], int numCells,
                 Cell seeds[MAX_SEEDS], int &numSeeds,
                 Cell jets[MAX_SEEDS], int &numJets);
 # 2 "seed_finder.cpp" 2
@@ -46724,12 +46728,8 @@ static void findJets(int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell 
     numJets = count;
 }
 
-__attribute__((sdx_kernel("jetFinder", 0))) void jetFinder(Cell cells[MAX_CELLS], int numCells, Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
+void jetFinder(Cell cells[MAX_CELLS], int numCells, Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
 {
-#line 1 "directive"
-#pragma HLSDIRECTIVE TOP name=jetFinder
-# 107 "seed_finder.cpp"
-
     int A[ETA_BINS][PHI_BINS];
     int F[ETA_BINS][PHI_BINS];
     collect(cells, numCells, A, F);

@@ -10,7 +10,7 @@
 namespace {
 
 const char *kInputName = "myrealfile_tree.hex.txt";
-const char *kOutputName = "/state/bnl_home/ahead_user20/far_ahead_26/tower_unpack/new_output.txt";
+const char *kOutputName = "new_output.txt";
 
 // Not a tower. Ends the current event wherever it sits in the file.
 const unsigned long long kEndOfEvent = ~0ULL;

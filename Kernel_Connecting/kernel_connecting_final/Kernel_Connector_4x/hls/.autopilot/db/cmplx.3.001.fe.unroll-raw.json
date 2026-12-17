@@ -1,0 +1,156 @@
+{
+  "0": {
+    "basicblocks": 1,
+    "calls": "2 5 1 8 7",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 31,
+    "instructions": 22,
+    "loads": {
+      "L": 3
+    },
+    "name": "Kernel_Connector_4x",
+    "stores": {
+      "L": 4
+    },
+    "total_instructions": 984
+  },
+  "1": {
+    "basicblocks": 1,
+    "calls": "9 11 4",
+    "file": "seed_finder.cpp",
+    "fileloc": 106,
+    "instructions": 12,
+    "name": "jetFinder",
+    "total_instructions": 316
+  },
+  "10": {
+    "basicblocks": 6,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 3,
+    "instructions": 12,
+    "name": "wrapPhi",
+    "total_instructions": 12
+  },
+  "11": {
+    "basicblocks": 13,
+    "calls": "6",
+    "file": "seed_finder.cpp",
+    "fileloc": 54,
+    "instructions": 56,
+    "loads": {
+      "L": 2
+    },
+    "name": "findMaxima",
+    "stores": {
+      "G": 6,
+      "L": 1
+    },
+    "total_instructions": 130
+  },
+  "2": {
+    "basicblocks": 11,
+    "calls": "",
+    "file": "tower_unpack.cpp",
+    "fileloc": 3,
+    "instructions": 41,
+    "name": "tower_unpack",
+    "total_instructions": 41
+  },
+  "3": {
+    "basicblocks": 9,
+    "calls": "",
+    "file": "or.cpp",
+    "fileloc": 3,
+    "instructions": 23,
+    "name": "overlaps",
+    "total_instructions": 23
+  },
+  "4": {
+    "basicblocks": 23,
+    "calls": "10",
+    "file": "seed_finder.cpp",
+    "fileloc": 74,
+    "instructions": 90,
+    "loads": {
+      "G": 2,
+      "L": 3
+    },
+    "name": "findJets",
+    "stores": {
+      "G": 6,
+      "L": 1
+    },
+    "total_instructions": 102
+  },
+  "5": {
+    "basicblocks": 13,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 4,
+    "instructions": 54,
+    "name": "towers_to_cells",
+    "stores": {
+      "G": 5,
+      "L": 1
+    },
+    "total_instructions": 54
+  },
+  "6": {
+    "basicblocks": 29,
+    "calls": "10",
+    "file": "seed_finder.cpp",
+    "fileloc": 35,
+    "instructions": 62,
+    "loads": {
+      "L": 2
+    },
+    "name": "isLocalMax",
+    "total_instructions": 74
+  },
+  "7": {
+    "basicblocks": 7,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 24,
+    "instructions": 31,
+    "loads": {
+      "G": 5
+    },
+    "name": "write_clean_jets",
+    "total_instructions": 31
+  },
+  "8": {
+    "basicblocks": 55,
+    "calls": "3 3 3 3 3 3 3 3 3 3",
+    "file": "or.cpp",
+    "fileloc": 15,
+    "instructions": 290,
+    "loads": {
+      "G": 5,
+      "L": 54
+    },
+    "name": "overlapRemover",
+    "stores": {
+      "G": 5,
+      "L": 6
+    },
+    "total_instructions": 520
+  },
+  "9": {
+    "basicblocks": 24,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 11,
+    "instructions": 72,
+    "loads": {
+      "G": 5,
+      "L": 1
+    },
+    "name": "collect",
+    "stores": {
+      "L": 4
+    },
+    "total_instructions": 72
+  }
+}

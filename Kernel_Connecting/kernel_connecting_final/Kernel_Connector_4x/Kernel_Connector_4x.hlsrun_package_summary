@@ -1,0 +1,167 @@
+<ENTRY>
+{
+ "thisFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/Kernel_Connector_4x.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Dec 17 11:34:49 2026",
+ "timestampMillis": "1797536089940",
+ "buildStep": {
+  "cmdId": "1a9bac1b-4084-477a-b80e-0d2b4a75e89e",
+  "name": "vitis-run",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/logs/Kernel_Connector_4x.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --package --config /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg --work_dir Kernel_Connector_4x ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg",
+   "--work_dir",
+   "Kernel_Connector_4x"
+  ],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:34:49 2026",
+ "timestampMillis": "1797536089941",
+ "status": {
+  "cmdId": "1a9bac1b-4084-477a-b80e-0d2b4a75e89e",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Thu Dec 17 11:34:56 2026",
+ "timestampMillis": "1797536096065",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_IP",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "Kernel_Connector_4x",
+     "file": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/Kernel_Connector_4x.zip",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector4x.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/jet_types.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Dec 17 11:34:56 2026",
+ "timestampMillis": "1797536096066",
+ "buildStep": {
+  "cmdId": "174a9d34-2fa0-4e20-bdcc-e9f8a689277c",
+  "name": "export_design",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/hls.log",
+  "commandLine": "export_design -flow none",
+  "args": [
+   "-flow",
+   "none"
+  ],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:34:56 2026",
+ "timestampMillis": "1797536096066",
+ "status": {
+  "cmdId": "174a9d34-2fa0-4e20-bdcc-e9f8a689277c",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:35:14 2026",
+ "timestampMillis": "1797536114857",
+ "status": {
+  "cmdId": "174a9d34-2fa0-4e20-bdcc-e9f8a689277c",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 11:35:15 2026",
+ "timestampMillis": "1797536115075",
+ "status": {
+  "cmdId": "1a9bac1b-4084-477a-b80e-0d2b4a75e89e",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 11:35:15 2026",
+ "timestampMillis": "1797536115076",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 11:35:15 2026",
+ "timestampMillis": "1797536115076",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

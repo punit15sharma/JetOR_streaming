@@ -11,7 +11,7 @@
 namespace {
 
 const char *kInputName = "new_output.txt";
-const char *kOutputName = "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/jetGrid.txt";
+const char *kOutputName = "jetGrid.txt";
 
 bool open_input(std::ifstream &in) {
     const char *paths[] = {kInputName, "../grid.txt"};
@@ -33,7 +33,7 @@ std::string source_output_path() {
     if (slash == std::string::npos) {
         return kOutputName;
     }
-    return kOutputName;
+    return path.substr(0, slash + 1) + kOutputName;
 }
 
 

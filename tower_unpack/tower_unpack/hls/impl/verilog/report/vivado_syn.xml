@@ -1,0 +1,110 @@
+<profile>
+<RunData>
+  <RUN_TYPE>synth</RUN_TYPE>
+  <VIVADO_VERSION>v.2024.1</VIVADO_VERSION>
+  <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+</RunData>
+<TimingReport>
+  <TargetClockPeriod>10.000</TargetClockPeriod>
+  <AchievedClockPeriod>1.232</AchievedClockPeriod>
+  <CLOCK_NAME>ap_clk</CLOCK_NAME>
+  <CP_FINAL>1.232</CP_FINAL>
+  <CP_ROUTE>NA</CP_ROUTE>
+  <CP_SYNTH>1.232</CP_SYNTH>
+  <CP_TARGET>10.000</CP_TARGET>
+  <SLACK_FINAL>8.768</SLACK_FINAL>
+  <SLACK_ROUTE></SLACK_ROUTE>
+  <SLACK_SYNTH>8.768</SLACK_SYNTH>
+  <TIMING_MET>TRUE</TIMING_MET>
+  <TNS_FINAL>0.000</TNS_FINAL>
+  <TNS_ROUTE>NA</TNS_ROUTE>
+  <TNS_SYNTH>0.000</TNS_SYNTH>
+  <WNS_FINAL>8.768</WNS_FINAL>
+  <WNS_ROUTE>NA</WNS_ROUTE>
+  <WNS_SYNTH>8.768</WNS_SYNTH>
+</TimingReport>
+<AreaReport>
+  <Resources>
+    <BRAM>0</BRAM>
+    <CLB>0</CLB>
+    <DSP>0</DSP>
+    <FF>225</FF>
+    <LATCH>0</LATCH>
+    <LUT>140</LUT>
+    <SRL>0</SRL>
+    <URAM>0</URAM>
+  </Resources>
+  <AvailableResources>
+    <BRAM>5376</BRAM>
+    <CLB>0</CLB>
+    <DSP>12288</DSP>
+    <FF>3456000</FF>
+    <LUT>1728000</LUT>
+    <URAM>1280</URAM>
+  </AvailableResources>
+</AreaReport>
+<RtlModules>
+  <RtlModule CELL="inst" DEPTH="0" FILE_NAME="bd_0_hls_inst_0.v" ORIG_REF_NAME="tower_unpack" TOP_CELL="bd_0_i/hls_inst/inst">
+    <SubModules count="4">control_s_axi_U flow_control_loop_pipe_U regslice_both_in_r_U regslice_both_out_r_U</SubModules>
+    <Resources FF="225" LUT="140" LogicLUT="140"/>
+    <LocalResources FF="58" LUT="1" LogicLUT="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/control_s_axi_U" DEPTH="1" FILE_NAME="tower_unpack.v" ORIG_REF_NAME="tower_unpack_control_s_axi">
+    <Resources FF="28" LUT="33" LogicLUT="33"/>
+  </RtlModule>
+  <RtlModule CELL="inst/flow_control_loop_pipe_U" DEPTH="1" FILE_NAME="tower_unpack.v" ORIG_REF_NAME="tower_unpack_flow_control_loop_pipe">
+    <Resources FF="1" LUT="19" LogicLUT="19"/>
+  </RtlModule>
+  <RtlModule CELL="inst/regslice_both_in_r_U" DEPTH="1" FILE_NAME="tower_unpack.v" ORIG_REF_NAME="tower_unpack_regslice_both">
+    <Resources FF="69" LUT="42" LogicLUT="42"/>
+  </RtlModule>
+  <RtlModule CELL="inst/regslice_both_out_r_U" DEPTH="1" FILE_NAME="tower_unpack.v" ORIG_REF_NAME="tower_unpack_regslice_both">
+    <Resources FF="69" LUT="45" LogicLUT="45"/>
+  </RtlModule>
+</RtlModules>
+<TimingPaths>
+  <TPATH DATAPATH_DELAY="1.128" DATAPATH_LOGIC_DELAY="0.355" DATAPATH_NET_DELAY="0.773" ENDPOINT_PIN="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[0]/CE" LOGIC_LEVELS="3" MAX_FANOUT="38" SLACK="8.768" STARTPOINT_PIN="bd_0_i/hls_inst/inst/ap_done_reg_reg/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/ap_done_reg_reg" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack.v" LINE_NUMBER="252"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[0]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack_regslice_both.v" LINE_NUMBER="42"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.128" DATAPATH_LOGIC_DELAY="0.355" DATAPATH_NET_DELAY="0.773" ENDPOINT_PIN="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[10]/CE" LOGIC_LEVELS="3" MAX_FANOUT="38" SLACK="8.768" STARTPOINT_PIN="bd_0_i/hls_inst/inst/ap_done_reg_reg/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/ap_done_reg_reg" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack.v" LINE_NUMBER="252"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[10]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack_regslice_both.v" LINE_NUMBER="42"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.128" DATAPATH_LOGIC_DELAY="0.355" DATAPATH_NET_DELAY="0.773" ENDPOINT_PIN="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[11]/CE" LOGIC_LEVELS="3" MAX_FANOUT="38" SLACK="8.768" STARTPOINT_PIN="bd_0_i/hls_inst/inst/ap_done_reg_reg/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/ap_done_reg_reg" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack.v" LINE_NUMBER="252"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[11]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack_regslice_both.v" LINE_NUMBER="42"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.128" DATAPATH_LOGIC_DELAY="0.355" DATAPATH_NET_DELAY="0.773" ENDPOINT_PIN="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[16]/CE" LOGIC_LEVELS="3" MAX_FANOUT="38" SLACK="8.768" STARTPOINT_PIN="bd_0_i/hls_inst/inst/ap_done_reg_reg/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/ap_done_reg_reg" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack.v" LINE_NUMBER="252"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[16]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack_regslice_both.v" LINE_NUMBER="42"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.128" DATAPATH_LOGIC_DELAY="0.355" DATAPATH_NET_DELAY="0.773" ENDPOINT_PIN="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[17]/CE" LOGIC_LEVELS="3" MAX_FANOUT="38" SLACK="8.768" STARTPOINT_PIN="bd_0_i/hls_inst/inst/ap_done_reg_reg/C">
+    <CELL NAME="bd_0_i/hls_inst/inst/ap_done_reg_reg" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack.v" LINE_NUMBER="252"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_4" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p2[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT4" FILE_NAME="tower_unpack_control_s_axi.v" LINE_NUMBER="119"/>
+    <CELL NAME="bd_0_i/hls_inst/inst/regslice_both_out_r_U/data_p1_reg[17]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" FILE_NAME="tower_unpack_regslice_both.v" LINE_NUMBER="42"/>
+  </TPATH>
+</TimingPaths>
+<VivadoReportFiles>
+  <ReportFile TYPE="design_analysis" PATH="verilog/report/tower_unpack_design_analysis_synth.rpt"/>
+  <ReportFile TYPE="failfast" PATH="verilog/report/tower_unpack_failfast_synth.rpt"/>
+  <ReportFile TYPE="timing" PATH="verilog/report/tower_unpack_timing_synth.rpt"/>
+  <ReportFile TYPE="timing_paths" PATH="verilog/report/tower_unpack_timing_paths_synth.rpt"/>
+  <ReportFile TYPE="utilization" PATH="verilog/report/tower_unpack_utilization_synth.rpt"/>
+  <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/tower_unpack_utilization_hierarchical_synth.rpt"/>
+</VivadoReportFiles>
+</profile>

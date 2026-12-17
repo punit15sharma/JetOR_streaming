@@ -9,15 +9,28 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226603",
+ "dateTimestamp": "Thu Dec 17 10:59:07 2026",
+ "timestampMillis": "1797533947292",
  "buildStep": {
-  "cmdId": "485a93c9-3933-489c-a47b-c08505c0fb14",
-  "name": "vitis_hls",
-  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/vitis_hls.log",
-  "commandLine": "vitis_hls",
-  "args": [],
-  "iniFiles": [],
+  "cmdId": "51ca15a6-ef55-4c7f-a695-c9fbd20c878c",
+  "name": "v++",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/logs/seed_finder.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg --work_dir seed_finder ",
+  "args": [
+   "-c",
+   "--mode",
+   "hls",
+   "--config",
+   "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg",
+   "--work_dir",
+   "seed_finder"
+  ],
+  "iniFiles": [
+   {
+    "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg",
+    "content": "part=xcu250-figd2104-2L-e\n\n[hls]\nflow_target=vivado\npackage.output.format=ip_catalog\npackage.output.syn=false\nclock=10ns\nsyn.top=seedFinder\nsyn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp\nsyn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h\ntb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp\ntb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt\n"
+   }
+  ],
   "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder"
  }
 }
@@ -25,10 +38,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226603",
+ "dateTimestamp": "Thu Dec 17 10:59:07 2026",
+ "timestampMillis": "1797533947292",
  "status": {
-  "cmdId": "485a93c9-3933-489c-a47b-c08505c0fb14",
+  "cmdId": "51ca15a6-ef55-4c7f-a695-c9fbd20c878c",
   "state": "CS_RUNNING"
  }
 }
@@ -36,8 +49,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226605",
+ "dateTimestamp": "Thu Dec 17 10:59:13 2026",
+ "timestampMillis": "1797533953168",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -50,7 +63,7 @@
    {
     "base": {
      "type": "KERNEL",
-     "name": "jetFinder",
+     "name": "seedFinder",
      "file": "",
      "reports": [],
      "uuid": ""
@@ -73,10 +86,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226605",
+ "dateTimestamp": "Thu Dec 17 10:59:13 2026",
+ "timestampMillis": "1797533953169",
  "buildStep": {
-  "cmdId": "b1411773-e1d6-4302-ad1e-375e51dfdefe",
+  "cmdId": "49aa8124-9ed6-4c38-916b-0482026a2f38",
   "name": "csynth_design",
   "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/hls.log",
   "commandLine": "csynth_design",
@@ -89,10 +102,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226605",
+ "dateTimestamp": "Thu Dec 17 10:59:13 2026",
+ "timestampMillis": "1797533953169",
  "status": {
-  "cmdId": "b1411773-e1d6-4302-ad1e-375e51dfdefe",
+  "cmdId": "49aa8124-9ed6-4c38-916b-0482026a2f38",
   "state": "CS_RUNNING"
  }
 }
@@ -100,8 +113,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226605",
+ "dateTimestamp": "Thu Dec 17 10:59:13 2026",
+ "timestampMillis": "1797533953170",
  "report": {
   "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/hls_data.json",
   "name": "",
@@ -114,8 +127,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226606",
+ "dateTimestamp": "Thu Dec 17 10:59:13 2026",
+ "timestampMillis": "1797533953170",
  "report": {
   "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth.rpt",
   "name": "",
@@ -128,8 +141,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 14:47:06 2026",
- "timestampMillis": "1797461226606",
+ "dateTimestamp": "Thu Dec 17 10:59:13 2026",
+ "timestampMillis": "1797533953170",
  "report": {
   "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/syn/report/csynth.xml",
   "name": "",
@@ -141,54 +154,51 @@
 </ENTRY>
 <ENTRY>
 {
- "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 14:47:19 2026",
- "timestampMillis": "1797461239332",
- "report": {
-  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls",
-  "name": "",
-  "fileType": "DIR",
-  "reportType": "HLS_DATAFLOW",
-  "cmdId": ""
- }
-}
-</ENTRY>
-<ENTRY>
-{
- "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 14:47:19 2026",
- "timestampMillis": "1797461239332",
- "report": {
-  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls",
-  "name": "",
-  "fileType": "DIR",
-  "reportType": "HLS_FUNCTION_CALL_GRAPH",
-  "cmdId": ""
- }
-}
-</ENTRY>
-<ENTRY>
-{
- "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 14:47:19 2026",
- "timestampMillis": "1797461239332",
- "report": {
-  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls",
-  "name": "",
-  "fileType": "DIR",
-  "reportType": "HLS_SCHEDULE",
-  "cmdId": ""
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 10:59:18 2026",
+ "timestampMillis": "1797533958153",
+ "status": {
+  "cmdId": "49aa8124-9ed6-4c38-916b-0482026a2f38",
+  "state": "CS_FAILED"
  }
 }
 </ENTRY>
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 14:47:19 2026",
- "timestampMillis": "1797461239333",
+ "dateTimestamp": "Thu Dec 17 10:59:18 2026",
+ "timestampMillis": "1797533958329",
  "status": {
-  "cmdId": "b1411773-e1d6-4302-ad1e-375e51dfdefe",
-  "state": "CS_PASSED"
+  "cmdId": "51ca15a6-ef55-4c7f-a695-c9fbd20c878c",
+  "state": "CS_FAILED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 10:59:18 2026",
+ "timestampMillis": "1797533958333",
+ "report": {
+  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/reports/v++_compile_seed_finder_guidance.html",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 10:59:18 2026",
+ "timestampMillis": "1797533958334",
+ "report": {
+  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/reports/.db/v++_compile_seed_finder_guidance.pb3",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
  }
 }
 </ENTRY>

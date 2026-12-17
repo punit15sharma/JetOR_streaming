@@ -9,14 +9,22 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Wed Dec 16 14:46:56 2026",
- "timestampMillis": "1797461216985",
+ "dateTimestamp": "Thu Dec 17 09:04:13 2026",
+ "timestampMillis": "1797527053317",
  "buildStep": {
-  "cmdId": "3634a04e-6bd2-4e0e-8fcb-e1316e279d13",
-  "name": "vitis_hls",
-  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/vitis_hls.log",
-  "commandLine": "vitis_hls",
-  "args": [],
+  "cmdId": "312ae9d2-8c83-44b5-85e0-38469bad8a14",
+  "name": "vitis-run",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/logs/seed_finder.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg --work_dir seed_finder ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg",
+   "--work_dir",
+   "seed_finder"
+  ],
   "iniFiles": [],
   "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder"
  }
@@ -25,10 +33,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 14:46:56 2026",
- "timestampMillis": "1797461216985",
+ "dateTimestamp": "Thu Dec 17 09:04:13 2026",
+ "timestampMillis": "1797527053317",
  "status": {
-  "cmdId": "3634a04e-6bd2-4e0e-8fcb-e1316e279d13",
+  "cmdId": "312ae9d2-8c83-44b5-85e0-38469bad8a14",
   "state": "CS_RUNNING"
  }
 }
@@ -36,8 +44,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Wed Dec 16 14:46:56 2026",
- "timestampMillis": "1797461216987",
+ "dateTimestamp": "Thu Dec 17 09:04:19 2026",
+ "timestampMillis": "1797527059235",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -50,7 +58,7 @@
    {
     "base": {
      "type": "KERNEL",
-     "name": "jetFinder",
+     "name": "seedFinder",
      "file": "",
      "reports": [],
      "uuid": ""
@@ -73,10 +81,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Wed Dec 16 14:46:56 2026",
- "timestampMillis": "1797461216987",
+ "dateTimestamp": "Thu Dec 17 09:04:19 2026",
+ "timestampMillis": "1797527059236",
  "buildStep": {
-  "cmdId": "4f620aac-d22d-425f-8900-74bebf5185b4",
+  "cmdId": "6d890685-52c9-493e-af61-6fe9398cfcde",
   "name": "csim_design",
   "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/hls.log",
   "commandLine": "csim_design",
@@ -89,10 +97,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 14:46:56 2026",
- "timestampMillis": "1797461216987",
+ "dateTimestamp": "Thu Dec 17 09:04:19 2026",
+ "timestampMillis": "1797527059236",
  "status": {
-  "cmdId": "4f620aac-d22d-425f-8900-74bebf5185b4",
+  "cmdId": "6d890685-52c9-493e-af61-6fe9398cfcde",
   "state": "CS_RUNNING"
  }
 }
@@ -100,11 +108,50 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 14:46:58 2026",
- "timestampMillis": "1797461218298",
+ "dateTimestamp": "Thu Dec 17 09:04:19 2026",
+ "timestampMillis": "1797527059665",
  "status": {
-  "cmdId": "4f620aac-d22d-425f-8900-74bebf5185b4",
+  "cmdId": "6d890685-52c9-493e-af61-6fe9398cfcde",
   "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 09:04:19 2026",
+ "timestampMillis": "1797527059844",
+ "status": {
+  "cmdId": "312ae9d2-8c83-44b5-85e0-38469bad8a14",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 09:04:19 2026",
+ "timestampMillis": "1797527059845",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 09:04:19 2026",
+ "timestampMillis": "1797527059845",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
  }
 }
 </ENTRY>

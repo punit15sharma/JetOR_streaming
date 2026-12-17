@@ -1,0 +1,11 @@
+{
+  "name": "kernel_connecting_final",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg"
+    ],
+    "work_dir": "Kernel_Connector_4x"
+  }
+}

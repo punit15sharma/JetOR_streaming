@@ -1,0 +1,9 @@
+{
+  "name": "JetOR_streaming",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": ["Kernel_Connecting\/hls_config.cfg"],
+    "work_dir": "Kernel_Connecting"
+  }
+}

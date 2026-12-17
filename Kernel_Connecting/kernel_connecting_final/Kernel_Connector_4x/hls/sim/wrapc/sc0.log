@@ -1,0 +1,10 @@
+   Build using "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++"
+   Compiling apatb_Kernel_Connector_4x.cpp
+   Compiling apatb_Kernel_Connector_4x_util.cpp
+   Compiling Kernel_Connector_4x.cpp_pre.cpp.tb.cpp
+   Compiling Kernel_Connector_4x_test.cpp_pre.cpp.tb.cpp
+   Compiling or.cpp_pre.cpp.tb.cpp
+   Compiling seed_finder.cpp_pre.cpp.tb.cpp
+   Compiling tower_unpack.cpp_pre.cpp.tb.cpp
+   Compiling apatb_Kernel_Connector_4x_ir.ll
+   Generating cosim.tv.exe

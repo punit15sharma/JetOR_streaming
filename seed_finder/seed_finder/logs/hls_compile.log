@@ -1,220 +1,41 @@
-INFO: [v++ 60-1548] Creating build summary session with primary output /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/seed_finder.hlscompile_summary, at Wed Dec 16 08:58:49 2026
-INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder -config /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg -cmdlineconfig /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/config.cmdline
+INFO: [v++ 60-1548] Creating build summary session with primary output /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/seed_finder.hlscompile_summary, at Thu Dec 17 10:59:07 2026
+INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder -config /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg -cmdlineconfig /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder/hls/config.cmdline
 
 ****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
   **** SW Build 5069499 on May 21 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Wed Dec 16 08:58:50 2026
+  **** Start of session at: Thu Dec 17 10:59:09 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
-source /state/opt/tools/Xilinx/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
-INFO: [HLS 200-10] For user 'ahead_user20' on host 'uceftrk01.ps.uci.edu' (Linux_x86_64 version 5.14.0-427.42.1.el9_4.x86_64) on Wed Dec 16 08:58:52 PST 2026
-INFO: [HLS 200-10] In directory '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder'
-INFO: [HLS 200-2005] Using work_dir /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder 
+source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'ahead_user16' on host 'atlas-fpga.gp.internal' (Linux_x86_64 version 5.14.0-687.66.2.el9_8.x86_64) on Thu Dec 17 10:59:11 PST 2026
+INFO: [HLS 200-10] In directory '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder'
+INFO: [HLS 200-2005] Using work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder 
 INFO: [HLS 200-1505] Using default flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
-INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(10)
-INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp' to the project
-INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(11)
-INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h' to the project
-INFO: [HLS 200-1465] Applying ini 'syn.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(12)
-INFO: [HLS 200-10] Adding design file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt' to the project
-INFO: [HLS 200-1465] Applying ini 'tb.file=/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(9)
-INFO: [HLS 200-10] Adding test bench file '/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp' to the project
-INFO: [HLS 200-1465] Applying ini 'syn.top=seedFinder' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(8)
-INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(4)
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(12)
+INFO: [HLS 200-10] Adding test bench file '/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/grid.txt' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.top=seedFinder' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(4)
 INFO: [HLS 200-1505] Using flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
-INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(1)
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(1)
 INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
-INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(7)
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(7)
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
-INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/hls_config.cfg(5)
-WARNING: [HLS 200-40] Skipped source file 'grid.txt'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 3.84 seconds. CPU system time: 0.68 seconds. Elapsed time: 4.33 seconds; current allocated memory: 342.766 MB.
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/hls_config.cfg(5)
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 3.99 seconds. CPU system time: 0.43 seconds. Elapsed time: 4.26 seconds; current allocated memory: 357.238 MB.
 INFO: [HLS 200-10] Analyzing design file 'seed_finder.cpp' ... 
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 2.06 seconds. CPU system time: 1.6 seconds. Elapsed time: 3.69 seconds; current allocated memory: 344.734 MB.
-INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
-INFO: [HLS 200-1995] There were 2,336 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 1,575 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 648 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 591 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 355 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 353 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 353 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 404 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 395 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 392 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 369 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 367 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 821 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 723 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 731 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 759 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder/hls/syn/report/csynth_design_size.rpt
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_40_3' is marked as complete unroll implied by the pipeline pragma (seed_finder.cpp:40:34)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_41_4' is marked as complete unroll implied by the pipeline pragma (seed_finder.cpp:41:38)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_40_3' (seed_finder.cpp:40:34) in function 'findHighest' completely with a factor of 3 (seed_finder.cpp:32:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_41_4' (seed_finder.cpp:41:38) in function 'findHighest' completely with a factor of 3 (seed_finder.cpp:32:0)
-INFO: [HLS 214-178] Inlining function 'fp_struct<float>::fp_struct(float)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (/wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h:12:0)
-INFO: [HLS 214-178] Inlining function 'fp_struct<float>::mantissa() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (/wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h:12:0)
-INFO: [HLS 214-178] Inlining function 'fp_struct<float>::expv() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (/wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h:12:0)
-INFO: [HLS 214-178] Inlining function 'fp_struct<float>::__signbit() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (/wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h:12:0)
-INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' into 'int generic_cast_IEEE754<int, float>(float, bool)' (/wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/include/FloatingPoint/hls_case_IEEE754.h:116:0)
-INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, float>(float, bool)' into '__hls_fptosi_float_i32' (/wrk/ci/prod/2024.1/hls_product/continuous/545/2024.1/src/shared/hls/clib/hlsmath/src/lib_floatconversion.cpp:51:0)
-INFO: [HLS 214-178] Inlining function 'collect(Cell*, int, float (*) [98], int (*) [98])' into 'seedFinder(Cell*, int, Cell*, int&)' (seed_finder.cpp:63:0)
-INFO: [HLS 214-178] Inlining function 'findHighest(float (*) [98], int (*) [98], Cell*, int&)' into 'seedFinder(Cell*, int, Cell*, int&)' (seed_finder.cpp:63:0)
-INFO: [HLS 214-241] Aggregating bram variable 'seeds' with compact=bit mode in 160-bits
-INFO: [HLS 214-241] Aggregating bram variable 'cells' with compact=bit mode in 160-bits
-INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=1' for array 'A' due to pipeline pragma (seed_finder.cpp:64:11)
-INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'A' due to pipeline pragma (seed_finder.cpp:64:11)
-INFO: [HLS 214-248] Applying array_partition to 'A': Cyclic partitioning with factor 3 on dimension 1. Cyclic partitioning with factor 3 on dimension 2. (seed_finder.cpp:64:11)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.76 seconds. CPU system time: 1.08 seconds. Elapsed time: 7.58 seconds; current allocated memory: 346.523 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 346.523 MB.
-INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 348.699 MB.
-INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 351.016 MB.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.21 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.25 seconds; current allocated memory: 375.902 MB.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_8_1'(seed_finder.cpp:8:21) and 'VITIS_LOOP_9_2'(seed_finder.cpp:9:25) in function 'seedFinder' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_34_1'(seed_finder.cpp:34:22) and 'VITIS_LOOP_36_2'(seed_finder.cpp:36:30) in function 'seedFinder' into perfectly nested loops.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_8_1' (seed_finder.cpp:8:21) in function 'seedFinder'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_34_1' (seed_finder.cpp:34:22) in function 'seedFinder'.
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.18 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.19 seconds; current allocated memory: 407.828 MB.
-INFO: [HLS 200-10] Starting hardware synthesis ...
-INFO: [HLS 200-10] Synthesizing 'seedFinder' ...
-WARNING: [SYN 201-103] Legalizing function name '__hls_fptosi_float_i32' to 'p_hls_fptosi_float_i32'.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'seedFinder_Pipeline_VITIS_LOOP_8_1_VITIS_LOOP_9_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-486] Changing DSP latency (root=add_ln13) to 3 in order to utilize available DSP registers.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_8_1_VITIS_LOOP_9_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 11, loop 'VITIS_LOOP_8_1_VITIS_LOOP_9_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.17 seconds; current allocated memory: 408.867 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 408.867 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'seedFinder_Pipeline_VITIS_LOOP_16_3' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-486] Changing DSP latency (root=add_ln23) to 3 in order to utilize available DSP registers.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_16_3'.
-WARNING: [HLS 200-878] Unable to schedule the loop exit test ('icmp' operation 1 bit ('icmp_ln25', seed_finder.cpp:25->seed_finder.cpp:66)) in the first pipeline iteration (II = 1 cycles).
-Resolution: For help on HLS 200-878 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-878.html
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 2, Depth = 38, loop 'VITIS_LOOP_16_3'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.14 seconds. CPU system time: 0 seconds. Elapsed time: 0.14 seconds; current allocated memory: 408.988 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 408.988 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'p_hls_fptosi_float_i32' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining function '__hls_fptosi_float_i32'.
-INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, function '__hls_fptosi_float_i32'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 408.988 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 408.988 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'seedFinder_Pipeline_VITIS_LOOP_34_1_VITIS_LOOP_36_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-486] Changing DSP latency (root=add_ln49) to 3 in order to utilize available DSP registers.
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_34_1_VITIS_LOOP_36_2'.
-INFO: [SCHED 204-61] Discarding stage scheduling solution.
-INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 69, loop 'VITIS_LOOP_34_1_VITIS_LOOP_36_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.34 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.34 seconds; current allocated memory: 412.688 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 412.688 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'seedFinder' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 412.688 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 412.688 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'seedFinder_Pipeline_VITIS_LOOP_8_1_VITIS_LOOP_9_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'seedFinder_Pipeline_VITIS_LOOP_8_1_VITIS_LOOP_9_2' pipeline 'VITIS_LOOP_8_1_VITIS_LOOP_9_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Generating core module 'mac_muladd_7ns_7ns_7ns_13_4_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 2 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_7ns_3ns_2_11_1': 2 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'seedFinder_Pipeline_VITIS_LOOP_8_1_VITIS_LOOP_9_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 412.699 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'seedFinder_Pipeline_VITIS_LOOP_16_3' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'seedFinder_Pipeline_VITIS_LOOP_16_3' pipeline 'VITIS_LOOP_16_3' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Generating core module 'mac_muladd_13s_7ns_7ns_13_4_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32ns_3ns_2_36_1': 2 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'seedFinder_Pipeline_VITIS_LOOP_16_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 415.703 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'p_hls_fptosi_float_i32' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'p_hls_fptosi_float_i32'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 417.965 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'seedFinder_Pipeline_VITIS_LOOP_34_1_VITIS_LOOP_36_2' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'seedFinder_Pipeline_VITIS_LOOP_34_1_VITIS_LOOP_36_2' pipeline 'VITIS_LOOP_34_1_VITIS_LOOP_36_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-104] Estimated max fanout for 'seedFinder_Pipeline_VITIS_LOOP_34_1_VITIS_LOOP_36_2' is 9913 from HDL expression: (1'b0 == ap_block_pp0_stage0_11001)
-INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_3_full_dsp_1': 9 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_1_no_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mac_muladd_7ns_6ns_7ns_13_4_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_6ns_8ns_13_1_1': 3 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 3 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'sitofp_32ns_32_2_no_dsp_1': 9 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_32_1_1': 18 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_6ns_3ns_2_10_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_7ns_3ns_2_11_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'seedFinder_Pipeline_VITIS_LOOP_34_1_VITIS_LOOP_36_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.18 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.35 seconds; current allocated memory: 423.219 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'seedFinder' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-500] Setting interface mode on port 'seedFinder/cells' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'seedFinder/numCells' to 'ap_none'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'seedFinder/seeds' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'seedFinder/numSeeds' to 'ap_vld'.
-INFO: [RTGEN 206-500] Setting interface mode on function 'seedFinder' to 'ap_ctrl_hs'.
-INFO: [RTGEN 206-100] Finished creating RTL model for 'seedFinder'.
-INFO: [RTMG 210-278] Implementing memory 'seedFinder_A_RAM_AUTO_1R1W' using auto RAMs.
-INFO: [RTMG 210-278] Implementing memory 'seedFinder_F_RAM_AUTO_1R1W' using auto RAMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.21 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.27 seconds; current allocated memory: 430.594 MB.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.25 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.3 seconds; current allocated memory: 433.426 MB.
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.4 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.43 seconds; current allocated memory: 438.918 MB.
-INFO: [VHDL 208-304] Generating VHDL RTL for seedFinder.
-INFO: [VLOG 209-307] Generating Verilog RTL for seedFinder.
-INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
-INFO: [HLS 200-789] **** Estimated Fmax: 143.02 MHz
-INFO: [HLS 200-112] Total CPU user time: 11.36 seconds. Total CPU system time: 3.62 seconds. Total elapsed time: 18.85 seconds; peak allocated memory: 439.055 MB.
-INFO: [v++ 60-791] Total elapsed time: 0h 0m 23s
+WARNING: [HLS 200-1986] Could not apply TOP directive, invalid function, label, or variable (:0)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1.94 seconds. CPU system time: 0.77 seconds. Elapsed time: 2.72 seconds; current allocated memory: 358.984 MB.
+ERROR: [HLS 214-157] Top function not found: there is no function named 'seedFinder'
+ERROR: Error in opt
+INFO: [HLS 200-112] Total CPU user time: 7.84 seconds. Total CPU system time: 1.45 seconds. Total elapsed time: 9.15 seconds; peak allocated memory: 359.250 MB.

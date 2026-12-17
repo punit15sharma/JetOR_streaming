@@ -1,86 +1,62 @@
 [
   {
-    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector",
+    "directory": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting",
     "arguments": [
       "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls",
       "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
       "",
       "-c",
-      "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/KernelConnector.cpp"
+      "/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp"
     ],
-    "file": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/KernelConnector.cpp"
+    "file": "/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp"
   },
   {
-    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector",
+    "directory": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting",
     "arguments": [
       "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls",
       "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
       "",
       "-c",
-      "/media/diskDrive/ahead/ahead_user12/AHEAD/KernelHLSStuff/Kernel1_Square/Kernel1Square.cpp"
+      "/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp"
     ],
-    "file": "/media/diskDrive/ahead/ahead_user12/AHEAD/KernelHLSStuff/Kernel1_Square/Kernel1Square.cpp"
+    "file": "/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp"
   },
   {
-    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector",
+    "directory": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting",
     "arguments": [
       "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls",
       "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
       "",
       "-c",
-      "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel2_Sum/Kernel2Sum/Kernel2Sum.cpp"
+      "/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp"
     ],
-    "file": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel2_Sum/Kernel2Sum/Kernel2Sum.cpp"
+    "file": "/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp"
   },
   {
-    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector",
+    "directory": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting",
     "arguments": [
       "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls",
       "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
       "",
       "-c",
-      "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel1_Square/Kernel1Square.cpp"
+      "/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x.cpp"
     ],
-    "file": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel1_Square/Kernel1Square.cpp"
+    "file": "/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x.cpp"
   },
   {
-    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector",
-    "arguments": [
-      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
-      "-fhls",
-      "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
-      "",
-      "-c",
-      "/media/diskDrive/ahead/ahead_user12/AHEAD/KernelHLSStuff/Kernel2_Sum/Kernel2Sum/Kernel2Sum.cpp"
-    ],
-    "file": "/media/diskDrive/ahead/ahead_user12/AHEAD/KernelHLSStuff/Kernel2_Sum/Kernel2Sum/Kernel2Sum.cpp"
-  },
-  {
-    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector",
+    "directory": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting",
     "arguments": [
       "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls-tb",
       "-hls-sim-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include",
       "",
       "-c",
-      "/media/diskDrive/ahead/ahead_user12/AHEAD/KernelHLSStuff/Kernel_connected/KernelConnector/KernelConnector_test.cpp"
+      "/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x_test.cpp"
     ],
-    "file": "/media/diskDrive/ahead/ahead_user12/AHEAD/KernelHLSStuff/Kernel_connected/KernelConnector/KernelConnector_test.cpp"
-  },
-  {
-    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector",
-    "arguments": [
-      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
-      "-fhls-tb",
-      "-hls-sim-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include",
-      "",
-      "-c",
-      "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/KernelConnector_test.cpp"
-    ],
-    "file": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/KernelHLSStuff/Kernel_connected/KernelConnector/KernelConnector_test.cpp"
+    "file": "/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x_test.cpp"
   }
 ]

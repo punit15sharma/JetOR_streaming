@@ -1,0 +1,740 @@
+<stg><name>Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1</name>
+
+
+<trans_list>
+
+<trans id="47" from="1" to="2">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+</trans_list>
+
+
+
+<state_list>
+
+<state id="1" st_id="2">
+
+<operation id="5" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="8" bw="31" op_0_bw="32">
+<![CDATA[
+newFuncRoot:0 %n_5 = alloca i32 1
+
+]]></Node>
+<StgValue><ssdm name="n_5"/></StgValue>
+</operation>
+
+<operation id="6" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="9" bw="0" op_0_bw="0" op_1_bw="160" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
+<![CDATA[
+newFuncRoot:1 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i160 %out_r, void @empty_8, i32 0, i32 0, void @empty_7, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0
+
+]]></Node>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
+</operation>
+
+<operation id="7" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="10" bw="32" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+newFuncRoot:2 %numClean_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %numClean
+
+]]></Node>
+<StgValue><ssdm name="numClean_read"/></StgValue>
+</operation>
+
+<operation id="8" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="11" bw="0" op_0_bw="31" op_1_bw="31">
+<![CDATA[
+newFuncRoot:3 %store_ln25 = store i31 0, i31 %n_5
+
+]]></Node>
+<StgValue><ssdm name="store_ln25"/></StgValue>
+</operation>
+
+<operation id="9" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="12" bw="0" op_0_bw="0">
+<![CDATA[
+newFuncRoot:4 %br_ln0 = br void %for.inc.i
+
+]]></Node>
+<StgValue><ssdm name="br_ln0"/></StgValue>
+</operation>
+
+<operation id="10" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="14" bw="31" op_0_bw="31" op_1_bw="0">
+<![CDATA[
+for.inc.i:0 %n = load i31 %n_5
+
+]]></Node>
+<StgValue><ssdm name="n"/></StgValue>
+</operation>
+
+<operation id="11" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="15" bw="32" op_0_bw="31">
+<![CDATA[
+for.inc.i:1 %zext_ln25_1 = zext i31 %n
+
+]]></Node>
+<StgValue><ssdm name="zext_ln25_1"/></StgValue>
+</operation>
+
+<operation id="12" st_id="1" stage="1" lat="1">
+<core>Cmp</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="16" bw="1" op_0_bw="32" op_1_bw="32">
+<![CDATA[
+for.inc.i:2 %icmp_ln25 = icmp_slt  i32 %zext_ln25_1, i32 %numClean_read
+
+]]></Node>
+<StgValue><ssdm name="icmp_ln25"/></StgValue>
+</operation>
+
+<operation id="13" st_id="1" stage="1" lat="1">
+<core>Adder</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="17" bw="31" op_0_bw="31" op_1_bw="31">
+<![CDATA[
+for.inc.i:3 %add_ln25 = add i31 %n, i31 1
+
+]]></Node>
+<StgValue><ssdm name="add_ln25"/></StgValue>
+</operation>
+
+<operation id="14" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="18" bw="0" op_0_bw="1" op_1_bw="0" op_2_bw="0">
+<![CDATA[
+for.inc.i:4 %br_ln25 = br i1 %icmp_ln25, void %_ZL16write_clean_jetsP4CelliRN3hls6streamIS_Li0EEE.exit.loopexit.exitStub, void %for.inc.i.split
+
+]]></Node>
+<StgValue><ssdm name="br_ln25"/></StgValue>
+</operation>
+
+<operation id="15" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="20" bw="64" op_0_bw="31">
+<![CDATA[
+for.inc.i.split:0 %zext_ln25 = zext i31 %n
+
+]]></Node>
+<StgValue><ssdm name="zext_ln25"/></StgValue>
+</operation>
+
+<operation id="16" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="23" bw="4" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.i.split:3 %cleanJets_eta_addr = getelementptr i32 %cleanJets_eta, i64 0, i64 %zext_ln25
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_eta_addr"/></StgValue>
+</operation>
+
+<operation id="17" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="24" bw="4" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.i.split:4 %cleanJets_phi_addr = getelementptr i32 %cleanJets_phi, i64 0, i64 %zext_ln25
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_phi_addr"/></StgValue>
+</operation>
+
+<operation id="18" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="25" bw="4" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.i.split:5 %cleanJets_pt_addr = getelementptr i32 %cleanJets_pt, i64 0, i64 %zext_ln25
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_pt_addr"/></StgValue>
+</operation>
+
+<operation id="19" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="26" bw="4" op_0_bw="32" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.i.split:6 %cleanJets_flags_addr = getelementptr i32 %cleanJets_flags, i64 0, i64 %zext_ln25
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_flags_addr"/></StgValue>
+</operation>
+
+<operation id="20" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="27" bw="4" op_0_bw="1" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc.i.split:7 %cleanJets_last_addr = getelementptr i1 %cleanJets_last, i64 0, i64 %zext_ln25
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_last_addr"/></StgValue>
+</operation>
+
+<operation id="21" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="28" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:8 %cleanJets_eta_load = load i4 %cleanJets_eta_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_eta_load"/></StgValue>
+</operation>
+
+<operation id="22" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="29" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:9 %cleanJets_phi_load = load i4 %cleanJets_phi_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_phi_load"/></StgValue>
+</operation>
+
+<operation id="23" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="30" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:10 %cleanJets_pt_load = load i4 %cleanJets_pt_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_pt_load"/></StgValue>
+</operation>
+
+<operation id="24" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="31" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:11 %cleanJets_flags_load = load i4 %cleanJets_flags_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_flags_load"/></StgValue>
+</operation>
+
+<operation id="25" st_id="1" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="32" bw="1" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:12 %cleanJets_last_load = load i4 %cleanJets_last_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_last_load"/></StgValue>
+</operation>
+
+<operation id="26" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="1"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="36" bw="0" op_0_bw="31" op_1_bw="31" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+for.inc.i.split:16 %store_ln25 = store i31 %add_ln25, i31 %n_5
+
+]]></Node>
+<StgValue><ssdm name="store_ln25"/></StgValue>
+</operation>
+
+<operation id="38" st_id="1" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln25" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="39" bw="0">
+<![CDATA[
+_ZL16write_clean_jetsP4CelliRN3hls6streamIS_Li0EEE.exit.loopexit.exitStub:0 %ret_ln0 = ret
+
+]]></Node>
+<StgValue><ssdm name="ret_ln0"/></StgValue>
+</operation>
+</state>
+
+<state id="2" st_id="3">
+
+<operation id="27" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="21" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="0">
+<![CDATA[
+for.inc.i.split:1 %specpipeline_ln26 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_11
+
+]]></Node>
+<StgValue><ssdm name="specpipeline_ln26"/></StgValue>
+</operation>
+
+<operation id="28" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="22" bw="0" op_0_bw="0" op_1_bw="0">
+<![CDATA[
+for.inc.i.split:2 %specloopname_ln25 = specloopname void @_ssdm_op_SpecLoopName, void @empty_15
+
+]]></Node>
+<StgValue><ssdm name="specloopname_ln25"/></StgValue>
+</operation>
+
+<operation id="29" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="28" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:8 %cleanJets_eta_load = load i4 %cleanJets_eta_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_eta_load"/></StgValue>
+</operation>
+
+<operation id="30" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="29" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:9 %cleanJets_phi_load = load i4 %cleanJets_phi_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_phi_load"/></StgValue>
+</operation>
+
+<operation id="31" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="30" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:10 %cleanJets_pt_load = load i4 %cleanJets_pt_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_pt_load"/></StgValue>
+</operation>
+
+<operation id="32" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="31" bw="32" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:11 %cleanJets_flags_load = load i4 %cleanJets_flags_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_flags_load"/></StgValue>
+</operation>
+
+<operation id="33" st_id="2" stage="1" lat="2">
+<core>RAM</core>
+<MemPortIdVec>0 </MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="32" bw="1" op_0_bw="4">
+<![CDATA[
+for.inc.i.split:12 %cleanJets_last_load = load i4 %cleanJets_last_addr
+
+]]></Node>
+<StgValue><ssdm name="cleanJets_last_load"/></StgValue>
+</operation>
+
+<operation id="34" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="33" bw="129" op_0_bw="129" op_1_bw="1" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32">
+<![CDATA[
+for.inc.i.split:13 %or_ln27_3 = bitconcatenate i129 @_ssdm_op_BitConcatenate.i129.i1.i32.i32.i32.i32, i1 %cleanJets_last_load, i32 %cleanJets_flags_load, i32 %cleanJets_pt_load, i32 %cleanJets_phi_load, i32 %cleanJets_eta_load
+
+]]></Node>
+<StgValue><ssdm name="or_ln27_3"/></StgValue>
+</operation>
+
+<operation id="35" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="34" bw="160" op_0_bw="129">
+<![CDATA[
+for.inc.i.split:14 %zext_ln27 = zext i129 %or_ln27_3
+
+]]></Node>
+<StgValue><ssdm name="zext_ln27"/></StgValue>
+</operation>
+
+<operation id="36" st_id="2" stage="1" lat="1">
+<core>regslice</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="35" bw="0" op_0_bw="0" op_1_bw="160" op_2_bw="160">
+<![CDATA[
+for.inc.i.split:15 %write_ln27 = write void @_ssdm_op_Write.axis.volatile.i160P128A, i160 %out_r, i160 %zext_ln27
+
+]]></Node>
+<StgValue><ssdm name="write_ln27"/></StgValue>
+</operation>
+
+<operation id="37" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="37" bw="0" op_0_bw="0">
+<![CDATA[
+for.inc.i.split:17 %br_ln25 = br void %for.inc.i
+
+]]></Node>
+<StgValue><ssdm name="br_ln25"/></StgValue>
+</operation>
+</state>
+</state_list>
+
+
+<ports>
+<port id="48" name="numClean" dir="0" iftype="0">
+<core>NULL</core><StgValue><ssdm name="numClean"/></StgValue>
+</port>
+<port id="49" name="out_r" dir="1" iftype="0">
+<core>NULL</core><StgValue><ssdm name="out_r"/></StgValue>
+</port>
+<port id="50" name="cleanJets_eta" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="cleanJets_eta"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="51" name="cleanJets_phi" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="cleanJets_phi"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="52" name="cleanJets_pt" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="cleanJets_pt"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="53" name="cleanJets_flags" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="cleanJets_flags"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+<port id="54" name="cleanJets_last" dir="0" iftype="1">
+<core>RAM</core><StgValue><ssdm name="cleanJets_last"/><MemPortTyVec>1 3 </MemPortTyVec>
+</StgValue>
+</port>
+</ports>
+
+
+<dataflows>
+<dataflow id="56" from="StgValue_55" to="n_5" fromId="55" toId="5">
+</dataflow>
+<dataflow id="58" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="57" toId="6">
+</dataflow>
+<dataflow id="59" from="out_r" to="specinterface_ln0" fromId="49" toId="6">
+</dataflow>
+<dataflow id="61" from="empty_8" to="specinterface_ln0" fromId="60" toId="6">
+</dataflow>
+<dataflow id="63" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="64" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="66" from="empty_7" to="specinterface_ln0" fromId="65" toId="6">
+</dataflow>
+<dataflow id="67" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="68" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="70" from="empty_11" to="specinterface_ln0" fromId="69" toId="6">
+</dataflow>
+<dataflow id="71" from="empty_11" to="specinterface_ln0" fromId="69" toId="6">
+</dataflow>
+<dataflow id="72" from="empty_11" to="specinterface_ln0" fromId="69" toId="6">
+</dataflow>
+<dataflow id="73" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="74" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="75" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="76" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="77" from="empty_11" to="specinterface_ln0" fromId="69" toId="6">
+</dataflow>
+<dataflow id="78" from="empty_11" to="specinterface_ln0" fromId="69" toId="6">
+</dataflow>
+<dataflow id="80" from="StgValue_79" to="specinterface_ln0" fromId="79" toId="6">
+</dataflow>
+<dataflow id="81" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="82" from="StgValue_62" to="specinterface_ln0" fromId="62" toId="6">
+</dataflow>
+<dataflow id="84" from="_ssdm_op_Read.ap_auto.i32" to="numClean_read" fromId="83" toId="7">
+</dataflow>
+<dataflow id="85" from="numClean" to="numClean_read" fromId="48" toId="7">
+</dataflow>
+<dataflow id="87" from="StgValue_86" to="store_ln25" fromId="86" toId="8">
+</dataflow>
+<dataflow id="88" from="n_5" to="store_ln25" fromId="5" toId="8">
+</dataflow>
+<dataflow id="89" from="n_5" to="n" fromId="5" toId="10">
+</dataflow>
+<dataflow id="90" from="n" to="zext_ln25_1" fromId="10" toId="11">
+</dataflow>
+<dataflow id="91" from="zext_ln25_1" to="icmp_ln25" fromId="11" toId="12">
+</dataflow>
+<dataflow id="92" from="numClean_read" to="icmp_ln25" fromId="7" toId="12">
+</dataflow>
+<dataflow id="93" from="n" to="add_ln25" fromId="10" toId="13">
+</dataflow>
+<dataflow id="95" from="StgValue_94" to="add_ln25" fromId="94" toId="13">
+</dataflow>
+<dataflow id="96" from="icmp_ln25" to="br_ln25" fromId="12" toId="14">
+</dataflow>
+<dataflow id="97" from="n" to="zext_ln25" fromId="10" toId="15">
+</dataflow>
+<dataflow id="98" from="cleanJets_eta" to="cleanJets_eta_addr" fromId="50" toId="16">
+</dataflow>
+<dataflow id="100" from="StgValue_99" to="cleanJets_eta_addr" fromId="99" toId="16">
+</dataflow>
+<dataflow id="101" from="zext_ln25" to="cleanJets_eta_addr" fromId="15" toId="16">
+</dataflow>
+<dataflow id="102" from="cleanJets_phi" to="cleanJets_phi_addr" fromId="51" toId="17">
+</dataflow>
+<dataflow id="103" from="StgValue_99" to="cleanJets_phi_addr" fromId="99" toId="17">
+</dataflow>
+<dataflow id="104" from="zext_ln25" to="cleanJets_phi_addr" fromId="15" toId="17">
+</dataflow>
+<dataflow id="105" from="cleanJets_pt" to="cleanJets_pt_addr" fromId="52" toId="18">
+</dataflow>
+<dataflow id="106" from="StgValue_99" to="cleanJets_pt_addr" fromId="99" toId="18">
+</dataflow>
+<dataflow id="107" from="zext_ln25" to="cleanJets_pt_addr" fromId="15" toId="18">
+</dataflow>
+<dataflow id="108" from="cleanJets_flags" to="cleanJets_flags_addr" fromId="53" toId="19">
+</dataflow>
+<dataflow id="109" from="StgValue_99" to="cleanJets_flags_addr" fromId="99" toId="19">
+</dataflow>
+<dataflow id="110" from="zext_ln25" to="cleanJets_flags_addr" fromId="15" toId="19">
+</dataflow>
+<dataflow id="111" from="cleanJets_last" to="cleanJets_last_addr" fromId="54" toId="20">
+</dataflow>
+<dataflow id="112" from="StgValue_99" to="cleanJets_last_addr" fromId="99" toId="20">
+</dataflow>
+<dataflow id="113" from="zext_ln25" to="cleanJets_last_addr" fromId="15" toId="20">
+</dataflow>
+<dataflow id="114" from="cleanJets_eta_addr" to="cleanJets_eta_load" fromId="16" toId="21">
+</dataflow>
+<dataflow id="115" from="cleanJets_phi_addr" to="cleanJets_phi_load" fromId="17" toId="22">
+</dataflow>
+<dataflow id="116" from="cleanJets_pt_addr" to="cleanJets_pt_load" fromId="18" toId="23">
+</dataflow>
+<dataflow id="117" from="cleanJets_flags_addr" to="cleanJets_flags_load" fromId="19" toId="24">
+</dataflow>
+<dataflow id="118" from="cleanJets_last_addr" to="cleanJets_last_load" fromId="20" toId="25">
+</dataflow>
+<dataflow id="119" from="add_ln25" to="store_ln25" fromId="13" toId="26">
+</dataflow>
+<dataflow id="120" from="n_5" to="store_ln25" fromId="5" toId="26">
+</dataflow>
+<dataflow id="122" from="_ssdm_op_SpecPipeline" to="specpipeline_ln26" fromId="121" toId="27">
+</dataflow>
+<dataflow id="123" from="StgValue_55" to="specpipeline_ln26" fromId="55" toId="27">
+</dataflow>
+<dataflow id="124" from="StgValue_62" to="specpipeline_ln26" fromId="62" toId="27">
+</dataflow>
+<dataflow id="125" from="StgValue_62" to="specpipeline_ln26" fromId="62" toId="27">
+</dataflow>
+<dataflow id="126" from="StgValue_62" to="specpipeline_ln26" fromId="62" toId="27">
+</dataflow>
+<dataflow id="127" from="empty_11" to="specpipeline_ln26" fromId="69" toId="27">
+</dataflow>
+<dataflow id="129" from="_ssdm_op_SpecLoopName" to="specloopname_ln25" fromId="128" toId="28">
+</dataflow>
+<dataflow id="131" from="empty_15" to="specloopname_ln25" fromId="130" toId="28">
+</dataflow>
+<dataflow id="132" from="cleanJets_eta_addr" to="cleanJets_eta_load" fromId="16" toId="29">
+</dataflow>
+<dataflow id="133" from="cleanJets_phi_addr" to="cleanJets_phi_load" fromId="17" toId="30">
+</dataflow>
+<dataflow id="134" from="cleanJets_pt_addr" to="cleanJets_pt_load" fromId="18" toId="31">
+</dataflow>
+<dataflow id="135" from="cleanJets_flags_addr" to="cleanJets_flags_load" fromId="19" toId="32">
+</dataflow>
+<dataflow id="136" from="cleanJets_last_addr" to="cleanJets_last_load" fromId="20" toId="33">
+</dataflow>
+<dataflow id="138" from="_ssdm_op_BitConcatenate.i129.i1.i32.i32.i32.i32" to="or_ln27_3" fromId="137" toId="34">
+</dataflow>
+<dataflow id="139" from="cleanJets_last_load" to="or_ln27_3" fromId="33" toId="34">
+</dataflow>
+<dataflow id="140" from="cleanJets_flags_load" to="or_ln27_3" fromId="32" toId="34">
+</dataflow>
+<dataflow id="141" from="cleanJets_pt_load" to="or_ln27_3" fromId="31" toId="34">
+</dataflow>
+<dataflow id="142" from="cleanJets_phi_load" to="or_ln27_3" fromId="30" toId="34">
+</dataflow>
+<dataflow id="143" from="cleanJets_eta_load" to="or_ln27_3" fromId="29" toId="34">
+</dataflow>
+<dataflow id="144" from="or_ln27_3" to="zext_ln27" fromId="34" toId="35">
+</dataflow>
+<dataflow id="146" from="_ssdm_op_Write.axis.volatile.i160P128A" to="write_ln27" fromId="145" toId="36">
+</dataflow>
+<dataflow id="147" from="out_r" to="write_ln27" fromId="49" toId="36">
+</dataflow>
+<dataflow id="148" from="zext_ln27" to="write_ln27" fromId="35" toId="36">
+</dataflow>
+<dataflow id="149" from="icmp_ln25" to="StgValue_2" fromId="12" toId="2">
+</dataflow>
+</dataflows>
+
+
+</stg>

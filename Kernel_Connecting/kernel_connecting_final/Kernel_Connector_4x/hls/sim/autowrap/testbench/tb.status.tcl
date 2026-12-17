@@ -1,0 +1,1 @@
+set ::AESL_AUTOSIM::gTopFileName /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/./sim/autowrap/testbench/Kernel_Connector_4x.cpp_pre.cpp.tb.cpp

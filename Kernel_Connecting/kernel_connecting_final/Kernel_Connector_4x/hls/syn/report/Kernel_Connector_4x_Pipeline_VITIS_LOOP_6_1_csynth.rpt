@@ -1,0 +1,169 @@
+
+
+================================================================
+== Vitis HLS Report for 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1'
+================================================================
+* Date:           Thu Dec 17 11:33:43 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        Kernel_Connector_4x
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  2.455 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval  |                    Pipeline                   |
+    |   min   |   max   |    min    |    max    | min |  max |                      Type                     |
+    +---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+    |        2|     8193|  20.000 ns|  81.930 us|    1|  8192|  loop auto-rewind stp(delay=0 clock cycles(s))|
+    +---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +------------------+---------+---------+----------+-----------+-----------+----------+----------+
+        |                  |  Latency (cycles) | Iteration|  Initiation Interval  |   Trip   |          |
+        |     Loop Name    |   min   |   max   |  Latency |  achieved |   target  |   Count  | Pipelined|
+        +------------------+---------+---------+----------+-----------+-----------+----------+----------+
+        |- VITIS_LOOP_6_1  |        0|     8191|         1|          1|          1|  0 ~ 8192|       yes|
+        +------------------+---------+---------+----------+-----------+-----------+----------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|      105|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|        -|        -|     -|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        0|       45|     -|
+|Register             |        -|      -|       48|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|       48|      150|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     1344|   3072|   864000|   432000|   320|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     5376|  12288|  3456000|  1728000|  1280|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------------+----------+----+---+----+------------+------------+
+    |         Variable Name        | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------------+----------+----+---+----+------------+------------+
+    |count_11_fu_235_p2            |         +|   0|  0|  39|          32|           1|
+    |n_6_fu_253_p2                 |         +|   0|  0|  21|          14|           1|
+    |ap_block_pp0_stage0_01001     |       and|   0|  0|   2|           1|           1|
+    |icmp_ln9_fu_220_p2            |      icmp|   0|  0|  39|          32|          13|
+    |or_cond_i_demorgan_fu_271_p2  |        or|   0|  0|   2|           1|           1|
+    |ap_enable_pp0                 |       xor|   0|  0|   2|           1|           2|
+    +------------------------------+----------+----+---+----+------------+------------+
+    |Total                         |          |   0|  0| 105|          81|          19|
+    +------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |count_fu_78              |   9|          2|   32|         64|
+    |n_fu_74                  |   9|          2|   13|         26|
+    |towers_blk_n             |   9|          2|    1|          2|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  45|         10|   48|         96|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |count_fu_78              |  32|   0|   32|          0|
+    |n_fu_74                  |  13|   0|   13|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    |  48|   0|   48|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------+-----+-----+------------+---------------------------------------------+--------------+
+|       RTL Ports      | Dir | Bits|  Protocol  |                Source Object                |    C Type    |
++----------------------+-----+-----+------------+---------------------------------------------+--------------+
+|ap_clk                |   in|    1|  ap_ctrl_hs|  Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1|  return value|
+|ap_rst                |   in|    1|  ap_ctrl_hs|  Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1|  return value|
+|ap_start              |   in|    1|  ap_ctrl_hs|  Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1|  return value|
+|ap_done               |  out|    1|  ap_ctrl_hs|  Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1|  return value|
+|ap_idle               |  out|    1|  ap_ctrl_hs|  Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1|  return value|
+|ap_ready              |  out|    1|  ap_ctrl_hs|  Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1|  return value|
+|towers_dout           |   in|   37|     ap_fifo|                                       towers|       pointer|
+|towers_empty_n        |   in|    1|     ap_fifo|                                       towers|       pointer|
+|towers_read           |  out|    1|     ap_fifo|                                       towers|       pointer|
+|count_11_out          |  out|   32|      ap_vld|                                 count_11_out|       pointer|
+|count_11_out_ap_vld   |  out|    1|      ap_vld|                                 count_11_out|       pointer|
+|cells_pt_address0     |  out|   13|   ap_memory|                                     cells_pt|         array|
+|cells_pt_ce0          |  out|    1|   ap_memory|                                     cells_pt|         array|
+|cells_pt_we0          |  out|    1|   ap_memory|                                     cells_pt|         array|
+|cells_pt_d0           |  out|   13|   ap_memory|                                     cells_pt|         array|
+|cells_eta_address0    |  out|   13|   ap_memory|                                    cells_eta|         array|
+|cells_eta_ce0         |  out|    1|   ap_memory|                                    cells_eta|         array|
+|cells_eta_we0         |  out|    1|   ap_memory|                                    cells_eta|         array|
+|cells_eta_d0          |  out|   10|   ap_memory|                                    cells_eta|         array|
+|cells_phi_address0    |  out|   13|   ap_memory|                                    cells_phi|         array|
+|cells_phi_ce0         |  out|    1|   ap_memory|                                    cells_phi|         array|
+|cells_phi_we0         |  out|    1|   ap_memory|                                    cells_phi|         array|
+|cells_phi_d0          |  out|    9|   ap_memory|                                    cells_phi|         array|
+|cells_flags_address0  |  out|   13|   ap_memory|                                  cells_flags|         array|
+|cells_flags_ce0       |  out|    1|   ap_memory|                                  cells_flags|         array|
+|cells_flags_we0       |  out|    1|   ap_memory|                                  cells_flags|         array|
+|cells_flags_d0        |  out|    4|   ap_memory|                                  cells_flags|         array|
+|cells_last_address0   |  out|   13|   ap_memory|                                   cells_last|         array|
+|cells_last_ce0        |  out|    1|   ap_memory|                                   cells_last|         array|
+|cells_last_we0        |  out|    1|   ap_memory|                                   cells_last|         array|
+|cells_last_d0         |  out|    1|   ap_memory|                                   cells_last|         array|
++----------------------+-----+-----+------------+---------------------------------------------+--------------+
+

@@ -1,0 +1,179 @@
+
+
+================================================================
+== Vitis HLS Report for 'jetFinder_Pipeline_VITIS_LOOP_20_3'
+================================================================
+* Date:           Thu Dec 17 11:33:43 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        Kernel_Connector_4x
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  3.376 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                   |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                     |
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |        ?|        ?|         ?|         ?|    0|    0|  loop auto-rewind stp(delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_20_3  |        ?|        ?|         3|          3|          3|     ?|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|      164|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|        -|        -|     -|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        0|       79|     -|
+|Register             |        -|      -|       97|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|       97|      243|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     1344|   3072|   864000|   432000|   320|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     5376|  12288|  3456000|  1728000|  1280|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |add_ln20_fu_184_p2     |         +|   0|  0|  38|          31|           1|
+    |add_ln26_1_fu_247_p2   |         +|   0|  0|  20|          13|          13|
+    |add_ln26_fu_259_p2     |         +|   0|  0|  39|          32|          32|
+    |and_ln24_fu_229_p2     |       and|   0|  0|   2|           1|           1|
+    |icmp_ln20_fu_178_p2    |      icmp|   0|  0|  38|          31|          31|
+    |icmp_ln24_1_fu_223_p2  |      icmp|   0|  0|  10|           3|           1|
+    |icmp_ln24_fu_207_p2    |      icmp|   0|  0|  17|          10|           7|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |Total                  |          |   0|  0| 164|         121|          86|
+    +-----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------+----+-----------+-----+-----------+
+    |              Name              | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------+----+-----------+-----+-----------+
+    |A_address0_local                |  14|          3|   13|         39|
+    |ap_NS_fsm                       |  20|          4|    1|          4|
+    |ap_done_int                     |   9|          2|    1|          2|
+    |ap_phi_mux_merge_phi_fu_162_p4  |   9|          2|    1|          2|
+    |ap_return                       |   9|          2|    1|          2|
+    |ap_sig_allocacmp_k_2            |   9|          2|   31|         62|
+    |k_fu_56                         |   9|          2|   31|         62|
+    +--------------------------------+----+-----------+-----+-----------+
+    |Total                           |  79|         17|   79|        173|
+    +--------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------+----+----+-----+-----------+
+    |        Name       | FF | LUT| Bits| Const Bits|
+    +-------------------+----+----+-----+-----------+
+    |A_addr_1_reg_323   |  13|   0|   13|          0|
+    |add_ln20_reg_280   |  31|   0|   31|          0|
+    |and_ln24_reg_319   |   1|   0|    1|          0|
+    |ap_CS_fsm          |   3|   0|    3|          0|
+    |ap_done_reg        |   1|   0|    1|          0|
+    |ap_return_preg     |   1|   0|    1|          0|
+    |cell_last_reg_315  |   1|   0|    1|          0|
+    |icmp_ln20_reg_276  |   1|   0|    1|          0|
+    |k_fu_56            |  31|   0|   31|          0|
+    |merge_reg_158      |   1|   0|    1|          0|
+    |zext_ln23_reg_310  |  13|   0|   32|         19|
+    +-------------------+----+----+-----+-----------+
+    |Total              |  97|   0|  116|         19|
+    +-------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------+-----+-----+------------+------------------------------------+--------------+
+|       RTL Ports      | Dir | Bits|  Protocol  |            Source Object           |    C Type    |
++----------------------+-----+-----+------------+------------------------------------+--------------+
+|ap_clk                |   in|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_20_3|  return value|
+|ap_rst                |   in|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_20_3|  return value|
+|ap_start              |   in|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_20_3|  return value|
+|ap_done               |  out|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_20_3|  return value|
+|ap_idle               |  out|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_20_3|  return value|
+|ap_ready              |  out|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_20_3|  return value|
+|ap_return             |  out|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_20_3|  return value|
+|numCells              |   in|   31|     ap_none|                            numCells|        scalar|
+|A_address0            |  out|   13|   ap_memory|                                   A|         array|
+|A_ce0                 |  out|    1|   ap_memory|                                   A|         array|
+|A_we0                 |  out|    1|   ap_memory|                                   A|         array|
+|A_d0                  |  out|   32|   ap_memory|                                   A|         array|
+|A_q0                  |   in|   32|   ap_memory|                                   A|         array|
+|F_address0            |  out|   13|   ap_memory|                                   F|         array|
+|F_ce0                 |  out|    1|   ap_memory|                                   F|         array|
+|F_we0                 |  out|    1|   ap_memory|                                   F|         array|
+|F_d0                  |  out|    4|   ap_memory|                                   F|         array|
+|cells_eta_address0    |  out|   13|   ap_memory|                           cells_eta|         array|
+|cells_eta_ce0         |  out|    1|   ap_memory|                           cells_eta|         array|
+|cells_eta_q0          |   in|   10|   ap_memory|                           cells_eta|         array|
+|cells_phi_address0    |  out|   13|   ap_memory|                           cells_phi|         array|
+|cells_phi_ce0         |  out|    1|   ap_memory|                           cells_phi|         array|
+|cells_phi_q0          |   in|    9|   ap_memory|                           cells_phi|         array|
+|cells_pt_address0     |  out|   13|   ap_memory|                            cells_pt|         array|
+|cells_pt_ce0          |  out|    1|   ap_memory|                            cells_pt|         array|
+|cells_pt_q0           |   in|   13|   ap_memory|                            cells_pt|         array|
+|cells_flags_address0  |  out|   13|   ap_memory|                         cells_flags|         array|
+|cells_flags_ce0       |  out|    1|   ap_memory|                         cells_flags|         array|
+|cells_flags_q0        |   in|    4|   ap_memory|                         cells_flags|         array|
+|cells_last_address0   |  out|   13|   ap_memory|                          cells_last|         array|
+|cells_last_ce0        |  out|    1|   ap_memory|                          cells_last|         array|
+|cells_last_q0         |   in|    1|   ap_memory|                          cells_last|         array|
++----------------------+-----+-----+------------+------------------------------------+--------------+
+

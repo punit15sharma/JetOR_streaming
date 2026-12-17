@@ -1,0 +1,94 @@
+---
+MainSourceFile:  /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+Diagnostics:     
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_13_1:  '
+    FileOffset:      13
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1310303
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_13_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_14_2:  '
+    FileOffset:      14
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1310352
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_14_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_20_3:  '
+    FileOffset:      20
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1310490
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_20_3: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_39_1:  '
+    FileOffset:      39
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1310988
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_39_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_43_2:  '
+    FileOffset:      43
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1311118
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_43_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_57_1:  '
+    FileOffset:      57
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1311494
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_57_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_58_2:  '
+    FileOffset:      58
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1311545
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_58_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_77_1:  '
+    FileOffset:      77
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1312164
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_77_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_82_2:  '
+    FileOffset:      82
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1312300
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_82_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_86_3:  '
+    FileOffset:      86
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connecting/hls/.autopilot/db/seed_finder.pp.0.cpp
+        Offset:          1312464
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_86_3: '
+...
