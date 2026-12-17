@@ -1,0 +1,3 @@
+relativeroot=/state/bnl_home/ahead_user20/far_ahead_26/primitive_or
+original_argv=--mode hls --csim --config /state/bnl_home/ahead_user20/far_ahead_26/primitive_or/hls_config.cfg --work_dir primitive_or 
+

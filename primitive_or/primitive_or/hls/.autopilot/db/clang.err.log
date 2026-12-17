@@ -1,0 +1,6 @@
+In file included from or.cpp:1:
+In file included from ./or.h:4:
+./../seed_finder/seed_finder.h:15:29: error: use of undeclared identifier 'W'
+const int MAX_SEEDS = (Rn - W + 1) * Cm;
+                            ^
+1 error generated.

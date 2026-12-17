@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 
+
 namespace {
 
 const char *kInputName = "grid.txt";
@@ -76,8 +77,7 @@ int main() {
         return 1;
     }
 
-    int eta, phi, last, flags;
-    int pt;
+    int eta, phi, last, flags, pt;
     int event = 0;
     std::vector<std::string> dumped;
     while (file >> pt >> eta >> phi >> flags >> last) {

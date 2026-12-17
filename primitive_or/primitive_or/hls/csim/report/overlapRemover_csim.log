@@ -1,0 +1,10 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../or_tb.cpp in debug mode
+   Compiling ../../../../or.cpp in debug mode
+   Generating csim.exe
+Event 0: 21 jets in, 2 out
+  3489 54 6 0 0
+  3261 58 37 0 1
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************
