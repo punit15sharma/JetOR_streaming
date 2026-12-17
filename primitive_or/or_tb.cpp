@@ -3,6 +3,7 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <limits>
 
 #include "or.h"
 
@@ -49,6 +50,13 @@ bool write_one(const std::string &path, const std::vector<std::string> &events) 
     std::cout << "Wrote " << events.size() << " events to " << path << "\n";
     return true;
 }
+// skip the comment
+std::istream &skip_comments(std::istream &in) {
+    while ((in >> std::ws).peek() == '#') {
+        in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+    return in;
+}
 
 bool write_jets(const std::vector<std::string> &events) {
     if (!write_one(kOutputName, events)) {
@@ -73,8 +81,7 @@ int main()
     }
 
     int eta, phi, flags, last, pt;
-    while (file >> pt >> eta >> phi >> flags >> last)
-    {
+    while (skip_comments(file) >> pt >> eta >> phi >> flags >> last) {
         if (numJets < MAX_SEEDS)
         {
             jets[numJets].pt = pt;
@@ -96,7 +103,7 @@ int main()
             {
                 if (k > 0)
                     line << " ";
-                line << cleanJets[k].pt << " " << cleanJets[k].eta << " "
+                line << cleanJets[k].pt * 0.25 << " " << cleanJets[k].eta << " "
                     << cleanJets[k].phi << " " << cleanJets[k].flags << " "
                     << cleanJets[k].last;
             }

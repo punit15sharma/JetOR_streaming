@@ -9,14 +9,14 @@
 
 namespace {
 
-const char *kInputName = "myfile_1.hex.txt";
-const char *kOutputName = "towers_unpacked.txt";
+const char *kInputName = "myrealfile_tree.hex.txt";
+const char *kOutputName = "/state/bnl_home/ahead_user20/far_ahead_26/tower_unpack/new_output.txt";
 
 // Not a tower. Ends the current event wherever it sits in the file.
 const unsigned long long kEndOfEvent = ~0ULL;
 
 bool read_words(std::vector<unsigned long long> &words) {
-    const char *paths[] = {kInputName, "../myfile_1.hex.txt"};
+    const char *paths[] = {kInputName, "../myrealfile_tree.hex.txt"};
     std::ifstream in;
     for (int i = 0; i < 2; i++) {
         in.open(paths[i]);
@@ -122,12 +122,15 @@ int check_event(int event, const std::vector<unsigned long long> &words,
 }
 
 bool write_towers(const std::vector<std::string> &events) {
-    std::ofstream out(kOutputName);
+    std::ofstream out(kOutputName, std::ios::app);
     if (!out) {
         std::cerr << "Could not write " << kOutputName << "\n";
         return false;
     }
-    out << "# ptt eta phi flags last\n";
+    out.seekp(0, std::ios::end);
+    if (out.tellp() == 0) {
+        out << "# ptt eta phi flags last\n";
+    }
     for (int i = 0; i < (int)events.size(); i++) {
         out << events[i] << "\n";
     }

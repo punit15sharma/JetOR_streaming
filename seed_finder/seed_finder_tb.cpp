@@ -5,12 +5,13 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#include <limits>
 
 
 namespace {
 
-const char *kInputName = "grid.txt";
-const char *kOutputName = "jetGrid.txt";
+const char *kInputName = "new_output.txt";
+const char *kOutputName = "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/jetGrid.txt";
 
 bool open_input(std::ifstream &in) {
     const char *paths[] = {kInputName, "../grid.txt"};
@@ -32,8 +33,9 @@ std::string source_output_path() {
     if (slash == std::string::npos) {
         return kOutputName;
     }
-    return path.substr(0, slash + 1) + kOutputName;
+    return kOutputName;
 }
+
 
 bool write_one(const std::string &path, const std::vector<std::string> &events) {
     std::ofstream out(path.c_str());
@@ -51,6 +53,14 @@ bool write_one(const std::string &path, const std::vector<std::string> &events) 
     }
     std::cout << "Wrote " << events.size() << " events to " << path << "\n";
     return true;
+}
+
+// Skips blank space and any line starting with '#'
+std::istream &skip_comments(std::istream &in) {
+    while ((in >> std::ws).peek() == '#') {
+        in.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+    return in;
 }
 
 bool write_jets(const std::vector<std::string> &events) {
@@ -80,7 +90,7 @@ int main() {
     int eta, phi, last, flags, pt;
     int event = 0;
     std::vector<std::string> dumped;
-    while (file >> pt >> eta >> phi >> flags >> last) {
+    while (skip_comments(file) >> pt >> eta >> phi >> flags >> last) {
         if (numCells < MAX_CELLS) {
             cells[numCells].eta = eta;
             cells[numCells].phi = phi;

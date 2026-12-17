@@ -7,7 +7,7 @@ static bool overlaps(Cell a, Cell b)
 
     int dPhi = a.phi - b.phi;
     if (dPhi < 0) dPhi = -dPhi;
-    if (dPhi > Cm * 0.5) dPhi = Cm - dPhi;
+    if (2 * dPhi > PHI_BINS) dPhi = PHI_BINS - dPhi;
 
     return dEta <= OR_DIST && dPhi <= OR_DIST;
 }

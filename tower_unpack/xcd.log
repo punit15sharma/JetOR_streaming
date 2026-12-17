@@ -1,0 +1,248 @@
+Thu Dec 17 07:58:13 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 07:58:13 2026: Server was asked to start on port: '38801'
+Thu Dec 17 07:58:13 2026: Server is using token UUID: 'a929e982-fa32-11f1-b74e-04421a1bdb63'
+Thu Dec 17 07:58:13 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 07:58:13 2026: Attempting to start server on port '38801'
+Thu Dec 17 07:58:13 2026: XCD main fifo: created main fifo '/tmp/xcdmaina929e982-fa32-11f1-b74e-04421a1bdb63', fd read = 11
+Thu Dec 17 07:58:13 2026: Running Dispatch Server
+Thu Dec 17 07:58:13 2026: Version 2.2.0
+Thu Dec 17 07:58:13 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 07:58:13 2026: Starting Socket connection
+Thu Dec 17 07:58:13 2026: EXCHANGE_TOKEN received, server token: a929e982-fa32-11f1-b74e-04421a1bdb63, passed token: a929e982-fa32-11f1-b74e-04421a1bdb63
+Thu Dec 17 07:58:13 2026: SESSION_MGR: creating session with session uuid: 'c7124bb3-5526-41e9-8020-a3792952c486' and name 'Code Analyzer'
+Thu Dec 17 07:58:13 2026: KERNEL_SVC: creating session with uuid: 'c7124bb3-5526-41e9-8020-a3792952c486' and name 'Code Analyzer'
+Thu Dec 17 07:58:13 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'c7124bb3-5526-41e9-8020-a3792952c486' and name 'Code Analyzer'
+Thu Dec 17 08:01:47 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 08:01:47 2026: Server was asked to start on port: '38715'
+Thu Dec 17 08:01:47 2026: Server is using token UUID: '28cdcd02-fa33-11f1-86b7-04421a1bdb63'
+Thu Dec 17 08:01:47 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 08:01:47 2026: Attempting to start server on port '38715'
+Thu Dec 17 08:01:47 2026: XCD main fifo: created main fifo '/tmp/xcdmain28cdcd02-fa33-11f1-86b7-04421a1bdb63', fd read = 11
+Thu Dec 17 08:01:47 2026: Running Dispatch Server
+Thu Dec 17 08:01:47 2026: Version 2.2.0
+Thu Dec 17 08:01:47 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 08:01:47 2026: Starting Socket connection
+Thu Dec 17 08:01:47 2026: EXCHANGE_TOKEN received, server token: 28cdcd02-fa33-11f1-86b7-04421a1bdb63, passed token: 28cdcd02-fa33-11f1-86b7-04421a1bdb63
+Thu Dec 17 08:01:47 2026: SESSION_MGR: creating session with session uuid: '4b2cb58f-3e01-40cb-b50e-ac15ce4542b5' and name 'Code Analyzer'
+Thu Dec 17 08:01:47 2026: KERNEL_SVC: creating session with uuid: '4b2cb58f-3e01-40cb-b50e-ac15ce4542b5' and name 'Code Analyzer'
+Thu Dec 17 08:01:47 2026: GUIDANCE_SMGR: creating guidance session with uuid: '4b2cb58f-3e01-40cb-b50e-ac15ce4542b5' and name 'Code Analyzer'
+Thu Dec 17 08:01:54 2026: SESSION_MGR: closing session for UUID '4b2cb58f-3e01-40cb-b50e-ac15ce4542b5' with name ''
+Thu Dec 17 08:01:54 2026: KERNEL_SVC: closing session for UUID '4b2cb58f-3e01-40cb-b50e-ac15ce4542b5' with name ''
+Thu Dec 17 08:01:54 2026: GUIDANCE_SMGR: closing session for UUID '4b2cb58f-3e01-40cb-b50e-ac15ce4542b5' with name ''
+Thu Dec 17 08:01:54 2026: STOP_SERVER received, server token: 28cdcd02-fa33-11f1-86b7-04421a1bdb63, passed token: 28cdcd02-fa33-11f1-86b7-04421a1bdb63
+Thu Dec 17 08:01:54 2026: Socket received request to stop server.
+Thu Dec 17 08:01:54 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:01:54 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:01:54 2026: XCD main fifo: Stopping
+Thu Dec 17 08:01:54 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:01:54 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:01:54 2026: SERVER: destructor for server bound to port 38715
+Thu Dec 17 08:01:54 2026: XCD main fifo: Good unlink of /tmp/xcdmain28cdcd02-fa33-11f1-86b7-04421a1bdb63
+Thu Dec 17 08:01:54 2026: Server exiting with status 0.
+Thu Dec 17 08:01:54 2026: Closing log file.
+Thu Dec 17 08:13:21 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 08:13:21 2026: Server was asked to start on port: '52181'
+Thu Dec 17 08:13:21 2026: Server is using token UUID: 'c6329dd8-fa34-11f1-ba4e-04421a1bdb63'
+Thu Dec 17 08:13:21 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 08:13:21 2026: Attempting to start server on port '52181'
+Thu Dec 17 08:13:21 2026: XCD main fifo: created main fifo '/tmp/xcdmainc6329dd8-fa34-11f1-ba4e-04421a1bdb63', fd read = 11
+Thu Dec 17 08:13:21 2026: Running Dispatch Server
+Thu Dec 17 08:13:21 2026: Version 2.2.0
+Thu Dec 17 08:13:21 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 08:13:21 2026: Starting Socket connection
+Thu Dec 17 08:13:21 2026: EXCHANGE_TOKEN received, server token: c6329dd8-fa34-11f1-ba4e-04421a1bdb63, passed token: c6329dd8-fa34-11f1-ba4e-04421a1bdb63
+Thu Dec 17 08:13:21 2026: SESSION_MGR: creating session with session uuid: '6e3fe437-6992-4ef5-9cf2-af04fe73116c' and name 'Code Analyzer'
+Thu Dec 17 08:13:21 2026: KERNEL_SVC: creating session with uuid: '6e3fe437-6992-4ef5-9cf2-af04fe73116c' and name 'Code Analyzer'
+Thu Dec 17 08:13:21 2026: GUIDANCE_SMGR: creating guidance session with uuid: '6e3fe437-6992-4ef5-9cf2-af04fe73116c' and name 'Code Analyzer'
+Thu Dec 17 08:13:29 2026: SESSION_MGR: closing session for UUID '6e3fe437-6992-4ef5-9cf2-af04fe73116c' with name ''
+Thu Dec 17 08:13:29 2026: KERNEL_SVC: closing session for UUID '6e3fe437-6992-4ef5-9cf2-af04fe73116c' with name ''
+Thu Dec 17 08:13:29 2026: GUIDANCE_SMGR: closing session for UUID '6e3fe437-6992-4ef5-9cf2-af04fe73116c' with name ''
+Thu Dec 17 08:13:29 2026: STOP_SERVER received, server token: c6329dd8-fa34-11f1-ba4e-04421a1bdb63, passed token: c6329dd8-fa34-11f1-ba4e-04421a1bdb63
+Thu Dec 17 08:13:29 2026: Socket received request to stop server.
+Thu Dec 17 08:13:29 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:13:29 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:13:29 2026: XCD main fifo: Stopping
+Thu Dec 17 08:13:29 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:13:29 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:13:29 2026: SERVER: destructor for server bound to port 52181
+Thu Dec 17 08:13:29 2026: XCD main fifo: Good unlink of /tmp/xcdmainc6329dd8-fa34-11f1-ba4e-04421a1bdb63
+Thu Dec 17 08:13:29 2026: Server exiting with status 0.
+Thu Dec 17 08:13:29 2026: Closing log file.
+Thu Dec 17 08:17:27 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 08:17:27 2026: Server was asked to start on port: '55943'
+Thu Dec 17 08:17:27 2026: Server is using token UUID: '58f80bb2-fa35-11f1-b00a-04421a1bdb63'
+Thu Dec 17 08:17:27 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 08:17:27 2026: Attempting to start server on port '55943'
+Thu Dec 17 08:17:27 2026: XCD main fifo: created main fifo '/tmp/xcdmain58f80bb2-fa35-11f1-b00a-04421a1bdb63', fd read = 11
+Thu Dec 17 08:17:27 2026: Running Dispatch Server
+Thu Dec 17 08:17:27 2026: Version 2.2.0
+Thu Dec 17 08:17:27 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 08:17:27 2026: Starting Socket connection
+Thu Dec 17 08:17:27 2026: EXCHANGE_TOKEN received, server token: 58f80bb2-fa35-11f1-b00a-04421a1bdb63, passed token: 58f80bb2-fa35-11f1-b00a-04421a1bdb63
+Thu Dec 17 08:17:27 2026: SESSION_MGR: creating session with session uuid: 'db6ffd90-fa82-4a63-a7c6-a6ffdc0a2e93' and name 'Code Analyzer'
+Thu Dec 17 08:17:27 2026: KERNEL_SVC: creating session with uuid: 'db6ffd90-fa82-4a63-a7c6-a6ffdc0a2e93' and name 'Code Analyzer'
+Thu Dec 17 08:17:27 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'db6ffd90-fa82-4a63-a7c6-a6ffdc0a2e93' and name 'Code Analyzer'
+Thu Dec 17 08:17:33 2026: SESSION_MGR: closing session for UUID 'db6ffd90-fa82-4a63-a7c6-a6ffdc0a2e93' with name ''
+Thu Dec 17 08:17:33 2026: KERNEL_SVC: closing session for UUID 'db6ffd90-fa82-4a63-a7c6-a6ffdc0a2e93' with name ''
+Thu Dec 17 08:17:33 2026: GUIDANCE_SMGR: closing session for UUID 'db6ffd90-fa82-4a63-a7c6-a6ffdc0a2e93' with name ''
+Thu Dec 17 08:17:33 2026: STOP_SERVER received, server token: 58f80bb2-fa35-11f1-b00a-04421a1bdb63, passed token: 58f80bb2-fa35-11f1-b00a-04421a1bdb63
+Thu Dec 17 08:17:33 2026: Socket received request to stop server.
+Thu Dec 17 08:17:33 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:17:33 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:17:33 2026: XCD main fifo: Stopping
+Thu Dec 17 08:17:33 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:17:33 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:17:33 2026: SERVER: destructor for server bound to port 55943
+Thu Dec 17 08:17:33 2026: XCD main fifo: Good unlink of /tmp/xcdmain58f80bb2-fa35-11f1-b00a-04421a1bdb63
+Thu Dec 17 08:17:33 2026: Server exiting with status 0.
+Thu Dec 17 08:17:33 2026: Closing log file.
+Thu Dec 17 08:18:55 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 08:18:55 2026: Server was asked to start on port: '51721'
+Thu Dec 17 08:18:55 2026: Server is using token UUID: '8d94d832-fa35-11f1-bd0d-04421a1bdb63'
+Thu Dec 17 08:18:55 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 08:18:55 2026: Attempting to start server on port '51721'
+Thu Dec 17 08:18:55 2026: XCD main fifo: created main fifo '/tmp/xcdmain8d94d832-fa35-11f1-bd0d-04421a1bdb63', fd read = 11
+Thu Dec 17 08:18:55 2026: Running Dispatch Server
+Thu Dec 17 08:18:55 2026: Version 2.2.0
+Thu Dec 17 08:18:55 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 08:18:55 2026: Starting Socket connection
+Thu Dec 17 08:18:55 2026: EXCHANGE_TOKEN received, server token: 8d94d832-fa35-11f1-bd0d-04421a1bdb63, passed token: 8d94d832-fa35-11f1-bd0d-04421a1bdb63
+Thu Dec 17 08:18:55 2026: SESSION_MGR: creating session with session uuid: '1cc9e42f-7392-44a9-b384-fba74e5a9d05' and name 'Code Analyzer'
+Thu Dec 17 08:18:55 2026: KERNEL_SVC: creating session with uuid: '1cc9e42f-7392-44a9-b384-fba74e5a9d05' and name 'Code Analyzer'
+Thu Dec 17 08:18:55 2026: GUIDANCE_SMGR: creating guidance session with uuid: '1cc9e42f-7392-44a9-b384-fba74e5a9d05' and name 'Code Analyzer'
+Thu Dec 17 08:19:01 2026: SESSION_MGR: closing session for UUID '1cc9e42f-7392-44a9-b384-fba74e5a9d05' with name ''
+Thu Dec 17 08:19:01 2026: KERNEL_SVC: closing session for UUID '1cc9e42f-7392-44a9-b384-fba74e5a9d05' with name ''
+Thu Dec 17 08:19:01 2026: GUIDANCE_SMGR: closing session for UUID '1cc9e42f-7392-44a9-b384-fba74e5a9d05' with name ''
+Thu Dec 17 08:19:01 2026: STOP_SERVER received, server token: 8d94d832-fa35-11f1-bd0d-04421a1bdb63, passed token: 8d94d832-fa35-11f1-bd0d-04421a1bdb63
+Thu Dec 17 08:19:01 2026: Socket received request to stop server.
+Thu Dec 17 08:19:01 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:19:01 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:19:01 2026: XCD main fifo: Stopping
+Thu Dec 17 08:19:01 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:19:01 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:19:01 2026: SERVER: destructor for server bound to port 51721
+Thu Dec 17 08:19:01 2026: XCD main fifo: Good unlink of /tmp/xcdmain8d94d832-fa35-11f1-bd0d-04421a1bdb63
+Thu Dec 17 08:19:01 2026: Server exiting with status 0.
+Thu Dec 17 08:19:01 2026: Closing log file.
+Thu Dec 17 08:23:48 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 08:23:48 2026: Server was asked to start on port: '44897'
+Thu Dec 17 08:23:48 2026: Server is using token UUID: '3c16084a-fa36-11f1-beaa-04421a1bdb63'
+Thu Dec 17 08:23:48 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 08:23:48 2026: Attempting to start server on port '44897'
+Thu Dec 17 08:23:48 2026: XCD main fifo: created main fifo '/tmp/xcdmain3c16084a-fa36-11f1-beaa-04421a1bdb63', fd read = 11
+Thu Dec 17 08:23:48 2026: Running Dispatch Server
+Thu Dec 17 08:23:48 2026: Version 2.2.0
+Thu Dec 17 08:23:48 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 08:23:48 2026: Starting Socket connection
+Thu Dec 17 08:23:48 2026: EXCHANGE_TOKEN received, server token: 3c16084a-fa36-11f1-beaa-04421a1bdb63, passed token: 3c16084a-fa36-11f1-beaa-04421a1bdb63
+Thu Dec 17 08:23:48 2026: SESSION_MGR: creating session with session uuid: 'dedc9fd3-df4b-4043-8fb3-88667d81344c' and name 'Code Analyzer'
+Thu Dec 17 08:23:48 2026: KERNEL_SVC: creating session with uuid: 'dedc9fd3-df4b-4043-8fb3-88667d81344c' and name 'Code Analyzer'
+Thu Dec 17 08:23:48 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'dedc9fd3-df4b-4043-8fb3-88667d81344c' and name 'Code Analyzer'
+Thu Dec 17 08:23:54 2026: SESSION_MGR: closing session for UUID 'dedc9fd3-df4b-4043-8fb3-88667d81344c' with name ''
+Thu Dec 17 08:23:54 2026: KERNEL_SVC: closing session for UUID 'dedc9fd3-df4b-4043-8fb3-88667d81344c' with name ''
+Thu Dec 17 08:23:54 2026: GUIDANCE_SMGR: closing session for UUID 'dedc9fd3-df4b-4043-8fb3-88667d81344c' with name ''
+Thu Dec 17 08:23:54 2026: STOP_SERVER received, server token: 3c16084a-fa36-11f1-beaa-04421a1bdb63, passed token: 3c16084a-fa36-11f1-beaa-04421a1bdb63
+Thu Dec 17 08:23:54 2026: Socket received request to stop server.
+Thu Dec 17 08:23:54 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:23:54 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:23:54 2026: XCD main fifo: Stopping
+Thu Dec 17 08:23:54 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:23:54 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:23:54 2026: SERVER: destructor for server bound to port 44897
+Thu Dec 17 08:23:54 2026: XCD main fifo: Good unlink of /tmp/xcdmain3c16084a-fa36-11f1-beaa-04421a1bdb63
+Thu Dec 17 08:23:54 2026: Server exiting with status 0.
+Thu Dec 17 08:23:54 2026: Closing log file.
+Thu Dec 17 08:28:03 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 08:28:03 2026: Server was asked to start on port: '43373'
+Thu Dec 17 08:28:03 2026: Server is using token UUID: 'd3f6ddba-fa36-11f1-8fea-04421a1bdb63'
+Thu Dec 17 08:28:03 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 08:28:03 2026: Attempting to start server on port '43373'
+Thu Dec 17 08:28:03 2026: XCD main fifo: created main fifo '/tmp/xcdmaind3f6ddba-fa36-11f1-8fea-04421a1bdb63', fd read = 11
+Thu Dec 17 08:28:03 2026: Running Dispatch Server
+Thu Dec 17 08:28:03 2026: Version 2.2.0
+Thu Dec 17 08:28:03 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 08:28:03 2026: Starting Socket connection
+Thu Dec 17 08:28:03 2026: EXCHANGE_TOKEN received, server token: d3f6ddba-fa36-11f1-8fea-04421a1bdb63, passed token: d3f6ddba-fa36-11f1-8fea-04421a1bdb63
+Thu Dec 17 08:28:03 2026: SESSION_MGR: creating session with session uuid: '6e946904-0ee0-4fb1-b8b3-bb62419489ef' and name 'Code Analyzer'
+Thu Dec 17 08:28:03 2026: KERNEL_SVC: creating session with uuid: '6e946904-0ee0-4fb1-b8b3-bb62419489ef' and name 'Code Analyzer'
+Thu Dec 17 08:28:03 2026: GUIDANCE_SMGR: creating guidance session with uuid: '6e946904-0ee0-4fb1-b8b3-bb62419489ef' and name 'Code Analyzer'
+Thu Dec 17 08:28:09 2026: SESSION_MGR: closing session for UUID '6e946904-0ee0-4fb1-b8b3-bb62419489ef' with name ''
+Thu Dec 17 08:28:09 2026: KERNEL_SVC: closing session for UUID '6e946904-0ee0-4fb1-b8b3-bb62419489ef' with name ''
+Thu Dec 17 08:28:09 2026: GUIDANCE_SMGR: closing session for UUID '6e946904-0ee0-4fb1-b8b3-bb62419489ef' with name ''
+Thu Dec 17 08:28:09 2026: STOP_SERVER received, server token: d3f6ddba-fa36-11f1-8fea-04421a1bdb63, passed token: d3f6ddba-fa36-11f1-8fea-04421a1bdb63
+Thu Dec 17 08:28:09 2026: Socket received request to stop server.
+Thu Dec 17 08:28:09 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:28:09 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:28:09 2026: XCD main fifo: Stopping
+Thu Dec 17 08:28:09 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:28:09 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:28:09 2026: SERVER: destructor for server bound to port 43373
+Thu Dec 17 08:28:09 2026: XCD main fifo: Good unlink of /tmp/xcdmaind3f6ddba-fa36-11f1-8fea-04421a1bdb63
+Thu Dec 17 08:28:09 2026: Server exiting with status 0.
+Thu Dec 17 08:28:09 2026: Closing log file.
+Thu Dec 17 08:30:30 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 08:30:30 2026: Server was asked to start on port: '38839'
+Thu Dec 17 08:30:30 2026: Server is using token UUID: '2b94dd56-fa37-11f1-8082-04421a1bdb63'
+Thu Dec 17 08:30:30 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 08:30:30 2026: Attempting to start server on port '38839'
+Thu Dec 17 08:30:30 2026: XCD main fifo: created main fifo '/tmp/xcdmain2b94dd56-fa37-11f1-8082-04421a1bdb63', fd read = 11
+Thu Dec 17 08:30:30 2026: Running Dispatch Server
+Thu Dec 17 08:30:30 2026: Version 2.2.0
+Thu Dec 17 08:30:30 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 08:30:30 2026: Starting Socket connection
+Thu Dec 17 08:30:30 2026: EXCHANGE_TOKEN received, server token: 2b94dd56-fa37-11f1-8082-04421a1bdb63, passed token: 2b94dd56-fa37-11f1-8082-04421a1bdb63
+Thu Dec 17 08:30:30 2026: SESSION_MGR: creating session with session uuid: 'f5202f62-195d-499a-ab57-dc1db56d6215' and name 'Code Analyzer'
+Thu Dec 17 08:30:30 2026: KERNEL_SVC: creating session with uuid: 'f5202f62-195d-499a-ab57-dc1db56d6215' and name 'Code Analyzer'
+Thu Dec 17 08:30:30 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'f5202f62-195d-499a-ab57-dc1db56d6215' and name 'Code Analyzer'
+Thu Dec 17 08:30:36 2026: SESSION_MGR: closing session for UUID 'f5202f62-195d-499a-ab57-dc1db56d6215' with name ''
+Thu Dec 17 08:30:36 2026: KERNEL_SVC: closing session for UUID 'f5202f62-195d-499a-ab57-dc1db56d6215' with name ''
+Thu Dec 17 08:30:36 2026: GUIDANCE_SMGR: closing session for UUID 'f5202f62-195d-499a-ab57-dc1db56d6215' with name ''
+Thu Dec 17 08:30:36 2026: STOP_SERVER received, server token: 2b94dd56-fa37-11f1-8082-04421a1bdb63, passed token: 2b94dd56-fa37-11f1-8082-04421a1bdb63
+Thu Dec 17 08:30:36 2026: Socket received request to stop server.
+Thu Dec 17 08:30:36 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:30:36 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:30:36 2026: XCD main fifo: Stopping
+Thu Dec 17 08:30:36 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:30:36 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:30:36 2026: SERVER: destructor for server bound to port 38839
+Thu Dec 17 08:30:36 2026: XCD main fifo: Good unlink of /tmp/xcdmain2b94dd56-fa37-11f1-8082-04421a1bdb63
+Thu Dec 17 08:30:36 2026: Server exiting with status 0.
+Thu Dec 17 08:30:36 2026: Closing log file.
+Thu Dec 17 08:58:13 2026: Dispatch Server timeout; shutting down.
+Thu Dec 17 08:58:13 2026: Dispatch Server: do_await_stop
+Thu Dec 17 08:58:13 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 08:58:13 2026: XCD main fifo: Stopping
+Thu Dec 17 08:58:13 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 08:58:13 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 08:58:13 2026: SERVER: destructor for server bound to port 38801
+Thu Dec 17 08:58:13 2026: XCD main fifo: Good unlink of /tmp/xcdmaina929e982-fa32-11f1-b74e-04421a1bdb63
+Thu Dec 17 08:58:13 2026: Server exiting with status 0.
+Thu Dec 17 08:58:13 2026: Closing log file.
+Thu Dec 17 09:51:34 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 09:51:34 2026: Server was asked to start on port: '45433'
+Thu Dec 17 09:51:34 2026: Server is using token UUID: '7eff2ba8-fa42-11f1-ba81-04421a1bdb63'
+Thu Dec 17 09:51:34 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 09:51:34 2026: Attempting to start server on port '45433'
+Thu Dec 17 09:51:34 2026: XCD main fifo: created main fifo '/tmp/xcdmain7eff2ba8-fa42-11f1-ba81-04421a1bdb63', fd read = 11
+Thu Dec 17 09:51:34 2026: Running Dispatch Server
+Thu Dec 17 09:51:34 2026: Version 2.2.0
+Thu Dec 17 09:51:34 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 09:51:34 2026: Starting Socket connection
+Thu Dec 17 09:51:34 2026: EXCHANGE_TOKEN received, server token: 7eff2ba8-fa42-11f1-ba81-04421a1bdb63, passed token: 7eff2ba8-fa42-11f1-ba81-04421a1bdb63
+Thu Dec 17 09:51:34 2026: SESSION_MGR: creating session with session uuid: 'aae5f2e5-8cc7-4dfb-b133-8fd3ad480c52' and name 'Code Analyzer'
+Thu Dec 17 09:51:34 2026: KERNEL_SVC: creating session with uuid: 'aae5f2e5-8cc7-4dfb-b133-8fd3ad480c52' and name 'Code Analyzer'
+Thu Dec 17 09:51:34 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'aae5f2e5-8cc7-4dfb-b133-8fd3ad480c52' and name 'Code Analyzer'
+Thu Dec 17 09:51:34 2026: SESSION_MGR: closing session for UUID 'aae5f2e5-8cc7-4dfb-b133-8fd3ad480c52' with name ''
+Thu Dec 17 09:51:34 2026: KERNEL_SVC: closing session for UUID 'aae5f2e5-8cc7-4dfb-b133-8fd3ad480c52' with name ''
+Thu Dec 17 09:51:34 2026: GUIDANCE_SMGR: closing session for UUID 'aae5f2e5-8cc7-4dfb-b133-8fd3ad480c52' with name ''
+Thu Dec 17 09:51:34 2026: STOP_SERVER received, server token: 7eff2ba8-fa42-11f1-ba81-04421a1bdb63, passed token: 7eff2ba8-fa42-11f1-ba81-04421a1bdb63
+Thu Dec 17 09:51:34 2026: Socket received request to stop server.
+Thu Dec 17 09:51:34 2026: Dispatch Server: do_await_stop
+Thu Dec 17 09:51:34 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 09:51:34 2026: XCD main fifo: Stopping
+Thu Dec 17 09:51:34 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 09:51:34 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 09:51:34 2026: SERVER: destructor for server bound to port 45433
+Thu Dec 17 09:51:34 2026: XCD main fifo: Good unlink of /tmp/xcdmain7eff2ba8-fa42-11f1-ba81-04421a1bdb63
+Thu Dec 17 09:51:34 2026: Server exiting with status 0.
+Thu Dec 17 09:51:34 2026: Closing log file.
