@@ -6,40 +6,40 @@
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
 | Phase         | Step                        | Instructions | Description                                                                            |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
-| Compile/Link  |                             |  8,872       | After all functions are compiled and linked into a single design                       |
+| Compile/Link  |                             |  9,066       | After all functions are compiled and linked into a single design                       |
 |               |                             |              |                                                                                        |
 | Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
-|               | (1) unroll                  | 26,090       | user unroll pragmas are applied                                                        |
-|               | (2) simplification          | 15,482       | simplification of applied user unroll pragmas                                          |
-|               | (3) inline                  | 15,483       | user inline pragmas are applied                                                        |
-|               | (4) simplification          | 15,548       | simplification of applied user inline pragmas                                          |
+|               | (1) unroll                  | 26,189       | user unroll pragmas are applied                                                        |
+|               | (2) simplification          | 15,506       | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  | 15,500       | user inline pragmas are applied                                                        |
+|               | (4) simplification          | 15,565       | simplification of applied user inline pragmas                                          |
 |               |                             |              |                                                                                        |
 | Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
-|               | (1) array partition         | 16,557       | user array partition pragmas are applied                                               |
-|               | (2) simplification          | 14,312       | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
-|               | (3) aggregate/disaggregate  | 14,316       | user struct aggregate/disaggregate pragmas are applied                                 |
-|               | (4) array reshape           | 16,779       | apply array reshape pragmas                                                            |
-|               | (5) access patterns         | 17,325       | array access pattern optmizations                                                      |
+|               | (1) array partition         | 16,574       | user array partition pragmas are applied                                               |
+|               | (2) simplification          | 14,329       | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  | 14,333       | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           | 16,796       | apply array reshape pragmas                                                            |
+|               | (5) access patterns         | 17,342       | array access pattern optmizations                                                      |
 |               |                             |              |                                                                                        |
 | Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
-|               | (1) loop simplification     | 16,963       | loop and instruction simplification                                                    |
-|               | (2) parallelization         | 16,457       | loops are unrolled or pipelined to meet performance targets                            |
-|               | (3) array partition         | 16,455       | arrays are partitioned to meet performance targets                                     |
-|               | (4) simplification          | 16,455       | simplification of design after performance transformations                             |
+|               | (1) loop simplification     | 16,980       | loop and instruction simplification                                                    |
+|               | (2) parallelization         | 16,474       | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         | 16,472       | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 16,472       | simplification of design after performance transformations                             |
 |               |                             |              |                                                                                        |
 | HW Transforms |                             |              | After hardware transfomations                                                          |
-|               | (1) lowering                | 16,240       | initial conversion to HW specific instructions                                         |
-|               | (2) optimizations           | 17,563       | high level synthesis optimizations                                                     |
+|               | (1) lowering                | 16,257       | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 17,580       | high level synthesis optimizations                                                     |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
 
 * Instructions per Function for each Compilation Phase
 +-------------------------------------+---------------------+-----------------+---------------+--------------+-------------+---------------+
 | Function                            | Location            | Compile/Link    | Unroll/Inline | Array/Struct | Performance | HW Transforms |
 +-------------------------------------+---------------------+-----------------+---------------+--------------+-------------+---------------+
-| + jetFinder                         | seed_finder.cpp:380 | 8,872           | 15,548        | 17,325       | 16,455      | 17,563        |
-|  + ingest_8wide                     | seed_finder.cpp:76  | 1,723           | 1,317         | 1,447        | 1,445       | 1,910         |
+| + jetFinder                         | seed_finder.cpp:382 | 9,066           | 15,565        | 17,342       | 16,472      | 17,580        |
+|  + ingest_8wide                     | seed_finder.cpp:76  | 1,917           | 1,334         | 1,464        | 1,462       | 1,927         |
 |     compact8<(anonymous namespac... | seed_finder.cpp:45  |  165            |               |              |             |               |
-|  + eval_and_emit                    | seed_finder.cpp:155 | 7,066           | 14,179        | 15,649       | 14,781      | 15,420        |
+|  + eval_and_emit                    | seed_finder.cpp:157 | 7,066           | 14,179        | 15,649       | 14,781      | 15,420        |
 |   + make_empty_beat                 | seed_finder.cpp:32  | 1,086 (6 calls) |               |              |             |               |
 |      make_empty_cell                | seed_finder.cpp:20  |  942 (6 calls)  |               |              |             |               |
 |     compact8<Cell>                  | seed_finder.cpp:45  |  330 (2 calls)  |               |              |             |               |

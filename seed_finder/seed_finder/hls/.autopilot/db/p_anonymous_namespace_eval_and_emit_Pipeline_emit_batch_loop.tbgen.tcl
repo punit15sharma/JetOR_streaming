@@ -1752,13 +1752,13 @@ set NewPortList {[
  	{ "name": "pending_seed_cnt_2_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "pending_seed_cnt_2_out", "role": "ap_vld" }}  ]}
 
 set RtlHierarchyInfo {[
-	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57"],
+	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60"],
 		"CDFG" : "p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "8", "EstimateLatencyMax" : "8",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "9", "EstimateLatencyMax" : "9",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -2116,65 +2116,67 @@ set RtlHierarchyInfo {[
 			{"Name" : "pending_jet_cnt_2_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "pending_seed_cnt_2_out", "Type" : "Vld", "Direction" : "O"}],
 		"Loop" : [
-			{"Name" : "emit_batch_loop", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter3", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter3", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U898", "Parent" : "0"},
+			{"Name" : "emit_batch_loop", "PipelineType" : "NotSupport"}]},
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U898", "Parent" : "0"},
 	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U899", "Parent" : "0"},
-	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U900", "Parent" : "0"},
-	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U901", "Parent" : "0"},
-	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U902", "Parent" : "0"},
-	{"ID" : "6", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U903", "Parent" : "0"},
-	{"ID" : "7", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U904", "Parent" : "0"},
+	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U900", "Parent" : "0"},
+	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U901", "Parent" : "0"},
+	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U902", "Parent" : "0"},
+	{"ID" : "6", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U903", "Parent" : "0"},
+	{"ID" : "7", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U904", "Parent" : "0"},
 	{"ID" : "8", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U905", "Parent" : "0"},
-	{"ID" : "9", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U906", "Parent" : "0"},
-	{"ID" : "10", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U907", "Parent" : "0"},
-	{"ID" : "11", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U908", "Parent" : "0"},
-	{"ID" : "12", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U909", "Parent" : "0"},
+	{"ID" : "9", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U906", "Parent" : "0"},
+	{"ID" : "10", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U907", "Parent" : "0"},
+	{"ID" : "11", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U908", "Parent" : "0"},
+	{"ID" : "12", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U909", "Parent" : "0"},
 	{"ID" : "13", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U910", "Parent" : "0"},
-	{"ID" : "14", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U911", "Parent" : "0"},
+	{"ID" : "14", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U911", "Parent" : "0"},
 	{"ID" : "15", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U912", "Parent" : "0"},
 	{"ID" : "16", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U913", "Parent" : "0"},
 	{"ID" : "17", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U914", "Parent" : "0"},
 	{"ID" : "18", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U915", "Parent" : "0"},
-	{"ID" : "19", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U916", "Parent" : "0"},
-	{"ID" : "20", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U917", "Parent" : "0"},
-	{"ID" : "21", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U918", "Parent" : "0"},
-	{"ID" : "22", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U919", "Parent" : "0"},
-	{"ID" : "23", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U920", "Parent" : "0"},
-	{"ID" : "24", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U921", "Parent" : "0"},
-	{"ID" : "25", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U922", "Parent" : "0"},
-	{"ID" : "26", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U923", "Parent" : "0"},
-	{"ID" : "27", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U924", "Parent" : "0"},
-	{"ID" : "28", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U925", "Parent" : "0"},
-	{"ID" : "29", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U926", "Parent" : "0"},
-	{"ID" : "30", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U927", "Parent" : "0"},
-	{"ID" : "31", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U928", "Parent" : "0"},
-	{"ID" : "32", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U929", "Parent" : "0"},
-	{"ID" : "33", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U930", "Parent" : "0"},
-	{"ID" : "34", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U931", "Parent" : "0"},
-	{"ID" : "35", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U932", "Parent" : "0"},
-	{"ID" : "36", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U933", "Parent" : "0"},
-	{"ID" : "37", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U934", "Parent" : "0"},
-	{"ID" : "38", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U935", "Parent" : "0"},
-	{"ID" : "39", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U936", "Parent" : "0"},
-	{"ID" : "40", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U937", "Parent" : "0"},
-	{"ID" : "41", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U938", "Parent" : "0"},
-	{"ID" : "42", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U939", "Parent" : "0"},
-	{"ID" : "43", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U940", "Parent" : "0"},
-	{"ID" : "44", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U941", "Parent" : "0"},
-	{"ID" : "45", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U942", "Parent" : "0"},
-	{"ID" : "46", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U943", "Parent" : "0"},
-	{"ID" : "47", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U944", "Parent" : "0"},
-	{"ID" : "48", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U945", "Parent" : "0"},
-	{"ID" : "49", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U946", "Parent" : "0"},
-	{"ID" : "50", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U947", "Parent" : "0"},
-	{"ID" : "51", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U948", "Parent" : "0"},
-	{"ID" : "52", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U949", "Parent" : "0"},
-	{"ID" : "53", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U950", "Parent" : "0"},
-	{"ID" : "54", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U951", "Parent" : "0"},
-	{"ID" : "55", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U952", "Parent" : "0"},
-	{"ID" : "56", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U953", "Parent" : "0"},
-	{"ID" : "57", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
+	{"ID" : "19", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U916", "Parent" : "0"},
+	{"ID" : "20", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U917", "Parent" : "0"},
+	{"ID" : "21", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U918", "Parent" : "0"},
+	{"ID" : "22", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U919", "Parent" : "0"},
+	{"ID" : "23", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_20_1_1_U920", "Parent" : "0"},
+	{"ID" : "24", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_1_1_1_U921", "Parent" : "0"},
+	{"ID" : "25", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U922", "Parent" : "0"},
+	{"ID" : "26", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U923", "Parent" : "0"},
+	{"ID" : "27", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U924", "Parent" : "0"},
+	{"ID" : "28", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U925", "Parent" : "0"},
+	{"ID" : "29", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U926", "Parent" : "0"},
+	{"ID" : "30", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U927", "Parent" : "0"},
+	{"ID" : "31", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U928", "Parent" : "0"},
+	{"ID" : "32", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U929", "Parent" : "0"},
+	{"ID" : "33", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U930", "Parent" : "0"},
+	{"ID" : "34", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U931", "Parent" : "0"},
+	{"ID" : "35", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U932", "Parent" : "0"},
+	{"ID" : "36", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U933", "Parent" : "0"},
+	{"ID" : "37", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U934", "Parent" : "0"},
+	{"ID" : "38", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U935", "Parent" : "0"},
+	{"ID" : "39", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U936", "Parent" : "0"},
+	{"ID" : "40", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U937", "Parent" : "0"},
+	{"ID" : "41", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U938", "Parent" : "0"},
+	{"ID" : "42", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U939", "Parent" : "0"},
+	{"ID" : "43", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U940", "Parent" : "0"},
+	{"ID" : "44", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U941", "Parent" : "0"},
+	{"ID" : "45", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U942", "Parent" : "0"},
+	{"ID" : "46", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U943", "Parent" : "0"},
+	{"ID" : "47", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U944", "Parent" : "0"},
+	{"ID" : "48", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U945", "Parent" : "0"},
+	{"ID" : "49", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U946", "Parent" : "0"},
+	{"ID" : "50", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U947", "Parent" : "0"},
+	{"ID" : "51", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U948", "Parent" : "0"},
+	{"ID" : "52", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U949", "Parent" : "0"},
+	{"ID" : "53", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_7_1_1_U950", "Parent" : "0"},
+	{"ID" : "54", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_6_1_1_U951", "Parent" : "0"},
+	{"ID" : "55", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_13_1_1_U952", "Parent" : "0"},
+	{"ID" : "56", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_9_2_9_1_1_U953", "Parent" : "0"},
+	{"ID" : "57", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"},
+	{"ID" : "58", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.frp_pipeline_valid_U", "Parent" : "0"},
+	{"ID" : "59", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.pf_jets_out_U", "Parent" : "0"},
+	{"ID" : "60", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.pf_seeds_out_U", "Parent" : "0"}]}
 
 
 set ArgLastReadFirstWriteLatency {
@@ -2421,114 +2423,114 @@ set ArgLastReadFirstWriteLatency {
 		c_killed_111_reload {Type I LastRead 0 FirstWrite -1}
 		c_killed_119_reload {Type I LastRead 0 FirstWrite -1}
 		c_killed_127_reload {Type I LastRead 0 FirstWrite -1}
-		seeds_out {Type O LastRead -1 FirstWrite 3}
-		jets_out {Type O LastRead -1 FirstWrite 3}
-		jb_lane_pt_sroa_23815_0_jb_lane_pt_sroa_23815_28_0_7_2_0_0_03093_out {Type IO LastRead 3 FirstWrite 3}
-		jb_lane_pt_sroa_20811_0_jb_lane_pt_sroa_20811_24_0_6_2_0_0_03091_out {Type IO LastRead 3 FirstWrite 3}
-		jb_lane_pt_sroa_17807_0_jb_lane_pt_sroa_17807_20_0_5_2_0_0_03089_out {Type IO LastRead 3 FirstWrite 3}
-		jb_lane_pt_sroa_14803_0_jb_lane_pt_sroa_14803_16_0_4_2_0_0_03087_out {Type IO LastRead 3 FirstWrite 3}
-		jb_lane_pt_sroa_11799_0_jb_lane_pt_sroa_11799_12_0_3_2_0_0_03085_out {Type IO LastRead 3 FirstWrite 3}
-		jb_lane_pt_sroa_8795_0_jb_lane_pt_sroa_8795_8_0_2_2_0_0_03083_out {Type IO LastRead 3 FirstWrite 3}
-		jb_lane_pt_sroa_5791_0_jb_lane_pt_sroa_5791_4_0_1_2_0_0_03081_out {Type IO LastRead 3 FirstWrite 3}
-		sel_0_i_2_0_0_03079_out {Type IO LastRead 3 FirstWrite 3}
-		sb_lane_pt_sroa_23911_0_sb_lane_pt_sroa_23911_28_0_7_2_0_0_015773077_out {Type IO LastRead 3 FirstWrite 3}
-		sb_lane_pt_sroa_20907_0_sb_lane_pt_sroa_20907_24_0_6_2_0_0_015713075_out {Type IO LastRead 3 FirstWrite 3}
-		sb_lane_pt_sroa_17903_0_sb_lane_pt_sroa_17903_20_0_5_2_0_0_015653073_out {Type IO LastRead 3 FirstWrite 3}
-		sb_lane_pt_sroa_14899_0_sb_lane_pt_sroa_14899_16_0_4_2_0_0_015593071_out {Type IO LastRead 3 FirstWrite 3}
-		sb_lane_pt_sroa_11895_0_sb_lane_pt_sroa_11895_12_0_3_2_0_0_015533069_out {Type IO LastRead 3 FirstWrite 3}
-		sb_lane_pt_sroa_8891_0_sb_lane_pt_sroa_8891_8_0_2_2_0_0_015473067_out {Type IO LastRead 3 FirstWrite 3}
-		sb_lane_pt_sroa_5887_0_sb_lane_pt_sroa_5887_4_0_1_2_0_0_015413065_out {Type IO LastRead 3 FirstWrite 3}
-		sel_0_i289_2_0_0_03063_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_pt_sroa_28_0_pending_jet_lane_pt_sroa_28_28_pending_jet_0_7_2_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_jet_lane_pt_sroa_24_0_pending_jet_lane_pt_sroa_24_24_pending_jet_0_6_2_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_jet_lane_pt_sroa_20_0_pending_jet_lane_pt_sroa_20_20_pending_jet_0_5_2_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_jet_lane_pt_sroa_16_0_pending_jet_lane_pt_sroa_16_16_pending_jet_0_4_2_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_jet_lane_pt_sroa_12_0_pending_jet_lane_pt_sroa_12_12_pending_jet_0_3_2_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_jet_lane_pt_sroa_8_0_pending_jet_lane_pt_sroa_8_8_pending_jet_0_2_2_0_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_jet_lane_pt_sroa_4_0_pending_jet_lane_pt_sroa_4_4_pending_jet_0_1_2_0_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_jet_lane_pt_sroa_0_0_pending_jet_lane_pt_sroa_0_0_pending_jet_0_0_2_0_0_1_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_pt_sroa_28_0_pending_seed_lane_pt_sroa_28_28_pending_seed_0_7_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_seed_lane_pt_sroa_24_0_pending_seed_lane_pt_sroa_24_24_pending_seed_0_6_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_seed_lane_pt_sroa_20_0_pending_seed_lane_pt_sroa_20_20_pending_seed_0_5_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_seed_lane_pt_sroa_16_0_pending_seed_lane_pt_sroa_16_16_pending_seed_0_4_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_seed_lane_pt_sroa_12_0_pending_seed_lane_pt_sroa_12_12_pending_seed_0_3_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_seed_lane_pt_sroa_8_0_pending_seed_lane_pt_sroa_8_8_pending_seed_0_2_2_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_seed_lane_pt_sroa_4_0_pending_seed_lane_pt_sroa_4_4_pending_seed_0_1_2_0_1_out {Type O LastRead -1 FirstWrite 3}
-		pending_seed_lane_pt_sroa_0_0_pending_seed_lane_pt_sroa_0_0_pending_seed_0_0_2_0_1_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_flags_15_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_flags_14_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_flags_13_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_flags_12_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_flags_11_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_flags_10_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_flags_9_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_flags_8_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_valid_15_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_valid_14_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_valid_13_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_valid_12_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_valid_11_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_valid_10_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_valid_9_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_valid_8_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_eta_15_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_eta_14_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_eta_13_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_eta_12_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_eta_11_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_eta_10_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_eta_9_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_eta_8_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_15_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_14_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_13_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_12_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_11_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_10_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_9_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_phi_8_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_15_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_14_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_13_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_12_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_11_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_10_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_9_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_flags_8_out {Type IO LastRead 3 FirstWrite 3}
-		pending_jet_lane_valid_15_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_valid_14_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_valid_13_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_valid_12_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_valid_11_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_valid_10_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_valid_9_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_lane_valid_8_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_lane_phi_15_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_phi_14_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_phi_13_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_phi_12_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_phi_11_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_phi_10_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_phi_9_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_phi_8_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_15_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_14_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_13_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_12_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_11_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_10_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_9_out {Type IO LastRead 3 FirstWrite 3}
-		pending_seed_lane_eta_8_out {Type IO LastRead 3 FirstWrite 3}
-		has_pending_seed_2_out {Type O LastRead -1 FirstWrite 2}
-		has_pending_jet_2_out {Type O LastRead -1 FirstWrite 2}
-		pending_jet_cnt_2_out {Type O LastRead -1 FirstWrite 2}
-		pending_seed_cnt_2_out {Type O LastRead -1 FirstWrite 2}}}
+		seeds_out {Type O LastRead -1 FirstWrite 4}
+		jets_out {Type O LastRead -1 FirstWrite 4}
+		jb_lane_pt_sroa_23815_0_jb_lane_pt_sroa_23815_28_0_7_2_0_0_03093_out {Type IO LastRead 4 FirstWrite 4}
+		jb_lane_pt_sroa_20811_0_jb_lane_pt_sroa_20811_24_0_6_2_0_0_03091_out {Type IO LastRead 4 FirstWrite 4}
+		jb_lane_pt_sroa_17807_0_jb_lane_pt_sroa_17807_20_0_5_2_0_0_03089_out {Type IO LastRead 4 FirstWrite 4}
+		jb_lane_pt_sroa_14803_0_jb_lane_pt_sroa_14803_16_0_4_2_0_0_03087_out {Type IO LastRead 4 FirstWrite 4}
+		jb_lane_pt_sroa_11799_0_jb_lane_pt_sroa_11799_12_0_3_2_0_0_03085_out {Type IO LastRead 4 FirstWrite 4}
+		jb_lane_pt_sroa_8795_0_jb_lane_pt_sroa_8795_8_0_2_2_0_0_03083_out {Type IO LastRead 4 FirstWrite 4}
+		jb_lane_pt_sroa_5791_0_jb_lane_pt_sroa_5791_4_0_1_2_0_0_03081_out {Type IO LastRead 4 FirstWrite 4}
+		sel_0_i_2_0_0_03079_out {Type IO LastRead 4 FirstWrite 4}
+		sb_lane_pt_sroa_23911_0_sb_lane_pt_sroa_23911_28_0_7_2_0_0_015773077_out {Type IO LastRead 4 FirstWrite 4}
+		sb_lane_pt_sroa_20907_0_sb_lane_pt_sroa_20907_24_0_6_2_0_0_015713075_out {Type IO LastRead 4 FirstWrite 4}
+		sb_lane_pt_sroa_17903_0_sb_lane_pt_sroa_17903_20_0_5_2_0_0_015653073_out {Type IO LastRead 4 FirstWrite 4}
+		sb_lane_pt_sroa_14899_0_sb_lane_pt_sroa_14899_16_0_4_2_0_0_015593071_out {Type IO LastRead 4 FirstWrite 4}
+		sb_lane_pt_sroa_11895_0_sb_lane_pt_sroa_11895_12_0_3_2_0_0_015533069_out {Type IO LastRead 4 FirstWrite 4}
+		sb_lane_pt_sroa_8891_0_sb_lane_pt_sroa_8891_8_0_2_2_0_0_015473067_out {Type IO LastRead 4 FirstWrite 4}
+		sb_lane_pt_sroa_5887_0_sb_lane_pt_sroa_5887_4_0_1_2_0_0_015413065_out {Type IO LastRead 4 FirstWrite 4}
+		sel_0_i289_2_0_0_03063_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_pt_sroa_28_0_pending_jet_lane_pt_sroa_28_28_pending_jet_0_7_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_jet_lane_pt_sroa_24_0_pending_jet_lane_pt_sroa_24_24_pending_jet_0_6_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_jet_lane_pt_sroa_20_0_pending_jet_lane_pt_sroa_20_20_pending_jet_0_5_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_jet_lane_pt_sroa_16_0_pending_jet_lane_pt_sroa_16_16_pending_jet_0_4_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_jet_lane_pt_sroa_12_0_pending_jet_lane_pt_sroa_12_12_pending_jet_0_3_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_jet_lane_pt_sroa_8_0_pending_jet_lane_pt_sroa_8_8_pending_jet_0_2_2_0_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_jet_lane_pt_sroa_4_0_pending_jet_lane_pt_sroa_4_4_pending_jet_0_1_2_0_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_jet_lane_pt_sroa_0_0_pending_jet_lane_pt_sroa_0_0_pending_jet_0_0_2_0_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_28_0_pending_seed_lane_pt_sroa_28_28_pending_seed_0_7_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_24_0_pending_seed_lane_pt_sroa_24_24_pending_seed_0_6_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_20_0_pending_seed_lane_pt_sroa_20_20_pending_seed_0_5_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_16_0_pending_seed_lane_pt_sroa_16_16_pending_seed_0_4_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_12_0_pending_seed_lane_pt_sroa_12_12_pending_seed_0_3_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_8_0_pending_seed_lane_pt_sroa_8_8_pending_seed_0_2_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_4_0_pending_seed_lane_pt_sroa_4_4_pending_seed_0_1_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_pt_sroa_0_0_pending_seed_lane_pt_sroa_0_0_pending_seed_0_0_2_0_1_out {Type O LastRead -1 FirstWrite 4}
+		pending_seed_lane_flags_15_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_flags_14_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_flags_13_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_flags_12_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_flags_11_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_flags_10_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_flags_9_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_flags_8_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_valid_15_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_valid_14_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_valid_13_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_valid_12_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_valid_11_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_valid_10_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_valid_9_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_valid_8_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_eta_15_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_eta_14_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_eta_13_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_eta_12_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_eta_11_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_eta_10_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_eta_9_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_eta_8_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_15_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_14_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_13_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_12_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_11_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_10_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_9_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_phi_8_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_15_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_14_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_13_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_12_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_11_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_10_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_9_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_flags_8_out {Type IO LastRead 4 FirstWrite 4}
+		pending_jet_lane_valid_15_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_valid_14_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_valid_13_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_valid_12_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_valid_11_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_valid_10_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_valid_9_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_lane_valid_8_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_lane_phi_15_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_phi_14_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_phi_13_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_phi_12_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_phi_11_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_phi_10_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_phi_9_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_phi_8_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_15_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_14_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_13_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_12_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_11_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_10_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_9_out {Type IO LastRead 4 FirstWrite 4}
+		pending_seed_lane_eta_8_out {Type IO LastRead 4 FirstWrite 4}
+		has_pending_seed_2_out {Type O LastRead -1 FirstWrite 3}
+		has_pending_jet_2_out {Type O LastRead -1 FirstWrite 3}
+		pending_jet_cnt_2_out {Type O LastRead -1 FirstWrite 3}
+		pending_seed_cnt_2_out {Type O LastRead -1 FirstWrite 3}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "8", "Max" : "8"}
-	, {"Name" : "Interval", "Min" : "8", "Max" : "8"}
+	{"Name" : "Latency", "Min" : "9", "Max" : "9"}
+	, {"Name" : "Interval", "Min" : "9", "Max" : "9"}
 ]}
 
 set PipelineEnableSignalInfo {[

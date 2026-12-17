@@ -1,0 +1,111 @@
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:1317:7: warning: Added loop label VITIS_LOOP_1223_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1223_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:1317:7: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:2291:5: warning: Added loop label VITIS_LOOP_676_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_676_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:2291:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:2305:5: warning: Added loop label VITIS_LOOP_690_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_690_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:2305:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:2319:5: warning: Added loop label VITIS_LOOP_704_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_704_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:2319:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:3948:7: warning: Added loop label VITIS_LOOP_1247_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1247_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:3948:7: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5928:5: warning: Added loop label VITIS_LOOP_35_1:   [xilinx-label-all-loops]
+    for (int l = 0; l < WORDS_PER_CLK; l++) {
+    ^~~
+    VITIS_LOOP_35_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5928:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5947:5: warning: Added loop label VITIS_LOOP_54_1:   [xilinx-label-all-loops]
+    for (int l = 0; l < WORDS_PER_CLK; l++) {
+    ^~~
+    VITIS_LOOP_54_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5947:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5954:5: warning: Added loop label VITIS_LOOP_61_2:   [xilinx-label-all-loops]
+    for (int k = 0; k < WORDS_PER_CLK; k++) {
+    ^~~
+    VITIS_LOOP_61_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5954:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5957:9: warning: Added loop label VITIS_LOOP_64_3:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_64_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5957:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5992:9: warning: Added loop label VITIS_LOOP_99_1:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_99_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5992:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5997:9: warning: Added loop label VITIS_LOOP_104_2:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_104_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:5997:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6025:9: warning: Added loop label VITIS_LOOP_132_3:   [xilinx-label-all-loops]
+        for (int bank = 0; bank < WORDS_PER_CLK; bank++) {
+        ^~~
+        VITIS_LOOP_132_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6025:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6092:13: warning: Added loop label VITIS_LOOP_199_1:   [xilinx-label-all-loops]
+            for (int l = 0; l < WORDS_PER_CLK; l++) {
+            ^~~
+            VITIS_LOOP_199_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6092:13: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6114:2: warning: Added loop label VITIS_LOOP_221_2:   [xilinx-label-all-loops]
+ for (int l = 0; l < WORDS_PER_CLK; l++) {
+ ^~~
+ VITIS_LOOP_221_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6114:2: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6119:13: warning: Added loop label VITIS_LOOP_226_3:   [xilinx-label-all-loops]
+            for (int p = 0; p < CAND_PAR; p++) {
+            ^~~
+            VITIS_LOOP_226_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6119:13: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6130:17: warning: Added loop label VITIS_LOOP_237_4:   [xilinx-label-all-loops]
+                for (int l = 0; l < WORDS_PER_CLK; l++) {
+                ^~~
+                VITIS_LOOP_237_4: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6130:17: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6178:2: warning: Added loop label VITIS_LOOP_285_5:   [xilinx-label-all-loops]
+ for (int l = 0; l < WORDS_PER_CLK; l++) {
+ ^~~
+ VITIS_LOOP_285_5: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6178:2: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6211:17: warning: Added loop label VITIS_LOOP_318_6:   [xilinx-label-all-loops]
+                for (int l = 0; l < WORDS_PER_CLK; l++) {
+                ^~~
+                VITIS_LOOP_318_6: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6211:17: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6229:17: warning: Added loop label VITIS_LOOP_336_7:   [xilinx-label-all-loops]
+                for (int l = 0; l < WORDS_PER_CLK; l++) {
+                ^~~
+                VITIS_LOOP_336_7: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6229:17: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6247:9: warning: Added loop label VITIS_LOOP_354_8:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_354_8: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6247:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6261:9: warning: Added loop label VITIS_LOOP_368_9:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_368_9: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6261:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6283:50: error: Invalid Directive: for current device, ram_2p + lutram is invalid combination for BIND_STORAGE's option 'type + impl' [clang-diagnostic-error]
+#pragma HLS BIND_STORAGE variable=tower_buf type=ram_2p impl=lutram
+                                                 ^
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls/.autopilot/db/seed_finder.pp.0.cpp:6284:50: error: Invalid Directive: for current device, ram_2p + lutram is invalid combination for BIND_STORAGE's option 'type + impl' [clang-diagnostic-error]
+#pragma HLS BIND_STORAGE variable=cand_bank type=ram_2p impl=lutram
+                                                 ^

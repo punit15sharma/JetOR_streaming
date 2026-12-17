@@ -6,41 +6,58 @@
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
 | Phase         | Step                        | Instructions | Description                                                                            |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
-| Compile/Link  |                             | 91           | After all functions are compiled and linked into a single design                       |
+| Compile/Link  |                             |  65,806      | After all functions are compiled and linked into a single design                       |
 |               |                             |              |                                                                                        |
 | Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
-|               | (1) unroll                  | 27           | user unroll pragmas are applied                                                        |
-|               | (2) simplification          | 25           | simplification of applied user unroll pragmas                                          |
-|               | (3) inline                  | 19           | user inline pragmas are applied                                                        |
-|               | (4) simplification          | 19           | simplification of applied user inline pragmas                                          |
+|               | (1) unroll                  | 250,730 *    | user unroll pragmas are applied                                                        |
+|               | (2) simplification          | 132,754 *    | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  | 132,306 *    | user inline pragmas are applied                                                        |
+|               | (4) simplification          | 132,694 *    | simplification of applied user inline pragmas                                          |
 |               |                             |              |                                                                                        |
 | Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
-|               | (1) array partition         | 19           | user array partition pragmas are applied                                               |
-|               | (2) simplification          | 19           | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
-|               | (3) aggregate/disaggregate  | 19           | user struct aggregate/disaggregate pragmas are applied                                 |
-|               | (4) array reshape           | 19           | apply array reshape pragmas                                                            |
-|               | (5) access patterns         | 19           | array access pattern optmizations                                                      |
+|               | (1) array partition         | 144,518 *    | user array partition pragmas are applied                                               |
+|               | (2) simplification          | 124,678 *    | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  | 124,734 *    | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           | 145,666 *    | apply array reshape pragmas                                                            |
+|               | (5) access patterns         | 150,094 *    | array access pattern optmizations                                                      |
 |               |                             |              |                                                                                        |
 | Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
-|               | (1) loop simplification     | 19           | loop and instruction simplification                                                    |
-|               | (2) parallelization         | 19           | loops are unrolled or pipelined to meet performance targets                            |
-|               | (3) array partition         | 19           | arrays are partitioned to meet performance targets                                     |
-|               | (4) simplification          | 19           | simplification of design after performance transformations                             |
+|               | (1) loop simplification     | 148,306 *    | loop and instruction simplification                                                    |
+|               | (2) parallelization         | 144,150 *    | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         | 144,134 *    | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 144,134 *    | simplification of design after performance transformations                             |
 |               |                             |              |                                                                                        |
 | HW Transforms |                             |              | After hardware transfomations                                                          |
-|               | (1) lowering                | 23           | initial conversion to HW specific instructions                                         |
-|               | (2) optimizations           | 35           | high level synthesis optimizations                                                     |
+|               | (1) lowering                | 141,966 *    | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 151,953 *    | high level synthesis optimizations                                                     |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+    * - Exceeded design size warning message threshold
 
 * Instructions per Function for each Compilation Phase
-+--------------------+-----------------------+--------------+---------------+--------------+-------------+---------------+
-| Function           | Location              | Compile/Link | Unroll/Inline | Array/Struct | Performance | HW Transforms |
-+--------------------+-----------------------+--------------+---------------+--------------+-------------+---------------+
-| + Kernel_Connector | KernelConnector.cpp:5 | 91           | 19            | 19           | 19          | 35            |
-|  + Kernel1_Square  | Kernel1Square.cpp:13  | 38           |               |              |             |               |
-|     SquareStream   | Kernel1Square.cpp:4   | 36           |               |              |             |               |
-|    Kernel2Sum      | Kernel2Sum.cpp:3      | 38           |               |              |             |               |
-+--------------------+-----------------------+--------------+---------------+--------------+-------------+---------------+
++---------------------------------------+-----------------------------+------------------+-------------------+-------------------+-------------------+-------------------+
+| Function                              | Location                    | Compile/Link     | Unroll/Inline     | Array/Struct      | Performance       | HW Transforms     |
++---------------------------------------+-----------------------------+------------------+-------------------+-------------------+-------------------+-------------------+
+| + Kernel_Connector_4x                 | Kernel_Connector_4x.cpp:115 | 65,806           | 132,694 *         | 150,094 *         | 144,134 *         | 151,953 *         |
+|  + event_lane_pipeline                | Kernel_Connector_4x.cpp:94  | 65,768 (4 calls) | 132,664 (4 calls) | 150,080 (4 calls) | 144,120 (4 calls) | 151,928 (4 calls) |
+|     tower_unpack_8wide                | Kernel_Connector_4x.cpp:48  | 3,264 (4 calls)  |    976 (4 calls)  |  2,672 (4 calls)  |  2,672 (4 calls)  |  2,652 (4 calls)  |
+|   + jetFinder_core                    | seed_finder.cpp:382         | 36,224 (4 calls) | 62,232 (4 calls)  | 69,348 (4 calls)  | 65,868 (4 calls)  | 70,264 (4 calls)  |
+|    + ingest_8wide                     | seed_finder.cpp:76          | 7,668 (4 calls)  |  5,336 (4 calls)  |  5,852 (4 calls)  |  5,844 (4 calls)  |  7,704 (4 calls)  |
+|       compact8<(anonymous namespac... | seed_finder.cpp:45          |   660 (4 calls)  |                   |                   |                   |                   |
+|    + eval_and_emit                    | seed_finder.cpp:157         | 28,264 (4 calls) | 56,716 (4 calls)  | 62,596 (4 calls)  | 59,124 (4 calls)  | 61,656 (4 calls)  |
+|     + make_empty_beat                 | seed_finder.cpp:32          | 4,344 (24 calls) |                   |                   |                   |                   |
+|        make_empty_cell                | seed_finder.cpp:20          | 3,768 (24 calls) |                   |                   |                   |                   |
+|       compact8<Cell>                  | seed_finder.cpp:45          | 1,320 (8 calls)  |                   |                   |                   |                   |
+|     drain_seeds                       | Kernel_Connector_4x.cpp:7   |   228 (4 calls)  |     44 (4 calls)  |  1,268 (4 calls)  |  1,268 (4 calls)  |  1,244 (4 calls)  |
+|     cell_to_jet                       | Kernel_Connector_4x.cpp:20  |   932 (4 calls)  |    472 (4 calls)  |  3,140 (4 calls)  |  3,140 (4 calls)  |  3,128 (4 calls)  |
+|   + overlap_removal_core              | overlap_removal.cpp:317     | 24,896 (4 calls) | 68,796 (4 calls)  | 73,580 (4 calls)  | 71,100 (4 calls)  | 74,560 (4 calls)  |
+|    + or_ingest_8wide                  | overlap_removal.cpp:68      | 9,896 (4 calls)  |  5,444 (4 calls)  |  5,828 (4 calls)  |  5,824 (4 calls)  |  8,040 (4 calls)  |
+|       or_compact8<(anonymous names... | overlap_removal.cpp:37      |   660 (4 calls)  |                   |                   |                   |                   |
+|    + or_eval_and_emit                 | overlap_removal.cpp:159     | 14,744 (4 calls) | 63,236 (4 calls)  | 67,236 (4 calls)  | 64,760 (4 calls)  | 66,000 (4 calls)  |
+|     + make_empty_jet_beat             | overlap_removal.cpp:25      | 2,172 (12 calls) |                   |                   |                   |                   |
+|        make_empty_jet                 | overlap_removal.cpp:13      | 1,884 (12 calls) |                   |                   |                   |                   |
+|       or_compact8<jet_t>              | overlap_removal.cpp:37      |   660 (4 calls)  |                   |                   |                   |                   |
++---------------------------------------+-----------------------------+------------------+-------------------+-------------------+-------------------+-------------------+
+    * - Exceeded design size warning message threshold
 
 * Design Size Message Settings
 +---------------------------------------------+--------+------------------------------------------------------------------+

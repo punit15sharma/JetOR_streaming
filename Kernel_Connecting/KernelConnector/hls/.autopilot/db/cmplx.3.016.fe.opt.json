@@ -1,17 +1,395 @@
 {
   "0": {
-    "basicblocks": 5,
+    "basicblocks": 1,
+    "calls": "5 9 18 24",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 115,
+    "instructions": 25,
+    "name": "Kernel_Connector_4x",
+    "total_instructions": 151953
+  },
+  "1": {
+    "basicblocks": 17,
     "calls": "",
-    "file": "KernelConnector.cpp",
-    "fileloc": 5,
-    "instructions": 35,
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 48,
+    "instructions": 663,
+    "loads": {
+      "L": 1
+    },
+    "name": "tower_unpack_8wide",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 663
+  },
+  "10": {
+    "basicblocks": 1182,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 159,
+    "instructions": 16500,
+    "loads": {
+      "L": 93
+    },
+    "name": "or_eval_and_emit",
+    "stores": {
+      "L": 45
+    },
+    "total_instructions": 16500
+  },
+  "11": {
+    "basicblocks": 1,
+    "calls": "17 13",
+    "file": "seed_finder.cpp",
+    "fileloc": 382,
+    "instructions": 226,
     "loads": {
       "L": 2
     },
-    "name": "Kernel_Connector",
+    "name": "jetFinder_core",
     "stores": {
       "L": 2
     },
-    "total_instructions": 35
+    "total_instructions": 17566
+  },
+  "12": {
+    "basicblocks": 1,
+    "calls": "25 10",
+    "file": "overlap_removal.cpp",
+    "fileloc": 317,
+    "instructions": 130,
+    "loads": {
+      "L": 2
+    },
+    "name": "overlap_removal_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 18640
+  },
+  "13": {
+    "basicblocks": 779,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 157,
+    "instructions": 15414,
+    "loads": {
+      "L": 114
+    },
+    "name": "eval_and_emit",
+    "stores": {
+      "L": 90
+    },
+    "total_instructions": 15414
+  },
+  "14": {
+    "basicblocks": 1,
+    "calls": "25 10",
+    "file": "overlap_removal.cpp",
+    "fileloc": 317,
+    "instructions": 130,
+    "loads": {
+      "L": 2
+    },
+    "name": "overlap_removal_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 18640
+  },
+  "15": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 7,
+    "instructions": 311,
+    "loads": {
+      "L": 1
+    },
+    "name": "drain_seeds",
+    "total_instructions": 311
+  },
+  "16": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 20,
+    "instructions": 782,
+    "loads": {
+      "L": 1
+    },
+    "name": "cell_to_jet",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 782
+  },
+  "17": {
+    "basicblocks": 111,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 76,
+    "instructions": 1926,
+    "loads": {
+      "L": 1
+    },
+    "name": "ingest_8wide",
+    "stores": {
+      "L": 74
+    },
+    "total_instructions": 1926
+  },
+  "18": {
+    "basicblocks": 1,
+    "calls": "6 23 8 19 4",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 94,
+    "instructions": 20,
+    "name": "event_lane_pipeline",
+    "total_instructions": 37982
+  },
+  "19": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 20,
+    "instructions": 782,
+    "loads": {
+      "L": 1
+    },
+    "name": "cell_to_jet",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 782
+  },
+  "2": {
+    "basicblocks": 1,
+    "calls": "25 10",
+    "file": "overlap_removal.cpp",
+    "fileloc": 317,
+    "instructions": 130,
+    "loads": {
+      "L": 2
+    },
+    "name": "overlap_removal_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 18640
+  },
+  "20": {
+    "basicblocks": 1,
+    "calls": "17 13",
+    "file": "seed_finder.cpp",
+    "fileloc": 382,
+    "instructions": 226,
+    "loads": {
+      "L": 2
+    },
+    "name": "jetFinder_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 17566
+  },
+  "21": {
+    "basicblocks": 1,
+    "calls": "17 13",
+    "file": "seed_finder.cpp",
+    "fileloc": 382,
+    "instructions": 226,
+    "loads": {
+      "L": 2
+    },
+    "name": "jetFinder_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 17566
+  },
+  "22": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 7,
+    "instructions": 311,
+    "loads": {
+      "L": 1
+    },
+    "name": "drain_seeds",
+    "total_instructions": 311
+  },
+  "23": {
+    "basicblocks": 1,
+    "calls": "17 13",
+    "file": "seed_finder.cpp",
+    "fileloc": 382,
+    "instructions": 226,
+    "loads": {
+      "L": 2
+    },
+    "name": "jetFinder_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 17566
+  },
+  "24": {
+    "basicblocks": 1,
+    "calls": "7 21 27 3 12",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 94,
+    "instructions": 20,
+    "name": "event_lane_pipeline",
+    "total_instructions": 37982
+  },
+  "25": {
+    "basicblocks": 127,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 68,
+    "instructions": 2010,
+    "loads": {
+      "L": 1
+    },
+    "name": "or_ingest_8wide",
+    "stores": {
+      "L": 82
+    },
+    "total_instructions": 2010
+  },
+  "26": {
+    "basicblocks": 17,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 48,
+    "instructions": 663,
+    "loads": {
+      "L": 1
+    },
+    "name": "tower_unpack_8wide",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 663
+  },
+  "27": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 7,
+    "instructions": 311,
+    "loads": {
+      "L": 1
+    },
+    "name": "drain_seeds",
+    "total_instructions": 311
+  },
+  "28": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 20,
+    "instructions": 782,
+    "loads": {
+      "L": 1
+    },
+    "name": "cell_to_jet",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 782
+  },
+  "3": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 20,
+    "instructions": 782,
+    "loads": {
+      "L": 1
+    },
+    "name": "cell_to_jet",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 782
+  },
+  "4": {
+    "basicblocks": 1,
+    "calls": "25 10",
+    "file": "overlap_removal.cpp",
+    "fileloc": 317,
+    "instructions": 130,
+    "loads": {
+      "L": 2
+    },
+    "name": "overlap_removal_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 18640
+  },
+  "5": {
+    "basicblocks": 1,
+    "calls": "1 11 22 28 14",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 94,
+    "instructions": 20,
+    "name": "event_lane_pipeline",
+    "total_instructions": 37982
+  },
+  "6": {
+    "basicblocks": 17,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 48,
+    "instructions": 663,
+    "loads": {
+      "L": 1
+    },
+    "name": "tower_unpack_8wide",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 663
+  },
+  "7": {
+    "basicblocks": 17,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 48,
+    "instructions": 663,
+    "loads": {
+      "L": 1
+    },
+    "name": "tower_unpack_8wide",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 663
+  },
+  "8": {
+    "basicblocks": 3,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 7,
+    "instructions": 311,
+    "loads": {
+      "L": 1
+    },
+    "name": "drain_seeds",
+    "total_instructions": 311
+  },
+  "9": {
+    "basicblocks": 1,
+    "calls": "26 20 15 16 2",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 94,
+    "instructions": 20,
+    "name": "event_lane_pipeline",
+    "total_instructions": 37982
   }
 }

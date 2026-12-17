@@ -95,11 +95,17 @@ ingest_loop:
 #pragma HLS ARRAY_PARTITION variable=packed_cand complete
 #pragma HLS ARRAY_PARTITION variable=is_cand complete
 
-        bool seen_last = false;
+        ap_uint<WORDS_PER_CLK> last_mask = 0;
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+#pragma HLS UNROLL
+            last_mask[l] = ((beat.lane[l].valid == 1) && (beat.lane[l].last == 1)) ? 1 : 0;
+        }
+
         for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
             Cell c = beat.lane[l];
-            bool active = !seen_last && (c.valid == 1);
+            bool before_last = (l == 0) ? true : (last_mask.range(l - 1, 0) == 0);
+            bool active = before_last && (c.valid == 1);
             bool in_range = active && (c.eta < ETA_BINS) && (c.phi < PHI_BINS) && (c.pt > 0);
 
             CompactTower t;
@@ -117,10 +123,6 @@ ingest_loop:
             cc.valid = (in_range && (t.pt >= seedThresh)) ? (ap_uint<1>)1 : (ap_uint<1>)0;
             raw_cand[l] = cc;
             is_cand[l]  = (cc.valid == 1);
-
-            if (active && (c.last == 1)) {
-                seen_last = true;
-            }
         }
 
         ap_uint<4> cnt = 0;
@@ -132,7 +134,7 @@ ingest_loop:
             ap_uint<3> k = (ap_uint<3>)((bank - base_mod) & 7);
             ap_uint<10> dst = cands + (ap_uint<10>)k;
             if ((ap_uint<4>)k < cnt && dst < MAX_CANDS) {
-                cand_bank[bank][dst >> 3] = packed_cand[k];
+                cand_bank[bank][dst.range(8, 3)] = packed_cand[k];
             }
         }
 
@@ -140,7 +142,7 @@ ingest_loop:
         cands = (next_cands < MAX_CANDS) ? next_cands : (ap_uint<10>)MAX_CANDS;
         beats = (ap_uint<7>)(b + 1);
 
-        if (beat.last == 1 || seen_last) {
+        if (beat.last == 1 || last_mask != 0) {
             break;
         }
     }
@@ -377,17 +379,10 @@ batch_loop:
 
 } // namespace
 
-void jetFinder(hls::stream<CellBeat> &cells_in,
-               hls::stream<CellBeat> &seeds_out,
-               hls::stream<CellBeat> &jets_out) {
-#pragma HLS INTERFACE axis port=cells_in
-#pragma HLS INTERFACE axis port=seeds_out
-#pragma HLS INTERFACE axis port=jets_out
-#pragma HLS AGGREGATE variable=cells_in compact=bit
-#pragma HLS AGGREGATE variable=seeds_out compact=bit
-#pragma HLS AGGREGATE variable=jets_out compact=bit
-#pragma HLS INTERFACE ap_ctrl_hs port=return
-
+void jetFinder_core(hls::stream<CellBeat> &cells_in,
+                    hls::stream<CellBeat> &seeds_out,
+                    hls::stream<CellBeat> &jets_out) {
+#pragma HLS INLINE off
     CompactTower tower_buf[MAX_BEATS][WORDS_PER_CLK];
     CompactCand  cand_bank[WORDS_PER_CLK][MAX_CAND_ROWS];
 #pragma HLS ARRAY_PARTITION variable=tower_buf complete dim=2
@@ -400,4 +395,18 @@ void jetFinder(hls::stream<CellBeat> &cells_in,
 
     ingest_8wide(cells_in, tower_buf, cand_bank, numBeats, numCands);
     eval_and_emit(tower_buf, cand_bank, numBeats, numCands, seeds_out, jets_out);
+}
+
+void jetFinder(hls::stream<CellBeat> &cells_in,
+               hls::stream<CellBeat> &seeds_out,
+               hls::stream<CellBeat> &jets_out) {
+#pragma HLS INTERFACE axis port=cells_in
+#pragma HLS INTERFACE axis port=seeds_out
+#pragma HLS INTERFACE axis port=jets_out
+#pragma HLS AGGREGATE variable=cells_in compact=bit
+#pragma HLS AGGREGATE variable=seeds_out compact=bit
+#pragma HLS AGGREGATE variable=jets_out compact=bit
+#pragma HLS INTERFACE ap_ctrl_hs port=return
+
+    jetFinder_core(cells_in, seeds_out, jets_out);
 }

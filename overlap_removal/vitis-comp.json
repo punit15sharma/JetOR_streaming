@@ -1,0 +1,9 @@
+{
+  "name": "overlap_removal",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": ["overlap_removal\/hls_config.cfg"],
+    "work_dir": "overlap_removal"
+  }
+}

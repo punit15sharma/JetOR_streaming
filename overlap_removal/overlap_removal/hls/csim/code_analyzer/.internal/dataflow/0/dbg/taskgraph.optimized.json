@@ -1,0 +1,1478 @@
+[
+    {
+        "name": "_Z15overlap_removalRN3hls6streamI5jet_tLi0EEES3_",
+        "df_function": "%F540",
+        "df_type": "Function",
+        "project": "SLX",
+        "processes": {
+            "1": {
+                "id": "1",
+                "name": "Artificial<Start>",
+                "src_range": {
+                    "start_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 67,
+                        "column": 1
+                    },
+                    "end_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 138,
+                        "column": 1
+                    }
+                },
+                "display_name": "<START>",
+                "kind": "start"
+            },
+            "2": {
+                "id": "2",
+                "name": "Artificial<End>",
+                "src_range": {
+                    "start_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 67,
+                        "column": 1
+                    },
+                    "end_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 138,
+                        "column": 1
+                    }
+                },
+                "display_name": "<END>",
+                "kind": "end"
+            },
+            "3": {
+                "id": "3",
+                "name": "Region<OutlineCall(R2 overlap_removal) BB 'codeRepl' [Atomic] 'Outline_T3_F540_R2_Atomic'>",
+                "src_range": {
+                    "start_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 71,
+                        "column": 9
+                    },
+                    "end_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 72,
+                        "column": 10
+                    }
+                },
+                "display_name": "Process 1",
+                "io_signatures": {
+                    "has_unresolved_accesses": false,
+                    "accesses": [
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 71,
+                                    "column": 9
+                                },
+                                "id": "VId_696_!c?(?,?)",
+                                "name": "nbuf",
+                                "display_name": "int nbuf"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 72,
+                                    "column": 10
+                                },
+                                "id": "VId_697_!c?(?,?)",
+                                "name": "have",
+                                "display_name": "bool have"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 1,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A0(0,32)",
+                                "name": "prev.jet_et",
+                                "display_name": "ap_uint<20> jet_t::jet_et"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A1(32,16)",
+                                "name": "prev.seed_et",
+                                "display_name": "ap_uint<16> jet_t::seed_et"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 4,
+                                                "end": 12,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        }
+                    ]
+                },
+                "subregions": [
+                    {
+                        "id": "%F546_R1",
+                        "description": "<function entry>",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 71,
+                                "column": 9
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 72,
+                                "column": 10
+                            }
+                        }
+                    }
+                ],
+                "subdataflow": []
+            },
+            "4": {
+                "id": "4",
+                "name": "Region<OutlineCall(R3 overlap_removal) BB 'codeRepl1' [Atomic,Loop,Atomic] 'Outline_T4_F540_R3_Loop'>",
+                "src_range": {
+                    "start_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 82,
+                        "column": 5
+                    },
+                    "end_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 123,
+                        "column": 5
+                    }
+                },
+                "display_name": "Process 2",
+                "io_signatures": {
+                    "has_unresolved_accesses": false,
+                    "accesses": [
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 67,
+                                    "column": 0
+                                },
+                                "id": "VId_693_*0(0,64)arg",
+                                "name": "in",
+                                "display_name": "stream<jet_t, 0> &in"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Fifo",
+                                    "range": {
+                                        "is_exact": false,
+                                        "is_empty": false
+                                    },
+                                    "instr": "call",
+                                    "exec_count": 28
+                                }
+                            ],
+                            "writes": [],
+                            "kind": "Fifo",
+                            "has_alias": false,
+                            "arg_idx": 0
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 71,
+                                    "column": 9
+                                },
+                                "id": "VId_696_!c?(?,?)",
+                                "name": "nbuf",
+                                "display_name": "int nbuf"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 56
+                                },
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 28
+                                }
+                            ],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 56
+                                },
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 28
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 67,
+                                    "column": 0
+                                },
+                                "id": "VId_694_*0(0,64)arg",
+                                "name": "out",
+                                "display_name": "stream<jet_t, 0> &out"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Fifo",
+                                    "range": {
+                                        "is_exact": false,
+                                        "is_empty": false
+                                    },
+                                    "instr": "call",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Fifo",
+                            "has_alias": false,
+                            "arg_idx": 1
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A0(0,32)",
+                                "name": "prev.jet_et",
+                                "display_name": "ap_uint<20> jet_t::jet_et"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A1(32,16)",
+                                "name": "prev.seed_et",
+                                "display_name": "ap_uint<16> jet_t::seed_et"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 4,
+                                                "end": 6,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 4,
+                                                "end": 6,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A2(48,16)",
+                                "name": "prev.eta",
+                                "display_name": "ap_uint<10> jet_t::eta"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 6,
+                                                "end": 8,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 6,
+                                                "end": 8,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A3(64,16)",
+                                "name": "prev.phi",
+                                "display_name": "ap_uint<9> jet_t::phi"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 8,
+                                                "end": 10,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 8,
+                                                "end": 10,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A4(80,8)",
+                                "name": "prev.valid",
+                                "display_name": "ap_uint<1> jet_t::valid"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 10,
+                                                "end": 11,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 10,
+                                                "end": 11,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A5(88,8)",
+                                "name": "prev.last",
+                                "display_name": "ap_uint<1> jet_t::last"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 11,
+                                                "end": 12,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 72,
+                                    "column": 10
+                                },
+                                "id": "VId_697_!c?(?,?)",
+                                "name": "have",
+                                "display_name": "bool have"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 1,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 1,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 168
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        }
+                    ]
+                },
+                "subregions": [
+                    {
+                        "id": "%F547_R1",
+                        "description": "<function entry>"
+                    },
+                    {
+                        "id": "%F547_R2",
+                        "description": "<loop 'for.body'>",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 82,
+                                "column": 5
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 123,
+                                "column": 5
+                            }
+                        }
+                    },
+                    {
+                        "id": "%F547_R31",
+                        "description": "<function exit>"
+                    }
+                ],
+                "subdataflow": [
+                    {
+                        "id": "%F541",
+                        "region_type": "Function",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 92,
+                                "column": 13
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 92,
+                                "column": 64
+                            }
+                        }
+                    },
+                    {
+                        "id": "%F542",
+                        "region_type": "Function",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 102,
+                                "column": 22
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 102,
+                                "column": 51
+                            }
+                        }
+                    },
+                    {
+                        "id": "%F543",
+                        "region_type": "Function",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 105,
+                                "column": 21
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 105,
+                                "column": 61
+                            }
+                        }
+                    },
+                    {
+                        "id": "%F543",
+                        "region_type": "Function",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 107,
+                                "column": 28
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 107,
+                                "column": 68
+                            }
+                        }
+                    },
+                    {
+                        "id": "%F541",
+                        "region_type": "Function",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 121,
+                                "column": 13
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 121,
+                                "column": 61
+                            }
+                        }
+                    }
+                ]
+            },
+            "5": {
+                "id": "5",
+                "name": "Region<OutlineCall(R4 overlap_removal) BB 'codeRepl2' [Switch,Atomic] 'Outline_T5_F540_R66_Switch'>",
+                "src_range": {
+                    "start_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 127,
+                        "column": 13
+                    },
+                    "end_loc": {
+                        "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                        "line": 136,
+                        "column": 13
+                    }
+                },
+                "display_name": "Process 3",
+                "io_signatures": {
+                    "has_unresolved_accesses": false,
+                    "accesses": [
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 72,
+                                    "column": 10
+                                },
+                                "id": "VId_697_!c?(?,?)",
+                                "name": "have",
+                                "display_name": "bool have"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 1,
+                                                "is_exact": true
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "writes": [],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A5(88,8)",
+                                "name": "prev.last",
+                                "display_name": "ap_uint<1> jet_t::last"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 11,
+                                                "end": 12,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "store",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A0(0,32)",
+                                "name": "prev.jet_et",
+                                "display_name": "ap_uint<20> jet_t::jet_et"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 0,
+                                                "end": 4,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "writes": [],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A1(32,16)",
+                                "name": "prev.seed_et",
+                                "display_name": "ap_uint<16> jet_t::seed_et"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 4,
+                                                "end": 6,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "writes": [],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A2(48,16)",
+                                "name": "prev.eta",
+                                "display_name": "ap_uint<10> jet_t::eta"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 6,
+                                                "end": 8,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "writes": [],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A3(64,16)",
+                                "name": "prev.phi",
+                                "display_name": "ap_uint<9> jet_t::phi"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 8,
+                                                "end": 10,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "writes": [],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 73,
+                                    "column": 11
+                                },
+                                "id": "VId_698_.A4(80,8)",
+                                "name": "prev.valid",
+                                "display_name": "ap_uint<1> jet_t::valid"
+                            },
+                            "reads": [
+                                {
+                                    "access_kind": "Ptr",
+                                    "range": {
+                                        "ranges": [
+                                            {
+                                                "start": 10,
+                                                "end": 11,
+                                                "is_exact": false
+                                            }
+                                        ]
+                                    },
+                                    "instr": "load",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "writes": [],
+                            "kind": "Ptr",
+                            "has_alias": false
+                        },
+                        {
+                            "variable": {
+                                "location": {
+                                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                    "line": 67,
+                                    "column": 0
+                                },
+                                "id": "VId_694_*0(0,64)arg",
+                                "name": "out",
+                                "display_name": "stream<jet_t, 0> &out"
+                            },
+                            "reads": [],
+                            "writes": [
+                                {
+                                    "access_kind": "Fifo",
+                                    "range": {
+                                        "is_exact": false,
+                                        "is_empty": false
+                                    },
+                                    "instr": "call",
+                                    "exec_count": 1
+                                },
+                                {
+                                    "access_kind": "Fifo",
+                                    "range": {
+                                        "is_exact": false,
+                                        "is_empty": false
+                                    },
+                                    "instr": "call",
+                                    "exec_count": 1
+                                }
+                            ],
+                            "kind": "Fifo",
+                            "has_alias": false,
+                            "arg_idx": 1
+                        }
+                    ]
+                },
+                "subregions": [
+                    {
+                        "id": "%F548_R1",
+                        "description": "<switch>",
+                        "src_range": {
+                            "start_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 127,
+                                "column": 13
+                            },
+                            "end_loc": {
+                                "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                                "line": 136,
+                                "column": 13
+                            }
+                        }
+                    },
+                    {
+                        "id": "%F548_R7",
+                        "description": "<function exit>"
+                    }
+                ],
+                "subdataflow": []
+            }
+        },
+        "channels": {
+            "in_RAW_1_4_#0": {
+                "name": "in_RAW_1_4_#0",
+                "variable_id": "VId_693_*0(0,64)arg",
+                "variable_name": "in",
+                "declaration": "stream<jet_t, 0> &in",
+                "kind": "Fifo",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 67,
+                    "column": 0
+                },
+                "source": "1",
+                "sink": "4"
+            },
+            "nbuf_RAW_3_4_#1": {
+                "name": "nbuf_RAW_3_4_#1",
+                "variable_id": "VId_696_!c?(?,?)",
+                "variable_name": "nbuf",
+                "declaration": "int nbuf",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 71,
+                    "column": 9
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "have_RAW_3_4_#2": {
+                "name": "have_RAW_3_4_#2",
+                "variable_id": "VId_697_!c?(?,?)",
+                "variable_name": "have",
+                "declaration": "bool have",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 72,
+                    "column": 10
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "prev.jet_et_RAW_3_4_#3": {
+                "name": "prev.jet_et_RAW_3_4_#3",
+                "variable_id": "VId_698_.A0(0,32)",
+                "variable_name": "prev.jet_et",
+                "declaration": "ap_uint<20> jet_t::jet_et",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "prev.seed_et_RAW_3_4_#4": {
+                "name": "prev.seed_et_RAW_3_4_#4",
+                "variable_id": "VId_698_.A1(32,16)",
+                "variable_name": "prev.seed_et",
+                "declaration": "ap_uint<16> jet_t::seed_et",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "nbuf_WAW_3_4_#5": {
+                "name": "nbuf_WAW_3_4_#5",
+                "variable_id": "VId_696_!c?(?,?)",
+                "variable_name": "nbuf",
+                "declaration": "int nbuf",
+                "kind": "Ptr",
+                "dependence": "WAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 71,
+                    "column": 9
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "have_WAW_3_4_#6": {
+                "name": "have_WAW_3_4_#6",
+                "variable_id": "VId_697_!c?(?,?)",
+                "variable_name": "have",
+                "declaration": "bool have",
+                "kind": "Ptr",
+                "dependence": "WAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 72,
+                    "column": 10
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "prev.jet_et_WAW_3_4_#7": {
+                "name": "prev.jet_et_WAW_3_4_#7",
+                "variable_id": "VId_698_.A0(0,32)",
+                "variable_name": "prev.jet_et",
+                "declaration": "ap_uint<20> jet_t::jet_et",
+                "kind": "Ptr",
+                "dependence": "WAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "prev.seed_et_WAW_3_4_#8": {
+                "name": "prev.seed_et_WAW_3_4_#8",
+                "variable_id": "VId_698_.A1(32,16)",
+                "variable_name": "prev.seed_et",
+                "declaration": "ap_uint<16> jet_t::seed_et",
+                "kind": "Ptr",
+                "dependence": "WAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "3",
+                "sink": "4"
+            },
+            "have_RAW_4_5_#9": {
+                "name": "have_RAW_4_5_#9",
+                "variable_id": "VId_697_!c?(?,?)",
+                "variable_name": "have",
+                "declaration": "bool have",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 72,
+                    "column": 10
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.jet_et_RAW_4_5_#10": {
+                "name": "prev.jet_et_RAW_4_5_#10",
+                "variable_id": "VId_698_.A0(0,32)",
+                "variable_name": "prev.jet_et",
+                "declaration": "ap_uint<20> jet_t::jet_et",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.seed_et_RAW_4_5_#11": {
+                "name": "prev.seed_et_RAW_4_5_#11",
+                "variable_id": "VId_698_.A1(32,16)",
+                "variable_name": "prev.seed_et",
+                "declaration": "ap_uint<16> jet_t::seed_et",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.eta_RAW_4_5_#12": {
+                "name": "prev.eta_RAW_4_5_#12",
+                "variable_id": "VId_698_.A2(48,16)",
+                "variable_name": "prev.eta",
+                "declaration": "ap_uint<10> jet_t::eta",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.phi_RAW_4_5_#13": {
+                "name": "prev.phi_RAW_4_5_#13",
+                "variable_id": "VId_698_.A3(64,16)",
+                "variable_name": "prev.phi",
+                "declaration": "ap_uint<9> jet_t::phi",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.valid_RAW_4_5_#14": {
+                "name": "prev.valid_RAW_4_5_#14",
+                "variable_id": "VId_698_.A4(80,8)",
+                "variable_name": "prev.valid",
+                "declaration": "ap_uint<1> jet_t::valid",
+                "kind": "Ptr",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "out_WAW_4_5_#15": {
+                "name": "out_WAW_4_5_#15",
+                "variable_id": "VId_694_*0(0,64)arg",
+                "variable_name": "out",
+                "declaration": "stream<jet_t, 0> &out",
+                "kind": "Fifo",
+                "dependence": "WAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 67,
+                    "column": 0
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.last_WAW_4_5_#16": {
+                "name": "prev.last_WAW_4_5_#16",
+                "variable_id": "VId_698_.A5(88,8)",
+                "variable_name": "prev.last",
+                "declaration": "ap_uint<1> jet_t::last",
+                "kind": "Ptr",
+                "dependence": "WAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "have_RAR_4_5_#17": {
+                "name": "have_RAR_4_5_#17",
+                "variable_id": "VId_697_!c?(?,?)",
+                "variable_name": "have",
+                "declaration": "bool have",
+                "kind": "Ptr",
+                "dependence": "RAR",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 72,
+                    "column": 10
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.jet_et_RAR_4_5_#18": {
+                "name": "prev.jet_et_RAR_4_5_#18",
+                "variable_id": "VId_698_.A0(0,32)",
+                "variable_name": "prev.jet_et",
+                "declaration": "ap_uint<20> jet_t::jet_et",
+                "kind": "Ptr",
+                "dependence": "RAR",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.seed_et_RAR_4_5_#19": {
+                "name": "prev.seed_et_RAR_4_5_#19",
+                "variable_id": "VId_698_.A1(32,16)",
+                "variable_name": "prev.seed_et",
+                "declaration": "ap_uint<16> jet_t::seed_et",
+                "kind": "Ptr",
+                "dependence": "RAR",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.eta_RAR_4_5_#20": {
+                "name": "prev.eta_RAR_4_5_#20",
+                "variable_id": "VId_698_.A2(48,16)",
+                "variable_name": "prev.eta",
+                "declaration": "ap_uint<10> jet_t::eta",
+                "kind": "Ptr",
+                "dependence": "RAR",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.phi_RAR_4_5_#21": {
+                "name": "prev.phi_RAR_4_5_#21",
+                "variable_id": "VId_698_.A3(64,16)",
+                "variable_name": "prev.phi",
+                "declaration": "ap_uint<9> jet_t::phi",
+                "kind": "Ptr",
+                "dependence": "RAR",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "prev.valid_RAR_4_5_#22": {
+                "name": "prev.valid_RAR_4_5_#22",
+                "variable_id": "VId_698_.A4(80,8)",
+                "variable_name": "prev.valid",
+                "declaration": "ap_uint<1> jet_t::valid",
+                "kind": "Ptr",
+                "dependence": "RAR",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 73,
+                    "column": 11
+                },
+                "source": "4",
+                "sink": "5"
+            },
+            "out_RAW_5_2_#23": {
+                "name": "out_RAW_5_2_#23",
+                "variable_id": "VId_694_*0(0,64)arg",
+                "variable_name": "out",
+                "declaration": "stream<jet_t, 0> &out",
+                "kind": "Fifo",
+                "dependence": "RAW",
+                "channel_width": 0,
+                "src_loc": {
+                    "file": "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp",
+                    "line": 67,
+                    "column": 0
+                },
+                "source": "5",
+                "sink": "2"
+            }
+        },
+        "control": [
+            {
+                "source": "3",
+                "sink": "4"
+            },
+            {
+                "source": "4",
+                "sink": "5"
+            },
+            {
+                "source": "1",
+                "sink": "3"
+            },
+            {
+                "source": "5",
+                "sink": "2"
+            }
+        ]
+    }
+]

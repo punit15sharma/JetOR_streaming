@@ -1,9 +1,9 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "1 2",
+    "calls": "5 1",
     "file": "seed_finder.cpp",
-    "fileloc": 380,
+    "fileloc": 382,
     "instructions": 49,
     "loads": {
       "L": 2
@@ -12,28 +12,13 @@
     "stores": {
       "L": 2
     },
-    "total_instructions": 8872
+    "total_instructions": 9066
   },
   "1": {
-    "basicblocks": 47,
-    "calls": "3",
-    "file": "seed_finder.cpp",
-    "fileloc": 76,
-    "instructions": 348,
-    "loads": {
-      "L": 18
-    },
-    "name": "ingest_8wide",
-    "stores": {
-      "L": 19
-    },
-    "total_instructions": 1723
-  },
-  "2": {
     "basicblocks": 127,
-    "calls": "4 4 5 5 4 4 4 4",
+    "calls": "4 4 2 2 4 4 4 4",
     "file": "seed_finder.cpp",
-    "fileloc": 155,
+    "fileloc": 157,
     "instructions": 1252,
     "loads": {
       "L": 50
@@ -44,37 +29,7 @@
     },
     "total_instructions": 7066
   },
-  "3": {
-    "basicblocks": 25,
-    "calls": "",
-    "file": "seed_finder.cpp",
-    "fileloc": 45,
-    "instructions": 92,
-    "loads": {
-      "L": 6
-    },
-    "name": "compact8<(anonymous namespace)::CompactCand>",
-    "stores": {
-      "L": 3
-    },
-    "total_instructions": 165
-  },
-  "4": {
-    "basicblocks": 7,
-    "calls": "6",
-    "file": "seed_finder.cpp",
-    "fileloc": 32,
-    "instructions": 24,
-    "loads": {
-      "L": 2
-    },
-    "name": "make_empty_beat",
-    "stores": {
-      "L": 2
-    },
-    "total_instructions": 181
-  },
-  "5": {
+  "2": {
     "basicblocks": 25,
     "calls": "",
     "file": "seed_finder.cpp",
@@ -89,7 +44,7 @@
     },
     "total_instructions": 165
   },
-  "6": {
+  "3": {
     "basicblocks": 1,
     "calls": "",
     "file": "seed_finder.cpp",
@@ -103,5 +58,50 @@
       "L": 6
     },
     "total_instructions": 157
+  },
+  "4": {
+    "basicblocks": 7,
+    "calls": "3",
+    "file": "seed_finder.cpp",
+    "fileloc": 32,
+    "instructions": 24,
+    "loads": {
+      "L": 2
+    },
+    "name": "make_empty_beat",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 181
+  },
+  "5": {
+    "basicblocks": 57,
+    "calls": "6",
+    "file": "seed_finder.cpp",
+    "fileloc": 76,
+    "instructions": 394,
+    "loads": {
+      "L": 18
+    },
+    "name": "ingest_8wide",
+    "stores": {
+      "L": 19
+    },
+    "total_instructions": 1917
+  },
+  "6": {
+    "basicblocks": 25,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 45,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "compact8<(anonymous namespace)::CompactCand>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
   }
 }

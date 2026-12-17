@@ -1,0 +1,2534 @@
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: overlap_removal.cpp, Line: 111, Column: 9 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'void (anonymous namespace)::or_compact8<(anonymous namespace)::CompactJet>((anonymous namespace)::CompactJet const*, bool const*, (anonymous namespace)::CompactJet*, ap_uint<4>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 40, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::or_ingest_8wide(hls::stream<JetBeat, 0>&, (anonymous namespace)::CompactJet (*) [32], ap_uint<9>&, ap_uint<6>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: overlap_removal.cpp, Line: 30, Column: 14 }
+Function:        _ZN12_GLOBAL__N_119make_empty_jet_beatE7ap_uintILi1EE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          '(anonymous namespace)::make_empty_jet()'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 13, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::make_empty_jet_beat(ap_uint<1>)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 25, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: overlap_removal.cpp, Line: 311, Column: 19 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          '(anonymous namespace)::make_empty_jet_beat(ap_uint<1>)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 25, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::or_eval_and_emit((anonymous namespace)::CompactJet (*) [32], ap_uint<9>, ap_uint<6>, hls::stream<JetBeat, 0>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: overlap_removal.cpp, Line: 285, Column: 30 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          '(anonymous namespace)::make_empty_jet_beat(ap_uint<1>)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 25, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::or_eval_and_emit((anonymous namespace)::CompactJet (*) [32], ap_uint<9>, ap_uint<6>, hls::stream<JetBeat, 0>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: overlap_removal.cpp, Line: 279, Column: 13 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'void (anonymous namespace)::or_compact8<jet_t>(jet_t const*, bool const*, jet_t*, ap_uint<4>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 40, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::or_eval_and_emit((anonymous namespace)::CompactJet (*) [32], ap_uint<9>, ap_uint<6>, hls::stream<JetBeat, 0>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: overlap_removal.cpp, Line: 177, Column: 20 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          '(anonymous namespace)::make_empty_jet_beat(ap_uint<1>)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 25, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::or_eval_and_emit((anonymous namespace)::CompactJet (*) [32], ap_uint<9>, ap_uint<6>, hls::stream<JetBeat, 0>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 193, Column: 31 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_193_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 214, Column: 20 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_214_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 219, Column: 31 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_219_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 228, Column: 20 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 263, Column: 20 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_263_5
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 46, Column: 22 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_46_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 53, Column: 22 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_53_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 56, Column: 26 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 28, Column: 22 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_28_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 286, Column: 35 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_286_6
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 82, Column: 26 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_82_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 94, Column: 19 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_94_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 46, Column: 22 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_46_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 53, Column: 22 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_53_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 56, Column: 26 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 114, Column: 27 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_114_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_303_7
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:303:27'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_193_1
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:193:31'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_214_2
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:214:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_219_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:219:31'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '64'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_228_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:228:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_263_5
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:263:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_46_1
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:46:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_53_2
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:53:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_28_1
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:28:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_286_6
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:286:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 162, Column: 0 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_28_1
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:28:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_137_4
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:137:27'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_82_1
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:82:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_94_2
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:94:19'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_46_1
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:46:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_53_2
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:53:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_56_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:56:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_114_3
+  - String:          ''' ('
+  - LoopLoc:         'overlap_removal.cpp:114:27'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::or_ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 88, Column: 20 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed.jet_et
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 88, Column: 20 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed.seed_et
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 88, Column: 20 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed.eta
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 88, Column: 20 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed.phi
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 88, Column: 20 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed.valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: overlap_removal.cpp, Line: 119, Column: 51 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 164, Column: 14 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_et
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 165, Column: 17 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_seed
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 166, Column: 16 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_eta
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 167, Column: 16 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_phi
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 168, Column: 10 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 169, Column: 10 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_killed
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 212, Column: 13 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          q_lane.jet_et
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 212, Column: 13 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          q_lane.eta
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 212, Column: 13 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          q_lane.phi
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 212, Column: 13 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          q_lane.valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 324, Column: 13 }
+Function:        _Z15overlap_removalRN3hls6streamI7JetBeatLi0EEES3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          jet_bank.jet_et
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 324, Column: 13 }
+Function:        _Z15overlap_removalRN3hls6streamI7JetBeatLi0EEES3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          jet_bank.seed_et
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 324, Column: 13 }
+Function:        _Z15overlap_removalRN3hls6streamI7JetBeatLi0EEES3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          jet_bank.eta
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 324, Column: 13 }
+Function:        _Z15overlap_removalRN3hls6streamI7JetBeatLi0EEES3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          jet_bank.phi
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: overlap_removal.cpp, Line: 324, Column: 13 }
+Function:        _Z15overlap_removalRN3hls6streamI7JetBeatLi0EEES3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          jet_bank.valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+DebugLoc:        { File: overlap_removal.cpp, Line: 317, Column: 0 }
+Function:        _Z15overlap_removalRN3hls6streamI7JetBeatLi0EEES3_
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        'axis (hls::stream)'
+  - String:          ' variable '''
+  - Name:            in
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=bit'
+  - String:          ' mode in '
+  - Bitwidth:        '464'
+  - String:          '-bits'
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+DebugLoc:        { File: overlap_removal.cpp, Line: 317, Column: 0 }
+Function:        _Z15overlap_removalRN3hls6streamI7JetBeatLi0EEES3_
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        'axis (hls::stream)'
+  - String:          ' variable '''
+  - Name:            out
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=bit'
+  - String:          ' mode in '
+  - Bitwidth:        '464'
+  - String:          '-bits'
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            CouldNotAnalyzeBoundsPattern
+DebugLoc:        { File: overlap_removal.cpp, Line: 76, Column: 5 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          Could not analyze the loop bounds
+  - String:          ' _XLX_SEP_ '
+  - LoopName:        or_ingest_loop
+  - String:          ' '
+  - LoopLoc:         'overlap_removal.cpp:76:5'
+  - String:          ' '
+  - Function:        '(anonymous namespace)::or_ingest_8wide(hls::stream<JetBeat, 0>&, (anonymous namespace)::CompactJet (*) [32], ap_uint<9>&, ap_uint<6>&)'
+    DebugLoc:        { File: overlap_removal.cpp, Line: 71, Column: 0 }
+  - String:          ' '
+...
+--- !Failure
+Pass:            reflow-occurrence-inference
+Name:            NonComputableLoopForm
+DebugLoc:        { File: overlap_removal.cpp, Line: 76, Column: 5 }
+Function:        _ZN12_GLOBAL__N_115or_ingest_8wideERN3hls6streamI7JetBeatLi0EEEPA32_NS_10CompactJetER7ap_uintILi9EERS8_ILi6EE
+Args:            
+  - String:          'Could not analyze occurrence information within '''
+  - LoopName:        or_ingest_loop
+  - String:          '''('
+  - LoopLoc:         'overlap_removal.cpp:76:5'
+  - String:          ') . Requires loop in simplify form and with single exit.'
+...
+--- !Failure
+Pass:            reflow-occurrence-analysis
+Name:            CouldNotAnalyzeBBInfo
+DebugLoc:        { File: overlap_removal.cpp, Line: 283, Column: 25 }
+Function:        _ZN12_GLOBAL__N_116or_eval_and_emitEPA32_NS_10CompactJetE7ap_uintILi9EES3_ILi6EERN3hls6streamI7JetBeatLi0EEE
+Args:            
+  - String:          'Could not analyze occurrence information for '''
+  - BBName:          if.then194
+  - String:          ''' living in '''
+  - LoopName:        or_emit_loop
+  - String:          '''('
+  - LoopLoc:         'overlap_removal.cpp:254:9'
+  - String:          ') .'
+...

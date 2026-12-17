@@ -1,47 +1,287 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "2 3",
-    "file": "KernelConnector.cpp",
-    "fileloc": 5,
-    "instructions": 14,
-    "name": "Kernel_Connector",
-    "total_instructions": 91
+    "calls": "13 13 13 13",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 115,
+    "instructions": 38,
+    "name": "Kernel_Connector_4x",
+    "total_instructions": 65806
   },
   "1": {
-    "basicblocks": 5,
-    "calls": "",
-    "file": "Kernel1Square.cpp",
-    "fileloc": 4,
-    "instructions": 16,
-    "name": "SquareStream",
-    "stores": {
-      "L": 1
+    "basicblocks": 7,
+    "calls": "16",
+    "file": "seed_finder.cpp",
+    "fileloc": 32,
+    "instructions": 24,
+    "loads": {
+      "L": 2
     },
-    "total_instructions": 36
+    "name": "make_empty_beat",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 181
+  },
+  "10": {
+    "basicblocks": 1,
+    "calls": "9 3",
+    "file": "seed_finder.cpp",
+    "fileloc": 382,
+    "instructions": 39,
+    "loads": {
+      "L": 2
+    },
+    "name": "jetFinder_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 9056
+  },
+  "11": {
+    "basicblocks": 12,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 7,
+    "instructions": 25,
+    "name": "drain_seeds",
+    "total_instructions": 57
+  },
+  "12": {
+    "basicblocks": 25,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 45,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "compact8<(anonymous namespace)::CompactCand>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
+  },
+  "13": {
+    "basicblocks": 1,
+    "calls": "2 10 11 8 15",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 94,
+    "instructions": 52,
+    "name": "event_lane_pipeline",
+    "total_instructions": 16442
+  },
+  "14": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 13,
+    "instructions": 55,
+    "loads": {
+      "L": 6
+    },
+    "name": "make_empty_jet",
+    "stores": {
+      "L": 6
+    },
+    "total_instructions": 157
+  },
+  "15": {
+    "basicblocks": 1,
+    "calls": "5 6",
+    "file": "overlap_removal.cpp",
+    "fileloc": 317,
+    "instructions": 30,
+    "loads": {
+      "L": 2
+    },
+    "name": "overlap_removal_core",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 6224
+  },
+  "16": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 20,
+    "instructions": 55,
+    "loads": {
+      "L": 6
+    },
+    "name": "make_empty_cell",
+    "stores": {
+      "L": 6
+    },
+    "total_instructions": 157
+  },
+  "17": {
+    "basicblocks": 7,
+    "calls": "14",
+    "file": "overlap_removal.cpp",
+    "fileloc": 25,
+    "instructions": 24,
+    "loads": {
+      "L": 2
+    },
+    "name": "make_empty_jet_beat",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 181
+  },
+  "18": {
+    "basicblocks": 25,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 37,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "or_compact8<(anonymous namespace)::CompactJet>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
+  },
+  "19": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 5,
+    "instructions": 2,
+    "name": "__cxx_global_var_init",
+    "total_instructions": 17
   },
   "2": {
+    "basicblocks": 47,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 48,
+    "instructions": 263,
+    "loads": {
+      "L": 8
+    },
+    "name": "tower_unpack_8wide",
+    "stores": {
+      "L": 8
+    },
+    "total_instructions": 816
+  },
+  "20": {
     "basicblocks": 1,
-    "calls": "1",
-    "file": "Kernel1Square.cpp",
-    "fileloc": 13,
+    "calls": "19",
+    "file": "Kernel_Connector_4x.pp.0.cpp",
+    "fileloc": 0,
     "instructions": 2,
-    "name": "Kernel1_Square",
-    "total_instructions": 38
+    "name": "",
+    "total_instructions": 19
   },
   "3": {
-    "basicblocks": 5,
-    "calls": "",
-    "file": "Kernel2Sum.cpp",
-    "fileloc": 3,
-    "instructions": 18,
+    "basicblocks": 127,
+    "calls": "1 1 4 4 1 1 1 1",
+    "file": "seed_finder.cpp",
+    "fileloc": 157,
+    "instructions": 1252,
     "loads": {
-      "L": 1
+      "L": 50
     },
-    "name": "Kernel2Sum",
+    "name": "eval_and_emit",
     "stores": {
-      "L": 1
+      "L": 45
     },
-    "total_instructions": 38
+    "total_instructions": 7066
+  },
+  "4": {
+    "basicblocks": 25,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 45,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "compact8<Cell>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
+  },
+  "5": {
+    "basicblocks": 62,
+    "calls": "18",
+    "file": "overlap_removal.cpp",
+    "fileloc": 68,
+    "instructions": 457,
+    "loads": {
+      "L": 18
+    },
+    "name": "or_ingest_8wide",
+    "stores": {
+      "L": 19
+    },
+    "total_instructions": 2474
+  },
+  "6": {
+    "basicblocks": 102,
+    "calls": "17 7 17 17",
+    "file": "overlap_removal.cpp",
+    "fileloc": 159,
+    "instructions": 765,
+    "loads": {
+      "L": 35
+    },
+    "name": "or_eval_and_emit",
+    "stores": {
+      "L": 29
+    },
+    "total_instructions": 3686
+  },
+  "7": {
+    "basicblocks": 25,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 37,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "or_compact8<jet_t>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
+  },
+  "8": {
+    "basicblocks": 18,
+    "calls": "",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 20,
+    "instructions": 118,
+    "loads": {
+      "L": 7
+    },
+    "name": "cell_to_jet",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 233
+  },
+  "9": {
+    "basicblocks": 57,
+    "calls": "12",
+    "file": "seed_finder.cpp",
+    "fileloc": 76,
+    "instructions": 394,
+    "loads": {
+      "L": 18
+    },
+    "name": "ingest_8wide",
+    "stores": {
+      "L": 19
+    },
+    "total_instructions": 1917
   }
 }

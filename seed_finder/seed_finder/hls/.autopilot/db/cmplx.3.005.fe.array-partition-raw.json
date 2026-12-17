@@ -3,7 +3,7 @@
     "basicblocks": 1,
     "calls": "2 1",
     "file": "seed_finder.cpp",
-    "fileloc": 380,
+    "fileloc": 382,
     "instructions": 232,
     "loads": {
       "L": 2
@@ -12,13 +12,13 @@
     "stores": {
       "L": 2
     },
-    "total_instructions": 16557
+    "total_instructions": 16574
   },
   "1": {
     "basicblocks": 1054,
     "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 155,
+    "fileloc": 157,
     "instructions": 14124,
     "loads": {
       "L": 486
@@ -34,7 +34,7 @@
     "calls": "",
     "file": "seed_finder.cpp",
     "fileloc": 76,
-    "instructions": 2201,
+    "instructions": 2218,
     "loads": {
       "L": 320
     },
@@ -42,6 +42,6 @@
     "stores": {
       "L": 114
     },
-    "total_instructions": 2201
+    "total_instructions": 2218
   }
 }

@@ -1270,10 +1270,10 @@ entry:154 %numCands = extractvalue i17 %call_ret
 
 <Node id="159" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="7" op_3_bw="7" op_4_bw="7" op_5_bw="7" op_6_bw="7" op_7_bw="7" op_8_bw="7" op_9_bw="6" op_10_bw="6" op_11_bw="6" op_12_bw="6" op_13_bw="6" op_14_bw="6" op_15_bw="6" op_16_bw="6" op_17_bw="13" op_18_bw="13" op_19_bw="13" op_20_bw="13" op_21_bw="13" op_22_bw="13" op_23_bw="13" op_24_bw="13" op_25_bw="1" op_26_bw="1" op_27_bw="1" op_28_bw="1" op_29_bw="1" op_30_bw="1" op_31_bw="1" op_32_bw="1" op_33_bw="7" op_34_bw="7" op_35_bw="7" op_36_bw="7" op_37_bw="7" op_38_bw="7" op_39_bw="7" op_40_bw="7" op_41_bw="6" op_42_bw="6" op_43_bw="6" op_44_bw="6" op_45_bw="6" op_46_bw="6" op_47_bw="6" op_48_bw="6" op_49_bw="13" op_50_bw="13" op_51_bw="13" op_52_bw="13" op_53_bw="13" op_54_bw="13" op_55_bw="13" op_56_bw="13" op_57_bw="9" op_58_bw="9" op_59_bw="9" op_60_bw="9" op_61_bw="9" op_62_bw="9" op_63_bw="9" op_64_bw="9" op_65_bw="1" op_66_bw="1" op_67_bw="1" op_68_bw="1" op_69_bw="1" op_70_bw="1" op_71_bw="1" op_72_bw="1" op_73_bw="7" op_74_bw="10" op_75_bw="376" op_76_bw="376" op_77_bw="0" op_78_bw="0">
 <![CDATA[
-entry:155 %call_ln402 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i376 %seeds_out, i376 %jets_out
+entry:155 %call_ln404 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i376 %seeds_out, i376 %jets_out
 
 ]]></Node>
-<StgValue><ssdm name="call_ln402"/></StgValue>
+<StgValue><ssdm name="call_ln404"/></StgValue>
 </operation>
 </state>
 
@@ -1288,10 +1288,10 @@ entry:155 %call_ln402 = call void @(anonymous namespace)eval_and_emit, i7 %tower
 
 <Node id="159" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="7" op_3_bw="7" op_4_bw="7" op_5_bw="7" op_6_bw="7" op_7_bw="7" op_8_bw="7" op_9_bw="6" op_10_bw="6" op_11_bw="6" op_12_bw="6" op_13_bw="6" op_14_bw="6" op_15_bw="6" op_16_bw="6" op_17_bw="13" op_18_bw="13" op_19_bw="13" op_20_bw="13" op_21_bw="13" op_22_bw="13" op_23_bw="13" op_24_bw="13" op_25_bw="1" op_26_bw="1" op_27_bw="1" op_28_bw="1" op_29_bw="1" op_30_bw="1" op_31_bw="1" op_32_bw="1" op_33_bw="7" op_34_bw="7" op_35_bw="7" op_36_bw="7" op_37_bw="7" op_38_bw="7" op_39_bw="7" op_40_bw="7" op_41_bw="6" op_42_bw="6" op_43_bw="6" op_44_bw="6" op_45_bw="6" op_46_bw="6" op_47_bw="6" op_48_bw="6" op_49_bw="13" op_50_bw="13" op_51_bw="13" op_52_bw="13" op_53_bw="13" op_54_bw="13" op_55_bw="13" op_56_bw="13" op_57_bw="9" op_58_bw="9" op_59_bw="9" op_60_bw="9" op_61_bw="9" op_62_bw="9" op_63_bw="9" op_64_bw="9" op_65_bw="1" op_66_bw="1" op_67_bw="1" op_68_bw="1" op_69_bw="1" op_70_bw="1" op_71_bw="1" op_72_bw="1" op_73_bw="7" op_74_bw="10" op_75_bw="376" op_76_bw="376" op_77_bw="0" op_78_bw="0">
 <![CDATA[
-entry:155 %call_ln402 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i376 %seeds_out, i376 %jets_out
+entry:155 %call_ln404 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i376 %seeds_out, i376 %jets_out
 
 ]]></Node>
-<StgValue><ssdm name="call_ln402"/></StgValue>
+<StgValue><ssdm name="call_ln404"/></StgValue>
 </operation>
 </state>
 
@@ -1306,10 +1306,10 @@ entry:155 %call_ln402 = call void @(anonymous namespace)eval_and_emit, i7 %tower
 
 <Node id="4" bw="0" op_0_bw="0" op_1_bw="0">
 <![CDATA[
-entry:0 %spectopmodule_ln380 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_2
+entry:0 %spectopmodule_ln382 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_2
 
 ]]></Node>
-<StgValue><ssdm name="spectopmodule_ln380"/></StgValue>
+<StgValue><ssdm name="spectopmodule_ln382"/></StgValue>
 </operation>
 
 <operation id="86" st_id="6" stage="1" lat="1">
@@ -1321,10 +1321,10 @@ entry:0 %spectopmodule_ln380 = spectopmodule void @_ssdm_op_SpecTopModule, void 
 
 <Node id="5" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
 <![CDATA[
-entry:1 %specinterface_ln380 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_3, i32 0, i32 0, void @empty_1, i32 0, i32 0, void @empty_1, void @empty_1, void @empty_1, i32 0, i32 0, i32 0, i32 0, void @empty_1, void @empty_1, i32 4294967295, i32 0, i32 0
+entry:1 %specinterface_ln382 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_3, i32 0, i32 0, void @empty_1, i32 0, i32 0, void @empty_1, void @empty_1, void @empty_1, i32 0, i32 0, i32 0, i32 0, void @empty_1, void @empty_1, i32 4294967295, i32 0, i32 0
 
 ]]></Node>
-<StgValue><ssdm name="specinterface_ln380"/></StgValue>
+<StgValue><ssdm name="specinterface_ln382"/></StgValue>
 </operation>
 
 <operation id="87" st_id="6" stage="1" lat="1">
@@ -1426,10 +1426,10 @@ entry:7 %specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i376 %jets_ou
 
 <Node id="84" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:80 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_7, i64 666, i64 23, i64 18446744073709551615
+entry:80 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="94" st_id="6" stage="1" lat="1">
@@ -1441,10 +1441,10 @@ entry:80 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="85" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:81 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_6, i64 666, i64 23, i64 18446744073709551615
+entry:81 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="95" st_id="6" stage="1" lat="1">
@@ -1456,10 +1456,10 @@ entry:81 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="86" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:82 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_5, i64 666, i64 23, i64 18446744073709551615
+entry:82 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="96" st_id="6" stage="1" lat="1">
@@ -1471,10 +1471,10 @@ entry:82 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="87" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:83 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_4, i64 666, i64 23, i64 18446744073709551615
+entry:83 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="97" st_id="6" stage="1" lat="1">
@@ -1486,10 +1486,10 @@ entry:83 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="88" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:84 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_3, i64 666, i64 23, i64 18446744073709551615
+entry:84 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="98" st_id="6" stage="1" lat="1">
@@ -1501,10 +1501,10 @@ entry:84 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="89" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:85 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_2, i64 666, i64 23, i64 18446744073709551615
+entry:85 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="99" st_id="6" stage="1" lat="1">
@@ -1516,10 +1516,10 @@ entry:85 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="90" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:86 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_1, i64 666, i64 23, i64 18446744073709551615
+entry:86 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="100" st_id="6" stage="1" lat="1">
@@ -1531,10 +1531,10 @@ entry:86 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="91" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:87 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta, i64 666, i64 23, i64 18446744073709551615
+entry:87 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="101" st_id="6" stage="1" lat="1">
@@ -1546,10 +1546,10 @@ entry:87 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_
 
 <Node id="92" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:88 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_7, i64 666, i64 23, i64 18446744073709551615
+entry:88 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="102" st_id="6" stage="1" lat="1">
@@ -1561,10 +1561,10 @@ entry:88 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="93" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:89 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_6, i64 666, i64 23, i64 18446744073709551615
+entry:89 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="103" st_id="6" stage="1" lat="1">
@@ -1576,10 +1576,10 @@ entry:89 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="94" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:90 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_5, i64 666, i64 23, i64 18446744073709551615
+entry:90 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="104" st_id="6" stage="1" lat="1">
@@ -1591,10 +1591,10 @@ entry:90 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="95" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:91 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_4, i64 666, i64 23, i64 18446744073709551615
+entry:91 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="105" st_id="6" stage="1" lat="1">
@@ -1606,10 +1606,10 @@ entry:91 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="96" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:92 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_3, i64 666, i64 23, i64 18446744073709551615
+entry:92 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="106" st_id="6" stage="1" lat="1">
@@ -1621,10 +1621,10 @@ entry:92 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="97" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:93 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_2, i64 666, i64 23, i64 18446744073709551615
+entry:93 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="107" st_id="6" stage="1" lat="1">
@@ -1636,10 +1636,10 @@ entry:93 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="98" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:94 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_1, i64 666, i64 23, i64 18446744073709551615
+entry:94 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="108" st_id="6" stage="1" lat="1">
@@ -1651,10 +1651,10 @@ entry:94 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="99" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:95 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi, i64 666, i64 23, i64 18446744073709551615
+entry:95 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="109" st_id="6" stage="1" lat="1">
@@ -1666,10 +1666,10 @@ entry:95 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_
 
 <Node id="100" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:96 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_7, i64 666, i64 23, i64 18446744073709551615
+entry:96 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="110" st_id="6" stage="1" lat="1">
@@ -1681,10 +1681,10 @@ entry:96 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower
 
 <Node id="101" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:97 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_6, i64 666, i64 23, i64 18446744073709551615
+entry:97 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="111" st_id="6" stage="1" lat="1">
@@ -1696,10 +1696,10 @@ entry:97 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower
 
 <Node id="102" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:98 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_5, i64 666, i64 23, i64 18446744073709551615
+entry:98 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="112" st_id="6" stage="1" lat="1">
@@ -1711,10 +1711,10 @@ entry:98 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower
 
 <Node id="103" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:99 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_4, i64 666, i64 23, i64 18446744073709551615
+entry:99 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="113" st_id="6" stage="1" lat="1">
@@ -1726,10 +1726,10 @@ entry:99 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower
 
 <Node id="104" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:100 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_3, i64 666, i64 23, i64 18446744073709551615
+entry:100 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="114" st_id="6" stage="1" lat="1">
@@ -1741,10 +1741,10 @@ entry:100 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %towe
 
 <Node id="105" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:101 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_2, i64 666, i64 23, i64 18446744073709551615
+entry:101 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="115" st_id="6" stage="1" lat="1">
@@ -1756,10 +1756,10 @@ entry:101 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %towe
 
 <Node id="106" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:102 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_1, i64 666, i64 23, i64 18446744073709551615
+entry:102 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="116" st_id="6" stage="1" lat="1">
@@ -1771,10 +1771,10 @@ entry:102 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %towe
 
 <Node id="107" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:103 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt, i64 666, i64 23, i64 18446744073709551615
+entry:103 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="117" st_id="6" stage="1" lat="1">
@@ -1786,10 +1786,10 @@ entry:103 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i13 %towe
 
 <Node id="108" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:104 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_7, i64 666, i64 23, i64 18446744073709551615
+entry:104 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="118" st_id="6" stage="1" lat="1">
@@ -1801,10 +1801,10 @@ entry:104 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="109" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:105 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_6, i64 666, i64 23, i64 18446744073709551615
+entry:105 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="119" st_id="6" stage="1" lat="1">
@@ -1816,10 +1816,10 @@ entry:105 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="110" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:106 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_5, i64 666, i64 23, i64 18446744073709551615
+entry:106 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="120" st_id="6" stage="1" lat="1">
@@ -1831,10 +1831,10 @@ entry:106 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="111" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:107 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_4, i64 666, i64 23, i64 18446744073709551615
+entry:107 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="121" st_id="6" stage="1" lat="1">
@@ -1846,10 +1846,10 @@ entry:107 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="112" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:108 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_3, i64 666, i64 23, i64 18446744073709551615
+entry:108 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="122" st_id="6" stage="1" lat="1">
@@ -1861,10 +1861,10 @@ entry:108 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="113" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:109 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_2, i64 666, i64 23, i64 18446744073709551615
+entry:109 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="123" st_id="6" stage="1" lat="1">
@@ -1876,10 +1876,10 @@ entry:109 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="114" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:110 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_1, i64 666, i64 23, i64 18446744073709551615
+entry:110 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="124" st_id="6" stage="1" lat="1">
@@ -1891,10 +1891,10 @@ entry:110 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="115" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:111 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid, i64 666, i64 23, i64 18446744073709551615
+entry:111 %specmemcore_ln397 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln395"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln397"/></StgValue>
 </operation>
 
 <operation id="125" st_id="6" stage="1" lat="1">
@@ -1906,10 +1906,10 @@ entry:111 %specmemcore_ln395 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower
 
 <Node id="116" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:112 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_7, i64 666, i64 23, i64 18446744073709551615
+entry:112 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="126" st_id="6" stage="1" lat="1">
@@ -1921,10 +1921,10 @@ entry:112 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="117" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:113 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_6, i64 666, i64 23, i64 18446744073709551615
+entry:113 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="127" st_id="6" stage="1" lat="1">
@@ -1936,10 +1936,10 @@ entry:113 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="118" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:114 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_5, i64 666, i64 23, i64 18446744073709551615
+entry:114 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="128" st_id="6" stage="1" lat="1">
@@ -1951,10 +1951,10 @@ entry:114 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="119" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:115 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_4, i64 666, i64 23, i64 18446744073709551615
+entry:115 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="129" st_id="6" stage="1" lat="1">
@@ -1966,10 +1966,10 @@ entry:115 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="120" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:116 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_3, i64 666, i64 23, i64 18446744073709551615
+entry:116 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="130" st_id="6" stage="1" lat="1">
@@ -1981,10 +1981,10 @@ entry:116 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="121" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:117 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_2, i64 666, i64 23, i64 18446744073709551615
+entry:117 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="131" st_id="6" stage="1" lat="1">
@@ -1996,10 +1996,10 @@ entry:117 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="122" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:118 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_1, i64 666, i64 23, i64 18446744073709551615
+entry:118 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="132" st_id="6" stage="1" lat="1">
@@ -2011,10 +2011,10 @@ entry:118 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="123" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:119 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta, i64 666, i64 23, i64 18446744073709551615
+entry:119 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="133" st_id="6" stage="1" lat="1">
@@ -2026,10 +2026,10 @@ entry:119 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_
 
 <Node id="124" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:120 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_7, i64 666, i64 23, i64 18446744073709551615
+entry:120 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="134" st_id="6" stage="1" lat="1">
@@ -2041,10 +2041,10 @@ entry:120 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="125" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:121 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_6, i64 666, i64 23, i64 18446744073709551615
+entry:121 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="135" st_id="6" stage="1" lat="1">
@@ -2056,10 +2056,10 @@ entry:121 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="126" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:122 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_5, i64 666, i64 23, i64 18446744073709551615
+entry:122 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="136" st_id="6" stage="1" lat="1">
@@ -2071,10 +2071,10 @@ entry:122 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="127" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:123 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_4, i64 666, i64 23, i64 18446744073709551615
+entry:123 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="137" st_id="6" stage="1" lat="1">
@@ -2086,10 +2086,10 @@ entry:123 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="128" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:124 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_3, i64 666, i64 23, i64 18446744073709551615
+entry:124 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="138" st_id="6" stage="1" lat="1">
@@ -2101,10 +2101,10 @@ entry:124 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="129" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:125 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_2, i64 666, i64 23, i64 18446744073709551615
+entry:125 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="139" st_id="6" stage="1" lat="1">
@@ -2116,10 +2116,10 @@ entry:125 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="130" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:126 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_1, i64 666, i64 23, i64 18446744073709551615
+entry:126 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="140" st_id="6" stage="1" lat="1">
@@ -2131,10 +2131,10 @@ entry:126 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="131" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:127 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi, i64 666, i64 23, i64 18446744073709551615
+entry:127 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="141" st_id="6" stage="1" lat="1">
@@ -2146,10 +2146,10 @@ entry:127 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_
 
 <Node id="132" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:128 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_7, i64 666, i64 23, i64 18446744073709551615
+entry:128 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="142" st_id="6" stage="1" lat="1">
@@ -2161,10 +2161,10 @@ entry:128 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="133" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:129 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_6, i64 666, i64 23, i64 18446744073709551615
+entry:129 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="143" st_id="6" stage="1" lat="1">
@@ -2176,10 +2176,10 @@ entry:129 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="134" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:130 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_5, i64 666, i64 23, i64 18446744073709551615
+entry:130 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="144" st_id="6" stage="1" lat="1">
@@ -2191,10 +2191,10 @@ entry:130 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="135" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:131 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_4, i64 666, i64 23, i64 18446744073709551615
+entry:131 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="145" st_id="6" stage="1" lat="1">
@@ -2206,10 +2206,10 @@ entry:131 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="136" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:132 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_3, i64 666, i64 23, i64 18446744073709551615
+entry:132 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="146" st_id="6" stage="1" lat="1">
@@ -2221,10 +2221,10 @@ entry:132 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="137" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:133 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_2, i64 666, i64 23, i64 18446744073709551615
+entry:133 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="147" st_id="6" stage="1" lat="1">
@@ -2236,10 +2236,10 @@ entry:133 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="138" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:134 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_1, i64 666, i64 23, i64 18446744073709551615
+entry:134 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="148" st_id="6" stage="1" lat="1">
@@ -2251,10 +2251,10 @@ entry:134 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="139" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:135 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt, i64 666, i64 23, i64 18446744073709551615
+entry:135 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="149" st_id="6" stage="1" lat="1">
@@ -2266,10 +2266,10 @@ entry:135 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand
 
 <Node id="140" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:136 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_7, i64 666, i64 23, i64 18446744073709551615
+entry:136 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="150" st_id="6" stage="1" lat="1">
@@ -2281,10 +2281,10 @@ entry:136 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="141" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:137 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_6, i64 666, i64 23, i64 18446744073709551615
+entry:137 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="151" st_id="6" stage="1" lat="1">
@@ -2296,10 +2296,10 @@ entry:137 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="142" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:138 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_5, i64 666, i64 23, i64 18446744073709551615
+entry:138 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="152" st_id="6" stage="1" lat="1">
@@ -2311,10 +2311,10 @@ entry:138 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="143" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:139 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_4, i64 666, i64 23, i64 18446744073709551615
+entry:139 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="153" st_id="6" stage="1" lat="1">
@@ -2326,10 +2326,10 @@ entry:139 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="144" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:140 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_3, i64 666, i64 23, i64 18446744073709551615
+entry:140 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="154" st_id="6" stage="1" lat="1">
@@ -2341,10 +2341,10 @@ entry:140 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="145" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:141 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_2, i64 666, i64 23, i64 18446744073709551615
+entry:141 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="155" st_id="6" stage="1" lat="1">
@@ -2356,10 +2356,10 @@ entry:141 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="146" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:142 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_1, i64 666, i64 23, i64 18446744073709551615
+entry:142 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="156" st_id="6" stage="1" lat="1">
@@ -2371,10 +2371,10 @@ entry:142 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="147" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:143 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags, i64 666, i64 23, i64 18446744073709551615
+entry:143 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="157" st_id="6" stage="1" lat="1">
@@ -2386,10 +2386,10 @@ entry:143 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_
 
 <Node id="148" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:144 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_7, i64 666, i64 23, i64 18446744073709551615
+entry:144 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_7, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="158" st_id="6" stage="1" lat="1">
@@ -2401,10 +2401,10 @@ entry:144 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="149" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:145 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_6, i64 666, i64 23, i64 18446744073709551615
+entry:145 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_6, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="159" st_id="6" stage="1" lat="1">
@@ -2416,10 +2416,10 @@ entry:145 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="150" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:146 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_5, i64 666, i64 23, i64 18446744073709551615
+entry:146 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_5, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="160" st_id="6" stage="1" lat="1">
@@ -2431,10 +2431,10 @@ entry:146 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="151" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:147 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_4, i64 666, i64 23, i64 18446744073709551615
+entry:147 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_4, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="161" st_id="6" stage="1" lat="1">
@@ -2446,10 +2446,10 @@ entry:147 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="152" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:148 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_3, i64 666, i64 23, i64 18446744073709551615
+entry:148 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_3, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="162" st_id="6" stage="1" lat="1">
@@ -2461,10 +2461,10 @@ entry:148 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="153" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:149 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_2, i64 666, i64 23, i64 18446744073709551615
+entry:149 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_2, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="163" st_id="6" stage="1" lat="1">
@@ -2476,10 +2476,10 @@ entry:149 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="154" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:150 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_1, i64 666, i64 23, i64 18446744073709551615
+entry:150 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_1, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="164" st_id="6" stage="1" lat="1">
@@ -2491,10 +2491,10 @@ entry:150 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="155" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
 <![CDATA[
-entry:151 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid, i64 666, i64 23, i64 18446744073709551615
+entry:151 %specmemcore_ln398 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid, i64 666, i64 23, i64 18446744073709551615
 
 ]]></Node>
-<StgValue><ssdm name="specmemcore_ln396"/></StgValue>
+<StgValue><ssdm name="specmemcore_ln398"/></StgValue>
 </operation>
 
 <operation id="165" st_id="6" stage="1" lat="1">
@@ -2506,10 +2506,10 @@ entry:151 %specmemcore_ln396 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_
 
 <Node id="160" bw="0">
 <![CDATA[
-entry:156 %ret_ln403 = ret
+entry:156 %ret_ln405 = ret
 
 ]]></Node>
-<StgValue><ssdm name="ret_ln403"/></StgValue>
+<StgValue><ssdm name="ret_ln405"/></StgValue>
 </operation>
 </state>
 </state_list>
@@ -2973,357 +2973,357 @@ entry:156 %ret_ln403 = ret
 </dataflow>
 <dataflow id="397" from="call_ret" to="numCands" fromId="80" toId="82">
 </dataflow>
-<dataflow id="399" from="(anonymous namespace)eval_and_emit" to="call_ln402" fromId="398" toId="83">
+<dataflow id="399" from="(anonymous namespace)eval_and_emit" to="call_ln404" fromId="398" toId="83">
 </dataflow>
-<dataflow id="400" from="tower_buf_eta" to="call_ln402" fromId="7" toId="83">
+<dataflow id="400" from="tower_buf_eta" to="call_ln404" fromId="7" toId="83">
 </dataflow>
-<dataflow id="401" from="tower_buf_eta_1" to="call_ln402" fromId="8" toId="83">
+<dataflow id="401" from="tower_buf_eta_1" to="call_ln404" fromId="8" toId="83">
 </dataflow>
-<dataflow id="402" from="tower_buf_eta_2" to="call_ln402" fromId="9" toId="83">
+<dataflow id="402" from="tower_buf_eta_2" to="call_ln404" fromId="9" toId="83">
 </dataflow>
-<dataflow id="403" from="tower_buf_eta_3" to="call_ln402" fromId="10" toId="83">
+<dataflow id="403" from="tower_buf_eta_3" to="call_ln404" fromId="10" toId="83">
 </dataflow>
-<dataflow id="404" from="tower_buf_eta_4" to="call_ln402" fromId="11" toId="83">
+<dataflow id="404" from="tower_buf_eta_4" to="call_ln404" fromId="11" toId="83">
 </dataflow>
-<dataflow id="405" from="tower_buf_eta_5" to="call_ln402" fromId="12" toId="83">
+<dataflow id="405" from="tower_buf_eta_5" to="call_ln404" fromId="12" toId="83">
 </dataflow>
-<dataflow id="406" from="tower_buf_eta_6" to="call_ln402" fromId="13" toId="83">
+<dataflow id="406" from="tower_buf_eta_6" to="call_ln404" fromId="13" toId="83">
 </dataflow>
-<dataflow id="407" from="tower_buf_eta_7" to="call_ln402" fromId="14" toId="83">
+<dataflow id="407" from="tower_buf_eta_7" to="call_ln404" fromId="14" toId="83">
 </dataflow>
-<dataflow id="408" from="tower_buf_phi" to="call_ln402" fromId="15" toId="83">
+<dataflow id="408" from="tower_buf_phi" to="call_ln404" fromId="15" toId="83">
 </dataflow>
-<dataflow id="409" from="tower_buf_phi_1" to="call_ln402" fromId="16" toId="83">
+<dataflow id="409" from="tower_buf_phi_1" to="call_ln404" fromId="16" toId="83">
 </dataflow>
-<dataflow id="410" from="tower_buf_phi_2" to="call_ln402" fromId="17" toId="83">
+<dataflow id="410" from="tower_buf_phi_2" to="call_ln404" fromId="17" toId="83">
 </dataflow>
-<dataflow id="411" from="tower_buf_phi_3" to="call_ln402" fromId="18" toId="83">
+<dataflow id="411" from="tower_buf_phi_3" to="call_ln404" fromId="18" toId="83">
 </dataflow>
-<dataflow id="412" from="tower_buf_phi_4" to="call_ln402" fromId="19" toId="83">
+<dataflow id="412" from="tower_buf_phi_4" to="call_ln404" fromId="19" toId="83">
 </dataflow>
-<dataflow id="413" from="tower_buf_phi_5" to="call_ln402" fromId="20" toId="83">
+<dataflow id="413" from="tower_buf_phi_5" to="call_ln404" fromId="20" toId="83">
 </dataflow>
-<dataflow id="414" from="tower_buf_phi_6" to="call_ln402" fromId="21" toId="83">
+<dataflow id="414" from="tower_buf_phi_6" to="call_ln404" fromId="21" toId="83">
 </dataflow>
-<dataflow id="415" from="tower_buf_phi_7" to="call_ln402" fromId="22" toId="83">
+<dataflow id="415" from="tower_buf_phi_7" to="call_ln404" fromId="22" toId="83">
 </dataflow>
-<dataflow id="416" from="tower_buf_pt" to="call_ln402" fromId="23" toId="83">
+<dataflow id="416" from="tower_buf_pt" to="call_ln404" fromId="23" toId="83">
 </dataflow>
-<dataflow id="417" from="tower_buf_pt_1" to="call_ln402" fromId="24" toId="83">
+<dataflow id="417" from="tower_buf_pt_1" to="call_ln404" fromId="24" toId="83">
 </dataflow>
-<dataflow id="418" from="tower_buf_pt_2" to="call_ln402" fromId="25" toId="83">
+<dataflow id="418" from="tower_buf_pt_2" to="call_ln404" fromId="25" toId="83">
 </dataflow>
-<dataflow id="419" from="tower_buf_pt_3" to="call_ln402" fromId="26" toId="83">
+<dataflow id="419" from="tower_buf_pt_3" to="call_ln404" fromId="26" toId="83">
 </dataflow>
-<dataflow id="420" from="tower_buf_pt_4" to="call_ln402" fromId="27" toId="83">
+<dataflow id="420" from="tower_buf_pt_4" to="call_ln404" fromId="27" toId="83">
 </dataflow>
-<dataflow id="421" from="tower_buf_pt_5" to="call_ln402" fromId="28" toId="83">
+<dataflow id="421" from="tower_buf_pt_5" to="call_ln404" fromId="28" toId="83">
 </dataflow>
-<dataflow id="422" from="tower_buf_pt_6" to="call_ln402" fromId="29" toId="83">
+<dataflow id="422" from="tower_buf_pt_6" to="call_ln404" fromId="29" toId="83">
 </dataflow>
-<dataflow id="423" from="tower_buf_pt_7" to="call_ln402" fromId="30" toId="83">
+<dataflow id="423" from="tower_buf_pt_7" to="call_ln404" fromId="30" toId="83">
 </dataflow>
-<dataflow id="424" from="tower_buf_valid" to="call_ln402" fromId="31" toId="83">
+<dataflow id="424" from="tower_buf_valid" to="call_ln404" fromId="31" toId="83">
 </dataflow>
-<dataflow id="425" from="tower_buf_valid_1" to="call_ln402" fromId="32" toId="83">
+<dataflow id="425" from="tower_buf_valid_1" to="call_ln404" fromId="32" toId="83">
 </dataflow>
-<dataflow id="426" from="tower_buf_valid_2" to="call_ln402" fromId="33" toId="83">
+<dataflow id="426" from="tower_buf_valid_2" to="call_ln404" fromId="33" toId="83">
 </dataflow>
-<dataflow id="427" from="tower_buf_valid_3" to="call_ln402" fromId="34" toId="83">
+<dataflow id="427" from="tower_buf_valid_3" to="call_ln404" fromId="34" toId="83">
 </dataflow>
-<dataflow id="428" from="tower_buf_valid_4" to="call_ln402" fromId="35" toId="83">
+<dataflow id="428" from="tower_buf_valid_4" to="call_ln404" fromId="35" toId="83">
 </dataflow>
-<dataflow id="429" from="tower_buf_valid_5" to="call_ln402" fromId="36" toId="83">
+<dataflow id="429" from="tower_buf_valid_5" to="call_ln404" fromId="36" toId="83">
 </dataflow>
-<dataflow id="430" from="tower_buf_valid_6" to="call_ln402" fromId="37" toId="83">
+<dataflow id="430" from="tower_buf_valid_6" to="call_ln404" fromId="37" toId="83">
 </dataflow>
-<dataflow id="431" from="tower_buf_valid_7" to="call_ln402" fromId="38" toId="83">
+<dataflow id="431" from="tower_buf_valid_7" to="call_ln404" fromId="38" toId="83">
 </dataflow>
-<dataflow id="432" from="cand_bank_eta" to="call_ln402" fromId="39" toId="83">
+<dataflow id="432" from="cand_bank_eta" to="call_ln404" fromId="39" toId="83">
 </dataflow>
-<dataflow id="433" from="cand_bank_eta_1" to="call_ln402" fromId="40" toId="83">
+<dataflow id="433" from="cand_bank_eta_1" to="call_ln404" fromId="40" toId="83">
 </dataflow>
-<dataflow id="434" from="cand_bank_eta_2" to="call_ln402" fromId="41" toId="83">
+<dataflow id="434" from="cand_bank_eta_2" to="call_ln404" fromId="41" toId="83">
 </dataflow>
-<dataflow id="435" from="cand_bank_eta_3" to="call_ln402" fromId="42" toId="83">
+<dataflow id="435" from="cand_bank_eta_3" to="call_ln404" fromId="42" toId="83">
 </dataflow>
-<dataflow id="436" from="cand_bank_eta_4" to="call_ln402" fromId="43" toId="83">
+<dataflow id="436" from="cand_bank_eta_4" to="call_ln404" fromId="43" toId="83">
 </dataflow>
-<dataflow id="437" from="cand_bank_eta_5" to="call_ln402" fromId="44" toId="83">
+<dataflow id="437" from="cand_bank_eta_5" to="call_ln404" fromId="44" toId="83">
 </dataflow>
-<dataflow id="438" from="cand_bank_eta_6" to="call_ln402" fromId="45" toId="83">
+<dataflow id="438" from="cand_bank_eta_6" to="call_ln404" fromId="45" toId="83">
 </dataflow>
-<dataflow id="439" from="cand_bank_eta_7" to="call_ln402" fromId="46" toId="83">
+<dataflow id="439" from="cand_bank_eta_7" to="call_ln404" fromId="46" toId="83">
 </dataflow>
-<dataflow id="440" from="cand_bank_phi" to="call_ln402" fromId="47" toId="83">
+<dataflow id="440" from="cand_bank_phi" to="call_ln404" fromId="47" toId="83">
 </dataflow>
-<dataflow id="441" from="cand_bank_phi_1" to="call_ln402" fromId="48" toId="83">
+<dataflow id="441" from="cand_bank_phi_1" to="call_ln404" fromId="48" toId="83">
 </dataflow>
-<dataflow id="442" from="cand_bank_phi_2" to="call_ln402" fromId="49" toId="83">
+<dataflow id="442" from="cand_bank_phi_2" to="call_ln404" fromId="49" toId="83">
 </dataflow>
-<dataflow id="443" from="cand_bank_phi_3" to="call_ln402" fromId="50" toId="83">
+<dataflow id="443" from="cand_bank_phi_3" to="call_ln404" fromId="50" toId="83">
 </dataflow>
-<dataflow id="444" from="cand_bank_phi_4" to="call_ln402" fromId="51" toId="83">
+<dataflow id="444" from="cand_bank_phi_4" to="call_ln404" fromId="51" toId="83">
 </dataflow>
-<dataflow id="445" from="cand_bank_phi_5" to="call_ln402" fromId="52" toId="83">
+<dataflow id="445" from="cand_bank_phi_5" to="call_ln404" fromId="52" toId="83">
 </dataflow>
-<dataflow id="446" from="cand_bank_phi_6" to="call_ln402" fromId="53" toId="83">
+<dataflow id="446" from="cand_bank_phi_6" to="call_ln404" fromId="53" toId="83">
 </dataflow>
-<dataflow id="447" from="cand_bank_phi_7" to="call_ln402" fromId="54" toId="83">
+<dataflow id="447" from="cand_bank_phi_7" to="call_ln404" fromId="54" toId="83">
 </dataflow>
-<dataflow id="448" from="cand_bank_pt" to="call_ln402" fromId="55" toId="83">
+<dataflow id="448" from="cand_bank_pt" to="call_ln404" fromId="55" toId="83">
 </dataflow>
-<dataflow id="449" from="cand_bank_pt_1" to="call_ln402" fromId="56" toId="83">
+<dataflow id="449" from="cand_bank_pt_1" to="call_ln404" fromId="56" toId="83">
 </dataflow>
-<dataflow id="450" from="cand_bank_pt_2" to="call_ln402" fromId="57" toId="83">
+<dataflow id="450" from="cand_bank_pt_2" to="call_ln404" fromId="57" toId="83">
 </dataflow>
-<dataflow id="451" from="cand_bank_pt_3" to="call_ln402" fromId="58" toId="83">
+<dataflow id="451" from="cand_bank_pt_3" to="call_ln404" fromId="58" toId="83">
 </dataflow>
-<dataflow id="452" from="cand_bank_pt_4" to="call_ln402" fromId="59" toId="83">
+<dataflow id="452" from="cand_bank_pt_4" to="call_ln404" fromId="59" toId="83">
 </dataflow>
-<dataflow id="453" from="cand_bank_pt_5" to="call_ln402" fromId="60" toId="83">
+<dataflow id="453" from="cand_bank_pt_5" to="call_ln404" fromId="60" toId="83">
 </dataflow>
-<dataflow id="454" from="cand_bank_pt_6" to="call_ln402" fromId="61" toId="83">
+<dataflow id="454" from="cand_bank_pt_6" to="call_ln404" fromId="61" toId="83">
 </dataflow>
-<dataflow id="455" from="cand_bank_pt_7" to="call_ln402" fromId="62" toId="83">
+<dataflow id="455" from="cand_bank_pt_7" to="call_ln404" fromId="62" toId="83">
 </dataflow>
-<dataflow id="456" from="cand_bank_flags" to="call_ln402" fromId="63" toId="83">
+<dataflow id="456" from="cand_bank_flags" to="call_ln404" fromId="63" toId="83">
 </dataflow>
-<dataflow id="457" from="cand_bank_flags_1" to="call_ln402" fromId="64" toId="83">
+<dataflow id="457" from="cand_bank_flags_1" to="call_ln404" fromId="64" toId="83">
 </dataflow>
-<dataflow id="458" from="cand_bank_flags_2" to="call_ln402" fromId="65" toId="83">
+<dataflow id="458" from="cand_bank_flags_2" to="call_ln404" fromId="65" toId="83">
 </dataflow>
-<dataflow id="459" from="cand_bank_flags_3" to="call_ln402" fromId="66" toId="83">
+<dataflow id="459" from="cand_bank_flags_3" to="call_ln404" fromId="66" toId="83">
 </dataflow>
-<dataflow id="460" from="cand_bank_flags_4" to="call_ln402" fromId="67" toId="83">
+<dataflow id="460" from="cand_bank_flags_4" to="call_ln404" fromId="67" toId="83">
 </dataflow>
-<dataflow id="461" from="cand_bank_flags_5" to="call_ln402" fromId="68" toId="83">
+<dataflow id="461" from="cand_bank_flags_5" to="call_ln404" fromId="68" toId="83">
 </dataflow>
-<dataflow id="462" from="cand_bank_flags_6" to="call_ln402" fromId="69" toId="83">
+<dataflow id="462" from="cand_bank_flags_6" to="call_ln404" fromId="69" toId="83">
 </dataflow>
-<dataflow id="463" from="cand_bank_flags_7" to="call_ln402" fromId="70" toId="83">
+<dataflow id="463" from="cand_bank_flags_7" to="call_ln404" fromId="70" toId="83">
 </dataflow>
-<dataflow id="464" from="cand_bank_valid" to="call_ln402" fromId="71" toId="83">
+<dataflow id="464" from="cand_bank_valid" to="call_ln404" fromId="71" toId="83">
 </dataflow>
-<dataflow id="465" from="cand_bank_valid_1" to="call_ln402" fromId="72" toId="83">
+<dataflow id="465" from="cand_bank_valid_1" to="call_ln404" fromId="72" toId="83">
 </dataflow>
-<dataflow id="466" from="cand_bank_valid_2" to="call_ln402" fromId="73" toId="83">
+<dataflow id="466" from="cand_bank_valid_2" to="call_ln404" fromId="73" toId="83">
 </dataflow>
-<dataflow id="467" from="cand_bank_valid_3" to="call_ln402" fromId="74" toId="83">
+<dataflow id="467" from="cand_bank_valid_3" to="call_ln404" fromId="74" toId="83">
 </dataflow>
-<dataflow id="468" from="cand_bank_valid_4" to="call_ln402" fromId="75" toId="83">
+<dataflow id="468" from="cand_bank_valid_4" to="call_ln404" fromId="75" toId="83">
 </dataflow>
-<dataflow id="469" from="cand_bank_valid_5" to="call_ln402" fromId="76" toId="83">
+<dataflow id="469" from="cand_bank_valid_5" to="call_ln404" fromId="76" toId="83">
 </dataflow>
-<dataflow id="470" from="cand_bank_valid_6" to="call_ln402" fromId="77" toId="83">
+<dataflow id="470" from="cand_bank_valid_6" to="call_ln404" fromId="77" toId="83">
 </dataflow>
-<dataflow id="471" from="cand_bank_valid_7" to="call_ln402" fromId="78" toId="83">
+<dataflow id="471" from="cand_bank_valid_7" to="call_ln404" fromId="78" toId="83">
 </dataflow>
-<dataflow id="472" from="numBeats" to="call_ln402" fromId="81" toId="83">
+<dataflow id="472" from="numBeats" to="call_ln404" fromId="81" toId="83">
 </dataflow>
-<dataflow id="473" from="numCands" to="call_ln402" fromId="82" toId="83">
+<dataflow id="473" from="numCands" to="call_ln404" fromId="82" toId="83">
 </dataflow>
-<dataflow id="474" from="seeds_out" to="call_ln402" fromId="172" toId="83">
+<dataflow id="474" from="seeds_out" to="call_ln404" fromId="172" toId="83">
 </dataflow>
-<dataflow id="475" from="jets_out" to="call_ln402" fromId="173" toId="83">
+<dataflow id="475" from="jets_out" to="call_ln404" fromId="173" toId="83">
 </dataflow>
-<dataflow id="476" from="(anonymous namespace)eval_and_emit" to="call_ln402" fromId="398" toId="84">
+<dataflow id="476" from="(anonymous namespace)eval_and_emit" to="call_ln404" fromId="398" toId="84">
 </dataflow>
-<dataflow id="477" from="tower_buf_eta" to="call_ln402" fromId="7" toId="84">
+<dataflow id="477" from="tower_buf_eta" to="call_ln404" fromId="7" toId="84">
 </dataflow>
-<dataflow id="478" from="tower_buf_eta_1" to="call_ln402" fromId="8" toId="84">
+<dataflow id="478" from="tower_buf_eta_1" to="call_ln404" fromId="8" toId="84">
 </dataflow>
-<dataflow id="479" from="tower_buf_eta_2" to="call_ln402" fromId="9" toId="84">
+<dataflow id="479" from="tower_buf_eta_2" to="call_ln404" fromId="9" toId="84">
 </dataflow>
-<dataflow id="480" from="tower_buf_eta_3" to="call_ln402" fromId="10" toId="84">
+<dataflow id="480" from="tower_buf_eta_3" to="call_ln404" fromId="10" toId="84">
 </dataflow>
-<dataflow id="481" from="tower_buf_eta_4" to="call_ln402" fromId="11" toId="84">
+<dataflow id="481" from="tower_buf_eta_4" to="call_ln404" fromId="11" toId="84">
 </dataflow>
-<dataflow id="482" from="tower_buf_eta_5" to="call_ln402" fromId="12" toId="84">
+<dataflow id="482" from="tower_buf_eta_5" to="call_ln404" fromId="12" toId="84">
 </dataflow>
-<dataflow id="483" from="tower_buf_eta_6" to="call_ln402" fromId="13" toId="84">
+<dataflow id="483" from="tower_buf_eta_6" to="call_ln404" fromId="13" toId="84">
 </dataflow>
-<dataflow id="484" from="tower_buf_eta_7" to="call_ln402" fromId="14" toId="84">
+<dataflow id="484" from="tower_buf_eta_7" to="call_ln404" fromId="14" toId="84">
 </dataflow>
-<dataflow id="485" from="tower_buf_phi" to="call_ln402" fromId="15" toId="84">
+<dataflow id="485" from="tower_buf_phi" to="call_ln404" fromId="15" toId="84">
 </dataflow>
-<dataflow id="486" from="tower_buf_phi_1" to="call_ln402" fromId="16" toId="84">
+<dataflow id="486" from="tower_buf_phi_1" to="call_ln404" fromId="16" toId="84">
 </dataflow>
-<dataflow id="487" from="tower_buf_phi_2" to="call_ln402" fromId="17" toId="84">
+<dataflow id="487" from="tower_buf_phi_2" to="call_ln404" fromId="17" toId="84">
 </dataflow>
-<dataflow id="488" from="tower_buf_phi_3" to="call_ln402" fromId="18" toId="84">
+<dataflow id="488" from="tower_buf_phi_3" to="call_ln404" fromId="18" toId="84">
 </dataflow>
-<dataflow id="489" from="tower_buf_phi_4" to="call_ln402" fromId="19" toId="84">
+<dataflow id="489" from="tower_buf_phi_4" to="call_ln404" fromId="19" toId="84">
 </dataflow>
-<dataflow id="490" from="tower_buf_phi_5" to="call_ln402" fromId="20" toId="84">
+<dataflow id="490" from="tower_buf_phi_5" to="call_ln404" fromId="20" toId="84">
 </dataflow>
-<dataflow id="491" from="tower_buf_phi_6" to="call_ln402" fromId="21" toId="84">
+<dataflow id="491" from="tower_buf_phi_6" to="call_ln404" fromId="21" toId="84">
 </dataflow>
-<dataflow id="492" from="tower_buf_phi_7" to="call_ln402" fromId="22" toId="84">
+<dataflow id="492" from="tower_buf_phi_7" to="call_ln404" fromId="22" toId="84">
 </dataflow>
-<dataflow id="493" from="tower_buf_pt" to="call_ln402" fromId="23" toId="84">
+<dataflow id="493" from="tower_buf_pt" to="call_ln404" fromId="23" toId="84">
 </dataflow>
-<dataflow id="494" from="tower_buf_pt_1" to="call_ln402" fromId="24" toId="84">
+<dataflow id="494" from="tower_buf_pt_1" to="call_ln404" fromId="24" toId="84">
 </dataflow>
-<dataflow id="495" from="tower_buf_pt_2" to="call_ln402" fromId="25" toId="84">
+<dataflow id="495" from="tower_buf_pt_2" to="call_ln404" fromId="25" toId="84">
 </dataflow>
-<dataflow id="496" from="tower_buf_pt_3" to="call_ln402" fromId="26" toId="84">
+<dataflow id="496" from="tower_buf_pt_3" to="call_ln404" fromId="26" toId="84">
 </dataflow>
-<dataflow id="497" from="tower_buf_pt_4" to="call_ln402" fromId="27" toId="84">
+<dataflow id="497" from="tower_buf_pt_4" to="call_ln404" fromId="27" toId="84">
 </dataflow>
-<dataflow id="498" from="tower_buf_pt_5" to="call_ln402" fromId="28" toId="84">
+<dataflow id="498" from="tower_buf_pt_5" to="call_ln404" fromId="28" toId="84">
 </dataflow>
-<dataflow id="499" from="tower_buf_pt_6" to="call_ln402" fromId="29" toId="84">
+<dataflow id="499" from="tower_buf_pt_6" to="call_ln404" fromId="29" toId="84">
 </dataflow>
-<dataflow id="500" from="tower_buf_pt_7" to="call_ln402" fromId="30" toId="84">
+<dataflow id="500" from="tower_buf_pt_7" to="call_ln404" fromId="30" toId="84">
 </dataflow>
-<dataflow id="501" from="tower_buf_valid" to="call_ln402" fromId="31" toId="84">
+<dataflow id="501" from="tower_buf_valid" to="call_ln404" fromId="31" toId="84">
 </dataflow>
-<dataflow id="502" from="tower_buf_valid_1" to="call_ln402" fromId="32" toId="84">
+<dataflow id="502" from="tower_buf_valid_1" to="call_ln404" fromId="32" toId="84">
 </dataflow>
-<dataflow id="503" from="tower_buf_valid_2" to="call_ln402" fromId="33" toId="84">
+<dataflow id="503" from="tower_buf_valid_2" to="call_ln404" fromId="33" toId="84">
 </dataflow>
-<dataflow id="504" from="tower_buf_valid_3" to="call_ln402" fromId="34" toId="84">
+<dataflow id="504" from="tower_buf_valid_3" to="call_ln404" fromId="34" toId="84">
 </dataflow>
-<dataflow id="505" from="tower_buf_valid_4" to="call_ln402" fromId="35" toId="84">
+<dataflow id="505" from="tower_buf_valid_4" to="call_ln404" fromId="35" toId="84">
 </dataflow>
-<dataflow id="506" from="tower_buf_valid_5" to="call_ln402" fromId="36" toId="84">
+<dataflow id="506" from="tower_buf_valid_5" to="call_ln404" fromId="36" toId="84">
 </dataflow>
-<dataflow id="507" from="tower_buf_valid_6" to="call_ln402" fromId="37" toId="84">
+<dataflow id="507" from="tower_buf_valid_6" to="call_ln404" fromId="37" toId="84">
 </dataflow>
-<dataflow id="508" from="tower_buf_valid_7" to="call_ln402" fromId="38" toId="84">
+<dataflow id="508" from="tower_buf_valid_7" to="call_ln404" fromId="38" toId="84">
 </dataflow>
-<dataflow id="509" from="cand_bank_eta" to="call_ln402" fromId="39" toId="84">
+<dataflow id="509" from="cand_bank_eta" to="call_ln404" fromId="39" toId="84">
 </dataflow>
-<dataflow id="510" from="cand_bank_eta_1" to="call_ln402" fromId="40" toId="84">
+<dataflow id="510" from="cand_bank_eta_1" to="call_ln404" fromId="40" toId="84">
 </dataflow>
-<dataflow id="511" from="cand_bank_eta_2" to="call_ln402" fromId="41" toId="84">
+<dataflow id="511" from="cand_bank_eta_2" to="call_ln404" fromId="41" toId="84">
 </dataflow>
-<dataflow id="512" from="cand_bank_eta_3" to="call_ln402" fromId="42" toId="84">
+<dataflow id="512" from="cand_bank_eta_3" to="call_ln404" fromId="42" toId="84">
 </dataflow>
-<dataflow id="513" from="cand_bank_eta_4" to="call_ln402" fromId="43" toId="84">
+<dataflow id="513" from="cand_bank_eta_4" to="call_ln404" fromId="43" toId="84">
 </dataflow>
-<dataflow id="514" from="cand_bank_eta_5" to="call_ln402" fromId="44" toId="84">
+<dataflow id="514" from="cand_bank_eta_5" to="call_ln404" fromId="44" toId="84">
 </dataflow>
-<dataflow id="515" from="cand_bank_eta_6" to="call_ln402" fromId="45" toId="84">
+<dataflow id="515" from="cand_bank_eta_6" to="call_ln404" fromId="45" toId="84">
 </dataflow>
-<dataflow id="516" from="cand_bank_eta_7" to="call_ln402" fromId="46" toId="84">
+<dataflow id="516" from="cand_bank_eta_7" to="call_ln404" fromId="46" toId="84">
 </dataflow>
-<dataflow id="517" from="cand_bank_phi" to="call_ln402" fromId="47" toId="84">
+<dataflow id="517" from="cand_bank_phi" to="call_ln404" fromId="47" toId="84">
 </dataflow>
-<dataflow id="518" from="cand_bank_phi_1" to="call_ln402" fromId="48" toId="84">
+<dataflow id="518" from="cand_bank_phi_1" to="call_ln404" fromId="48" toId="84">
 </dataflow>
-<dataflow id="519" from="cand_bank_phi_2" to="call_ln402" fromId="49" toId="84">
+<dataflow id="519" from="cand_bank_phi_2" to="call_ln404" fromId="49" toId="84">
 </dataflow>
-<dataflow id="520" from="cand_bank_phi_3" to="call_ln402" fromId="50" toId="84">
+<dataflow id="520" from="cand_bank_phi_3" to="call_ln404" fromId="50" toId="84">
 </dataflow>
-<dataflow id="521" from="cand_bank_phi_4" to="call_ln402" fromId="51" toId="84">
+<dataflow id="521" from="cand_bank_phi_4" to="call_ln404" fromId="51" toId="84">
 </dataflow>
-<dataflow id="522" from="cand_bank_phi_5" to="call_ln402" fromId="52" toId="84">
+<dataflow id="522" from="cand_bank_phi_5" to="call_ln404" fromId="52" toId="84">
 </dataflow>
-<dataflow id="523" from="cand_bank_phi_6" to="call_ln402" fromId="53" toId="84">
+<dataflow id="523" from="cand_bank_phi_6" to="call_ln404" fromId="53" toId="84">
 </dataflow>
-<dataflow id="524" from="cand_bank_phi_7" to="call_ln402" fromId="54" toId="84">
+<dataflow id="524" from="cand_bank_phi_7" to="call_ln404" fromId="54" toId="84">
 </dataflow>
-<dataflow id="525" from="cand_bank_pt" to="call_ln402" fromId="55" toId="84">
+<dataflow id="525" from="cand_bank_pt" to="call_ln404" fromId="55" toId="84">
 </dataflow>
-<dataflow id="526" from="cand_bank_pt_1" to="call_ln402" fromId="56" toId="84">
+<dataflow id="526" from="cand_bank_pt_1" to="call_ln404" fromId="56" toId="84">
 </dataflow>
-<dataflow id="527" from="cand_bank_pt_2" to="call_ln402" fromId="57" toId="84">
+<dataflow id="527" from="cand_bank_pt_2" to="call_ln404" fromId="57" toId="84">
 </dataflow>
-<dataflow id="528" from="cand_bank_pt_3" to="call_ln402" fromId="58" toId="84">
+<dataflow id="528" from="cand_bank_pt_3" to="call_ln404" fromId="58" toId="84">
 </dataflow>
-<dataflow id="529" from="cand_bank_pt_4" to="call_ln402" fromId="59" toId="84">
+<dataflow id="529" from="cand_bank_pt_4" to="call_ln404" fromId="59" toId="84">
 </dataflow>
-<dataflow id="530" from="cand_bank_pt_5" to="call_ln402" fromId="60" toId="84">
+<dataflow id="530" from="cand_bank_pt_5" to="call_ln404" fromId="60" toId="84">
 </dataflow>
-<dataflow id="531" from="cand_bank_pt_6" to="call_ln402" fromId="61" toId="84">
+<dataflow id="531" from="cand_bank_pt_6" to="call_ln404" fromId="61" toId="84">
 </dataflow>
-<dataflow id="532" from="cand_bank_pt_7" to="call_ln402" fromId="62" toId="84">
+<dataflow id="532" from="cand_bank_pt_7" to="call_ln404" fromId="62" toId="84">
 </dataflow>
-<dataflow id="533" from="cand_bank_flags" to="call_ln402" fromId="63" toId="84">
+<dataflow id="533" from="cand_bank_flags" to="call_ln404" fromId="63" toId="84">
 </dataflow>
-<dataflow id="534" from="cand_bank_flags_1" to="call_ln402" fromId="64" toId="84">
+<dataflow id="534" from="cand_bank_flags_1" to="call_ln404" fromId="64" toId="84">
 </dataflow>
-<dataflow id="535" from="cand_bank_flags_2" to="call_ln402" fromId="65" toId="84">
+<dataflow id="535" from="cand_bank_flags_2" to="call_ln404" fromId="65" toId="84">
 </dataflow>
-<dataflow id="536" from="cand_bank_flags_3" to="call_ln402" fromId="66" toId="84">
+<dataflow id="536" from="cand_bank_flags_3" to="call_ln404" fromId="66" toId="84">
 </dataflow>
-<dataflow id="537" from="cand_bank_flags_4" to="call_ln402" fromId="67" toId="84">
+<dataflow id="537" from="cand_bank_flags_4" to="call_ln404" fromId="67" toId="84">
 </dataflow>
-<dataflow id="538" from="cand_bank_flags_5" to="call_ln402" fromId="68" toId="84">
+<dataflow id="538" from="cand_bank_flags_5" to="call_ln404" fromId="68" toId="84">
 </dataflow>
-<dataflow id="539" from="cand_bank_flags_6" to="call_ln402" fromId="69" toId="84">
+<dataflow id="539" from="cand_bank_flags_6" to="call_ln404" fromId="69" toId="84">
 </dataflow>
-<dataflow id="540" from="cand_bank_flags_7" to="call_ln402" fromId="70" toId="84">
+<dataflow id="540" from="cand_bank_flags_7" to="call_ln404" fromId="70" toId="84">
 </dataflow>
-<dataflow id="541" from="cand_bank_valid" to="call_ln402" fromId="71" toId="84">
+<dataflow id="541" from="cand_bank_valid" to="call_ln404" fromId="71" toId="84">
 </dataflow>
-<dataflow id="542" from="cand_bank_valid_1" to="call_ln402" fromId="72" toId="84">
+<dataflow id="542" from="cand_bank_valid_1" to="call_ln404" fromId="72" toId="84">
 </dataflow>
-<dataflow id="543" from="cand_bank_valid_2" to="call_ln402" fromId="73" toId="84">
+<dataflow id="543" from="cand_bank_valid_2" to="call_ln404" fromId="73" toId="84">
 </dataflow>
-<dataflow id="544" from="cand_bank_valid_3" to="call_ln402" fromId="74" toId="84">
+<dataflow id="544" from="cand_bank_valid_3" to="call_ln404" fromId="74" toId="84">
 </dataflow>
-<dataflow id="545" from="cand_bank_valid_4" to="call_ln402" fromId="75" toId="84">
+<dataflow id="545" from="cand_bank_valid_4" to="call_ln404" fromId="75" toId="84">
 </dataflow>
-<dataflow id="546" from="cand_bank_valid_5" to="call_ln402" fromId="76" toId="84">
+<dataflow id="546" from="cand_bank_valid_5" to="call_ln404" fromId="76" toId="84">
 </dataflow>
-<dataflow id="547" from="cand_bank_valid_6" to="call_ln402" fromId="77" toId="84">
+<dataflow id="547" from="cand_bank_valid_6" to="call_ln404" fromId="77" toId="84">
 </dataflow>
-<dataflow id="548" from="cand_bank_valid_7" to="call_ln402" fromId="78" toId="84">
+<dataflow id="548" from="cand_bank_valid_7" to="call_ln404" fromId="78" toId="84">
 </dataflow>
-<dataflow id="549" from="numBeats" to="call_ln402" fromId="81" toId="84">
+<dataflow id="549" from="numBeats" to="call_ln404" fromId="81" toId="84">
 </dataflow>
-<dataflow id="550" from="numCands" to="call_ln402" fromId="82" toId="84">
+<dataflow id="550" from="numCands" to="call_ln404" fromId="82" toId="84">
 </dataflow>
-<dataflow id="551" from="seeds_out" to="call_ln402" fromId="172" toId="84">
+<dataflow id="551" from="seeds_out" to="call_ln404" fromId="172" toId="84">
 </dataflow>
-<dataflow id="552" from="jets_out" to="call_ln402" fromId="173" toId="84">
+<dataflow id="552" from="jets_out" to="call_ln404" fromId="173" toId="84">
 </dataflow>
-<dataflow id="554" from="_ssdm_op_SpecTopModule" to="spectopmodule_ln380" fromId="553" toId="85">
+<dataflow id="554" from="_ssdm_op_SpecTopModule" to="spectopmodule_ln382" fromId="553" toId="85">
 </dataflow>
-<dataflow id="556" from="empty_2" to="spectopmodule_ln380" fromId="555" toId="85">
+<dataflow id="556" from="empty_2" to="spectopmodule_ln382" fromId="555" toId="85">
 </dataflow>
-<dataflow id="558" from="_ssdm_op_SpecInterface" to="specinterface_ln380" fromId="557" toId="86">
+<dataflow id="558" from="_ssdm_op_SpecInterface" to="specinterface_ln382" fromId="557" toId="86">
 </dataflow>
-<dataflow id="560" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="560" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="562" from="empty_3" to="specinterface_ln380" fromId="561" toId="86">
+<dataflow id="562" from="empty_3" to="specinterface_ln382" fromId="561" toId="86">
 </dataflow>
-<dataflow id="563" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="563" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="564" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="564" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="566" from="empty_1" to="specinterface_ln380" fromId="565" toId="86">
+<dataflow id="566" from="empty_1" to="specinterface_ln382" fromId="565" toId="86">
 </dataflow>
-<dataflow id="567" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="567" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="568" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="568" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="569" from="empty_1" to="specinterface_ln380" fromId="565" toId="86">
+<dataflow id="569" from="empty_1" to="specinterface_ln382" fromId="565" toId="86">
 </dataflow>
-<dataflow id="570" from="empty_1" to="specinterface_ln380" fromId="565" toId="86">
+<dataflow id="570" from="empty_1" to="specinterface_ln382" fromId="565" toId="86">
 </dataflow>
-<dataflow id="571" from="empty_1" to="specinterface_ln380" fromId="565" toId="86">
+<dataflow id="571" from="empty_1" to="specinterface_ln382" fromId="565" toId="86">
 </dataflow>
-<dataflow id="572" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="572" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="573" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="573" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="574" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="574" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="575" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="575" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="576" from="empty_1" to="specinterface_ln380" fromId="565" toId="86">
+<dataflow id="576" from="empty_1" to="specinterface_ln382" fromId="565" toId="86">
 </dataflow>
-<dataflow id="577" from="empty_1" to="specinterface_ln380" fromId="565" toId="86">
+<dataflow id="577" from="empty_1" to="specinterface_ln382" fromId="565" toId="86">
 </dataflow>
-<dataflow id="579" from="StgValue_578" to="specinterface_ln380" fromId="578" toId="86">
+<dataflow id="579" from="StgValue_578" to="specinterface_ln382" fromId="578" toId="86">
 </dataflow>
-<dataflow id="580" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="580" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
-<dataflow id="581" from="StgValue_559" to="specinterface_ln380" fromId="559" toId="86">
+<dataflow id="581" from="StgValue_559" to="specinterface_ln382" fromId="559" toId="86">
 </dataflow>
 <dataflow id="582" from="_ssdm_op_SpecInterface" to="specinterface_ln0" fromId="557" toId="87">
 </dataflow>
@@ -3457,725 +3457,725 @@ entry:156 %ret_ln403 = ret
 </dataflow>
 <dataflow id="651" from="jets_out" to="specbitsmap_ln0" fromId="173" toId="92">
 </dataflow>
-<dataflow id="653" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="93">
+<dataflow id="653" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="93">
 </dataflow>
-<dataflow id="654" from="tower_buf_eta_7" to="specmemcore_ln395" fromId="14" toId="93">
+<dataflow id="654" from="tower_buf_eta_7" to="specmemcore_ln397" fromId="14" toId="93">
 </dataflow>
-<dataflow id="656" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="93">
+<dataflow id="656" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="93">
 </dataflow>
-<dataflow id="658" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="93">
+<dataflow id="658" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="93">
 </dataflow>
-<dataflow id="660" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="93">
+<dataflow id="660" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="93">
 </dataflow>
-<dataflow id="661" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="94">
+<dataflow id="661" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="94">
 </dataflow>
-<dataflow id="662" from="tower_buf_eta_6" to="specmemcore_ln395" fromId="13" toId="94">
+<dataflow id="662" from="tower_buf_eta_6" to="specmemcore_ln397" fromId="13" toId="94">
 </dataflow>
-<dataflow id="663" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="94">
+<dataflow id="663" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="94">
 </dataflow>
-<dataflow id="664" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="94">
+<dataflow id="664" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="94">
 </dataflow>
-<dataflow id="665" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="94">
+<dataflow id="665" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="94">
 </dataflow>
-<dataflow id="666" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="95">
+<dataflow id="666" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="95">
 </dataflow>
-<dataflow id="667" from="tower_buf_eta_5" to="specmemcore_ln395" fromId="12" toId="95">
+<dataflow id="667" from="tower_buf_eta_5" to="specmemcore_ln397" fromId="12" toId="95">
 </dataflow>
-<dataflow id="668" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="95">
+<dataflow id="668" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="95">
 </dataflow>
-<dataflow id="669" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="95">
+<dataflow id="669" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="95">
 </dataflow>
-<dataflow id="670" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="95">
+<dataflow id="670" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="95">
 </dataflow>
-<dataflow id="671" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="96">
+<dataflow id="671" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="96">
 </dataflow>
-<dataflow id="672" from="tower_buf_eta_4" to="specmemcore_ln395" fromId="11" toId="96">
+<dataflow id="672" from="tower_buf_eta_4" to="specmemcore_ln397" fromId="11" toId="96">
 </dataflow>
-<dataflow id="673" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="96">
+<dataflow id="673" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="96">
 </dataflow>
-<dataflow id="674" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="96">
+<dataflow id="674" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="96">
 </dataflow>
-<dataflow id="675" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="96">
+<dataflow id="675" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="96">
 </dataflow>
-<dataflow id="676" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="97">
+<dataflow id="676" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="97">
 </dataflow>
-<dataflow id="677" from="tower_buf_eta_3" to="specmemcore_ln395" fromId="10" toId="97">
+<dataflow id="677" from="tower_buf_eta_3" to="specmemcore_ln397" fromId="10" toId="97">
 </dataflow>
-<dataflow id="678" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="97">
+<dataflow id="678" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="97">
 </dataflow>
-<dataflow id="679" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="97">
+<dataflow id="679" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="97">
 </dataflow>
-<dataflow id="680" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="97">
+<dataflow id="680" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="97">
 </dataflow>
-<dataflow id="681" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="98">
+<dataflow id="681" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="98">
 </dataflow>
-<dataflow id="682" from="tower_buf_eta_2" to="specmemcore_ln395" fromId="9" toId="98">
+<dataflow id="682" from="tower_buf_eta_2" to="specmemcore_ln397" fromId="9" toId="98">
 </dataflow>
-<dataflow id="683" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="98">
+<dataflow id="683" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="98">
 </dataflow>
-<dataflow id="684" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="98">
+<dataflow id="684" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="98">
 </dataflow>
-<dataflow id="685" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="98">
+<dataflow id="685" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="98">
 </dataflow>
-<dataflow id="686" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="99">
+<dataflow id="686" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="99">
 </dataflow>
-<dataflow id="687" from="tower_buf_eta_1" to="specmemcore_ln395" fromId="8" toId="99">
+<dataflow id="687" from="tower_buf_eta_1" to="specmemcore_ln397" fromId="8" toId="99">
 </dataflow>
-<dataflow id="688" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="99">
+<dataflow id="688" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="99">
 </dataflow>
-<dataflow id="689" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="99">
+<dataflow id="689" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="99">
 </dataflow>
-<dataflow id="690" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="99">
+<dataflow id="690" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="99">
 </dataflow>
-<dataflow id="691" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="100">
+<dataflow id="691" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="100">
 </dataflow>
-<dataflow id="692" from="tower_buf_eta" to="specmemcore_ln395" fromId="7" toId="100">
+<dataflow id="692" from="tower_buf_eta" to="specmemcore_ln397" fromId="7" toId="100">
 </dataflow>
-<dataflow id="693" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="100">
+<dataflow id="693" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="100">
 </dataflow>
-<dataflow id="694" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="100">
+<dataflow id="694" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="100">
 </dataflow>
-<dataflow id="695" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="100">
+<dataflow id="695" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="100">
 </dataflow>
-<dataflow id="696" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="101">
+<dataflow id="696" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="101">
 </dataflow>
-<dataflow id="697" from="tower_buf_phi_7" to="specmemcore_ln395" fromId="22" toId="101">
+<dataflow id="697" from="tower_buf_phi_7" to="specmemcore_ln397" fromId="22" toId="101">
 </dataflow>
-<dataflow id="698" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="101">
+<dataflow id="698" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="101">
 </dataflow>
-<dataflow id="699" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="101">
+<dataflow id="699" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="101">
 </dataflow>
-<dataflow id="700" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="101">
+<dataflow id="700" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="101">
 </dataflow>
-<dataflow id="701" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="102">
+<dataflow id="701" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="102">
 </dataflow>
-<dataflow id="702" from="tower_buf_phi_6" to="specmemcore_ln395" fromId="21" toId="102">
+<dataflow id="702" from="tower_buf_phi_6" to="specmemcore_ln397" fromId="21" toId="102">
 </dataflow>
-<dataflow id="703" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="102">
+<dataflow id="703" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="102">
 </dataflow>
-<dataflow id="704" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="102">
+<dataflow id="704" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="102">
 </dataflow>
-<dataflow id="705" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="102">
+<dataflow id="705" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="102">
 </dataflow>
-<dataflow id="706" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="103">
+<dataflow id="706" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="103">
 </dataflow>
-<dataflow id="707" from="tower_buf_phi_5" to="specmemcore_ln395" fromId="20" toId="103">
+<dataflow id="707" from="tower_buf_phi_5" to="specmemcore_ln397" fromId="20" toId="103">
 </dataflow>
-<dataflow id="708" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="103">
+<dataflow id="708" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="103">
 </dataflow>
-<dataflow id="709" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="103">
+<dataflow id="709" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="103">
 </dataflow>
-<dataflow id="710" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="103">
+<dataflow id="710" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="103">
 </dataflow>
-<dataflow id="711" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="104">
+<dataflow id="711" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="104">
 </dataflow>
-<dataflow id="712" from="tower_buf_phi_4" to="specmemcore_ln395" fromId="19" toId="104">
+<dataflow id="712" from="tower_buf_phi_4" to="specmemcore_ln397" fromId="19" toId="104">
 </dataflow>
-<dataflow id="713" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="104">
+<dataflow id="713" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="104">
 </dataflow>
-<dataflow id="714" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="104">
+<dataflow id="714" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="104">
 </dataflow>
-<dataflow id="715" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="104">
+<dataflow id="715" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="104">
 </dataflow>
-<dataflow id="716" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="105">
+<dataflow id="716" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="105">
 </dataflow>
-<dataflow id="717" from="tower_buf_phi_3" to="specmemcore_ln395" fromId="18" toId="105">
+<dataflow id="717" from="tower_buf_phi_3" to="specmemcore_ln397" fromId="18" toId="105">
 </dataflow>
-<dataflow id="718" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="105">
+<dataflow id="718" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="105">
 </dataflow>
-<dataflow id="719" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="105">
+<dataflow id="719" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="105">
 </dataflow>
-<dataflow id="720" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="105">
+<dataflow id="720" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="105">
 </dataflow>
-<dataflow id="721" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="106">
+<dataflow id="721" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="106">
 </dataflow>
-<dataflow id="722" from="tower_buf_phi_2" to="specmemcore_ln395" fromId="17" toId="106">
+<dataflow id="722" from="tower_buf_phi_2" to="specmemcore_ln397" fromId="17" toId="106">
 </dataflow>
-<dataflow id="723" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="106">
+<dataflow id="723" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="106">
 </dataflow>
-<dataflow id="724" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="106">
+<dataflow id="724" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="106">
 </dataflow>
-<dataflow id="725" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="106">
+<dataflow id="725" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="106">
 </dataflow>
-<dataflow id="726" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="107">
+<dataflow id="726" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="107">
 </dataflow>
-<dataflow id="727" from="tower_buf_phi_1" to="specmemcore_ln395" fromId="16" toId="107">
+<dataflow id="727" from="tower_buf_phi_1" to="specmemcore_ln397" fromId="16" toId="107">
 </dataflow>
-<dataflow id="728" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="107">
+<dataflow id="728" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="107">
 </dataflow>
-<dataflow id="729" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="107">
+<dataflow id="729" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="107">
 </dataflow>
-<dataflow id="730" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="107">
+<dataflow id="730" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="107">
 </dataflow>
-<dataflow id="731" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="108">
+<dataflow id="731" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="108">
 </dataflow>
-<dataflow id="732" from="tower_buf_phi" to="specmemcore_ln395" fromId="15" toId="108">
+<dataflow id="732" from="tower_buf_phi" to="specmemcore_ln397" fromId="15" toId="108">
 </dataflow>
-<dataflow id="733" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="108">
+<dataflow id="733" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="108">
 </dataflow>
-<dataflow id="734" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="108">
+<dataflow id="734" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="108">
 </dataflow>
-<dataflow id="735" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="108">
+<dataflow id="735" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="108">
 </dataflow>
-<dataflow id="736" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="109">
+<dataflow id="736" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="109">
 </dataflow>
-<dataflow id="737" from="tower_buf_pt_7" to="specmemcore_ln395" fromId="30" toId="109">
+<dataflow id="737" from="tower_buf_pt_7" to="specmemcore_ln397" fromId="30" toId="109">
 </dataflow>
-<dataflow id="738" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="109">
+<dataflow id="738" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="109">
 </dataflow>
-<dataflow id="739" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="109">
+<dataflow id="739" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="109">
 </dataflow>
-<dataflow id="740" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="109">
+<dataflow id="740" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="109">
 </dataflow>
-<dataflow id="741" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="110">
+<dataflow id="741" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="110">
 </dataflow>
-<dataflow id="742" from="tower_buf_pt_6" to="specmemcore_ln395" fromId="29" toId="110">
+<dataflow id="742" from="tower_buf_pt_6" to="specmemcore_ln397" fromId="29" toId="110">
 </dataflow>
-<dataflow id="743" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="110">
+<dataflow id="743" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="110">
 </dataflow>
-<dataflow id="744" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="110">
+<dataflow id="744" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="110">
 </dataflow>
-<dataflow id="745" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="110">
+<dataflow id="745" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="110">
 </dataflow>
-<dataflow id="746" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="111">
+<dataflow id="746" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="111">
 </dataflow>
-<dataflow id="747" from="tower_buf_pt_5" to="specmemcore_ln395" fromId="28" toId="111">
+<dataflow id="747" from="tower_buf_pt_5" to="specmemcore_ln397" fromId="28" toId="111">
 </dataflow>
-<dataflow id="748" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="111">
+<dataflow id="748" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="111">
 </dataflow>
-<dataflow id="749" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="111">
+<dataflow id="749" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="111">
 </dataflow>
-<dataflow id="750" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="111">
+<dataflow id="750" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="111">
 </dataflow>
-<dataflow id="751" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="112">
+<dataflow id="751" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="112">
 </dataflow>
-<dataflow id="752" from="tower_buf_pt_4" to="specmemcore_ln395" fromId="27" toId="112">
+<dataflow id="752" from="tower_buf_pt_4" to="specmemcore_ln397" fromId="27" toId="112">
 </dataflow>
-<dataflow id="753" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="112">
+<dataflow id="753" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="112">
 </dataflow>
-<dataflow id="754" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="112">
+<dataflow id="754" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="112">
 </dataflow>
-<dataflow id="755" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="112">
+<dataflow id="755" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="112">
 </dataflow>
-<dataflow id="756" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="113">
+<dataflow id="756" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="113">
 </dataflow>
-<dataflow id="757" from="tower_buf_pt_3" to="specmemcore_ln395" fromId="26" toId="113">
+<dataflow id="757" from="tower_buf_pt_3" to="specmemcore_ln397" fromId="26" toId="113">
 </dataflow>
-<dataflow id="758" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="113">
+<dataflow id="758" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="113">
 </dataflow>
-<dataflow id="759" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="113">
+<dataflow id="759" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="113">
 </dataflow>
-<dataflow id="760" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="113">
+<dataflow id="760" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="113">
 </dataflow>
-<dataflow id="761" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="114">
+<dataflow id="761" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="114">
 </dataflow>
-<dataflow id="762" from="tower_buf_pt_2" to="specmemcore_ln395" fromId="25" toId="114">
+<dataflow id="762" from="tower_buf_pt_2" to="specmemcore_ln397" fromId="25" toId="114">
 </dataflow>
-<dataflow id="763" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="114">
+<dataflow id="763" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="114">
 </dataflow>
-<dataflow id="764" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="114">
+<dataflow id="764" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="114">
 </dataflow>
-<dataflow id="765" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="114">
+<dataflow id="765" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="114">
 </dataflow>
-<dataflow id="766" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="115">
+<dataflow id="766" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="115">
 </dataflow>
-<dataflow id="767" from="tower_buf_pt_1" to="specmemcore_ln395" fromId="24" toId="115">
+<dataflow id="767" from="tower_buf_pt_1" to="specmemcore_ln397" fromId="24" toId="115">
 </dataflow>
-<dataflow id="768" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="115">
+<dataflow id="768" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="115">
 </dataflow>
-<dataflow id="769" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="115">
+<dataflow id="769" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="115">
 </dataflow>
-<dataflow id="770" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="115">
+<dataflow id="770" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="115">
 </dataflow>
-<dataflow id="771" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="116">
+<dataflow id="771" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="116">
 </dataflow>
-<dataflow id="772" from="tower_buf_pt" to="specmemcore_ln395" fromId="23" toId="116">
+<dataflow id="772" from="tower_buf_pt" to="specmemcore_ln397" fromId="23" toId="116">
 </dataflow>
-<dataflow id="773" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="116">
+<dataflow id="773" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="116">
 </dataflow>
-<dataflow id="774" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="116">
+<dataflow id="774" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="116">
 </dataflow>
-<dataflow id="775" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="116">
+<dataflow id="775" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="116">
 </dataflow>
-<dataflow id="776" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="117">
+<dataflow id="776" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="117">
 </dataflow>
-<dataflow id="777" from="tower_buf_valid_7" to="specmemcore_ln395" fromId="38" toId="117">
+<dataflow id="777" from="tower_buf_valid_7" to="specmemcore_ln397" fromId="38" toId="117">
 </dataflow>
-<dataflow id="778" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="117">
+<dataflow id="778" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="117">
 </dataflow>
-<dataflow id="779" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="117">
+<dataflow id="779" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="117">
 </dataflow>
-<dataflow id="780" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="117">
+<dataflow id="780" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="117">
 </dataflow>
-<dataflow id="781" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="118">
+<dataflow id="781" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="118">
 </dataflow>
-<dataflow id="782" from="tower_buf_valid_6" to="specmemcore_ln395" fromId="37" toId="118">
+<dataflow id="782" from="tower_buf_valid_6" to="specmemcore_ln397" fromId="37" toId="118">
 </dataflow>
-<dataflow id="783" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="118">
+<dataflow id="783" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="118">
 </dataflow>
-<dataflow id="784" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="118">
+<dataflow id="784" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="118">
 </dataflow>
-<dataflow id="785" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="118">
+<dataflow id="785" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="118">
 </dataflow>
-<dataflow id="786" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="119">
+<dataflow id="786" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="119">
 </dataflow>
-<dataflow id="787" from="tower_buf_valid_5" to="specmemcore_ln395" fromId="36" toId="119">
+<dataflow id="787" from="tower_buf_valid_5" to="specmemcore_ln397" fromId="36" toId="119">
 </dataflow>
-<dataflow id="788" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="119">
+<dataflow id="788" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="119">
 </dataflow>
-<dataflow id="789" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="119">
+<dataflow id="789" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="119">
 </dataflow>
-<dataflow id="790" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="119">
+<dataflow id="790" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="119">
 </dataflow>
-<dataflow id="791" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="120">
+<dataflow id="791" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="120">
 </dataflow>
-<dataflow id="792" from="tower_buf_valid_4" to="specmemcore_ln395" fromId="35" toId="120">
+<dataflow id="792" from="tower_buf_valid_4" to="specmemcore_ln397" fromId="35" toId="120">
 </dataflow>
-<dataflow id="793" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="120">
+<dataflow id="793" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="120">
 </dataflow>
-<dataflow id="794" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="120">
+<dataflow id="794" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="120">
 </dataflow>
-<dataflow id="795" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="120">
+<dataflow id="795" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="120">
 </dataflow>
-<dataflow id="796" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="121">
+<dataflow id="796" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="121">
 </dataflow>
-<dataflow id="797" from="tower_buf_valid_3" to="specmemcore_ln395" fromId="34" toId="121">
+<dataflow id="797" from="tower_buf_valid_3" to="specmemcore_ln397" fromId="34" toId="121">
 </dataflow>
-<dataflow id="798" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="121">
+<dataflow id="798" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="121">
 </dataflow>
-<dataflow id="799" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="121">
+<dataflow id="799" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="121">
 </dataflow>
-<dataflow id="800" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="121">
+<dataflow id="800" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="121">
 </dataflow>
-<dataflow id="801" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="122">
+<dataflow id="801" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="122">
 </dataflow>
-<dataflow id="802" from="tower_buf_valid_2" to="specmemcore_ln395" fromId="33" toId="122">
+<dataflow id="802" from="tower_buf_valid_2" to="specmemcore_ln397" fromId="33" toId="122">
 </dataflow>
-<dataflow id="803" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="122">
+<dataflow id="803" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="122">
 </dataflow>
-<dataflow id="804" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="122">
+<dataflow id="804" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="122">
 </dataflow>
-<dataflow id="805" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="122">
+<dataflow id="805" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="122">
 </dataflow>
-<dataflow id="806" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="123">
+<dataflow id="806" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="123">
 </dataflow>
-<dataflow id="807" from="tower_buf_valid_1" to="specmemcore_ln395" fromId="32" toId="123">
+<dataflow id="807" from="tower_buf_valid_1" to="specmemcore_ln397" fromId="32" toId="123">
 </dataflow>
-<dataflow id="808" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="123">
+<dataflow id="808" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="123">
 </dataflow>
-<dataflow id="809" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="123">
+<dataflow id="809" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="123">
 </dataflow>
-<dataflow id="810" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="123">
+<dataflow id="810" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="123">
 </dataflow>
-<dataflow id="811" from="_ssdm_op_SpecMemCore" to="specmemcore_ln395" fromId="652" toId="124">
+<dataflow id="811" from="_ssdm_op_SpecMemCore" to="specmemcore_ln397" fromId="652" toId="124">
 </dataflow>
-<dataflow id="812" from="tower_buf_valid" to="specmemcore_ln395" fromId="31" toId="124">
+<dataflow id="812" from="tower_buf_valid" to="specmemcore_ln397" fromId="31" toId="124">
 </dataflow>
-<dataflow id="813" from="StgValue_655" to="specmemcore_ln395" fromId="655" toId="124">
+<dataflow id="813" from="StgValue_655" to="specmemcore_ln397" fromId="655" toId="124">
 </dataflow>
-<dataflow id="814" from="StgValue_657" to="specmemcore_ln395" fromId="657" toId="124">
+<dataflow id="814" from="StgValue_657" to="specmemcore_ln397" fromId="657" toId="124">
 </dataflow>
-<dataflow id="815" from="StgValue_659" to="specmemcore_ln395" fromId="659" toId="124">
+<dataflow id="815" from="StgValue_659" to="specmemcore_ln397" fromId="659" toId="124">
 </dataflow>
-<dataflow id="816" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="125">
+<dataflow id="816" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="125">
 </dataflow>
-<dataflow id="817" from="cand_bank_eta_7" to="specmemcore_ln396" fromId="46" toId="125">
+<dataflow id="817" from="cand_bank_eta_7" to="specmemcore_ln398" fromId="46" toId="125">
 </dataflow>
-<dataflow id="818" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="125">
+<dataflow id="818" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="125">
 </dataflow>
-<dataflow id="819" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="125">
+<dataflow id="819" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="125">
 </dataflow>
-<dataflow id="820" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="125">
+<dataflow id="820" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="125">
 </dataflow>
-<dataflow id="821" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="126">
+<dataflow id="821" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="126">
 </dataflow>
-<dataflow id="822" from="cand_bank_eta_6" to="specmemcore_ln396" fromId="45" toId="126">
+<dataflow id="822" from="cand_bank_eta_6" to="specmemcore_ln398" fromId="45" toId="126">
 </dataflow>
-<dataflow id="823" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="126">
+<dataflow id="823" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="126">
 </dataflow>
-<dataflow id="824" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="126">
+<dataflow id="824" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="126">
 </dataflow>
-<dataflow id="825" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="126">
+<dataflow id="825" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="126">
 </dataflow>
-<dataflow id="826" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="127">
+<dataflow id="826" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="127">
 </dataflow>
-<dataflow id="827" from="cand_bank_eta_5" to="specmemcore_ln396" fromId="44" toId="127">
+<dataflow id="827" from="cand_bank_eta_5" to="specmemcore_ln398" fromId="44" toId="127">
 </dataflow>
-<dataflow id="828" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="127">
+<dataflow id="828" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="127">
 </dataflow>
-<dataflow id="829" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="127">
+<dataflow id="829" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="127">
 </dataflow>
-<dataflow id="830" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="127">
+<dataflow id="830" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="127">
 </dataflow>
-<dataflow id="831" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="128">
+<dataflow id="831" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="128">
 </dataflow>
-<dataflow id="832" from="cand_bank_eta_4" to="specmemcore_ln396" fromId="43" toId="128">
+<dataflow id="832" from="cand_bank_eta_4" to="specmemcore_ln398" fromId="43" toId="128">
 </dataflow>
-<dataflow id="833" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="128">
+<dataflow id="833" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="128">
 </dataflow>
-<dataflow id="834" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="128">
+<dataflow id="834" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="128">
 </dataflow>
-<dataflow id="835" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="128">
+<dataflow id="835" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="128">
 </dataflow>
-<dataflow id="836" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="129">
+<dataflow id="836" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="129">
 </dataflow>
-<dataflow id="837" from="cand_bank_eta_3" to="specmemcore_ln396" fromId="42" toId="129">
+<dataflow id="837" from="cand_bank_eta_3" to="specmemcore_ln398" fromId="42" toId="129">
 </dataflow>
-<dataflow id="838" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="129">
+<dataflow id="838" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="129">
 </dataflow>
-<dataflow id="839" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="129">
+<dataflow id="839" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="129">
 </dataflow>
-<dataflow id="840" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="129">
+<dataflow id="840" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="129">
 </dataflow>
-<dataflow id="841" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="130">
+<dataflow id="841" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="130">
 </dataflow>
-<dataflow id="842" from="cand_bank_eta_2" to="specmemcore_ln396" fromId="41" toId="130">
+<dataflow id="842" from="cand_bank_eta_2" to="specmemcore_ln398" fromId="41" toId="130">
 </dataflow>
-<dataflow id="843" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="130">
+<dataflow id="843" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="130">
 </dataflow>
-<dataflow id="844" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="130">
+<dataflow id="844" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="130">
 </dataflow>
-<dataflow id="845" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="130">
+<dataflow id="845" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="130">
 </dataflow>
-<dataflow id="846" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="131">
+<dataflow id="846" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="131">
 </dataflow>
-<dataflow id="847" from="cand_bank_eta_1" to="specmemcore_ln396" fromId="40" toId="131">
+<dataflow id="847" from="cand_bank_eta_1" to="specmemcore_ln398" fromId="40" toId="131">
 </dataflow>
-<dataflow id="848" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="131">
+<dataflow id="848" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="131">
 </dataflow>
-<dataflow id="849" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="131">
+<dataflow id="849" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="131">
 </dataflow>
-<dataflow id="850" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="131">
+<dataflow id="850" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="131">
 </dataflow>
-<dataflow id="851" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="132">
+<dataflow id="851" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="132">
 </dataflow>
-<dataflow id="852" from="cand_bank_eta" to="specmemcore_ln396" fromId="39" toId="132">
+<dataflow id="852" from="cand_bank_eta" to="specmemcore_ln398" fromId="39" toId="132">
 </dataflow>
-<dataflow id="853" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="132">
+<dataflow id="853" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="132">
 </dataflow>
-<dataflow id="854" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="132">
+<dataflow id="854" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="132">
 </dataflow>
-<dataflow id="855" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="132">
+<dataflow id="855" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="132">
 </dataflow>
-<dataflow id="856" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="133">
+<dataflow id="856" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="133">
 </dataflow>
-<dataflow id="857" from="cand_bank_phi_7" to="specmemcore_ln396" fromId="54" toId="133">
+<dataflow id="857" from="cand_bank_phi_7" to="specmemcore_ln398" fromId="54" toId="133">
 </dataflow>
-<dataflow id="858" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="133">
+<dataflow id="858" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="133">
 </dataflow>
-<dataflow id="859" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="133">
+<dataflow id="859" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="133">
 </dataflow>
-<dataflow id="860" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="133">
+<dataflow id="860" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="133">
 </dataflow>
-<dataflow id="861" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="134">
+<dataflow id="861" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="134">
 </dataflow>
-<dataflow id="862" from="cand_bank_phi_6" to="specmemcore_ln396" fromId="53" toId="134">
+<dataflow id="862" from="cand_bank_phi_6" to="specmemcore_ln398" fromId="53" toId="134">
 </dataflow>
-<dataflow id="863" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="134">
+<dataflow id="863" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="134">
 </dataflow>
-<dataflow id="864" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="134">
+<dataflow id="864" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="134">
 </dataflow>
-<dataflow id="865" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="134">
+<dataflow id="865" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="134">
 </dataflow>
-<dataflow id="866" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="135">
+<dataflow id="866" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="135">
 </dataflow>
-<dataflow id="867" from="cand_bank_phi_5" to="specmemcore_ln396" fromId="52" toId="135">
+<dataflow id="867" from="cand_bank_phi_5" to="specmemcore_ln398" fromId="52" toId="135">
 </dataflow>
-<dataflow id="868" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="135">
+<dataflow id="868" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="135">
 </dataflow>
-<dataflow id="869" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="135">
+<dataflow id="869" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="135">
 </dataflow>
-<dataflow id="870" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="135">
+<dataflow id="870" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="135">
 </dataflow>
-<dataflow id="871" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="136">
+<dataflow id="871" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="136">
 </dataflow>
-<dataflow id="872" from="cand_bank_phi_4" to="specmemcore_ln396" fromId="51" toId="136">
+<dataflow id="872" from="cand_bank_phi_4" to="specmemcore_ln398" fromId="51" toId="136">
 </dataflow>
-<dataflow id="873" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="136">
+<dataflow id="873" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="136">
 </dataflow>
-<dataflow id="874" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="136">
+<dataflow id="874" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="136">
 </dataflow>
-<dataflow id="875" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="136">
+<dataflow id="875" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="136">
 </dataflow>
-<dataflow id="876" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="137">
+<dataflow id="876" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="137">
 </dataflow>
-<dataflow id="877" from="cand_bank_phi_3" to="specmemcore_ln396" fromId="50" toId="137">
+<dataflow id="877" from="cand_bank_phi_3" to="specmemcore_ln398" fromId="50" toId="137">
 </dataflow>
-<dataflow id="878" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="137">
+<dataflow id="878" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="137">
 </dataflow>
-<dataflow id="879" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="137">
+<dataflow id="879" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="137">
 </dataflow>
-<dataflow id="880" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="137">
+<dataflow id="880" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="137">
 </dataflow>
-<dataflow id="881" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="138">
+<dataflow id="881" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="138">
 </dataflow>
-<dataflow id="882" from="cand_bank_phi_2" to="specmemcore_ln396" fromId="49" toId="138">
+<dataflow id="882" from="cand_bank_phi_2" to="specmemcore_ln398" fromId="49" toId="138">
 </dataflow>
-<dataflow id="883" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="138">
+<dataflow id="883" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="138">
 </dataflow>
-<dataflow id="884" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="138">
+<dataflow id="884" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="138">
 </dataflow>
-<dataflow id="885" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="138">
+<dataflow id="885" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="138">
 </dataflow>
-<dataflow id="886" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="139">
+<dataflow id="886" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="139">
 </dataflow>
-<dataflow id="887" from="cand_bank_phi_1" to="specmemcore_ln396" fromId="48" toId="139">
+<dataflow id="887" from="cand_bank_phi_1" to="specmemcore_ln398" fromId="48" toId="139">
 </dataflow>
-<dataflow id="888" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="139">
+<dataflow id="888" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="139">
 </dataflow>
-<dataflow id="889" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="139">
+<dataflow id="889" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="139">
 </dataflow>
-<dataflow id="890" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="139">
+<dataflow id="890" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="139">
 </dataflow>
-<dataflow id="891" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="140">
+<dataflow id="891" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="140">
 </dataflow>
-<dataflow id="892" from="cand_bank_phi" to="specmemcore_ln396" fromId="47" toId="140">
+<dataflow id="892" from="cand_bank_phi" to="specmemcore_ln398" fromId="47" toId="140">
 </dataflow>
-<dataflow id="893" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="140">
+<dataflow id="893" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="140">
 </dataflow>
-<dataflow id="894" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="140">
+<dataflow id="894" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="140">
 </dataflow>
-<dataflow id="895" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="140">
+<dataflow id="895" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="140">
 </dataflow>
-<dataflow id="896" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="141">
+<dataflow id="896" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="141">
 </dataflow>
-<dataflow id="897" from="cand_bank_pt_7" to="specmemcore_ln396" fromId="62" toId="141">
+<dataflow id="897" from="cand_bank_pt_7" to="specmemcore_ln398" fromId="62" toId="141">
 </dataflow>
-<dataflow id="898" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="141">
+<dataflow id="898" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="141">
 </dataflow>
-<dataflow id="899" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="141">
+<dataflow id="899" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="141">
 </dataflow>
-<dataflow id="900" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="141">
+<dataflow id="900" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="141">
 </dataflow>
-<dataflow id="901" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="142">
+<dataflow id="901" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="142">
 </dataflow>
-<dataflow id="902" from="cand_bank_pt_6" to="specmemcore_ln396" fromId="61" toId="142">
+<dataflow id="902" from="cand_bank_pt_6" to="specmemcore_ln398" fromId="61" toId="142">
 </dataflow>
-<dataflow id="903" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="142">
+<dataflow id="903" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="142">
 </dataflow>
-<dataflow id="904" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="142">
+<dataflow id="904" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="142">
 </dataflow>
-<dataflow id="905" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="142">
+<dataflow id="905" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="142">
 </dataflow>
-<dataflow id="906" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="143">
+<dataflow id="906" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="143">
 </dataflow>
-<dataflow id="907" from="cand_bank_pt_5" to="specmemcore_ln396" fromId="60" toId="143">
+<dataflow id="907" from="cand_bank_pt_5" to="specmemcore_ln398" fromId="60" toId="143">
 </dataflow>
-<dataflow id="908" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="143">
+<dataflow id="908" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="143">
 </dataflow>
-<dataflow id="909" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="143">
+<dataflow id="909" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="143">
 </dataflow>
-<dataflow id="910" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="143">
+<dataflow id="910" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="143">
 </dataflow>
-<dataflow id="911" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="144">
+<dataflow id="911" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="144">
 </dataflow>
-<dataflow id="912" from="cand_bank_pt_4" to="specmemcore_ln396" fromId="59" toId="144">
+<dataflow id="912" from="cand_bank_pt_4" to="specmemcore_ln398" fromId="59" toId="144">
 </dataflow>
-<dataflow id="913" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="144">
+<dataflow id="913" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="144">
 </dataflow>
-<dataflow id="914" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="144">
+<dataflow id="914" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="144">
 </dataflow>
-<dataflow id="915" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="144">
+<dataflow id="915" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="144">
 </dataflow>
-<dataflow id="916" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="145">
+<dataflow id="916" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="145">
 </dataflow>
-<dataflow id="917" from="cand_bank_pt_3" to="specmemcore_ln396" fromId="58" toId="145">
+<dataflow id="917" from="cand_bank_pt_3" to="specmemcore_ln398" fromId="58" toId="145">
 </dataflow>
-<dataflow id="918" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="145">
+<dataflow id="918" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="145">
 </dataflow>
-<dataflow id="919" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="145">
+<dataflow id="919" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="145">
 </dataflow>
-<dataflow id="920" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="145">
+<dataflow id="920" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="145">
 </dataflow>
-<dataflow id="921" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="146">
+<dataflow id="921" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="146">
 </dataflow>
-<dataflow id="922" from="cand_bank_pt_2" to="specmemcore_ln396" fromId="57" toId="146">
+<dataflow id="922" from="cand_bank_pt_2" to="specmemcore_ln398" fromId="57" toId="146">
 </dataflow>
-<dataflow id="923" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="146">
+<dataflow id="923" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="146">
 </dataflow>
-<dataflow id="924" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="146">
+<dataflow id="924" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="146">
 </dataflow>
-<dataflow id="925" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="146">
+<dataflow id="925" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="146">
 </dataflow>
-<dataflow id="926" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="147">
+<dataflow id="926" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="147">
 </dataflow>
-<dataflow id="927" from="cand_bank_pt_1" to="specmemcore_ln396" fromId="56" toId="147">
+<dataflow id="927" from="cand_bank_pt_1" to="specmemcore_ln398" fromId="56" toId="147">
 </dataflow>
-<dataflow id="928" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="147">
+<dataflow id="928" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="147">
 </dataflow>
-<dataflow id="929" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="147">
+<dataflow id="929" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="147">
 </dataflow>
-<dataflow id="930" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="147">
+<dataflow id="930" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="147">
 </dataflow>
-<dataflow id="931" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="148">
+<dataflow id="931" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="148">
 </dataflow>
-<dataflow id="932" from="cand_bank_pt" to="specmemcore_ln396" fromId="55" toId="148">
+<dataflow id="932" from="cand_bank_pt" to="specmemcore_ln398" fromId="55" toId="148">
 </dataflow>
-<dataflow id="933" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="148">
+<dataflow id="933" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="148">
 </dataflow>
-<dataflow id="934" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="148">
+<dataflow id="934" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="148">
 </dataflow>
-<dataflow id="935" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="148">
+<dataflow id="935" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="148">
 </dataflow>
-<dataflow id="936" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="149">
+<dataflow id="936" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="149">
 </dataflow>
-<dataflow id="937" from="cand_bank_flags_7" to="specmemcore_ln396" fromId="70" toId="149">
+<dataflow id="937" from="cand_bank_flags_7" to="specmemcore_ln398" fromId="70" toId="149">
 </dataflow>
-<dataflow id="938" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="149">
+<dataflow id="938" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="149">
 </dataflow>
-<dataflow id="939" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="149">
+<dataflow id="939" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="149">
 </dataflow>
-<dataflow id="940" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="149">
+<dataflow id="940" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="149">
 </dataflow>
-<dataflow id="941" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="150">
+<dataflow id="941" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="150">
 </dataflow>
-<dataflow id="942" from="cand_bank_flags_6" to="specmemcore_ln396" fromId="69" toId="150">
+<dataflow id="942" from="cand_bank_flags_6" to="specmemcore_ln398" fromId="69" toId="150">
 </dataflow>
-<dataflow id="943" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="150">
+<dataflow id="943" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="150">
 </dataflow>
-<dataflow id="944" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="150">
+<dataflow id="944" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="150">
 </dataflow>
-<dataflow id="945" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="150">
+<dataflow id="945" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="150">
 </dataflow>
-<dataflow id="946" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="151">
+<dataflow id="946" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="151">
 </dataflow>
-<dataflow id="947" from="cand_bank_flags_5" to="specmemcore_ln396" fromId="68" toId="151">
+<dataflow id="947" from="cand_bank_flags_5" to="specmemcore_ln398" fromId="68" toId="151">
 </dataflow>
-<dataflow id="948" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="151">
+<dataflow id="948" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="151">
 </dataflow>
-<dataflow id="949" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="151">
+<dataflow id="949" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="151">
 </dataflow>
-<dataflow id="950" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="151">
+<dataflow id="950" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="151">
 </dataflow>
-<dataflow id="951" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="152">
+<dataflow id="951" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="152">
 </dataflow>
-<dataflow id="952" from="cand_bank_flags_4" to="specmemcore_ln396" fromId="67" toId="152">
+<dataflow id="952" from="cand_bank_flags_4" to="specmemcore_ln398" fromId="67" toId="152">
 </dataflow>
-<dataflow id="953" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="152">
+<dataflow id="953" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="152">
 </dataflow>
-<dataflow id="954" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="152">
+<dataflow id="954" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="152">
 </dataflow>
-<dataflow id="955" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="152">
+<dataflow id="955" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="152">
 </dataflow>
-<dataflow id="956" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="153">
+<dataflow id="956" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="153">
 </dataflow>
-<dataflow id="957" from="cand_bank_flags_3" to="specmemcore_ln396" fromId="66" toId="153">
+<dataflow id="957" from="cand_bank_flags_3" to="specmemcore_ln398" fromId="66" toId="153">
 </dataflow>
-<dataflow id="958" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="153">
+<dataflow id="958" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="153">
 </dataflow>
-<dataflow id="959" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="153">
+<dataflow id="959" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="153">
 </dataflow>
-<dataflow id="960" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="153">
+<dataflow id="960" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="153">
 </dataflow>
-<dataflow id="961" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="154">
+<dataflow id="961" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="154">
 </dataflow>
-<dataflow id="962" from="cand_bank_flags_2" to="specmemcore_ln396" fromId="65" toId="154">
+<dataflow id="962" from="cand_bank_flags_2" to="specmemcore_ln398" fromId="65" toId="154">
 </dataflow>
-<dataflow id="963" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="154">
+<dataflow id="963" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="154">
 </dataflow>
-<dataflow id="964" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="154">
+<dataflow id="964" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="154">
 </dataflow>
-<dataflow id="965" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="154">
+<dataflow id="965" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="154">
 </dataflow>
-<dataflow id="966" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="155">
+<dataflow id="966" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="155">
 </dataflow>
-<dataflow id="967" from="cand_bank_flags_1" to="specmemcore_ln396" fromId="64" toId="155">
+<dataflow id="967" from="cand_bank_flags_1" to="specmemcore_ln398" fromId="64" toId="155">
 </dataflow>
-<dataflow id="968" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="155">
+<dataflow id="968" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="155">
 </dataflow>
-<dataflow id="969" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="155">
+<dataflow id="969" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="155">
 </dataflow>
-<dataflow id="970" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="155">
+<dataflow id="970" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="155">
 </dataflow>
-<dataflow id="971" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="156">
+<dataflow id="971" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="156">
 </dataflow>
-<dataflow id="972" from="cand_bank_flags" to="specmemcore_ln396" fromId="63" toId="156">
+<dataflow id="972" from="cand_bank_flags" to="specmemcore_ln398" fromId="63" toId="156">
 </dataflow>
-<dataflow id="973" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="156">
+<dataflow id="973" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="156">
 </dataflow>
-<dataflow id="974" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="156">
+<dataflow id="974" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="156">
 </dataflow>
-<dataflow id="975" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="156">
+<dataflow id="975" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="156">
 </dataflow>
-<dataflow id="976" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="157">
+<dataflow id="976" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="157">
 </dataflow>
-<dataflow id="977" from="cand_bank_valid_7" to="specmemcore_ln396" fromId="78" toId="157">
+<dataflow id="977" from="cand_bank_valid_7" to="specmemcore_ln398" fromId="78" toId="157">
 </dataflow>
-<dataflow id="978" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="157">
+<dataflow id="978" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="157">
 </dataflow>
-<dataflow id="979" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="157">
+<dataflow id="979" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="157">
 </dataflow>
-<dataflow id="980" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="157">
+<dataflow id="980" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="157">
 </dataflow>
-<dataflow id="981" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="158">
+<dataflow id="981" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="158">
 </dataflow>
-<dataflow id="982" from="cand_bank_valid_6" to="specmemcore_ln396" fromId="77" toId="158">
+<dataflow id="982" from="cand_bank_valid_6" to="specmemcore_ln398" fromId="77" toId="158">
 </dataflow>
-<dataflow id="983" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="158">
+<dataflow id="983" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="158">
 </dataflow>
-<dataflow id="984" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="158">
+<dataflow id="984" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="158">
 </dataflow>
-<dataflow id="985" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="158">
+<dataflow id="985" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="158">
 </dataflow>
-<dataflow id="986" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="159">
+<dataflow id="986" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="159">
 </dataflow>
-<dataflow id="987" from="cand_bank_valid_5" to="specmemcore_ln396" fromId="76" toId="159">
+<dataflow id="987" from="cand_bank_valid_5" to="specmemcore_ln398" fromId="76" toId="159">
 </dataflow>
-<dataflow id="988" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="159">
+<dataflow id="988" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="159">
 </dataflow>
-<dataflow id="989" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="159">
+<dataflow id="989" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="159">
 </dataflow>
-<dataflow id="990" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="159">
+<dataflow id="990" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="159">
 </dataflow>
-<dataflow id="991" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="160">
+<dataflow id="991" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="160">
 </dataflow>
-<dataflow id="992" from="cand_bank_valid_4" to="specmemcore_ln396" fromId="75" toId="160">
+<dataflow id="992" from="cand_bank_valid_4" to="specmemcore_ln398" fromId="75" toId="160">
 </dataflow>
-<dataflow id="993" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="160">
+<dataflow id="993" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="160">
 </dataflow>
-<dataflow id="994" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="160">
+<dataflow id="994" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="160">
 </dataflow>
-<dataflow id="995" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="160">
+<dataflow id="995" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="160">
 </dataflow>
-<dataflow id="996" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="161">
+<dataflow id="996" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="161">
 </dataflow>
-<dataflow id="997" from="cand_bank_valid_3" to="specmemcore_ln396" fromId="74" toId="161">
+<dataflow id="997" from="cand_bank_valid_3" to="specmemcore_ln398" fromId="74" toId="161">
 </dataflow>
-<dataflow id="998" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="161">
+<dataflow id="998" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="161">
 </dataflow>
-<dataflow id="999" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="161">
+<dataflow id="999" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="161">
 </dataflow>
-<dataflow id="1000" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="161">
+<dataflow id="1000" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="161">
 </dataflow>
-<dataflow id="1001" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="162">
+<dataflow id="1001" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="162">
 </dataflow>
-<dataflow id="1002" from="cand_bank_valid_2" to="specmemcore_ln396" fromId="73" toId="162">
+<dataflow id="1002" from="cand_bank_valid_2" to="specmemcore_ln398" fromId="73" toId="162">
 </dataflow>
-<dataflow id="1003" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="162">
+<dataflow id="1003" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="162">
 </dataflow>
-<dataflow id="1004" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="162">
+<dataflow id="1004" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="162">
 </dataflow>
-<dataflow id="1005" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="162">
+<dataflow id="1005" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="162">
 </dataflow>
-<dataflow id="1006" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="163">
+<dataflow id="1006" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="163">
 </dataflow>
-<dataflow id="1007" from="cand_bank_valid_1" to="specmemcore_ln396" fromId="72" toId="163">
+<dataflow id="1007" from="cand_bank_valid_1" to="specmemcore_ln398" fromId="72" toId="163">
 </dataflow>
-<dataflow id="1008" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="163">
+<dataflow id="1008" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="163">
 </dataflow>
-<dataflow id="1009" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="163">
+<dataflow id="1009" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="163">
 </dataflow>
-<dataflow id="1010" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="163">
+<dataflow id="1010" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="163">
 </dataflow>
-<dataflow id="1011" from="_ssdm_op_SpecMemCore" to="specmemcore_ln396" fromId="652" toId="164">
+<dataflow id="1011" from="_ssdm_op_SpecMemCore" to="specmemcore_ln398" fromId="652" toId="164">
 </dataflow>
-<dataflow id="1012" from="cand_bank_valid" to="specmemcore_ln396" fromId="71" toId="164">
+<dataflow id="1012" from="cand_bank_valid" to="specmemcore_ln398" fromId="71" toId="164">
 </dataflow>
-<dataflow id="1013" from="StgValue_655" to="specmemcore_ln396" fromId="655" toId="164">
+<dataflow id="1013" from="StgValue_655" to="specmemcore_ln398" fromId="655" toId="164">
 </dataflow>
-<dataflow id="1014" from="StgValue_657" to="specmemcore_ln396" fromId="657" toId="164">
+<dataflow id="1014" from="StgValue_657" to="specmemcore_ln398" fromId="657" toId="164">
 </dataflow>
-<dataflow id="1015" from="StgValue_659" to="specmemcore_ln396" fromId="659" toId="164">
+<dataflow id="1015" from="StgValue_659" to="specmemcore_ln398" fromId="659" toId="164">
 </dataflow>
 </dataflows>
 

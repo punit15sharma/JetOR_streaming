@@ -131,7 +131,7 @@
 						<name>tower_buf_eta</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -147,7 +147,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -160,7 +160,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -187,7 +187,7 @@
 						<name>tower_buf_eta_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -203,7 +203,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -216,7 +216,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -243,7 +243,7 @@
 						<name>tower_buf_eta_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -259,7 +259,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -272,7 +272,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -299,7 +299,7 @@
 						<name>tower_buf_eta_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -315,7 +315,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -328,7 +328,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -355,7 +355,7 @@
 						<name>tower_buf_eta_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -371,7 +371,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -384,7 +384,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -411,7 +411,7 @@
 						<name>tower_buf_eta_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -427,7 +427,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -440,7 +440,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -467,7 +467,7 @@
 						<name>tower_buf_eta_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -483,7 +483,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -496,7 +496,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -523,7 +523,7 @@
 						<name>tower_buf_eta_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -539,7 +539,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -552,7 +552,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -579,7 +579,7 @@
 						<name>tower_buf_phi</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -595,7 +595,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -608,7 +608,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -635,7 +635,7 @@
 						<name>tower_buf_phi_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -651,7 +651,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -664,7 +664,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -691,7 +691,7 @@
 						<name>tower_buf_phi_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -707,7 +707,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -720,7 +720,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -747,7 +747,7 @@
 						<name>tower_buf_phi_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -763,7 +763,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -776,7 +776,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -803,7 +803,7 @@
 						<name>tower_buf_phi_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -819,7 +819,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -832,7 +832,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -859,7 +859,7 @@
 						<name>tower_buf_phi_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -875,7 +875,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -888,7 +888,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -915,7 +915,7 @@
 						<name>tower_buf_phi_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -931,7 +931,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -944,7 +944,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -971,7 +971,7 @@
 						<name>tower_buf_phi_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -987,7 +987,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1000,7 +1000,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -1027,7 +1027,7 @@
 						<name>tower_buf_pt</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1043,7 +1043,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1056,7 +1056,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1083,7 +1083,7 @@
 						<name>tower_buf_pt_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1099,7 +1099,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1112,7 +1112,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1139,7 +1139,7 @@
 						<name>tower_buf_pt_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1155,7 +1155,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1168,7 +1168,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1195,7 +1195,7 @@
 						<name>tower_buf_pt_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1211,7 +1211,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1224,7 +1224,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1251,7 +1251,7 @@
 						<name>tower_buf_pt_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1267,7 +1267,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1280,7 +1280,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1307,7 +1307,7 @@
 						<name>tower_buf_pt_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1323,7 +1323,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1336,7 +1336,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1363,7 +1363,7 @@
 						<name>tower_buf_pt_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1379,7 +1379,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1392,7 +1392,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1419,7 +1419,7 @@
 						<name>tower_buf_pt_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1435,7 +1435,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1448,7 +1448,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -1475,7 +1475,7 @@
 						<name>tower_buf_valid</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1491,7 +1491,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1504,7 +1504,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1531,7 +1531,7 @@
 						<name>tower_buf_valid_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1547,7 +1547,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1560,7 +1560,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1587,7 +1587,7 @@
 						<name>tower_buf_valid_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1603,7 +1603,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1616,7 +1616,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1643,7 +1643,7 @@
 						<name>tower_buf_valid_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1659,7 +1659,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1672,7 +1672,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1699,7 +1699,7 @@
 						<name>tower_buf_valid_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1715,7 +1715,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1728,7 +1728,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1755,7 +1755,7 @@
 						<name>tower_buf_valid_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1771,7 +1771,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1784,7 +1784,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1811,7 +1811,7 @@
 						<name>tower_buf_valid_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1827,7 +1827,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1840,7 +1840,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1867,7 +1867,7 @@
 						<name>tower_buf_valid_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>391</lineNumber>
+						<lineNumber>393</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1883,7 +1883,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>391</second>
+										<second>393</second>
 									</item>
 								</second>
 							</item>
@@ -1896,7 +1896,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -1923,7 +1923,7 @@
 						<name>cand_bank_eta</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1939,7 +1939,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -1952,7 +1952,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -1979,7 +1979,7 @@
 						<name>cand_bank_eta_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -1995,7 +1995,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2008,7 +2008,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -2035,7 +2035,7 @@
 						<name>cand_bank_eta_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2051,7 +2051,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2064,7 +2064,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -2091,7 +2091,7 @@
 						<name>cand_bank_eta_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2107,7 +2107,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2120,7 +2120,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -2147,7 +2147,7 @@
 						<name>cand_bank_eta_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2163,7 +2163,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2176,7 +2176,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -2203,7 +2203,7 @@
 						<name>cand_bank_eta_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2219,7 +2219,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2232,7 +2232,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -2259,7 +2259,7 @@
 						<name>cand_bank_eta_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2275,7 +2275,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2288,7 +2288,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -2315,7 +2315,7 @@
 						<name>cand_bank_eta_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2331,7 +2331,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2344,7 +2344,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>7</bitwidth>
@@ -2371,7 +2371,7 @@
 						<name>cand_bank_phi</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2387,7 +2387,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2400,7 +2400,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2427,7 +2427,7 @@
 						<name>cand_bank_phi_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2443,7 +2443,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2456,7 +2456,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2483,7 +2483,7 @@
 						<name>cand_bank_phi_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2499,7 +2499,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2512,7 +2512,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2539,7 +2539,7 @@
 						<name>cand_bank_phi_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2555,7 +2555,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2568,7 +2568,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2595,7 +2595,7 @@
 						<name>cand_bank_phi_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2611,7 +2611,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2624,7 +2624,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2651,7 +2651,7 @@
 						<name>cand_bank_phi_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2667,7 +2667,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2680,7 +2680,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2707,7 +2707,7 @@
 						<name>cand_bank_phi_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2723,7 +2723,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2736,7 +2736,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2763,7 +2763,7 @@
 						<name>cand_bank_phi_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2779,7 +2779,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2792,7 +2792,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>6</bitwidth>
@@ -2819,7 +2819,7 @@
 						<name>cand_bank_pt</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2835,7 +2835,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2848,7 +2848,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -2875,7 +2875,7 @@
 						<name>cand_bank_pt_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2891,7 +2891,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2904,7 +2904,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -2931,7 +2931,7 @@
 						<name>cand_bank_pt_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -2947,7 +2947,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -2960,7 +2960,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -2987,7 +2987,7 @@
 						<name>cand_bank_pt_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3003,7 +3003,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3016,7 +3016,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -3043,7 +3043,7 @@
 						<name>cand_bank_pt_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3059,7 +3059,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3072,7 +3072,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -3099,7 +3099,7 @@
 						<name>cand_bank_pt_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3115,7 +3115,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3128,7 +3128,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -3155,7 +3155,7 @@
 						<name>cand_bank_pt_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3171,7 +3171,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3184,7 +3184,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -3211,7 +3211,7 @@
 						<name>cand_bank_pt_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3227,7 +3227,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3240,7 +3240,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>13</bitwidth>
@@ -3267,7 +3267,7 @@
 						<name>cand_bank_flags</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3283,7 +3283,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3296,7 +3296,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3323,7 +3323,7 @@
 						<name>cand_bank_flags_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3339,7 +3339,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3352,7 +3352,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3379,7 +3379,7 @@
 						<name>cand_bank_flags_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3395,7 +3395,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3408,7 +3408,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3435,7 +3435,7 @@
 						<name>cand_bank_flags_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3451,7 +3451,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3464,7 +3464,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3491,7 +3491,7 @@
 						<name>cand_bank_flags_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3507,7 +3507,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3520,7 +3520,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3547,7 +3547,7 @@
 						<name>cand_bank_flags_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3563,7 +3563,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3576,7 +3576,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3603,7 +3603,7 @@
 						<name>cand_bank_flags_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3619,7 +3619,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3632,7 +3632,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3659,7 +3659,7 @@
 						<name>cand_bank_flags_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3675,7 +3675,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3688,7 +3688,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>9</bitwidth>
@@ -3715,7 +3715,7 @@
 						<name>cand_bank_valid</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3731,7 +3731,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3744,7 +3744,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -3771,7 +3771,7 @@
 						<name>cand_bank_valid_1</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3787,7 +3787,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3800,7 +3800,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -3827,7 +3827,7 @@
 						<name>cand_bank_valid_2</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3843,7 +3843,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3856,7 +3856,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -3883,7 +3883,7 @@
 						<name>cand_bank_valid_3</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3899,7 +3899,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3912,7 +3912,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -3939,7 +3939,7 @@
 						<name>cand_bank_valid_4</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -3955,7 +3955,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -3968,7 +3968,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -3995,7 +3995,7 @@
 						<name>cand_bank_valid_5</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4011,7 +4011,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -4024,7 +4024,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -4051,7 +4051,7 @@
 						<name>cand_bank_valid_6</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4067,7 +4067,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -4080,7 +4080,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -4107,7 +4107,7 @@
 						<name>cand_bank_valid_7</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>392</lineNumber>
+						<lineNumber>394</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4123,7 +4123,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>392</second>
+										<second>394</second>
 									</item>
 								</second>
 							</item>
@@ -4136,7 +4136,7 @@
 						<coreName>RAM_2P_LUTRAM</coreName>
 						<isStorage>0</isStorage>
 						<storageDepth>0</storageDepth>
-						<coreId>92</coreId>
+						<coreId>96</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
 					<bitwidth>1</bitwidth>
@@ -4163,7 +4163,7 @@
 						<name>call_ret</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>401</lineNumber>
+						<lineNumber>403</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4179,7 +4179,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>401</second>
+										<second>403</second>
 									</item>
 								</second>
 							</item>
@@ -4280,7 +4280,7 @@
 				<m_isOnCriticalPath>0</m_isOnCriticalPath>
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
-				<m_delay>2.54</m_delay>
+				<m_delay>1.93</m_delay>
 				<m_topoIndex>73</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
@@ -4292,7 +4292,7 @@
 						<name>numBeats</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>401</lineNumber>
+						<lineNumber>403</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4308,7 +4308,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>401</second>
+										<second>403</second>
 									</item>
 								</second>
 							</item>
@@ -4348,7 +4348,7 @@
 						<name>numCands</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>401</lineNumber>
+						<lineNumber>403</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4364,7 +4364,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>401</second>
+										<second>403</second>
 									</item>
 								</second>
 							</item>
@@ -4401,10 +4401,10 @@
 					<Obj>
 						<type>0</type>
 						<id>159</id>
-						<name>_ln402</name>
+						<name>_ln404</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>402</lineNumber>
+						<lineNumber>404</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4420,7 +4420,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>402</second>
+										<second>404</second>
 									</item>
 								</second>
 							</item>
@@ -4535,10 +4535,10 @@
 					<Obj>
 						<type>0</type>
 						<id>160</id>
-						<name>_ln403</name>
+						<name>_ln405</name>
 						<fileName>seed_finder.cpp</fileName>
 						<fileDirectory>/bnl_home/ahead_user16/JetOR_streaming/seed_finder</fileDirectory>
-						<lineNumber>403</lineNumber>
+						<lineNumber>405</lineNumber>
 						<contextFuncName>jetFinder</contextFuncName>
 						<contextNormFuncName>jetFinder</contextNormFuncName>
 						<inlineStackInfo>
@@ -4554,7 +4554,7 @@
 											<first>seed_finder.cpp</first>
 											<second>jetFinder</second>
 										</first>
-										<second>403</second>
+										<second>405</second>
 									</item>
 								</second>
 							</item>
@@ -6409,8 +6409,8 @@
 			<mDepth>-1</mDepth>
 			<mMinTripCount>-1</mMinTripCount>
 			<mMaxTripCount>-1</mMaxTripCount>
-			<mMinLatency>45</mMinLatency>
-			<mMaxLatency>255</mMaxLatency>
+			<mMinLatency>47</mMinLatency>
+			<mMaxLatency>260</mMaxLatency>
 			<mIsDfPipe>0</mIsDfPipe>
 			<mDfPipe class_id="-1"></mDfPipe>
 		</item>

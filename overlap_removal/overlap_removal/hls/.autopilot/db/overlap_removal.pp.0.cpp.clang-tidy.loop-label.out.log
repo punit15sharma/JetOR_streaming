@@ -1,0 +1,103 @@
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:1317:7: warning: Added loop label VITIS_LOOP_1223_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1223_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:1317:7: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:2291:5: warning: Added loop label VITIS_LOOP_676_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_676_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:2291:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:2305:5: warning: Added loop label VITIS_LOOP_690_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_690_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:2305:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:2319:5: warning: Added loop label VITIS_LOOP_704_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_704_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:2319:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:3948:7: warning: Added loop label VITIS_LOOP_1247_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1247_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:3948:7: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5963:5: warning: Added loop label VITIS_LOOP_28_1:   [xilinx-label-all-loops]
+    for (int l = 0; l < WORDS_PER_CLK; l++) {
+    ^~~
+    VITIS_LOOP_28_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5963:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5981:5: warning: Added loop label VITIS_LOOP_46_1:   [xilinx-label-all-loops]
+    for (int l = 0; l < WORDS_PER_CLK; l++) {
+    ^~~
+    VITIS_LOOP_46_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5981:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5988:5: warning: Added loop label VITIS_LOOP_53_2:   [xilinx-label-all-loops]
+    for (int k = 0; k < WORDS_PER_CLK; k++) {
+    ^~~
+    VITIS_LOOP_53_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5988:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5991:9: warning: Added loop label VITIS_LOOP_56_3:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_56_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:5991:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6017:9: warning: Added loop label VITIS_LOOP_82_1:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_82_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6017:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6029:2: warning: Added loop label VITIS_LOOP_94_2:   [xilinx-label-all-loops]
+ for (int l = 0; l < WORDS_PER_CLK; l++) {
+ ^~~
+ VITIS_LOOP_94_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6029:2: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6049:9: warning: Added loop label VITIS_LOOP_114_3:   [xilinx-label-all-loops]
+        for (int bank = 0; bank < WORDS_PER_CLK; bank++) {
+        ^~~
+        VITIS_LOOP_114_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6049:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6072:9: warning: Added loop label VITIS_LOOP_137_4:   [xilinx-label-all-loops]
+        for (int bank = 0; bank < WORDS_PER_CLK; bank++) {
+        ^~~
+        VITIS_LOOP_137_4: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6072:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6128:13: warning: Added loop label VITIS_LOOP_193_1:   [xilinx-label-all-loops]
+            for (int l = 0; l < WORDS_PER_CLK; l++) {
+            ^~~
+            VITIS_LOOP_193_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6128:13: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6149:2: warning: Added loop label VITIS_LOOP_214_2:   [xilinx-label-all-loops]
+ for (int l = 0; l < WORDS_PER_CLK; l++) {
+ ^~~
+ VITIS_LOOP_214_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6149:2: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6154:13: warning: Added loop label VITIS_LOOP_219_3:   [xilinx-label-all-loops]
+            for (int p = 0; p < OR_PAR; p++) {
+            ^~~
+            VITIS_LOOP_219_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6154:13: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6163:2: warning: Added loop label VITIS_LOOP_228_4:   [xilinx-label-all-loops]
+ for (int l = 0; l < WORDS_PER_CLK; l++) {
+ ^~~
+ VITIS_LOOP_228_4: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6163:2: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6198:2: warning: Added loop label VITIS_LOOP_263_5:   [xilinx-label-all-loops]
+ for (int l = 0; l < WORDS_PER_CLK; l++) {
+ ^~~
+ VITIS_LOOP_263_5: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6198:2: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6221:17: warning: Added loop label VITIS_LOOP_286_6:   [xilinx-label-all-loops]
+                for (int l = 0; l < WORDS_PER_CLK; l++) {
+                ^~~
+                VITIS_LOOP_286_6: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6221:17: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6238:9: warning: Added loop label VITIS_LOOP_303_7:   [xilinx-label-all-loops]
+        for (int l = 0; l < WORDS_PER_CLK; l++) {
+        ^~~
+        VITIS_LOOP_303_7: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6238:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp:6265:49: error: Invalid Directive: for current device, ram_2p + lutram is invalid combination for BIND_STORAGE's option 'type + impl' [clang-diagnostic-error]
+#pragma HLS BIND_STORAGE variable=jet_bank type=ram_2p impl=lutram
+                                                ^

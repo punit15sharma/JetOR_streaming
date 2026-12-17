@@ -1,9 +1,9 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "1 2",
+    "calls": "2 1",
     "file": "seed_finder.cpp",
-    "fileloc": 380,
+    "fileloc": 382,
     "instructions": 63,
     "loads": {
       "L": 2
@@ -12,28 +12,13 @@
     "stores": {
       "L": 4
     },
-    "total_instructions": 26090
+    "total_instructions": 26189
   },
   "1": {
-    "basicblocks": 563,
-    "calls": "",
-    "file": "seed_finder.cpp",
-    "fileloc": 76,
-    "instructions": 3114,
-    "loads": {
-      "L": 549
-    },
-    "name": "ingest_8wide",
-    "stores": {
-      "L": 218
-    },
-    "total_instructions": 3114
-  },
-  "2": {
     "basicblocks": 4117,
     "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 155,
+    "fileloc": 157,
     "instructions": 22913,
     "loads": {
       "L": 3268
@@ -43,5 +28,20 @@
       "L": 1320
     },
     "total_instructions": 22913
+  },
+  "2": {
+    "basicblocks": 596,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 76,
+    "instructions": 3213,
+    "loads": {
+      "L": 557
+    },
+    "name": "ingest_8wide",
+    "stores": {
+      "L": 218
+    },
+    "total_instructions": 3213
   }
 }

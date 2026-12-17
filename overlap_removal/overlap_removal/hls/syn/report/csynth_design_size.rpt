@@ -1,0 +1,55 @@
+================================================================
+== Design Size Report
+================================================================
+
+* Total Instructions per Compilation Phase
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                        | Instructions | Description                                                                            |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                             |  6,231       | After all functions are compiled and linked into a single design                       |
+|               |                             |              |                                                                                        |
+| Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                  | 35,224       | user unroll pragmas are applied                                                        |
+|               | (2) simplification          | 17,156       | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  | 17,167       | user inline pragmas are applied                                                        |
+|               | (4) simplification          | 17,204       | simplification of applied user inline pragmas                                          |
+|               |                             |              |                                                                                        |
+| Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition         | 19,173       | user array partition pragmas are applied                                               |
+|               | (2) simplification          | 16,458       | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  | 16,460       | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           | 17,844       | apply array reshape pragmas                                                            |
+|               | (5) access patterns         | 18,399       | array access pattern optmizations                                                      |
+|               |                             |              |                                                                                        |
+| Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
+|               | (1) loop simplification     | 18,314       | loop and instruction simplification                                                    |
+|               | (2) parallelization         | 17,781       | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         | 17,779       | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 17,779       | simplification of design after performance transformations                             |
+|               |                             |              |                                                                                        |
+| HW Transforms |                             |              | After hardware transfomations                                                          |
+|               | (1) lowering                | 17,673       | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 18,646       | high level synthesis optimizations                                                     |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+
+* Instructions per Function for each Compilation Phase
++-------------------------------------+-------------------------+----------------+---------------+--------------+-------------+---------------+
+| Function                            | Location                | Compile/Link   | Unroll/Inline | Array/Struct | Performance | HW Transforms |
++-------------------------------------+-------------------------+----------------+---------------+--------------+-------------+---------------+
+| + overlap_removal                   | overlap_removal.cpp:317 | 6,231          | 17,204        | 18,399       | 17,779      | 18,646        |
+|  + or_ingest_8wide                  | overlap_removal.cpp:68  | 2,474          | 1,361         | 1,458        | 1,457       | 2,011         |
+|     or_compact8<(anonymous names... | overlap_removal.cpp:37  |  165           |               |              |             |               |
+|  + or_eval_and_emit                 | overlap_removal.cpp:159 | 3,686          | 15,809        | 16,809       | 16,190      | 16,500        |
+|   + make_empty_jet_beat             | overlap_removal.cpp:25  |  543 (3 calls) |               |              |             |               |
+|      make_empty_jet                 | overlap_removal.cpp:13  |  471 (3 calls) |               |              |             |               |
+|     or_compact8<jet_t>              | overlap_removal.cpp:37  |  165           |               |              |             |               |
++-------------------------------------+-------------------------+----------------+---------------+--------------+-------------+---------------+
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+

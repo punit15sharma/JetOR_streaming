@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'jetFinder'" level="0">
-<item name = "Date">Wed Dec 16 19:46:03 2026
+<item name = "Date">Wed Dec 16 20:09:46 2026
 </item>
 <item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
 <item name = "Project">seed_finder</item>
 <item name = "Solution">hls (Vivado IP Flow Target)</item>
-<item name = "Product family">virtexuplus</item>
-<item name = "Target device">xcu250-figd2104-2L-e</item>
+<item name = "Product family">versalpremium</item>
+<item name = "Target device">xcvp1802-vsva5601-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">4.00 ns, 2.909 ns, 1.08 ns</column>
+<column name="ap_clk">3.12 ns, 2.264 ns, 0.84 ns</column>
 </table>
 </item>
 </section>
@@ -24,15 +24,15 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">45, 255, 0.180 us, 1.020 us, 46, 256, no</column>
+<column name="">47, 260, 0.147 us, 0.812 us, 48, 261, no</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_p_anonymous_namespace_ingest_8wide_fu_330">p_anonymous_namespace_ingest_8wide, 8, 32, 32.000 ns, 0.128 us, 5, 29, loop auto-rewind stp(delay=0 clock cycles(s))</column>
-<column name="grp_p_anonymous_namespace_eval_and_emit_fu_408">p_anonymous_namespace_eval_and_emit, 32, 218, 0.128 us, 0.872 us, 32, 218, no</column>
+<column name="grp_p_anonymous_namespace_ingest_8wide_fu_330">p_anonymous_namespace_ingest_8wide, 9, 33, 28.125 ns, 0.103 us, 5, 29, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_p_anonymous_namespace_eval_and_emit_fu_408">p_anonymous_namespace_eval_and_emit, 33, 222, 0.103 us, 0.694 us, 33, 222, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">

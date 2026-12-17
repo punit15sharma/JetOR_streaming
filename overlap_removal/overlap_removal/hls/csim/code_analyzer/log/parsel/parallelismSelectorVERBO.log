@@ -1,0 +1,2370 @@
+parallelismSelector::VERBO: Summary of inputs: 
+parallelismSelector::VERBO: Output directory: "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal/hls/csim/code_analyzer/output"
+parallelismSelector::VERBO: spec:0:0: info: Will use basepath at location /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal
+parallelismSelector::VERBO: FPGA clock frequency is set to 100 MHz
+parallelismSelector::VERBO: Will use user-driven complete partitioning settings
+parallelismSelector::VERBO: Arrays with less than or equal to 4 elements that appear in the codegen directives will be completely partitioned
+parallelismSelector::VERBO: spec:0:0: info: Will use IR Module file at location /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal/hls/csim/code_analyzer/.internal/instrument/app_0/project.symbols.bc
+parallelismSelector::VERBO: FPGA frequency: 100000000 Hz
+parallelismSelector::VERBO: Using FPGA frequency for HLS estimations: 100000000 Hz
+parallelismSelector::VERBO: [Model Builder] Extracting logic model object from: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/data/platform/logic/virtexuplus.logic
+parallelismSelector::VERBO: Using Program Model file: /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal/hls/csim/code_analyzer/output/reduced_programmodel.app
+parallelismSelector::VERBO: Device characteristics: Area -- (LUTs: 1728000, FFs: 3456000, DSPs: 12288, BRAMs: 5376, URAMs: 1280)
+parallelismSelector::VERBO: Maximum area for the hardware functions: AreaConstraint -- (LUTs: 1728000, FFs: 3456000, DSPs: 12288, BRAMs: 5376, URAMs: 1280)
+parallelismSelector::VERBO: Code Analyzer Id: 0
+parallelismSelector::VERBO: Dataflow Hardware Function: _Z15overlap_removalRN3hls6streamI5jet_tLi0EEES3_
+parallelismSelector::VERBO: Adding outline as primary transformation
+parallelismSelector::VERBO: RecipeFile: "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal/hls/csim/code_analyzer/.internal/dataflow/0/recipe.json"
+parallelismSelector::VERBO: Applying transformation: (region_outline)
+parallelismSelector::VERBO: Applying transformation: (outline)
+parallelismSelector::VERBO: Alias Equivalence: (Var <- { Pointees })
+                              693 <- {693}
+                              694 <- {694}
+                              711 <- {695}
+                              712 <- {696, 754}
+                              715 <- {694, 755}
+                              716 <- {698, 756}
+                              717 <- {697, 757}
+                              742 <- {694, 715, 755}
+                              743 <- {698, 716, 756}
+                              744 <- {697, 717, 757}
+                              745 <- {695, 711}
+                              746 <- {696}
+                              747 <- {697}
+                              748 <- {698}
+                              749 <- {693}
+                              754 <- {696}
+                              755 <- {694}
+                              756 <- {698}
+                              757 <- {697}
+                              758 <- {697}
+                              759 <- {698}
+                              760 <- {694}
+                            
+parallelismSelector::VERBO: Variable Infos:
+parallelismSelector::VERBO:     'in' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:67:0 VariableId 693
+                                  ElementBitsize=64
+                                  IsHlsStream=yes
+                                  FunctionId= 540
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream= { Depth: 2, BitWidth: 96, NumElems: 1}
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'out' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:67:0 VariableId 694
+                                  ElementBitsize=64
+                                  IsHlsStream=yes
+                                  FunctionId= 540
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream= { Depth: 2, BitWidth: 96, NumElems: 1}
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'buf' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:70:0 VariableId 695
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 547
+                                  IsArray=yes
+                                  IsValidArray=yes
+                                  IsArgument=no
+                                  Elements=[ 192 ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'nbuf' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:71:0 VariableId 696
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 540
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=no
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'have' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:72:0 VariableId 697
+                                  ElementBitsize=1
+                                  IsHlsStream=no
+                                  FunctionId= 540
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=no
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'prev' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:73:0 VariableId 698
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 540
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=no
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'marker' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:129:0 VariableId 710
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 548
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=no
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'buf' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:47:0 VariableId 711
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 541
+                                  IsArray=yes
+                                  IsValidArray=yes
+                                  IsArgument=yes
+                                  Elements=[ 192 ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'nbuf' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:47:0 VariableId 712
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 541
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'eta_limit' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:47:0 VariableId 713
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 541
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'all' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:47:0 VariableId 714
+                                  ElementBitsize=1
+                                  IsHlsStream=no
+                                  FunctionId= 541
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'out' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:48:0 VariableId 715
+                                  ElementBitsize=64
+                                  IsHlsStream=yes
+                                  FunctionId= 541
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream= { Depth: 2, BitWidth: 96, NumElems: 1}
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'prev' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:48:0 VariableId 716
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 541
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'have' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:48:0 VariableId 717
+                                  ElementBitsize=1
+                                  IsHlsStream=no
+                                  FunctionId= 541
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'eta_a' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:11:0 VariableId 722
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 542
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'phi_a' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:11:0 VariableId 723
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 542
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'eta_b' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:11:0 VariableId 724
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 542
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'phi_b' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:11:0 VariableId 725
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 542
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'et_a' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:23:0 VariableId 728
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 543
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'eta_a' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:23:0 VariableId 729
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 543
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'phi_a' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:23:0 VariableId 730
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 543
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'et_b' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:23:0 VariableId 731
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 543
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'eta_b' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:23:0 VariableId 732
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 543
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'phi_b' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:23:0 VariableId 733
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 543
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'a' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/./jet_types.h:103:0 VariableId 734
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 544
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'b' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/./jet_types.h:103:0 VariableId 735
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 544
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[ ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'out' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:33:0 VariableId 742
+                                  ElementBitsize=64
+                                  IsHlsStream=yes
+                                  FunctionId= 545
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream= { Depth: 2, BitWidth: 96, NumElems: 1}
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'prev' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:33:0 VariableId 743
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 545
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'have' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:33:0 VariableId 744
+                                  ElementBitsize=1
+                                  IsHlsStream=no
+                                  FunctionId= 545
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'slot' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:33:0 VariableId 745
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 545
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'nbuf' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:71:0 VariableId 746
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 546
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'have' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:72:0 VariableId 747
+                                  ElementBitsize=1
+                                  IsHlsStream=no
+                                  FunctionId= 546
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'prev' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:73:0 VariableId 748
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 546
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'in' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:67:0 VariableId 749
+                                  ElementBitsize=64
+                                  IsHlsStream=yes
+                                  FunctionId= 547
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream= { Depth: 2, BitWidth: 96, NumElems: 1}
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'nbuf' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:71:0 VariableId 754
+                                  ElementBitsize=32
+                                  IsHlsStream=no
+                                  FunctionId= 547
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'out' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:67:0 VariableId 755
+                                  ElementBitsize=64
+                                  IsHlsStream=yes
+                                  FunctionId= 547
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream= { Depth: 2, BitWidth: 96, NumElems: 1}
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'prev' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:73:0 VariableId 756
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 547
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'have' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:72:0 VariableId 757
+                                  ElementBitsize=1
+                                  IsHlsStream=no
+                                  FunctionId= 547
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'prev' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:73:0 VariableId 759
+                                  ElementBitsize=96
+                                  IsHlsStream=no
+                                  FunctionId= 548
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream=--
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO:     'out' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:67:0 VariableId 760
+                                  ElementBitsize=64
+                                  IsHlsStream=yes
+                                  FunctionId= 548
+                                  IsArray=no
+                                  IsValidArray=no
+                                  IsArgument=yes
+                                  Elements=[-- ]
+                                  HlsStream= { Depth: 2, BitWidth: 96, NumElems: 1}
+                                  HasInsertionLoc=yes
+                                  IsFromSystemFunction=no
+parallelismSelector::VERBO: Equivalence table
+                             Object with value: 693 is mapped to the object with value: 693
+                             Object with value: 694 is mapped to the object with value: 694
+                             Object with value: 695 is mapped to the object with value: 695
+                             Object with value: 696 is mapped to the object with value: 696
+                             Object with value: 697 is mapped to the object with value: 697
+                             Object with value: 698 is mapped to the object with value: 698
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 742 is mapped to the object with value: 694
+                             Object with value: 743 is mapped to the object with value: 698
+                             Object with value: 744 is mapped to the object with value: 697
+                             Object with value: 745 is mapped to the object with value: 695
+                             Object with value: 746 is mapped to the object with value: 696
+                             Object with value: 747 is mapped to the object with value: 697
+                             Object with value: 748 is mapped to the object with value: 698
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                             Object with value: 759 is mapped to the object with value: 698
+                             Object with value: 760 is mapped to the object with value: 694
+                            
+parallelismSelector::VERBO: Creating MAs for _GLOBAL__sub_I_overlap_removal_tb.cpp
+parallelismSelector::VERBO: Creating MAs for __cxx_global_var_init
+parallelismSelector::VERBO: Creating MAs for _GLOBAL__sub_I_overlap_removal.cpp
+parallelismSelector::VERBO: Creating MAs for __cxx_global_var_init.2
+parallelismSelector::VERBO: Creating MAs for _GLOBAL__sub_I_overlap_removal.cpp.5
+parallelismSelector::VERBO: Creating MAs for __cxx_global_var_init.6
+parallelismSelector::VERBO: Creating MAs for _Z15overlap_removalRN3hls6streamI5jet_tLi0EEES3_
+parallelismSelector::VERBO: Creating MAs for _ZL12flush_windowP8active_tRiibRN3hls6streamI5jet_tLi0EEERS4_Rb
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i8 = load i10, i10* %eta, align 2, !dbg !8782, !tbaa !8784 Scev: {(6 + %buf),+,12}<nw><%for.body>: IndexFunction: 3 6
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i16.unpack = load i20, i20* %i16.elt, align 4, !dbg !8812 Scev: {%buf,+,12}<nw><%for.body>: IndexFunction: 0 3
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i16.unpack2 = load i16, i16* %i16.elt1, align 4, !dbg !8812 Scev: {(4 + %buf),+,12}<nw><%for.body>: IndexFunction: 2 6
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i16.unpack4 = load i10, i10* %i16.elt3, align 2, !dbg !8812 Scev: {(6 + %buf),+,12}<nw><%for.body>: IndexFunction: 3 6
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i16.unpack6 = load i9, i9* %i16.elt5, align 4, !dbg !8812 Scev: {(8 + %buf),+,12}<nw><%for.body>: IndexFunction: 4 6
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i16.unpack8 = load i1, i1* %i16.elt7, align 2, !dbg !8812 Scev: {(10 + %buf),+,12}<nw><%for.body>: IndexFunction: 10 12
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i16.unpack10 = load i8, i8* %i16.elt9, align 1, !dbg !8812 Scev: {(11 + %buf),+,12}<nw><%for.body>: IndexFunction: 11 12
+parallelismSelector::VERBO:     HMA (VariableId 711)  store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814 Scev: ((12 * (sext i32 %kept.026 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 711)  store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814 Scev: (4 + (12 * (sext i32 %kept.026 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 711)  store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814 Scev: (6 + (12 * (sext i32 %kept.026 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 711)  store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814 Scev: (8 + (12 * (sext i32 %kept.026 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 711)  store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814 Scev: (10 + (12 * (sext i32 %kept.026 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 711)  store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814 Scev: (11 + (12 * (sext i32 %kept.026 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 711)  %i20 = load i1, i1* %alive, align 1, !dbg !8829, !tbaa !8831 Scev: {(10 + %buf),+,12}<nw><%for.body>: IndexFunction: 10 12
+parallelismSelector::VERBO: Creating MAs for _ZL8overlapsiiii
+parallelismSelector::VERBO: Creating MAs for _ZL10suppressesiiiiii
+parallelismSelector::VERBO: Creating MAs for _Z9phi_deltaii
+parallelismSelector::VERBO: Creating MAs for _ZL8emit_jetRN3hls6streamI5jet_tLi0EEERS1_RbRK8active_t
+parallelismSelector::VERBO:     HMA (VariableId 745)  %i21 = load i20, i20* %jet_et, align 4, !dbg !8791 Scev: %slot: IndexFunction: 0
+parallelismSelector::VERBO:     HMA (VariableId 745)  %i24 = load i16, i16* %seed_et, align 4, !dbg !8800 Scev: (4 + %slot): IndexFunction: 2
+parallelismSelector::VERBO:     HMA (VariableId 745)  %i27 = load i10, i10* %eta, align 2, !dbg !8809 Scev: (6 + %slot): IndexFunction: 3
+parallelismSelector::VERBO:     HMA (VariableId 745)  %i30 = load i9, i9* %phi, align 4, !dbg !8818 Scev: (8 + %slot): IndexFunction: 4
+parallelismSelector::VERBO: Creating MAs for Outline_T3_F540_R2_Atomic
+parallelismSelector::VERBO: Creating MAs for Outline_T4_F540_R3_Loop
+parallelismSelector::VERBO:     HMA (VariableId 695)  %i48 = load i10, i10* %eta27, align 2, !dbg !8795, !tbaa !8797 Scev: {(6 + %buf)<nuw><nsw>,+,12}<nw><%for.body23>: IndexFunction: 3 6 0
+parallelismSelector::VERBO:     HMA (VariableId 695)  %i50 = load i9, i9* %phi32, align 4, !dbg !8801, !tbaa !8802 Scev: {(8 + %buf)<nuw><nsw>,+,12}<nw><%for.body23>: IndexFunction: 4 6 0
+parallelismSelector::VERBO:     HMA (VariableId 695)  %i52 = load i20, i20* %jet_et37, align 4, !dbg !8806, !tbaa !8807 Scev: {%buf,+,12}<nw><%for.body23>: IndexFunction: 0 3 0
+parallelismSelector::VERBO:     HMA (VariableId 695)  store i1 false, i1* %alive50, align 2, !dbg !8796 Scev: {(10 + %buf)<nuw><nsw>,+,12}<nw><%for.body23>: IndexFunction: 10 12 0
+parallelismSelector::VERBO:     HMA (VariableId 695)  store i20 %i24, i20* %jet_et58, align 4, !dbg !8796 Scev: ((12 * (sext i32 %i46 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 695)  store i16 %i27, i16* %seed_et62, align 4, !dbg !8796 Scev: (4 + (12 * (sext i32 %i46 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 695)  store i10 %i30, i10* %eta66, align 2, !dbg !8796 Scev: (6 + (12 * (sext i32 %i46 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 695)  store i9 %i39, i9* %phi70, align 4, !dbg !8796 Scev: (8 + (12 * (sext i32 %i46 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO:     HMA (VariableId 695)  store i1 %alive.0.lcssa, i1* %alive74, align 2, !dbg !8796 Scev: (10 + (12 * (sext i32 %i46 to i64))<nsw> + %buf): SCEV not regular: 
+parallelismSelector::VERBO: Creating MAs for Outline_T5_F540_R66_Switch
+parallelismSelector::VERBO: Nesting structure:
+                            +- Loop with id 12, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 8192, StaticTripCountUpperBound= 8192, MaxDynamicTripCount= 28, MinDynamicTripCount= 28, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:82:5, Vars=693,695,
+                               +- Loop with id 13, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 5, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=0, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:95:13, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                            
+parallelismSelector::VERBO: Nesting structure after dynamic trip count update:
+                            +- Loop with id 12, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 8192, StaticTripCountUpperBound= 8192, MaxDynamicTripCount= 28, MinDynamicTripCount= 28, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:82:5, Vars=693,695,
+                               +- Loop with id 13, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 5, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=0, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:95:13, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                            
+parallelismSelector::VERBO: Function 'overlap_removal' not inlined as per top-levels
+parallelismSelector::VERBO: Function 'overlap_removal' not inlined as per input pragmas
+parallelismSelector::VERBO: Function 'Outline_T3_F540_R2_Atomic' not inlined as per dataflow task
+parallelismSelector::VERBO: Function 'Outline_T4_F540_R3_Loop' not inlined as per dataflow task
+parallelismSelector::VERBO: Function 'Outline_T5_F540_R66_Switch' not inlined as per dataflow task
+parallelismSelector::VERBO: Function 'overlaps' inlined as per Vitis C++ heuristic
+parallelismSelector::VERBO: Function 'phi_delta' inlined as per Vitis C++ heuristic
+parallelismSelector::VERBO: Function 'emit_jet' inlined as per Vitis C++ heuristic
+parallelismSelector::VERBO: Nesting structure after static trip count upper bound calculation for symbolically bounded loops:
+                            +- Loop with id 12, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 8192, StaticTripCountUpperBound= 8192, MaxDynamicTripCount= 28, MinDynamicTripCount= 28, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:82:5, Vars=693,695,
+                               +- Loop with id 13, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 5, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=0, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:95:13, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                            
+parallelismSelector::VERBO: LCDs collected in function '_GLOBAL__sub_I_overlap_removal_tb':
+parallelismSelector::VERBO: LCDs collected in function '__cxx_global_var_init':
+parallelismSelector::VERBO: LCDs collected in function '_GLOBAL__sub_I_overlap_removal':
+parallelismSelector::VERBO: LCDs collected in function '__cxx_global_var_init':
+parallelismSelector::VERBO: LCDs collected in function '_GLOBAL__sub_I_overlap_removal':
+parallelismSelector::VERBO: LCDs collected in function '__cxx_global_var_init':
+parallelismSelector::VERBO: LCDs collected in function 'overlap_removal':
+parallelismSelector::VERBO: LCDs collected in function 'flush_window':
+parallelismSelector::VERBO:     LoopId 14 with label '--', hasRAW: 1
+parallelismSelector::VERBO:         Recurrence: LCD=1
+parallelismSelector::VERBO:          Src: '6:26' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":57:17
+parallelismSelector::VERBO:                %inc = add nsw i32 %kept.026, 1, !dbg !8816
+parallelismSelector::VERBO:          Sink: '6:1' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":56:13
+parallelismSelector::VERBO:                 %idxprom6 = sext i32 %kept.026 to i64, !dbg !8810
+parallelismSelector::VERBO:         Recurrence: LCD=1
+parallelismSelector::VERBO:          Src: '6:26' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":57:17
+parallelismSelector::VERBO:                %inc = add nsw i32 %kept.026, 1, !dbg !8816
+parallelismSelector::VERBO:          Sink: '6:26' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":57:17
+parallelismSelector::VERBO:                 %inc = add nsw i32 %kept.026, 1, !dbg !8816
+parallelismSelector::VERBO:         Recurrence: LCD=2
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '4:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":54:37
+parallelismSelector::VERBO:                 %i8 = load i10, i10* %eta, align 2, !dbg !8782, !tbaa !8784
+parallelismSelector::VERBO:         Recurrence: LCD=3
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:3' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack = load i20, i20* %i16.elt, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=4
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:5' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack2 = load i16, i16* %i16.elt1, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=5
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:7' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack4 = load i10, i10* %i16.elt3, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=6
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:9' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack6 = load i9, i9* %i16.elt5, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=7
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:11' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack8 = load i1, i1* %i16.elt7, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=8
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:13' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack10 = load i8, i8* %i16.elt9, align 1, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=9
+parallelismSelector::VERBO:          Src: '6:15' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i16.unpack, i20* %arrayidx7.repack, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '7:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":60:13
+parallelismSelector::VERBO:                 %i20 = load i1, i1* %alive, align 1, !dbg !8829, !tbaa !8831
+parallelismSelector::VERBO:         Recurrence: LCD=10
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '4:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":54:37
+parallelismSelector::VERBO:                 %i8 = load i10, i10* %eta, align 2, !dbg !8782, !tbaa !8784
+parallelismSelector::VERBO:         Recurrence: LCD=11
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:3' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack = load i20, i20* %i16.elt, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=12
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:5' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack2 = load i16, i16* %i16.elt1, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=13
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:7' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack4 = load i10, i10* %i16.elt3, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=14
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:9' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack6 = load i9, i9* %i16.elt5, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=15
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:11' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack8 = load i1, i1* %i16.elt7, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=16
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:13' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack10 = load i8, i8* %i16.elt9, align 1, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=17
+parallelismSelector::VERBO:          Src: '6:17' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i16.unpack2, i16* %arrayidx7.repack12, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '7:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":60:13
+parallelismSelector::VERBO:                 %i20 = load i1, i1* %alive, align 1, !dbg !8829, !tbaa !8831
+parallelismSelector::VERBO:         Recurrence: LCD=18
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '4:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":54:37
+parallelismSelector::VERBO:                 %i8 = load i10, i10* %eta, align 2, !dbg !8782, !tbaa !8784
+parallelismSelector::VERBO:         Recurrence: LCD=19
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:3' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack = load i20, i20* %i16.elt, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=20
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:5' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack2 = load i16, i16* %i16.elt1, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=21
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:7' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack4 = load i10, i10* %i16.elt3, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=22
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:9' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack6 = load i9, i9* %i16.elt5, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=23
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:11' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack8 = load i1, i1* %i16.elt7, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=24
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:13' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack10 = load i8, i8* %i16.elt9, align 1, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=25
+parallelismSelector::VERBO:          Src: '6:19' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i16.unpack4, i10* %arrayidx7.repack14, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '7:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":60:13
+parallelismSelector::VERBO:                 %i20 = load i1, i1* %alive, align 1, !dbg !8829, !tbaa !8831
+parallelismSelector::VERBO:         Recurrence: LCD=26
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '4:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":54:37
+parallelismSelector::VERBO:                 %i8 = load i10, i10* %eta, align 2, !dbg !8782, !tbaa !8784
+parallelismSelector::VERBO:         Recurrence: LCD=27
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:3' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack = load i20, i20* %i16.elt, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=28
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:5' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack2 = load i16, i16* %i16.elt1, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=29
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:7' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack4 = load i10, i10* %i16.elt3, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=30
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:9' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack6 = load i9, i9* %i16.elt5, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=31
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:11' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack8 = load i1, i1* %i16.elt7, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=32
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:13' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack10 = load i8, i8* %i16.elt9, align 1, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=33
+parallelismSelector::VERBO:          Src: '6:21' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i16.unpack6, i9* %arrayidx7.repack16, align 4, !dbg !8814
+parallelismSelector::VERBO:          Sink: '7:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":60:13
+parallelismSelector::VERBO:                 %i20 = load i1, i1* %alive, align 1, !dbg !8829, !tbaa !8831
+parallelismSelector::VERBO:         Recurrence: LCD=34
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '4:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":54:37
+parallelismSelector::VERBO:                 %i8 = load i10, i10* %eta, align 2, !dbg !8782, !tbaa !8784
+parallelismSelector::VERBO:         Recurrence: LCD=35
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:3' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack = load i20, i20* %i16.elt, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=36
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:5' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack2 = load i16, i16* %i16.elt1, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=37
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:7' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack4 = load i10, i10* %i16.elt3, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=38
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:9' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack6 = load i9, i9* %i16.elt5, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=39
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:11' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack8 = load i1, i1* %i16.elt7, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=40
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:13' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack10 = load i8, i8* %i16.elt9, align 1, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=41
+parallelismSelector::VERBO:          Src: '6:23' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %i16.unpack8, i1* %arrayidx7.repack18, align 2, !dbg !8814
+parallelismSelector::VERBO:          Sink: '7:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":60:13
+parallelismSelector::VERBO:                 %i20 = load i1, i1* %alive, align 1, !dbg !8829, !tbaa !8831
+parallelismSelector::VERBO:         Recurrence: LCD=42
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '4:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":54:37
+parallelismSelector::VERBO:                 %i8 = load i10, i10* %eta, align 2, !dbg !8782, !tbaa !8784
+parallelismSelector::VERBO:         Recurrence: LCD=43
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:3' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack = load i20, i20* %i16.elt, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=44
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:5' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack2 = load i16, i16* %i16.elt1, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=45
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:7' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack4 = load i10, i10* %i16.elt3, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=46
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:9' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack6 = load i9, i9* %i16.elt5, align 4, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=47
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:11' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack8 = load i1, i1* %i16.elt7, align 2, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=48
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '6:13' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                 %i16.unpack10 = load i8, i8* %i16.elt9, align 1, !dbg !8812
+parallelismSelector::VERBO:         Recurrence: LCD=49
+parallelismSelector::VERBO:          Src: '6:25' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i8 %i16.unpack10, i8* %arrayidx7.repack20, align 1, !dbg !8814
+parallelismSelector::VERBO:          Sink: '7:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":60:13
+parallelismSelector::VERBO:                 %i20 = load i1, i1* %alive, align 1, !dbg !8829, !tbaa !8831
+parallelismSelector::VERBO: LCDs collected in function 'overlaps':
+parallelismSelector::VERBO: LCDs collected in function 'suppresses':
+parallelismSelector::VERBO: LCDs collected in function 'phi_delta':
+parallelismSelector::VERBO: LCDs collected in function 'emit_jet':
+parallelismSelector::VERBO: LCDs collected in function 'Outline_T3_F540_R2_Atomic':
+parallelismSelector::VERBO: LCDs collected in function 'Outline_T4_F540_R3_Loop':
+parallelismSelector::VERBO:     LoopId 12 with label '--', hasRAW: 1
+parallelismSelector::VERBO:         Recurrence: LCD=1
+parallelismSelector::VERBO:          Src: '3:24' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":86:24
+parallelismSelector::VERBO:                %i45 = extractvalue %struct.ssdm_int.11 %i44, 0, !dbg !8761
+parallelismSelector::VERBO:          Sink: '2:4' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":83:13
+parallelismSelector::VERBO:                 br i1 %done.048, label %for.end83, label %if.end, !dbg !8758, !slx.region !8759
+parallelismSelector::VERBO:         Recurrence: LCD=2
+parallelismSelector::VERBO:          Src: '20:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i24, i20* %jet_et58, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":99:28
+parallelismSelector::VERBO:                 %i48 = load i10, i10* %eta27, align 2, !dbg !8795, !tbaa !8797
+parallelismSelector::VERBO:         Recurrence: LCD=3
+parallelismSelector::VERBO:          Src: '20:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i24, i20* %jet_et58, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":100:28
+parallelismSelector::VERBO:                 %i50 = load i9, i9* %phi32, align 4, !dbg !8801, !tbaa !8802
+parallelismSelector::VERBO:         Recurrence: LCD=4
+parallelismSelector::VERBO:          Src: '20:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i20 %i24, i20* %jet_et58, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":101:27
+parallelismSelector::VERBO:                 %i52 = load i20, i20* %jet_et37, align 4, !dbg !8806, !tbaa !8807
+parallelismSelector::VERBO:         Recurrence: LCD=5
+parallelismSelector::VERBO:          Src: '20:4' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i27, i16* %seed_et62, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":99:28
+parallelismSelector::VERBO:                 %i48 = load i10, i10* %eta27, align 2, !dbg !8795, !tbaa !8797
+parallelismSelector::VERBO:         Recurrence: LCD=6
+parallelismSelector::VERBO:          Src: '20:4' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i27, i16* %seed_et62, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":100:28
+parallelismSelector::VERBO:                 %i50 = load i9, i9* %phi32, align 4, !dbg !8801, !tbaa !8802
+parallelismSelector::VERBO:         Recurrence: LCD=7
+parallelismSelector::VERBO:          Src: '20:4' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i16 %i27, i16* %seed_et62, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":101:27
+parallelismSelector::VERBO:                 %i52 = load i20, i20* %jet_et37, align 4, !dbg !8806, !tbaa !8807
+parallelismSelector::VERBO:         Recurrence: LCD=8
+parallelismSelector::VERBO:          Src: '20:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i30, i10* %eta66, align 2, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":99:28
+parallelismSelector::VERBO:                 %i48 = load i10, i10* %eta27, align 2, !dbg !8795, !tbaa !8797
+parallelismSelector::VERBO:         Recurrence: LCD=9
+parallelismSelector::VERBO:          Src: '20:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i30, i10* %eta66, align 2, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":100:28
+parallelismSelector::VERBO:                 %i50 = load i9, i9* %phi32, align 4, !dbg !8801, !tbaa !8802
+parallelismSelector::VERBO:         Recurrence: LCD=10
+parallelismSelector::VERBO:          Src: '20:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i10 %i30, i10* %eta66, align 2, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":101:27
+parallelismSelector::VERBO:                 %i52 = load i20, i20* %jet_et37, align 4, !dbg !8806, !tbaa !8807
+parallelismSelector::VERBO:         Recurrence: LCD=11
+parallelismSelector::VERBO:          Src: '20:8' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i39, i9* %phi70, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":99:28
+parallelismSelector::VERBO:                 %i48 = load i10, i10* %eta27, align 2, !dbg !8795, !tbaa !8797
+parallelismSelector::VERBO:         Recurrence: LCD=12
+parallelismSelector::VERBO:          Src: '20:8' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i39, i9* %phi70, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":100:28
+parallelismSelector::VERBO:                 %i50 = load i9, i9* %phi32, align 4, !dbg !8801, !tbaa !8802
+parallelismSelector::VERBO:         Recurrence: LCD=13
+parallelismSelector::VERBO:          Src: '20:8' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i9 %i39, i9* %phi70, align 4, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":101:27
+parallelismSelector::VERBO:                 %i52 = load i20, i20* %jet_et37, align 4, !dbg !8806, !tbaa !8807
+parallelismSelector::VERBO:         Recurrence: LCD=14
+parallelismSelector::VERBO:          Src: '20:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %alive.0.lcssa, i1* %alive74, align 2, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:2' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":99:28
+parallelismSelector::VERBO:                 %i48 = load i10, i10* %eta27, align 2, !dbg !8795, !tbaa !8797
+parallelismSelector::VERBO:         Recurrence: LCD=15
+parallelismSelector::VERBO:          Src: '20:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %alive.0.lcssa, i1* %alive74, align 2, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:6' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":100:28
+parallelismSelector::VERBO:                 %i50 = load i9, i9* %phi32, align 4, !dbg !8801, !tbaa !8802
+parallelismSelector::VERBO:         Recurrence: LCD=16
+parallelismSelector::VERBO:          Src: '20:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":4294967295:0
+parallelismSelector::VERBO:                store i1 %alive.0.lcssa, i1* %alive74, align 2, !dbg !8796
+parallelismSelector::VERBO:          Sink: '10:10' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":101:27
+parallelismSelector::VERBO:                 %i52 = load i20, i20* %jet_et37, align 4, !dbg !8806, !tbaa !8807
+parallelismSelector::VERBO:         Recurrence: LCD=17
+parallelismSelector::VERBO:          Src: '20:12' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":117:21
+parallelismSelector::VERBO:                store i32 %inc75, i32* %nbuf, align 4, !dbg !8846, !tbaa !8781
+parallelismSelector::VERBO:          Sink: '7:3'--
+parallelismSelector::VERBO:                 %i46 = load i32, i32* %nbuf, align 4, !tbaa !8781
+parallelismSelector::VERBO:         Recurrence: LCD=18
+parallelismSelector::VERBO:          Src: '3:0' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":86:24
+parallelismSelector::VERBO:                %i17 = call %struct.jet_t.13 @llvm.fpga.fifo.pop.s_struct.jet_t.13s.p0s_struct.jet_t.13s(%struct.jet_t.13* nonnull %.field) #18, !dbg !8761
+parallelismSelector::VERBO:          Sink: '3:0' "/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp":86:24
+parallelismSelector::VERBO:                 %i17 = call %struct.jet_t.13 @llvm.fpga.fifo.pop.s_struct.jet_t.13s.p0s_struct.jet_t.13s(%struct.jet_t.13* nonnull %.field) #18, !dbg !8761
+parallelismSelector::VERBO:     LoopId 13 with label '--', hasRAW: 0
+parallelismSelector::VERBO: LCDs collected in function 'Outline_T5_F540_R66_Switch':
+parallelismSelector::VERBO: 
+                            The following user pragmas were detected in the application:
+parallelismSelector::VERBO: :0:0: warning: User pragma 'inline' found in function overlap_removal
+parallelismSelector::VERBO: Max iterations for loop 13 are 192
+parallelismSelector::VERBO:  - loop 13 is  /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:95:13
+parallelismSelector::VERBO: Max iterations for loop 14 are 192
+parallelismSelector::VERBO:  - loop 14 is  /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5
+parallelismSelector::VERBO: Partitioning variable 'buf' /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:70:0 VariableId 695
+parallelismSelector::VERBO: Initial branch:
+                            FunctionPipelineTopLevel: Maybe
+                            Partition {dim 0: cyclic 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 complete} (VariableName buf) (VariableId 695)
+                            +- pipeline, unroll with factors 1 (LoopId 12)
+                               +- pipeline, unroll with factors 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 192, unroll/pipeline with factors 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 (LoopId 13)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                            
+parallelismSelector::VERBO: Initial branch after first round of constraints:
+                            FunctionPipelineTopLevel: Maybe
+                            Partition {dim 0: cyclic 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 complete} (VariableName buf) (VariableId 695)
+                            +- pipeline, unroll with factors 1 (LoopId 12)
+                               +- pipeline, unroll with factors 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 192, unroll/pipeline with factors 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 (LoopId 13)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                            
+parallelismSelector::VERBO: Nesting structure after user pragma constraints:
+                            +- Loop with id 12, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 8192, StaticTripCountUpperBound= 8192, MaxDynamicTripCount= 28, MinDynamicTripCount= 28, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:82:5, Vars=693,695,
+                               +- Loop with id 13, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 5, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=0, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:95:13, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                               +- Loop with id 14, HasPerfectlyNestedSubLoop=0, HasComputableTotalTC=0, TripCount= 192, StaticTripCountUpperBound= 192, MaxDynamicTripCount= 6, MinDynamicTripCount= 0, IsCompilerGenerated=0, HasInsertionLoc=1, HasUserInputPragma=0, hasRAW=1, Loc=/ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:50:5, Vars=695,
+                            
+parallelismSelector::VERBO: Initial branch after applying user pragma constraints:
+                            FunctionPipelineTopLevel: Maybe
+                            Partition {dim 0: cyclic 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 complete} (VariableName buf) (VariableId 695)
+                            +- pipeline, unroll with factors 1 (LoopId 12)
+                               +- pipeline, unroll with factors 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 192, unroll/pipeline with factors 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 (LoopId 13)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                            
+parallelismSelector::VERBO: FunctionPipeline is not applicable since at least one loop does not have full unroll setting available
+parallelismSelector::VERBO: Initial branch after applying Xilinx constraints:
+                            FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 complete} (VariableName buf) (VariableId 695)
+                            +- pipeline, unroll with factors 1 (LoopId 12)
+                               +- pipeline, unroll with factors 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 192, unroll/pipeline with factors 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 (LoopId 13)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                            
+parallelismSelector::VERBO: DataflowConstrainer: Constraining Func/Loop with Id 540
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=693
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=696
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=697
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=696
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=697
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=697
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=694
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=697
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=698
+parallelismSelector::VERBO: DataflowConstrainer: Has no VariableSettingSpace: VarId=694
+parallelismSelector::VERBO: DataflowConstrainer: No VarIds in Loop/Func to be constrained
+parallelismSelector::VERBO: Initial branch after applying dataflow constraints:
+                            FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 complete} (VariableName buf) (VariableId 695)
+                            +- pipeline, unroll with factors 1 (LoopId 12)
+                               +- pipeline, unroll with factors 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 192, unroll/pipeline with factors 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 (LoopId 13)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                            
+parallelismSelector::VERBO: Removing unroll factor 2 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 3 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 4 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 6 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 8 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 12 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 16 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 24 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 32 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 48 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 64 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing unroll factor 96 from loop 13 because we only want to keep the pipeline/unroll setting as unroll possibility
+parallelismSelector::VERBO: Removing reshape options from the design space because optimizing reshape is disabled
+                            
+parallelismSelector::VERBO: Initial branch after applying heuristic constraints:
+                            FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 complete} (VariableName buf) (VariableId 695)
+                            +- pipeline, unroll with factors 1 (LoopId 12)
+                               +- pipeline, unroll with factors 1, 192, unroll/pipeline with factors 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 (LoopId 13)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                            
+parallelismSelector::VERBO: Initial branch after applying second round of Xilinx constraints:
+                            FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 complete} (VariableName buf) (VariableId 695)
+                            +- pipeline, unroll with factors 1 (LoopId 12)
+                               +- pipeline, unroll with factors 1, 192, unroll/pipeline with factors 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96 (LoopId 13)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                               +- pipeline, unroll with factors 1, 192 (LoopId 14)
+                            
+parallelismSelector::VERBO: Initial branch after PerfEst evaluation constraints:
+                            FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1} (VariableName buf) (VariableId 695)
+                            +- unroll with factors 1 (LoopId 12)
+                               +- unroll with factors 1 (LoopId 13)
+                               +- unroll with factors 1 (LoopId 14)
+                               +- unroll with factors 1 (LoopId 14)
+                            
+parallelismSelector::VERBO: Initial constrained branch:
+                            FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1} (VariableName buf) (VariableId 695)
+                            +- unroll with factors 1 (LoopId 12)
+                               +- unroll with factors 1 (LoopId 13)
+                               +- unroll with factors 1 (LoopId 14)
+                               +- unroll with factors 1 (LoopId 14)
+                            
+parallelismSelector::VERBO: overlap_removal.cpp:50:5: warning: Call to external function 'llvm.smax.i32' cannot be estimated
+                            
+parallelismSelector::VERBO: overlap_removal.cpp:95:13: warning: Call to external function 'llvm.smax.i32' cannot be estimated
+                            
+parallelismSelector::VERBO: HPE - Calculating latency and area for design space...
+                            Setting Space: FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1} (VariableId 695)
+                            +- unroll with factors 1 (LoopId 12)
+                               +- unroll with factors 1 (LoopId 13)
+                               +- unroll with factors 1 (LoopId 14)
+                               +- unroll with factors 1 (LoopId 14)
+                            
+parallelismSelector::VERBO: Calculating latency for top level hw function: overlap_removal
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(3 F=546) (746->696)(747->697)(748->698)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 746 is mapped to the object with value: 696
+                             Object with value: 747 is mapped to the object with value: 697
+                             Object with value: 748 is mapped to the object with value: 698
+                            
+parallelismSelector::VERBO: Analyzing Function "Outline_T3_F540_R2_Atomic" (FunctionId 546):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: Outline_T3_F540_R2_Atomic
+parallelismSelector::VERBO:          - EndCycles: newFuncRoot -> {1: 0}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 0}
+parallelismSelector::VERBO:        - Critical path: newFuncRoot
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(4 F=547) (749->693)(754->696)(755->694)(756->698)(757->697)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(9 F=542) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(7 F=544) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "phi_delta" (FunctionId 544):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _Z9phi_deltaii
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: cond.true -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: cond.false -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: cond.end -> {1: 4}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 4}
+parallelismSelector::VERBO:        - Critical path: if.end, entry, cond.true, if.then, cond.false, cond.end
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "overlaps" (FunctionId 542):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL8overlapsiiii
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: return -> {1: 9}
+parallelismSelector::VERBO:          - EndCycles: if.end4 -> {1: 8}
+parallelismSelector::VERBO:          - EndCycles: if.end4_iso0 -> {1: 9}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 3}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 9}
+parallelismSelector::VERBO:        - Critical path: return, if.end4, if.end4_iso0, entry, if.then, if.end
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(10 F=543) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "suppresses" (FunctionId 543):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL10suppressesiiiiii
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end5 -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: return -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 3}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3}
+parallelismSelector::VERBO:        - Critical path: entry, if.end, if.end5, return, if.then3
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(11 F=543) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "suppresses" (FunctionId 543):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL10suppressesiiiiii
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end5 -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: return -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 3}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3}
+parallelismSelector::VERBO:        - Critical path: entry, if.end, if.end5, return, if.then3
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Loop "for.body23" (LoopId 13):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 13
+parallelismSelector::VERBO:          - EndCycles: if.then46 -> {1: 20}
+parallelismSelector::VERBO:          - EndCycles: for.body23 -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end26 -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end26_iso2 -> {1: 11}
+parallelismSelector::VERBO:          - EndCycles: if.end52 -> {1: 22}
+parallelismSelector::VERBO:          - EndCycles: if.end42 -> {1: 15}
+parallelismSelector::VERBO:          - EndCycles: if.then44 -> {1: 16}
+parallelismSelector::VERBO:          - EndCycles: if.else -> {1: 19}
+parallelismSelector::VERBO:          - EndCycles: if.end51 -> {1: 21}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 23}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 23}
+parallelismSelector::VERBO:        - Critical path: if.then46, for.body23, if.end26, if.end26_iso2, if.end52, if.end42, if.else, if.end51, for.inc
+parallelismSelector::VERBO:     hasRAW: 0
+parallelismSelector::VERBO:     Recurrence: Circuit=9:1 -> 18:0 -> 13:0 -> 9:1
+parallelismSelector::VERBO:       distance=1
+parallelismSelector::VERBO:        - IIMem: {1: 1.5}, OwnedIIMem: {1: 1.5}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(8 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(6 F=545) (742->715)(743->716)(744->717)(745->711)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 742 is mapped to the object with value: 694
+                             Object with value: 743 is mapped to the object with value: 698
+                             Object with value: 744 is mapped to the object with value: 697
+                             Object with value: 745 is mapped to the object with value: 695
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "emit_jet" (FunctionId 545):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL8emit_jetRN3hls6streamI5jet_tLi0EEERS1_RbRK8active_t
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 5}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 5}
+parallelismSelector::VERBO:        - Critical path: entry, if.then, if.end
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Loop "for.body" (LoopId 14):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 14
+parallelismSelector::VERBO:          - EndCycles: if.then12 -> {1: 6}
+parallelismSelector::VERBO:          - EndCycles: if.then12_iso0 -> {1: 12}
+parallelismSelector::VERBO:          - EndCycles: if.end15 -> {1: 13}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 14}
+parallelismSelector::VERBO:          - EndCycles: lor.rhs -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: lor.end -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: if.end8 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 1}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 14}
+parallelismSelector::VERBO:        - Critical path: if.then12, if.then12_iso0, if.end15, for.inc, lor.rhs, lor.end, if.end8, for.body, if.end
+parallelismSelector::VERBO:     hasRAW: 1
+parallelismSelector::VERBO:     Recurrence: Circuit=6:3 -> 6:5 -> 6:7 -> 6:9 -> 6:11 -> 6:13 -> 6:15 -> 6:17 -> 6:19 -> 6:21 -> 6:23 -> 6:25 -> 6:3
+parallelismSelector::VERBO:       distance=12
+parallelismSelector::VERBO:     Recurrence: Circuit=1:1 -> 6:26 -> 11:0 -> 1:1
+parallelismSelector::VERBO:       distance=1
+parallelismSelector::VERBO:        - IIMem: {1: 6}, OwnedIIMem: {1: 6}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "flush_window" (FunctionId 541):
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL12flush_windowP8active_tRiibRN3hls6streamI5jet_tLi0EEERS4_Rb
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: for.end.loopexit -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: for.end -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 3650}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3650}
+parallelismSelector::VERBO:        - Critical path: for.inc, for.end.loopexit, for.end, entry, for.body, if.then
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(12 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(6 F=545) (742->715)(743->716)(744->717)(745->711)
+parallelismSelector::VERBO: Analyzing Loop "for.body" (LoopId 14):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 14
+parallelismSelector::VERBO:          - EndCycles: if.then12 -> {1: 6}
+parallelismSelector::VERBO:          - EndCycles: if.then12_iso0 -> {1: 12}
+parallelismSelector::VERBO:          - EndCycles: if.end15 -> {1: 13}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 14}
+parallelismSelector::VERBO:          - EndCycles: lor.rhs -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: lor.end -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: if.end8 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 1}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 14}
+parallelismSelector::VERBO:        - Critical path: if.then12, if.then12_iso0, if.end15, for.inc, lor.rhs, lor.end, if.end8, for.body, if.end
+parallelismSelector::VERBO:     hasRAW: 1
+parallelismSelector::VERBO:     Recurrence: Circuit=6:3 -> 6:5 -> 6:7 -> 6:9 -> 6:11 -> 6:13 -> 6:15 -> 6:17 -> 6:19 -> 6:21 -> 6:23 -> 6:25 -> 6:3
+parallelismSelector::VERBO:       distance=12
+parallelismSelector::VERBO:     Recurrence: Circuit=1:1 -> 6:26 -> 11:0 -> 1:1
+parallelismSelector::VERBO:       distance=1
+parallelismSelector::VERBO:        - IIMem: {1: 6}, OwnedIIMem: {1: 6}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "flush_window" (FunctionId 541):
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL12flush_windowP8active_tRiibRN3hls6streamI5jet_tLi0EEERS4_Rb
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: for.end.loopexit -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: for.end -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 3650}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3650}
+parallelismSelector::VERBO:        - Critical path: for.inc, for.end.loopexit, for.end, entry, for.body, if.then
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Loop "for.body" (LoopId 12):
+parallelismSelector::VERBO:         LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:         	unroll 1 Cycles: 4608
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 13): 4608
+parallelismSelector::VERBO:         LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:         	unroll 1 Cycles: 4608
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 13): 4608
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 12
+parallelismSelector::VERBO:          - EndCycles: if.then10 -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.then10_iso0 -> {1: 3652}
+parallelismSelector::VERBO:          - EndCycles: if.then10_iso1 -> {1: 3653}
+parallelismSelector::VERBO:          - EndCycles: for.end -> {1: 8262}
+parallelismSelector::VERBO:          - EndCycles: for.body23 -> {1: 8261}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 8261}
+parallelismSelector::VERBO:          - EndCycles: if.end76 -> {1: 8264}
+parallelismSelector::VERBO:          - EndCycles: if.then54 -> {1: 8263}
+parallelismSelector::VERBO:          - EndCycles: if.end80 -> {1: 11917}
+parallelismSelector::VERBO:          - EndCycles: if.then78 -> {1: 11916}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end77 -> {1: 8265}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 11917}
+parallelismSelector::VERBO:        - Critical path: if.then10, if.then10_iso0, if.then10_iso1, for.end, for.body23, for.inc, if.end76, if.then54, if.end80, if.then78, for.body, if.end, if.end77
+parallelismSelector::VERBO:     hasRAW: 1
+parallelismSelector::VERBO:     Recurrence: Circuit=7:3 -> 20:11 -> 20:12 -> 7:3
+parallelismSelector::VERBO:       distance=3
+parallelismSelector::VERBO:        - IIMem: {1: 2.5}, OwnedIIMem: {1: 2.5}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "Outline_T4_F540_R3_Loop" (FunctionId 547):
+parallelismSelector::VERBO:         LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:         	unroll 1 Cycles: 9.76404e+07
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 12): 97640448
+parallelismSelector::VERBO:         LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:         	unroll 1 Cycles: 9.76404e+07
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 12): 97640448
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: Outline_T4_F540_R3_Loop
+parallelismSelector::VERBO:          - EndCycles: for.end83 -> {1: 97640449}
+parallelismSelector::VERBO:          - EndCycles: if.end80 -> {1: 97640449}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 97640449}
+parallelismSelector::VERBO:          - EndCycles: newFuncRoot -> {1: 1}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 97640449}
+parallelismSelector::VERBO:        - Critical path: for.end83, if.end80, for.body, newFuncRoot
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(5 F=548) (759->698)(760->694)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 759 is mapped to the object with value: 698
+                             Object with value: 760 is mapped to the object with value: 694
+                            
+parallelismSelector::VERBO: Analyzing Function "Outline_T5_F540_R66_Switch" (FunctionId 548):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: Outline_T5_F540_R66_Switch
+parallelismSelector::VERBO:          - EndCycles: if.else87_iso1 -> {1: 10}
+parallelismSelector::VERBO:          - EndCycles: if.else87 -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.else87_iso0 -> {1: 7}
+parallelismSelector::VERBO:          - EndCycles: if.then84 -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: newFuncRoot -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end100 -> {1: 10}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 10}
+parallelismSelector::VERBO:        - Critical path: if.else87_iso1, if.else87, if.else87_iso0, newFuncRoot, if.end100
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "overlap_removal" (FunctionId 540):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _Z15overlap_removalRN3hls6streamI5jet_tLi0EEES3_
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: codeRepl1 -> {1: 97640452}
+parallelismSelector::VERBO:          - EndCycles: codeRepl -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end100_iso20 -> {1: 97640463}
+parallelismSelector::VERBO:          - EndCycles: codeRepl2 -> {1: 97640463}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 97640463}
+parallelismSelector::VERBO:        - Critical path: entry, codeRepl1, codeRepl, if.end100_iso20, codeRepl2
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Filling in latencies and intervals per loop...
+parallelismSelector::VERBO:     Interval:
+parallelismSelector::VERBO:     LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:     	unroll 1 Cycles: 24
+parallelismSelector::VERBO:     Latency:
+parallelismSelector::VERBO:     LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:     	unroll 1 Cycles: 4608
+parallelismSelector::VERBO:     Mem Interval:
+parallelismSelector::VERBO:     Interval:
+parallelismSelector::VERBO:     LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:     	unroll 1 Cycles: 19
+parallelismSelector::VERBO:     Latency:
+parallelismSelector::VERBO:     LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:     	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:     Mem Interval:
+parallelismSelector::VERBO:     Interval:
+parallelismSelector::VERBO:     LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:     	unroll 1 Cycles: 11919
+parallelismSelector::VERBO:     Latency:
+parallelismSelector::VERBO:     LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:     	unroll 1 Cycles: 9.76404e+07
+parallelismSelector::VERBO:     Mem Interval:
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _Z15overlap_removalRN3hls6streamI5jet_tLi0EEES3_ : 540
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(3 F=546) (746->696)(747->697)(748->698)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 746 is mapped to the object with value: 696
+                             Object with value: 747 is mapped to the object with value: 697
+                             Object with value: 748 is mapped to the object with value: 698
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: Outline_T3_F540_R2_Atomic : 546
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(4 F=547) (749->693)(754->696)(755->694)(756->698)(757->697)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: Outline_T4_F540_R3_Loop : 547
+parallelismSelector::VERBO: [AreaEstimationVisitor] Loop: 12
+parallelismSelector::VERBO: [AreaEstimationVisitor] Loop: 13
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(9 F=542) 
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL8overlapsiiii : 542
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(7 F=544) 
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _Z9phi_deltaii : 544
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 136 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 136 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 260 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 260 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(10 F=543) 
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL10suppressesiiiiii : 543
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 100 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 100 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(11 F=543) 
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] ParallelOperationNumPerLoop: {13: 1}
+parallelismSelector::VERBO: [Finalize] Contribution of this loop to shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 412 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 300 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(8 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL12flush_windowP8active_tRiibRN3hls6streamI5jet_tLi0EEERS4_Rb : 541
+parallelismSelector::VERBO: [AreaEstimationVisitor] Loop: 14
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(6 F=545) (742->715)(743->716)(744->717)(745->711)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 742 is mapped to the object with value: 694
+                             Object with value: 743 is mapped to the object with value: 698
+                             Object with value: 744 is mapped to the object with value: 697
+                             Object with value: 745 is mapped to the object with value: 695
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL8emit_jetRN3hls6streamI5jet_tLi0EEERS1_RbRK8active_t : 545
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] ParallelOperationNumPerLoop: {14: 1}
+parallelismSelector::VERBO: [Finalize] Contribution of this loop to shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 516 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 124 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 516 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(12 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO: [visitNestedHeader] Adding nested shareable area from loop(id) 13 LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] ParallelOperationNumPerLoop: {12: 1}
+parallelismSelector::VERBO: [Finalize] Contribution of this loop to shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 624 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 72 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 624 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(5 F=548) (759->698)(760->694)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 759 is mapped to the object with value: 698
+                             Object with value: 760 is mapped to the object with value: 694
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: Outline_T5_F540_R66_Switch : 548
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: Calculate statically allocated area for variable ID 695
+parallelismSelector::VERBO:     Array bits: 18432. Elements: 192. Element bits: 96
+parallelismSelector::VERBO:     Estimate statically allocated area assuming the BRAM resource type
+parallelismSelector::VERBO:         Would allocate 3 BRAMs according to the partition factor
+parallelismSelector::VERBO: Initial constrained branch with estimates:
+                            FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1} (VariableId 695)
+                               +- Penalty on LoopId 12: {1: lat/intv 3} (unroll: latency/interval)
+                               +- Penalty on LoopId 13: {1: lat/intv 1} (unroll: latency/interval)
+                               +- Penalty on LoopId 14: {1: lat/intv 0} (unroll: latency/interval)
+                            +- unroll with factors 1 (LoopId 12), min-max latency/interval: {unroll 1: lat/intv 97640448}
+                               +- Access to VariableId 695: {1: lat/intv 3} (unroll: latency/interval)
+                               +- unroll with factors 1 (LoopId 13), min-max latency/interval: {unroll 1: lat/intv 4608}
+                                  +- Access to VariableId 695: {1: lat/intv 1} (unroll: latency/interval)
+                               +- unroll with factors 1 (LoopId 14), min-max latency/interval: {unroll 1: lat/intv 3648}
+                                  +- Access to VariableId 695: {1: lat/intv 0} (unroll: latency/interval)
+                               +- unroll with factors 1 (LoopId 14), min-max latency/interval: {unroll 1: lat/intv 3648}
+                                  +- Access to VariableId 695: {1: lat/intv 0} (unroll: latency/interval)
+                            Id:  0 contains valid solution: maybe, min-max latency/interval: lat 97640463 intv 97640464, min-max area: LUTs: 1273 FFs: 3 DSPs: 0 BRAMs: 3
+parallelismSelector::VERBO: Initial FPGA area occupied (min): Area -- (LUTs: 1273, FFs: 3, DSPs: 0, BRAMs: 3, URAMs: 0)
+parallelismSelector::VERBO: Initial FPGA area occupied (max): Area -- (LUTs: 1273, FFs: 3, DSPs: 0, BRAMs: 3, URAMs: 0)
+parallelismSelector::VERBO: HPE - Calculating latency and area for design space...
+                            Setting Space: FunctionPipelineTopLevel: No
+                            Partition {dim 0: cyclic 1} (VariableId 695)
+                            +- unroll with factors 1 (LoopId 12)
+                               +- unroll with factors 1 (LoopId 13)
+                               +- unroll with factors 1 (LoopId 14)
+                               +- unroll with factors 1 (LoopId 14)
+                            
+parallelismSelector::VERBO: Calculating latency for top level hw function: overlap_removal
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(3 F=546) (746->696)(747->697)(748->698)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 746 is mapped to the object with value: 696
+                             Object with value: 747 is mapped to the object with value: 697
+                             Object with value: 748 is mapped to the object with value: 698
+                            
+parallelismSelector::VERBO: Analyzing Function "Outline_T3_F540_R2_Atomic" (FunctionId 546):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: Outline_T3_F540_R2_Atomic
+parallelismSelector::VERBO:          - EndCycles: newFuncRoot -> {1: 0}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 0}
+parallelismSelector::VERBO:        - Critical path: newFuncRoot
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(4 F=547) (749->693)(754->696)(755->694)(756->698)(757->697)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(9 F=542) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(7 F=544) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "phi_delta" (FunctionId 544):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _Z9phi_deltaii
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: cond.true -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: cond.false -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: cond.end -> {1: 4}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 4}
+parallelismSelector::VERBO:        - Critical path: if.end, entry, cond.true, if.then, cond.false, cond.end
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "overlaps" (FunctionId 542):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL8overlapsiiii
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: return -> {1: 9}
+parallelismSelector::VERBO:          - EndCycles: if.end4 -> {1: 8}
+parallelismSelector::VERBO:          - EndCycles: if.end4_iso0 -> {1: 9}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 3}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 9}
+parallelismSelector::VERBO:        - Critical path: return, if.end4, if.end4_iso0, entry, if.then, if.end
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(10 F=543) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "suppresses" (FunctionId 543):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL10suppressesiiiiii
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end5 -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: return -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 3}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3}
+parallelismSelector::VERBO:        - Critical path: entry, if.end, if.end5, return, if.then3
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(11 F=543) 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "suppresses" (FunctionId 543):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL10suppressesiiiiii
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end5 -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: return -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 3}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3}
+parallelismSelector::VERBO:        - Critical path: entry, if.end, if.end5, return, if.then3
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Loop "for.body23" (LoopId 13):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 13
+parallelismSelector::VERBO:          - EndCycles: if.then46 -> {1: 20}
+parallelismSelector::VERBO:          - EndCycles: for.body23 -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end26 -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end26_iso2 -> {1: 11}
+parallelismSelector::VERBO:          - EndCycles: if.end52 -> {1: 22}
+parallelismSelector::VERBO:          - EndCycles: if.end42 -> {1: 15}
+parallelismSelector::VERBO:          - EndCycles: if.then44 -> {1: 16}
+parallelismSelector::VERBO:          - EndCycles: if.else -> {1: 19}
+parallelismSelector::VERBO:          - EndCycles: if.end51 -> {1: 21}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 23}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 23}
+parallelismSelector::VERBO:        - Critical path: if.then46, for.body23, if.end26, if.end26_iso2, if.end52, if.end42, if.else, if.end51, for.inc
+parallelismSelector::VERBO:     hasRAW: 0
+parallelismSelector::VERBO:     Recurrence: Circuit=9:1 -> 18:0 -> 13:0 -> 9:1
+parallelismSelector::VERBO:       distance=1
+parallelismSelector::VERBO:     Collect memory port metrics for LoopId: 13
+                                
+parallelismSelector::VERBO:     VarId: 695, number of direct accesses: 4, number of indirect accesses: 0, RequiredPorts: 4, Available ports: 2
+                                
+parallelismSelector::VERBO:        - IIMem: {1: 1.5}, OwnedIIMem: {1: 1.5}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(8 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(6 F=545) (742->715)(743->716)(744->717)(745->711)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 742 is mapped to the object with value: 694
+                             Object with value: 743 is mapped to the object with value: 698
+                             Object with value: 744 is mapped to the object with value: 697
+                             Object with value: 745 is mapped to the object with value: 695
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: Analyzing Function "emit_jet" (FunctionId 545):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL8emit_jetRN3hls6streamI5jet_tLi0EEERS1_RbRK8active_t
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 5}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 5}
+parallelismSelector::VERBO:        - Critical path: entry, if.then, if.end
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Loop "for.body" (LoopId 14):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 14
+parallelismSelector::VERBO:          - EndCycles: if.then12 -> {1: 6}
+parallelismSelector::VERBO:          - EndCycles: if.then12_iso0 -> {1: 12}
+parallelismSelector::VERBO:          - EndCycles: if.end15 -> {1: 13}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 14}
+parallelismSelector::VERBO:          - EndCycles: lor.rhs -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: lor.end -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: if.end8 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 1}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 14}
+parallelismSelector::VERBO:        - Critical path: if.then12, if.then12_iso0, if.end15, for.inc, lor.rhs, lor.end, if.end8, for.body, if.end
+parallelismSelector::VERBO:     hasRAW: 1
+parallelismSelector::VERBO:     Recurrence: Circuit=6:3 -> 6:5 -> 6:7 -> 6:9 -> 6:11 -> 6:13 -> 6:15 -> 6:17 -> 6:19 -> 6:21 -> 6:23 -> 6:25 -> 6:3
+parallelismSelector::VERBO:       distance=12
+parallelismSelector::VERBO:     Recurrence: Circuit=1:1 -> 6:26 -> 11:0 -> 1:1
+parallelismSelector::VERBO:       distance=1
+parallelismSelector::VERBO:     Collect memory port metrics for LoopId: 14
+                                
+parallelismSelector::VERBO:     VarId: 711, number of direct accesses: 2, number of indirect accesses: 0, RequiredPorts: 2, Available ports: 2
+                                
+parallelismSelector::VERBO:        - IIMem: {1: 6}, OwnedIIMem: {1: 6}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "flush_window" (FunctionId 541):
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL12flush_windowP8active_tRiibRN3hls6streamI5jet_tLi0EEERS4_Rb
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: for.end.loopexit -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: for.end -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 3650}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3650}
+parallelismSelector::VERBO:        - Critical path: for.inc, for.end.loopexit, for.end, entry, for.body, if.then
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(12 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(6 F=545) (742->715)(743->716)(744->717)(745->711)
+parallelismSelector::VERBO: Analyzing Loop "for.body" (LoopId 14):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 14
+parallelismSelector::VERBO:          - EndCycles: if.then12 -> {1: 6}
+parallelismSelector::VERBO:          - EndCycles: if.then12_iso0 -> {1: 12}
+parallelismSelector::VERBO:          - EndCycles: if.end15 -> {1: 13}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 14}
+parallelismSelector::VERBO:          - EndCycles: lor.rhs -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: lor.end -> {1: 3}
+parallelismSelector::VERBO:          - EndCycles: if.then3 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: if.end8 -> {1: 5}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 1}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 14}
+parallelismSelector::VERBO:        - Critical path: if.then12, if.then12_iso0, if.end15, for.inc, lor.rhs, lor.end, if.end8, for.body, if.end
+parallelismSelector::VERBO:     hasRAW: 1
+parallelismSelector::VERBO:     Recurrence: Circuit=6:3 -> 6:5 -> 6:7 -> 6:9 -> 6:11 -> 6:13 -> 6:15 -> 6:17 -> 6:19 -> 6:21 -> 6:23 -> 6:25 -> 6:3
+parallelismSelector::VERBO:       distance=12
+parallelismSelector::VERBO:     Recurrence: Circuit=1:1 -> 6:26 -> 11:0 -> 1:1
+parallelismSelector::VERBO:       distance=1
+parallelismSelector::VERBO:     Collect memory port metrics for LoopId: 14
+                                
+parallelismSelector::VERBO:     VarId: 711, number of direct accesses: 2, number of indirect accesses: 0, RequiredPorts: 2, Available ports: 2
+                                
+parallelismSelector::VERBO:        - IIMem: {1: 6}, OwnedIIMem: {1: 6}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "flush_window" (FunctionId 541):
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:         LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:         	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 14): 3648
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _ZL12flush_windowP8active_tRiibRN3hls6streamI5jet_tLi0EEERS4_Rb
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: for.end.loopexit -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: for.end -> {1: 3650}
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 3649}
+parallelismSelector::VERBO:          - EndCycles: if.then -> {1: 3650}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 3650}
+parallelismSelector::VERBO:        - Critical path: for.inc, for.end.loopexit, for.end, entry, for.body, if.then
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Loop "for.body" (LoopId 12):
+parallelismSelector::VERBO:         LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:         	unroll 1 Cycles: 4608
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 13): 4608
+parallelismSelector::VERBO:         LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:         	unroll 1 Cycles: 4608
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 13): 4608
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - LoopId: 12
+parallelismSelector::VERBO:          - EndCycles: if.then10 -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.then10_iso0 -> {1: 3652}
+parallelismSelector::VERBO:          - EndCycles: if.then10_iso1 -> {1: 3653}
+parallelismSelector::VERBO:          - EndCycles: for.end -> {1: 8262}
+parallelismSelector::VERBO:          - EndCycles: for.body23 -> {1: 8261}
+parallelismSelector::VERBO:          - EndCycles: for.inc -> {1: 8261}
+parallelismSelector::VERBO:          - EndCycles: if.end76 -> {1: 8264}
+parallelismSelector::VERBO:          - EndCycles: if.then54 -> {1: 8263}
+parallelismSelector::VERBO:          - EndCycles: if.end80 -> {1: 11917}
+parallelismSelector::VERBO:          - EndCycles: if.then78 -> {1: 11916}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end77 -> {1: 8265}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 11917}
+parallelismSelector::VERBO:        - Critical path: if.then10, if.then10_iso0, if.then10_iso1, for.end, for.body23, for.inc, if.end76, if.then54, if.end80, if.then78, for.body, if.end, if.end77
+parallelismSelector::VERBO:     hasRAW: 1
+parallelismSelector::VERBO:     Recurrence: Circuit=7:3 -> 20:11 -> 20:12 -> 7:3
+parallelismSelector::VERBO:       distance=3
+parallelismSelector::VERBO:     Collect memory port metrics for LoopId: 12
+                                
+parallelismSelector::VERBO:     VarId: 695, number of direct accesses: 5, number of indirect accesses: 4, RequiredPorts: 9, Available ports: 2
+                                
+parallelismSelector::VERBO:        - IIMem: {1: 2.5}, OwnedIIMem: {1: 2.5}, NestedIIMem: {1: 0}
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "Outline_T4_F540_R3_Loop" (FunctionId 547):
+parallelismSelector::VERBO:         LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:         	unroll 1 Cycles: 9.76404e+07
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 12): 97640448
+parallelismSelector::VERBO:         LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:         	unroll 1 Cycles: 9.76404e+07
+parallelismSelector::VERBO:         Overall latency for nested loop (LoopId 12): 97640448
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: Outline_T4_F540_R3_Loop
+parallelismSelector::VERBO:          - EndCycles: for.end83 -> {1: 97640449}
+parallelismSelector::VERBO:          - EndCycles: if.end80 -> {1: 97640449}
+parallelismSelector::VERBO:          - EndCycles: for.body -> {1: 97640449}
+parallelismSelector::VERBO:          - EndCycles: newFuncRoot -> {1: 1}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 97640449}
+parallelismSelector::VERBO:        - Critical path: for.end83, if.end80, for.body, newFuncRoot
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: [LatencyEstimationVisitor] CallSite: CS(5 F=548) (759->698)(760->694)
+parallelismSelector::VERBO: [LatencyEstimationVisitor] Equivalence table
+                             Object with value: 759 is mapped to the object with value: 698
+                             Object with value: 760 is mapped to the object with value: 694
+                            
+parallelismSelector::VERBO: Analyzing Function "Outline_T5_F540_R66_Switch" (FunctionId 548):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: Outline_T5_F540_R66_Switch
+parallelismSelector::VERBO:          - EndCycles: if.else87_iso1 -> {1: 10}
+parallelismSelector::VERBO:          - EndCycles: if.else87 -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.else87_iso0 -> {1: 7}
+parallelismSelector::VERBO:          - EndCycles: if.then84 -> {1: 4}
+parallelismSelector::VERBO:          - EndCycles: newFuncRoot -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: if.end100 -> {1: 10}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 10}
+parallelismSelector::VERBO:        - Critical path: if.else87_iso1, if.else87, if.else87_iso0, newFuncRoot, if.end100
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Analyzing Function "overlap_removal" (FunctionId 540):
+parallelismSelector::VERBO:     MARegionScheduler::finalize():
+parallelismSelector::VERBO:        - Function: _Z15overlap_removalRN3hls6streamI5jet_tLi0EEES3_
+parallelismSelector::VERBO:          - EndCycles: entry -> {1: 1}
+parallelismSelector::VERBO:          - EndCycles: codeRepl1 -> {1: 97640452}
+parallelismSelector::VERBO:          - EndCycles: codeRepl -> {1: 2}
+parallelismSelector::VERBO:          - EndCycles: if.end100_iso20 -> {1: 97640463}
+parallelismSelector::VERBO:          - EndCycles: codeRepl2 -> {1: 97640463}
+parallelismSelector::VERBO:        - MaxEndCycle: {1: 97640463}
+parallelismSelector::VERBO:        - Critical path: entry, codeRepl1, codeRepl, if.end100_iso20, codeRepl2
+parallelismSelector::VERBO:     Collected Var penalties
+parallelismSelector::VERBO:       L:12 V:695{1: 3}
+parallelismSelector::VERBO:       L:13 V:695{1: 1}
+parallelismSelector::VERBO:       L:14 V:695{1: 0}
+parallelismSelector::VERBO:     Collected latencies
+parallelismSelector::VERBO:       L:12{1: 11917}
+parallelismSelector::VERBO:       L:13{1: 23}
+parallelismSelector::VERBO:       L:14{1: 14}
+parallelismSelector::VERBO:     Collected Interval ranges
+parallelismSelector::VERBO:       L:123
+parallelismSelector::VERBO:       L:131
+parallelismSelector::VERBO:       L:1412
+parallelismSelector::VERBO: 
+parallelismSelector::VERBO: Filling in latencies and intervals per loop...
+parallelismSelector::VERBO:     Interval:
+parallelismSelector::VERBO:     LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:     	unroll 1 Cycles: 24
+parallelismSelector::VERBO:     Latency:
+parallelismSelector::VERBO:     LoopId: 13, TC: 192, IL: {1: 23}, IIMem: {1: 1.5}, IIDep 1
+parallelismSelector::VERBO:     	unroll 1 Cycles: 4608
+parallelismSelector::VERBO:     Mem Interval:
+parallelismSelector::VERBO:     Interval:
+parallelismSelector::VERBO:     LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:     	unroll 1 Cycles: 19
+parallelismSelector::VERBO:     Latency:
+parallelismSelector::VERBO:     LoopId: 14, TC: 192, IL: {1: 14}, IIMem: {1: 6}, IIDep 12
+parallelismSelector::VERBO:     	unroll 1 Cycles: 3648
+parallelismSelector::VERBO:     Mem Interval:
+parallelismSelector::VERBO:     Interval:
+parallelismSelector::VERBO:     LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:     	unroll 1 Cycles: 11919
+parallelismSelector::VERBO:     Latency:
+parallelismSelector::VERBO:     LoopId: 12, TC: 8192, IL: {1: 11917}, IIMem: {1: 2.5}, IIDep 3
+parallelismSelector::VERBO:     	unroll 1 Cycles: 9.76404e+07
+parallelismSelector::VERBO:     Mem Interval:
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _Z15overlap_removalRN3hls6streamI5jet_tLi0EEES3_ : 540
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(3 F=546) (746->696)(747->697)(748->698)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 746 is mapped to the object with value: 696
+                             Object with value: 747 is mapped to the object with value: 697
+                             Object with value: 748 is mapped to the object with value: 698
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: Outline_T3_F540_R2_Atomic : 546
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(4 F=547) (749->693)(754->696)(755->694)(756->698)(757->697)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: Outline_T4_F540_R3_Loop : 547
+parallelismSelector::VERBO: [AreaEstimationVisitor] Loop: 12
+parallelismSelector::VERBO: [AreaEstimationVisitor] Loop: 13
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(9 F=542) 
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL8overlapsiiii : 542
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(7 F=544) 
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _Z9phi_deltaii : 544
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 136 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 136 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 260 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 260 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(10 F=543) 
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL10suppressesiiiiii : 543
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 100 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 100 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(11 F=543) 
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] ParallelOperationNumPerLoop: {13: 1}
+parallelismSelector::VERBO: [Finalize] Contribution of this loop to shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 412 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 300 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(8 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL12flush_windowP8active_tRiibRN3hls6streamI5jet_tLi0EEERS4_Rb : 541
+parallelismSelector::VERBO: [AreaEstimationVisitor] Loop: 14
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(6 F=545) (742->715)(743->716)(744->717)(745->711)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 711 is mapped to the object with value: 695
+                             Object with value: 712 is mapped to the object with value: 696
+                             Object with value: 715 is mapped to the object with value: 694
+                             Object with value: 716 is mapped to the object with value: 698
+                             Object with value: 717 is mapped to the object with value: 697
+                             Object with value: 742 is mapped to the object with value: 694
+                             Object with value: 743 is mapped to the object with value: 698
+                             Object with value: 744 is mapped to the object with value: 697
+                             Object with value: 745 is mapped to the object with value: 695
+                             Object with value: 749 is mapped to the object with value: 693
+                             Object with value: 754 is mapped to the object with value: 696
+                             Object with value: 755 is mapped to the object with value: 694
+                             Object with value: 756 is mapped to the object with value: 698
+                             Object with value: 757 is mapped to the object with value: 697
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: _ZL8emit_jetRN3hls6streamI5jet_tLi0EEERS1_RbRK8active_t : 545
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] ParallelOperationNumPerLoop: {14: 1}
+parallelismSelector::VERBO: [Finalize] Contribution of this loop to shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 516 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 124 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 516 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(12 F=541) (711->695)(712->754)(715->755)(716->756)(717->757)
+parallelismSelector::VERBO: [visitNestedHeader] Adding nested shareable area from loop(id) 13 LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] ParallelOperationNumPerLoop: {12: 1}
+parallelismSelector::VERBO: [Finalize] Contribution of this loop to shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 624 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 72 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 624 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] CallSite: CS(5 F=548) (759->698)(760->694)
+parallelismSelector::VERBO:   New Equivalence table
+                             Object with value: 759 is mapped to the object with value: 698
+                             Object with value: 760 is mapped to the object with value: 694
+                            
+parallelismSelector::VERBO: [AreaEstimationVisitor] Func: Outline_T5_F540_R66_Switch : 548
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 11 FFs: 1 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [Finalize] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Total shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Total unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: [AreaEstimationVisitor] Self shareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0 Self unshareable area: LUTs: 0 FFs: 0 DSPs: 0 BRAMs: 0
+parallelismSelector::VERBO: Calculate statically allocated area for variable ID 695
+parallelismSelector::VERBO:     Array bits: 18432. Elements: 192. Element bits: 96
+parallelismSelector::VERBO:     Estimate statically allocated area assuming the BRAM resource type
+parallelismSelector::VERBO:         Would allocate 3 BRAMs according to the partition factor
+parallelismSelector::VERBO: Estimated metrics for the application:
+parallelismSelector::VERBO: Loop with Id 12:
+parallelismSelector::VERBO:     Circuit: { i46 inc75  }, Cycles: 3
+parallelismSelector::VERBO:     Variable with Id 695 (buf):
+parallelismSelector::VERBO:         II mem: 3 - 3
+                                    NumAvailMemPorts: 2 - 2
+                                    NumRequiredMemPorts: 9 - 9
+parallelismSelector::VERBO:     Trip count: 8192 - 8192
+parallelismSelector::VERBO:     II: 11919 - 11919
+parallelismSelector::VERBO:     
+parallelismSelector::VERBO: Loop with Id 13:
+parallelismSelector::VERBO:     Circuit: { alive.046 alive.2 alive.1 }, Cycles: 1
+parallelismSelector::VERBO:     Variable with Id 695 (buf):
+parallelismSelector::VERBO:         II mem: 2 - 2
+                                    NumAvailMemPorts: 2 - 2
+                                    NumRequiredMemPorts: 4 - 4
+parallelismSelector::VERBO:     Trip count: 192 - 192
+parallelismSelector::VERBO:     II: 24 - 24
+parallelismSelector::VERBO:     
+parallelismSelector::VERBO: Loop with Id 14:
+parallelismSelector::VERBO:     Circuit: { i16.unpack i16.unpack2 i16.unpack4 i16.unpack6 i16.unpack8 i16.unpack10       }, Cycles: 12
+parallelismSelector::VERBO:     Circuit: { kept.026 inc kept.1 }, Cycles: 1
+parallelismSelector::VERBO:     Variable with Id 711 (buf):
+parallelismSelector::VERBO:         II mem: 6 - 6
+                                    NumAvailMemPorts: 2 - 2
+                                    NumRequiredMemPorts: 2 - 2
+parallelismSelector::VERBO:     Trip count: 192 - 192
+parallelismSelector::VERBO:     II: 19 - 19
+parallelismSelector::VERBO:     
+parallelismSelector::VERBO: Function with Id 540:
+parallelismSelector::VERBO:     Interval: 97640464 - 97640464
+                                Latency: 97640463 - 97640463
+parallelismSelector::VERBO: Function with Id 541:
+parallelismSelector::VERBO:     Interval: 3651 - 3651
+                                Latency: 3650 - 3650
+parallelismSelector::VERBO: Function with Id 542:
+parallelismSelector::VERBO:     Interval: 10 - 10
+                                Latency: 9 - 9
+parallelismSelector::VERBO: Function with Id 543:
+parallelismSelector::VERBO:     Interval: 4 - 4
+                                Latency: 3 - 3
+parallelismSelector::VERBO: Function with Id 544:
+parallelismSelector::VERBO:     Interval: 5 - 5
+                                Latency: 4 - 4
+parallelismSelector::VERBO: Function with Id 545:
+parallelismSelector::VERBO:     Interval: 6 - 6
+                                Latency: 5 - 5
+parallelismSelector::VERBO: Function with Id 546:
+parallelismSelector::VERBO:     Interval: 1 - 1
+                                Latency: 0 - 0
+parallelismSelector::VERBO: Function with Id 547:
+parallelismSelector::VERBO:     Interval: 97640450 - 97640450
+                                Latency: 97640449 - 97640449
+parallelismSelector::VERBO: Function with Id 548:
+parallelismSelector::VERBO:     Interval: 11 - 11
+                                Latency: 10 - 10
+parallelismSelector::VERBO: Adding CallGuidance(SourceRange: /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:92-92:13-64, TI: 3651) for RegionTask 'Task(T4,F540,R3)'
+parallelismSelector::VERBO: Adding CallGuidance(SourceRange: /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:102-102:22-51, TI: 10) for RegionTask 'Task(T4,F540,R3)'
+parallelismSelector::VERBO: Adding CallGuidance(SourceRange: /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:105-105:21-61, TI: 4) for RegionTask 'Task(T4,F540,R3)'
+parallelismSelector::VERBO: Adding CallGuidance(SourceRange: /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:107-107:28-68, TI: 4) for RegionTask 'Task(T4,F540,R3)'
+parallelismSelector::VERBO: Adding CallGuidance(SourceRange: /ssd/bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal.cpp:121-121:13-61, TI: 3651) for RegionTask 'Task(T4,F540,R3)'

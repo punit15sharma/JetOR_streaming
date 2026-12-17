@@ -492,11 +492,11 @@ reg jets_out_TVALID;
 wire    ap_CS_fsm_state1;
 reg    seeds_out_TDATA_blk_n;
 wire    ap_CS_fsm_state2;
-wire   [0:0] icmp_ln188_fu_4607_p2;
+wire   [0:0] icmp_ln190_fu_5873_p2;
 reg    jets_out_TDATA_blk_n;
-reg   [5:0] lshr_ln188_cast_reg_12157;
-wire   [4:0] trunc_ln188_fu_5514_p1;
-reg   [4:0] trunc_ln188_reg_12837;
+reg   [5:0] lshr_ln190_cast_reg_16133;
+wire   [4:0] trunc_ln190_fu_6774_p1;
+reg   [4:0] trunc_ln190_reg_16813;
 wire    grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_start;
 wire    grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_done;
 wire    grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_idle;
@@ -1455,11 +1455,11 @@ reg   [0:0] pending_jet_lane_valid_reg_2906;
 reg   [0:0] has_pending_seed_reg_2918;
 reg   [0:0] has_pending_jet_reg_2930;
 reg    grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_start_reg;
-reg    ap_predicate_op1036_write_state2;
-reg    ap_predicate_op1082_write_state2;
-reg    ap_predicate_op1085_write_state2;
-reg    ap_predicate_op1131_write_state2;
-reg    ap_block_state2_ignore_call227;
+reg    ap_predicate_op1432_write_state2;
+reg    ap_predicate_op1512_write_state2;
+reg    ap_predicate_op1516_write_state2;
+reg    ap_predicate_op1596_write_state2;
+reg    ap_block_state2_ignore_call451;
 reg    ap_block_state2_io;
 wire    ap_CS_fsm_state3;
 reg    grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_ap_start_reg;
@@ -1647,7 +1647,7 @@ reg   [0:0] c_killed_29_fu_490;
 reg   [0:0] c_killed_30_fu_494;
 reg   [0:0] c_killed_31_fu_498;
 reg   [5:0] batch_fu_510;
-wire   [5:0] batch_2_fu_4612_p2;
+wire   [5:0] batch_2_fu_5867_p2;
 reg    ap_block_state2;
 reg   [6:0] c_eta_fu_770;
 reg   [6:0] c_eta_1_fu_774;
@@ -1809,30 +1809,30 @@ reg   [19:0] c_sum_28_fu_1394;
 reg   [19:0] c_sum_29_fu_1398;
 reg   [19:0] c_sum_30_fu_1402;
 reg   [19:0] c_sum_31_fu_1406;
-wire   [375:0] zext_ln358_fu_5779_p1;
-wire   [375:0] zext_ln372_fu_6039_p1;
-wire   [10:0] zext_ln188_fu_4169_p1;
-wire   [10:0] add_ln188_fu_4173_p2;
-wire   [3:0] sub_i_i116_fu_5623_p2;
-wire   [0:0] pending_seed_lane_last_7_fu_5671_p2;
-wire   [0:0] pending_seed_lane_last_6_fu_5665_p2;
-wire   [0:0] pending_seed_lane_last_5_fu_5659_p2;
-wire   [0:0] pending_seed_lane_last_4_fu_5653_p2;
-wire   [0:0] pending_seed_lane_last_3_fu_5647_p2;
-wire   [0:0] pending_seed_lane_last_2_fu_5641_p2;
-wire   [0:0] pending_seed_lane_last_1_fu_5635_p2;
-wire   [0:0] pending_seed_lane_last_fu_5629_p2;
-wire   [368:0] zext_ln358_cast_fu_5677_p50;
-wire   [3:0] sub_i_i_fu_5883_p2;
-wire   [0:0] pending_jet_lane_last_7_fu_5931_p2;
-wire   [0:0] pending_jet_lane_last_6_fu_5925_p2;
-wire   [0:0] pending_jet_lane_last_5_fu_5919_p2;
-wire   [0:0] pending_jet_lane_last_4_fu_5913_p2;
-wire   [0:0] pending_jet_lane_last_3_fu_5907_p2;
-wire   [0:0] pending_jet_lane_last_2_fu_5901_p2;
-wire   [0:0] pending_jet_lane_last_1_fu_5895_p2;
-wire   [0:0] pending_jet_lane_last_fu_5889_p2;
-wire   [368:0] zext_ln372_cast_fu_5937_p50;
+wire   [375:0] zext_ln360_fu_7149_p1;
+wire   [375:0] zext_ln374_fu_7516_p1;
+wire   [10:0] zext_ln190_fu_4845_p1;
+wire   [10:0] add_ln190_fu_4849_p2;
+wire   [3:0] sub_i_i116_fu_6993_p2;
+wire   [0:0] pending_seed_lane_last_7_fu_7041_p2;
+wire   [0:0] pending_seed_lane_last_6_fu_7035_p2;
+wire   [0:0] pending_seed_lane_last_5_fu_7029_p2;
+wire   [0:0] pending_seed_lane_last_4_fu_7023_p2;
+wire   [0:0] pending_seed_lane_last_3_fu_7017_p2;
+wire   [0:0] pending_seed_lane_last_2_fu_7011_p2;
+wire   [0:0] pending_seed_lane_last_1_fu_7005_p2;
+wire   [0:0] pending_seed_lane_last_fu_6999_p2;
+wire   [368:0] zext_ln360_cast_fu_7047_p50;
+wire   [3:0] sub_i_i_fu_7360_p2;
+wire   [0:0] pending_jet_lane_last_7_fu_7408_p2;
+wire   [0:0] pending_jet_lane_last_6_fu_7402_p2;
+wire   [0:0] pending_jet_lane_last_5_fu_7396_p2;
+wire   [0:0] pending_jet_lane_last_4_fu_7390_p2;
+wire   [0:0] pending_jet_lane_last_3_fu_7384_p2;
+wire   [0:0] pending_jet_lane_last_2_fu_7378_p2;
+wire   [0:0] pending_jet_lane_last_1_fu_7372_p2;
+wire   [0:0] pending_jet_lane_last_fu_7366_p2;
+wire   [368:0] zext_ln374_cast_fu_7414_p50;
 wire    ap_CS_fsm_state9;
 reg   [8:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
@@ -2392,7 +2392,7 @@ jetFinder_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop grp_p_anon
     .c_eta_2(c_eta_2_fu_778),
     .c_eta_1(c_eta_1_fu_774),
     .c_eta(c_eta_fu_770),
-    .batch(trunc_ln188_reg_12837),
+    .batch(trunc_ln190_reg_16813),
     .cand_bank_eta_0_address0(grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_cand_bank_eta_0_address0),
     .cand_bank_eta_0_ce0(grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_cand_bank_eta_0_ce0),
     .cand_bank_eta_0_q0(cand_bank_eta_0_q0),
@@ -3935,7 +3935,7 @@ always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
         grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_start_reg <= 1'b0;
     end else begin
-        if ((~((1'b1 == ap_block_state2_io) | (1'b1 == ap_block_state2_ignore_call227)) & (icmp_ln188_fu_4607_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
+        if ((~((1'b1 == ap_block_state2_io) | (1'b1 == ap_block_state2_ignore_call451)) & (icmp_ln190_fu_5873_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
             grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_start_reg <= 1'b1;
         end else if ((grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_ready == 1'b1)) begin
             grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_ap_start_reg <= 1'b0;
@@ -3958,8 +3958,8 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
         batch_fu_510 <= 6'd0;
-    end else if ((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (icmp_ln188_fu_4607_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
-        batch_fu_510 <= batch_2_fu_4612_p2;
+    end else if ((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (icmp_ln190_fu_5873_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
+        batch_fu_510 <= batch_2_fu_5867_p2;
     end
 end
 
@@ -5191,13 +5191,13 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state1)) begin
-        lshr_ln188_cast_reg_12157 <= {{add_ln188_fu_4173_p2[10:5]}};
+        lshr_ln190_cast_reg_16133 <= {{add_ln190_fu_4849_p2[10:5]}};
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        trunc_ln188_reg_12837 <= trunc_ln188_fu_5514_p1;
+        trunc_ln190_reg_16813 <= trunc_ln190_fu_6774_p1;
     end
 end
 
@@ -5274,9 +5274,9 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_state2) & (ap_predicate_op1131_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-        jets_out_TDATA = zext_ln372_fu_6039_p1;
-    end else if (((1'b0 == ap_block_state2) & (ap_predicate_op1085_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+    if (((1'b0 == ap_block_state2) & (ap_predicate_op1596_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+        jets_out_TDATA = zext_ln374_fu_7516_p1;
+    end else if (((1'b0 == ap_block_state2) & (ap_predicate_op1516_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
         jets_out_TDATA = 376'd601226901190101306339707032778070279008174732520529886901066488712245510429339761526706943586500787976175353856;
     end else if (((1'b1 == ap_CS_fsm_state7) & (grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_jets_out_TVALID == 1'b1))) begin
         jets_out_TDATA = grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_jets_out_TDATA;
@@ -5286,7 +5286,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((has_pending_jet_reg_2930 == 1'd0) & (icmp_ln188_fu_4607_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)) | ((has_pending_jet_reg_2930 == 1'd1) & (icmp_ln188_fu_4607_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)))) begin
+    if ((((has_pending_jet_reg_2930 == 1'd0) & (icmp_ln190_fu_5873_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)) | ((has_pending_jet_reg_2930 == 1'd1) & (icmp_ln190_fu_5873_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)))) begin
         jets_out_TDATA_blk_n = jets_out_TREADY;
     end else begin
         jets_out_TDATA_blk_n = 1'b1;
@@ -5294,7 +5294,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1131_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)) | (~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1085_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)))) begin
+    if (((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1596_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)) | (~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1516_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)))) begin
         jets_out_TVALID = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state7)) begin
         jets_out_TVALID = grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_jets_out_TVALID;
@@ -5304,9 +5304,9 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_state2) & (ap_predicate_op1082_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-        seeds_out_TDATA = zext_ln358_fu_5779_p1;
-    end else if (((1'b0 == ap_block_state2) & (ap_predicate_op1036_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+    if (((1'b0 == ap_block_state2) & (ap_predicate_op1512_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+        seeds_out_TDATA = zext_ln360_fu_7149_p1;
+    end else if (((1'b0 == ap_block_state2) & (ap_predicate_op1432_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
         seeds_out_TDATA = 376'd601226901190101306339707032778070279008174732520529886901066488712245510429339761526706943586500787976175353856;
     end else if (((1'b1 == ap_CS_fsm_state7) & (grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_seeds_out_TVALID == 1'b1))) begin
         seeds_out_TDATA = grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_seeds_out_TDATA;
@@ -5316,7 +5316,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((has_pending_seed_reg_2918 == 1'd0) & (icmp_ln188_fu_4607_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)) | ((has_pending_seed_reg_2918 == 1'd1) & (icmp_ln188_fu_4607_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)))) begin
+    if ((((has_pending_seed_reg_2918 == 1'd0) & (icmp_ln190_fu_5873_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)) | ((has_pending_seed_reg_2918 == 1'd1) & (icmp_ln190_fu_5873_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)))) begin
         seeds_out_TDATA_blk_n = seeds_out_TREADY;
     end else begin
         seeds_out_TDATA_blk_n = 1'b1;
@@ -5324,7 +5324,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1082_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)) | (~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1036_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)))) begin
+    if (((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1512_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)) | (~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (ap_predicate_op1432_write_state2 == 1'b1) & (1'b1 == ap_CS_fsm_state2)))) begin
         seeds_out_TVALID = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state7)) begin
         seeds_out_TVALID = grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_seeds_out_TVALID;
@@ -5343,9 +5343,9 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_state2 : begin
-            if ((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (icmp_ln188_fu_4607_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
+            if ((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (icmp_ln190_fu_5873_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
                 ap_NS_fsm = ap_ST_fsm_state9;
-            end else if ((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (icmp_ln188_fu_4607_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
+            end else if ((~((1'b1 == ap_block_state2) | (1'b1 == ap_block_state2_io)) & (icmp_ln190_fu_5873_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
                 ap_NS_fsm = ap_ST_fsm_state3;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state2;
@@ -5390,7 +5390,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln188_fu_4173_p2 = (zext_ln188_fu_4169_p1 + 11'd31);
+assign add_ln190_fu_4849_p2 = (zext_ln190_fu_4845_p1 + 11'd31);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -5411,34 +5411,34 @@ assign ap_CS_fsm_state8 = ap_CS_fsm[32'd7];
 assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
 
 always @ (*) begin
-    ap_block_state2 = (((jets_out_TREADY == 1'b0) & (ap_predicate_op1131_write_state2 == 1'b1)) | ((jets_out_TREADY == 1'b0) & (ap_predicate_op1085_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1082_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1036_write_state2 == 1'b1)));
+    ap_block_state2 = (((jets_out_TREADY == 1'b0) & (ap_predicate_op1596_write_state2 == 1'b1)) | ((jets_out_TREADY == 1'b0) & (ap_predicate_op1516_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1512_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1432_write_state2 == 1'b1)));
 end
 
 always @ (*) begin
-    ap_block_state2_ignore_call227 = (((jets_out_TREADY == 1'b0) & (ap_predicate_op1131_write_state2 == 1'b1)) | ((jets_out_TREADY == 1'b0) & (ap_predicate_op1085_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1082_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1036_write_state2 == 1'b1)));
+    ap_block_state2_ignore_call451 = (((jets_out_TREADY == 1'b0) & (ap_predicate_op1596_write_state2 == 1'b1)) | ((jets_out_TREADY == 1'b0) & (ap_predicate_op1516_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1512_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1432_write_state2 == 1'b1)));
 end
 
 always @ (*) begin
-    ap_block_state2_io = (((jets_out_TREADY == 1'b0) & (ap_predicate_op1131_write_state2 == 1'b1)) | ((jets_out_TREADY == 1'b0) & (ap_predicate_op1085_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1082_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1036_write_state2 == 1'b1)));
+    ap_block_state2_io = (((jets_out_TREADY == 1'b0) & (ap_predicate_op1596_write_state2 == 1'b1)) | ((jets_out_TREADY == 1'b0) & (ap_predicate_op1516_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1512_write_state2 == 1'b1)) | ((seeds_out_TREADY == 1'b0) & (ap_predicate_op1432_write_state2 == 1'b1)));
 end
 
 always @ (*) begin
-    ap_predicate_op1036_write_state2 = ((has_pending_seed_reg_2918 == 1'd0) & (icmp_ln188_fu_4607_p2 == 1'd1));
+    ap_predicate_op1432_write_state2 = ((has_pending_seed_reg_2918 == 1'd0) & (icmp_ln190_fu_5873_p2 == 1'd1));
 end
 
 always @ (*) begin
-    ap_predicate_op1082_write_state2 = ((has_pending_seed_reg_2918 == 1'd1) & (icmp_ln188_fu_4607_p2 == 1'd1));
+    ap_predicate_op1512_write_state2 = ((has_pending_seed_reg_2918 == 1'd1) & (icmp_ln190_fu_5873_p2 == 1'd1));
 end
 
 always @ (*) begin
-    ap_predicate_op1085_write_state2 = ((has_pending_jet_reg_2930 == 1'd0) & (icmp_ln188_fu_4607_p2 == 1'd1));
+    ap_predicate_op1516_write_state2 = ((has_pending_jet_reg_2930 == 1'd0) & (icmp_ln190_fu_5873_p2 == 1'd1));
 end
 
 always @ (*) begin
-    ap_predicate_op1131_write_state2 = ((has_pending_jet_reg_2930 == 1'd1) & (icmp_ln188_fu_4607_p2 == 1'd1));
+    ap_predicate_op1596_write_state2 = ((has_pending_jet_reg_2930 == 1'd1) & (icmp_ln190_fu_5873_p2 == 1'd1));
 end
 
-assign batch_2_fu_4612_p2 = (batch_fu_510 + 6'd1);
+assign batch_2_fu_5867_p2 = (batch_fu_510 + 6'd1);
 
 assign cand_bank_eta_0_address0 = grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_cand_bank_eta_0_address0;
 
@@ -5610,43 +5610,43 @@ assign grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_a
 
 assign grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_ap_start = grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_ap_start_reg;
 
-assign icmp_ln188_fu_4607_p2 = ((batch_fu_510 == lshr_ln188_cast_reg_12157) ? 1'b1 : 1'b0);
+assign icmp_ln190_fu_5873_p2 = ((batch_fu_510 == lshr_ln190_cast_reg_16133) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_1_fu_5895_p2 = ((sub_i_i_fu_5883_p2 == 4'd1) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_1_fu_7372_p2 = ((sub_i_i_fu_7360_p2 == 4'd1) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_2_fu_5901_p2 = ((sub_i_i_fu_5883_p2 == 4'd2) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_2_fu_7378_p2 = ((sub_i_i_fu_7360_p2 == 4'd2) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_3_fu_5907_p2 = ((sub_i_i_fu_5883_p2 == 4'd3) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_3_fu_7384_p2 = ((sub_i_i_fu_7360_p2 == 4'd3) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_4_fu_5913_p2 = ((sub_i_i_fu_5883_p2 == 4'd4) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_4_fu_7390_p2 = ((sub_i_i_fu_7360_p2 == 4'd4) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_5_fu_5919_p2 = ((sub_i_i_fu_5883_p2 == 4'd5) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_5_fu_7396_p2 = ((sub_i_i_fu_7360_p2 == 4'd5) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_6_fu_5925_p2 = ((sub_i_i_fu_5883_p2 == 4'd6) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_6_fu_7402_p2 = ((sub_i_i_fu_7360_p2 == 4'd6) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_7_fu_5931_p2 = ((sub_i_i_fu_5883_p2 == 4'd7) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_7_fu_7408_p2 = ((sub_i_i_fu_7360_p2 == 4'd7) ? 1'b1 : 1'b0);
 
-assign pending_jet_lane_last_fu_5889_p2 = ((sub_i_i_fu_5883_p2 == 4'd0) ? 1'b1 : 1'b0);
+assign pending_jet_lane_last_fu_7366_p2 = ((sub_i_i_fu_7360_p2 == 4'd0) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_1_fu_5635_p2 = ((sub_i_i116_fu_5623_p2 == 4'd1) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_1_fu_7005_p2 = ((sub_i_i116_fu_6993_p2 == 4'd1) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_2_fu_5641_p2 = ((sub_i_i116_fu_5623_p2 == 4'd2) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_2_fu_7011_p2 = ((sub_i_i116_fu_6993_p2 == 4'd2) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_3_fu_5647_p2 = ((sub_i_i116_fu_5623_p2 == 4'd3) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_3_fu_7017_p2 = ((sub_i_i116_fu_6993_p2 == 4'd3) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_4_fu_5653_p2 = ((sub_i_i116_fu_5623_p2 == 4'd4) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_4_fu_7023_p2 = ((sub_i_i116_fu_6993_p2 == 4'd4) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_5_fu_5659_p2 = ((sub_i_i116_fu_5623_p2 == 4'd5) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_5_fu_7029_p2 = ((sub_i_i116_fu_6993_p2 == 4'd5) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_6_fu_5665_p2 = ((sub_i_i116_fu_5623_p2 == 4'd6) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_6_fu_7035_p2 = ((sub_i_i116_fu_6993_p2 == 4'd6) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_7_fu_5671_p2 = ((sub_i_i116_fu_5623_p2 == 4'd7) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_7_fu_7041_p2 = ((sub_i_i116_fu_6993_p2 == 4'd7) ? 1'b1 : 1'b0);
 
-assign pending_seed_lane_last_fu_5629_p2 = ((sub_i_i116_fu_5623_p2 == 4'd0) ? 1'b1 : 1'b0);
+assign pending_seed_lane_last_fu_6999_p2 = ((sub_i_i116_fu_6993_p2 == 4'd0) ? 1'b1 : 1'b0);
 
-assign sub_i_i116_fu_5623_p2 = ($signed(pending_seed_cnt_fu_502) + $signed(4'd15));
+assign sub_i_i116_fu_6993_p2 = ($signed(pending_seed_cnt_fu_502) + $signed(4'd15));
 
-assign sub_i_i_fu_5883_p2 = ($signed(pending_jet_cnt_fu_506) + $signed(4'd15));
+assign sub_i_i_fu_7360_p2 = ($signed(pending_jet_cnt_fu_506) + $signed(4'd15));
 
 assign tower_buf_eta_0_address0 = grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_tower_buf_eta_0_address0;
 
@@ -5776,20 +5776,20 @@ assign tower_buf_valid_7_address0 = grp_p_anonymous_namespace_eval_and_emit_Pipe
 
 assign tower_buf_valid_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_tower_buf_valid_7_ce0;
 
-assign trunc_ln188_fu_5514_p1 = batch_fu_510[4:0];
+assign trunc_ln190_fu_6774_p1 = batch_fu_510[4:0];
 
-assign zext_ln188_fu_4169_p1 = numCands;
+assign zext_ln190_fu_4845_p1 = numCands;
 
-assign zext_ln358_cast_fu_5677_p50 = {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{1'd1}, {pending_seed_lane_last_7_fu_5671_p2}}}, {pending_seed_lane_valid_7_reg_2726}}}, {pending_seed_lane_flags_7_fu_702}}}, {pending_seed_lane_pt_sroa_28_0_pending_seed_lane_pt_sroa_28_28_pending_seed_0_7_s_fu_734}}}, {pending_seed_lane_phi_fu_546}}}, {pending_seed_lane_eta_fu_514}}}, {pending_seed_lane_last_6_fu_5665_p2}}}, {pending_seed_lane_valid_6_reg_2738}}}, {pending_seed_lane_flags_6_fu_698}}}, {pending_seed_lane_pt_sroa_24_0_pending_seed_lane_pt_sroa_24_24_pending_seed_0_6_s_fu_730}}}, {pending_seed_lane_phi_1_fu_550}}}, {pending_seed_lane_eta_1_fu_518}}}, {pending_seed_lane_last_5_fu_5659_p2}}}, {pending_seed_lane_valid_5_reg_2750}}}, {pending_seed_lane_flags_5_fu_694}}}, {pending_seed_lane_pt_sroa_20_0_pending_seed_lane_pt_sroa_20_20_pending_seed_0_5_s_fu_726}}}, {pending_seed_lane_phi_2_fu_554}}}, {pending_seed_lane_eta_2_fu_522}}}, {pending_seed_lane_last_4_fu_5653_p2}}}, {pending_seed_lane_valid_4_reg_2762}}}, 
-    {pending_seed_lane_flags_4_fu_690}}}, {pending_seed_lane_pt_sroa_16_0_pending_seed_lane_pt_sroa_16_16_pending_seed_0_4_s_fu_722}}}, {pending_seed_lane_phi_3_fu_558}}}, {pending_seed_lane_eta_3_fu_526}}}, {pending_seed_lane_last_3_fu_5647_p2}}}, {pending_seed_lane_valid_3_reg_2774}}}, {pending_seed_lane_flags_3_fu_686}}}, {pending_seed_lane_pt_sroa_12_0_pending_seed_lane_pt_sroa_12_12_pending_seed_0_3_s_fu_718}}}, {pending_seed_lane_phi_4_fu_562}}}, {pending_seed_lane_eta_4_fu_530}}}, {pending_seed_lane_last_2_fu_5641_p2}}}, {pending_seed_lane_valid_2_reg_2786}}}, {pending_seed_lane_flags_2_fu_682}}}, {pending_seed_lane_pt_sroa_8_0_pending_seed_lane_pt_sroa_8_8_pending_seed_0_2_2_0_fu_714}}}, {pending_seed_lane_phi_5_fu_566}}}, {pending_seed_lane_eta_5_fu_534}}}, {pending_seed_lane_last_1_fu_5635_p2}}}, {pending_seed_lane_valid_1_reg_2798}}}, {pending_seed_lane_flags_1_fu_678}}}, {pending_seed_lane_pt_sroa_4_0_pending_seed_lane_pt_sroa_4_4_pending_seed_0_1_2_0_fu_710}}}, {pending_seed_lane_phi_6_fu_570}}}, {pending_seed_lane_eta_6_fu_538}}}, 
-    {pending_seed_lane_last_fu_5629_p2}}}, {pending_seed_lane_valid_reg_2810}}}, {pending_seed_lane_flags_fu_674}}}, {pending_seed_lane_pt_sroa_0_0_pending_seed_lane_pt_sroa_0_0_pending_seed_0_0_2_0_fu_706}}}, {pending_seed_lane_phi_7_fu_574}}}, {pending_seed_lane_eta_7_fu_542}};
+assign zext_ln360_cast_fu_7047_p50 = {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{1'd1}, {pending_seed_lane_last_7_fu_7041_p2}}}, {pending_seed_lane_valid_7_reg_2726}}}, {pending_seed_lane_flags_7_fu_702}}}, {pending_seed_lane_pt_sroa_28_0_pending_seed_lane_pt_sroa_28_28_pending_seed_0_7_s_fu_734}}}, {pending_seed_lane_phi_fu_546}}}, {pending_seed_lane_eta_fu_514}}}, {pending_seed_lane_last_6_fu_7035_p2}}}, {pending_seed_lane_valid_6_reg_2738}}}, {pending_seed_lane_flags_6_fu_698}}}, {pending_seed_lane_pt_sroa_24_0_pending_seed_lane_pt_sroa_24_24_pending_seed_0_6_s_fu_730}}}, {pending_seed_lane_phi_1_fu_550}}}, {pending_seed_lane_eta_1_fu_518}}}, {pending_seed_lane_last_5_fu_7029_p2}}}, {pending_seed_lane_valid_5_reg_2750}}}, {pending_seed_lane_flags_5_fu_694}}}, {pending_seed_lane_pt_sroa_20_0_pending_seed_lane_pt_sroa_20_20_pending_seed_0_5_s_fu_726}}}, {pending_seed_lane_phi_2_fu_554}}}, {pending_seed_lane_eta_2_fu_522}}}, {pending_seed_lane_last_4_fu_7023_p2}}}, {pending_seed_lane_valid_4_reg_2762}}}, 
+    {pending_seed_lane_flags_4_fu_690}}}, {pending_seed_lane_pt_sroa_16_0_pending_seed_lane_pt_sroa_16_16_pending_seed_0_4_s_fu_722}}}, {pending_seed_lane_phi_3_fu_558}}}, {pending_seed_lane_eta_3_fu_526}}}, {pending_seed_lane_last_3_fu_7017_p2}}}, {pending_seed_lane_valid_3_reg_2774}}}, {pending_seed_lane_flags_3_fu_686}}}, {pending_seed_lane_pt_sroa_12_0_pending_seed_lane_pt_sroa_12_12_pending_seed_0_3_s_fu_718}}}, {pending_seed_lane_phi_4_fu_562}}}, {pending_seed_lane_eta_4_fu_530}}}, {pending_seed_lane_last_2_fu_7011_p2}}}, {pending_seed_lane_valid_2_reg_2786}}}, {pending_seed_lane_flags_2_fu_682}}}, {pending_seed_lane_pt_sroa_8_0_pending_seed_lane_pt_sroa_8_8_pending_seed_0_2_2_0_fu_714}}}, {pending_seed_lane_phi_5_fu_566}}}, {pending_seed_lane_eta_5_fu_534}}}, {pending_seed_lane_last_1_fu_7005_p2}}}, {pending_seed_lane_valid_1_reg_2798}}}, {pending_seed_lane_flags_1_fu_678}}}, {pending_seed_lane_pt_sroa_4_0_pending_seed_lane_pt_sroa_4_4_pending_seed_0_1_2_0_fu_710}}}, {pending_seed_lane_phi_6_fu_570}}}, {pending_seed_lane_eta_6_fu_538}}}, 
+    {pending_seed_lane_last_fu_6999_p2}}}, {pending_seed_lane_valid_reg_2810}}}, {pending_seed_lane_flags_fu_674}}}, {pending_seed_lane_pt_sroa_0_0_pending_seed_lane_pt_sroa_0_0_pending_seed_0_0_2_0_fu_706}}}, {pending_seed_lane_phi_7_fu_574}}}, {pending_seed_lane_eta_7_fu_542}};
 
-assign zext_ln358_fu_5779_p1 = zext_ln358_cast_fu_5677_p50;
+assign zext_ln360_fu_7149_p1 = zext_ln360_cast_fu_7047_p50;
 
-assign zext_ln372_cast_fu_5937_p50 = {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{1'd1}, {pending_jet_lane_last_7_fu_5931_p2}}}, {pending_jet_lane_valid_7_reg_2822}}}, {pending_jet_lane_flags_7_fu_606}}}, {pending_jet_lane_pt_sroa_28_0_pending_jet_lane_pt_sroa_28_28_pending_jet_0_7_2_0_fu_766}}}, {pending_jet_lane_phi_7_fu_638}}}, {pending_jet_lane_eta_7_fu_670}}}, {pending_jet_lane_last_6_fu_5925_p2}}}, {pending_jet_lane_valid_6_reg_2834}}}, {pending_jet_lane_flags_6_fu_602}}}, {pending_jet_lane_pt_sroa_24_0_pending_jet_lane_pt_sroa_24_24_pending_jet_0_6_2_0_fu_762}}}, {pending_jet_lane_phi_6_fu_634}}}, {pending_jet_lane_eta_6_fu_666}}}, {pending_jet_lane_last_5_fu_5919_p2}}}, {pending_jet_lane_valid_5_reg_2846}}}, {pending_jet_lane_flags_5_fu_598}}}, {pending_jet_lane_pt_sroa_20_0_pending_jet_lane_pt_sroa_20_20_pending_jet_0_5_2_0_fu_758}}}, {pending_jet_lane_phi_5_fu_630}}}, {pending_jet_lane_eta_5_fu_662}}}, {pending_jet_lane_last_4_fu_5913_p2}}}, {pending_jet_lane_valid_4_reg_2858}}}, {pending_jet_lane_flags_4_fu_594}}}, 
-    {pending_jet_lane_pt_sroa_16_0_pending_jet_lane_pt_sroa_16_16_pending_jet_0_4_2_0_fu_754}}}, {pending_jet_lane_phi_4_fu_626}}}, {pending_jet_lane_eta_4_fu_658}}}, {pending_jet_lane_last_3_fu_5907_p2}}}, {pending_jet_lane_valid_3_reg_2870}}}, {pending_jet_lane_flags_3_fu_590}}}, {pending_jet_lane_pt_sroa_12_0_pending_jet_lane_pt_sroa_12_12_pending_jet_0_3_2_0_fu_750}}}, {pending_jet_lane_phi_3_fu_622}}}, {pending_jet_lane_eta_3_fu_654}}}, {pending_jet_lane_last_2_fu_5901_p2}}}, {pending_jet_lane_valid_2_reg_2882}}}, {pending_jet_lane_flags_2_fu_586}}}, {pending_jet_lane_pt_sroa_8_0_pending_jet_lane_pt_sroa_8_8_pending_jet_0_2_2_0_0_s_fu_746}}}, {pending_jet_lane_phi_2_fu_618}}}, {pending_jet_lane_eta_2_fu_650}}}, {pending_jet_lane_last_1_fu_5895_p2}}}, {pending_jet_lane_valid_1_reg_2894}}}, {pending_jet_lane_flags_1_fu_582}}}, {pending_jet_lane_pt_sroa_4_0_pending_jet_lane_pt_sroa_4_4_pending_jet_0_1_2_0_0_s_fu_742}}}, {pending_jet_lane_phi_1_fu_614}}}, {pending_jet_lane_eta_1_fu_646}}}, {pending_jet_lane_last_fu_5889_p2}}}, 
+assign zext_ln374_cast_fu_7414_p50 = {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{1'd1}, {pending_jet_lane_last_7_fu_7408_p2}}}, {pending_jet_lane_valid_7_reg_2822}}}, {pending_jet_lane_flags_7_fu_606}}}, {pending_jet_lane_pt_sroa_28_0_pending_jet_lane_pt_sroa_28_28_pending_jet_0_7_2_0_fu_766}}}, {pending_jet_lane_phi_7_fu_638}}}, {pending_jet_lane_eta_7_fu_670}}}, {pending_jet_lane_last_6_fu_7402_p2}}}, {pending_jet_lane_valid_6_reg_2834}}}, {pending_jet_lane_flags_6_fu_602}}}, {pending_jet_lane_pt_sroa_24_0_pending_jet_lane_pt_sroa_24_24_pending_jet_0_6_2_0_fu_762}}}, {pending_jet_lane_phi_6_fu_634}}}, {pending_jet_lane_eta_6_fu_666}}}, {pending_jet_lane_last_5_fu_7396_p2}}}, {pending_jet_lane_valid_5_reg_2846}}}, {pending_jet_lane_flags_5_fu_598}}}, {pending_jet_lane_pt_sroa_20_0_pending_jet_lane_pt_sroa_20_20_pending_jet_0_5_2_0_fu_758}}}, {pending_jet_lane_phi_5_fu_630}}}, {pending_jet_lane_eta_5_fu_662}}}, {pending_jet_lane_last_4_fu_7390_p2}}}, {pending_jet_lane_valid_4_reg_2858}}}, {pending_jet_lane_flags_4_fu_594}}}, 
+    {pending_jet_lane_pt_sroa_16_0_pending_jet_lane_pt_sroa_16_16_pending_jet_0_4_2_0_fu_754}}}, {pending_jet_lane_phi_4_fu_626}}}, {pending_jet_lane_eta_4_fu_658}}}, {pending_jet_lane_last_3_fu_7384_p2}}}, {pending_jet_lane_valid_3_reg_2870}}}, {pending_jet_lane_flags_3_fu_590}}}, {pending_jet_lane_pt_sroa_12_0_pending_jet_lane_pt_sroa_12_12_pending_jet_0_3_2_0_fu_750}}}, {pending_jet_lane_phi_3_fu_622}}}, {pending_jet_lane_eta_3_fu_654}}}, {pending_jet_lane_last_2_fu_7378_p2}}}, {pending_jet_lane_valid_2_reg_2882}}}, {pending_jet_lane_flags_2_fu_586}}}, {pending_jet_lane_pt_sroa_8_0_pending_jet_lane_pt_sroa_8_8_pending_jet_0_2_2_0_0_s_fu_746}}}, {pending_jet_lane_phi_2_fu_618}}}, {pending_jet_lane_eta_2_fu_650}}}, {pending_jet_lane_last_1_fu_7372_p2}}}, {pending_jet_lane_valid_1_reg_2894}}}, {pending_jet_lane_flags_1_fu_582}}}, {pending_jet_lane_pt_sroa_4_0_pending_jet_lane_pt_sroa_4_4_pending_jet_0_1_2_0_0_s_fu_742}}}, {pending_jet_lane_phi_1_fu_614}}}, {pending_jet_lane_eta_1_fu_646}}}, {pending_jet_lane_last_fu_7366_p2}}}, 
     {pending_jet_lane_valid_reg_2906}}}, {pending_jet_lane_flags_fu_578}}}, {pending_jet_lane_pt_sroa_0_0_pending_jet_lane_pt_sroa_0_0_pending_jet_0_0_2_0_0_s_fu_738}}}, {pending_jet_lane_phi_fu_610}}}, {pending_jet_lane_eta_fu_642}};
 
-assign zext_ln372_fu_6039_p1 = zext_ln372_cast_fu_5937_p50;
+assign zext_ln374_fu_7516_p1 = zext_ln374_cast_fu_7414_p50;
 
 endmodule //jetFinder_p_anonymous_namespace_eval_and_emit

@@ -851,7 +851,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "8", "EstimateLatencyMax" : "32",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "9", "EstimateLatencyMax" : "33",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -937,7 +937,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "cand_bank_valid_7", "Type" : "Memory", "Direction" : "O"}],
 		"Loop" : [
 			{"Name" : "ingest_loop", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter2", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter2", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter3", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter3", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
 	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_3_7_1_1_U1", "Parent" : "0"},
 	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_3_6_1_1_U2", "Parent" : "0"},
 	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.sparsemux_17_3_13_1_1_U3", "Parent" : "0"},
@@ -1016,52 +1016,52 @@ set ArgLastReadFirstWriteLatency {
 		tower_buf_valid_5 {Type O LastRead -1 FirstWrite 0}
 		tower_buf_valid_6 {Type O LastRead -1 FirstWrite 0}
 		tower_buf_valid_7 {Type O LastRead -1 FirstWrite 0}
-		cand_bank_eta_0 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_eta_1 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_eta_2 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_eta_3 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_eta_4 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_eta_5 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_eta_6 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_eta_7 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_0 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_1 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_2 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_3 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_4 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_5 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_6 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_phi_7 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_0 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_1 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_2 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_3 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_4 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_5 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_6 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_pt_7 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_0 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_1 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_2 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_3 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_4 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_5 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_6 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_flags_7 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_0 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_1 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_2 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_3 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_4 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_5 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_6 {Type O LastRead -1 FirstWrite 2}
-		cand_bank_valid_7 {Type O LastRead -1 FirstWrite 2}}}
+		cand_bank_eta_0 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_eta_1 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_eta_2 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_eta_3 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_eta_4 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_eta_5 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_eta_6 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_eta_7 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_0 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_1 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_2 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_3 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_4 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_5 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_6 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_phi_7 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_0 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_1 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_2 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_3 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_4 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_5 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_6 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_pt_7 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_0 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_1 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_2 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_3 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_4 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_5 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_6 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_flags_7 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_0 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_1 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_2 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_3 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_4 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_5 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_6 {Type O LastRead -1 FirstWrite 3}
+		cand_bank_valid_7 {Type O LastRead -1 FirstWrite 3}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "8", "Max" : "32"}
-	, {"Name" : "Interval", "Min" : "8", "Max" : "32"}
+	{"Name" : "Latency", "Min" : "9", "Max" : "33"}
+	, {"Name" : "Interval", "Min" : "9", "Max" : "33"}
 ]}
 
 set PipelineEnableSignalInfo {[

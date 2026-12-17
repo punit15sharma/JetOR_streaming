@@ -5981,11 +5981,17 @@ ingest_loop:
 #pragma HLS ARRAY_PARTITION variable=packed_cand complete
 #pragma HLS ARRAY_PARTITION variable=is_cand complete
 
- bool seen_last = false;
+ ap_uint<WORDS_PER_CLK> last_mask = 0;
         VITIS_LOOP_99_1: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
+ last_mask[l] = ((beat.lane[l].valid == 1) && (beat.lane[l].last == 1)) ? 1 : 0;
+        }
+
+        VITIS_LOOP_104_2: for (int l = 0; l < WORDS_PER_CLK; l++) {
+#pragma HLS UNROLL
  Cell c = beat.lane[l];
-            bool active = !seen_last && (c.valid == 1);
+            bool before_last = (l == 0) ? true : (last_mask.range(l - 1, 0) == 0);
+            bool active = before_last && (c.valid == 1);
             bool in_range = active && (c.eta < ETA_BINS) && (c.phi < PHI_BINS) && (c.pt > 0);
 
             CompactTower t;
@@ -6003,22 +6009,18 @@ ingest_loop:
             cc.valid = (in_range && (t.pt >= seedThresh)) ? (ap_uint<1>)1 : (ap_uint<1>)0;
             raw_cand[l] = cc;
             is_cand[l] = (cc.valid == 1);
-
-            if (active && (c.last == 1)) {
-                seen_last = true;
-            }
         }
 
         ap_uint<4> cnt = 0;
         compact8<CompactCand>(raw_cand, is_cand, packed_cand, cnt);
 
         ap_uint<3> base_mod = (ap_uint<3>)(cands & 7);
-        VITIS_LOOP_130_2: for (int bank = 0; bank < WORDS_PER_CLK; bank++) {
+        VITIS_LOOP_132_3: for (int bank = 0; bank < WORDS_PER_CLK; bank++) {
 #pragma HLS UNROLL
  ap_uint<3> k = (ap_uint<3>)((bank - base_mod) & 7);
             ap_uint<10> dst = cands + (ap_uint<10>)k;
             if ((ap_uint<4>)k < cnt && dst < MAX_CANDS) {
-                cand_bank[bank][dst >> 3] = packed_cand[k];
+                cand_bank[bank][dst.range(8, 3)] = packed_cand[k];
             }
         }
 
@@ -6026,7 +6028,7 @@ ingest_loop:
         cands = (next_cands < MAX_CANDS) ? next_cands : (ap_uint<10>)MAX_CANDS;
         beats = (ap_uint<7>)(b + 1);
 
-        if (beat.last == 1 || seen_last) {
+        if (beat.last == 1 || last_mask != 0) {
             break;
         }
     }
@@ -6080,7 +6082,7 @@ batch_loop:
         for (int r = 0; r < CAND_PAR_ROWS; r++) {
 #pragma HLS PIPELINE II=1
  ap_uint<7> row = (ap_uint<7>)(row_base + r);
-            VITIS_LOOP_197_1: for (int l = 0; l < WORDS_PER_CLK; l++) {
+            VITIS_LOOP_199_1: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  int idx = r * WORDS_PER_CLK + l;
                 ap_uint<10> global_idx = batch_base + (ap_uint<10>)idx;
@@ -6102,12 +6104,12 @@ batch_loop:
 #pragma HLS LOOP_TRIPCOUNT min=5 avg=14 max=29
  CompactTower t_lane[WORDS_PER_CLK];
 #pragma HLS ARRAY_PARTITION variable=t_lane complete
- VITIS_LOOP_219_2: for (int l = 0; l < WORDS_PER_CLK; l++) {
+ VITIS_LOOP_221_2: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  t_lane[l] = tower_buf[b][l];
             }
 
-            VITIS_LOOP_224_3: for (int p = 0; p < CAND_PAR; p++) {
+            VITIS_LOOP_226_3: for (int p = 0; p < CAND_PAR; p++) {
 #pragma HLS UNROLL
  bool kill_l[WORDS_PER_CLK];
                 ap_uint<13> add_l[WORDS_PER_CLK];
@@ -6118,7 +6120,7 @@ batch_loop:
                 ap_uint<6> cp = c_phi[p];
                 ap_uint<13> cpt = c_pt[p];
 
-                VITIS_LOOP_235_4: for (int l = 0; l < WORDS_PER_CLK; l++) {
+                VITIS_LOOP_237_4: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  CompactTower t = t_lane[l];
                     ap_int<8> de = (ap_int<8>)t.eta - (ap_int<8>)ce;
@@ -6166,7 +6168,7 @@ batch_loop:
 #pragma HLS ARRAY_PARTITION variable=seed_mask complete
 #pragma HLS ARRAY_PARTITION variable=jet_mask complete
 
- VITIS_LOOP_283_5: for (int l = 0; l < WORDS_PER_CLK; l++) {
+ VITIS_LOOP_285_5: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  int idx = r * WORDS_PER_CLK + l;
                 bool is_seed = c_valid[idx] && !c_killed[idx];
@@ -6199,7 +6201,7 @@ batch_loop:
                     seeds_out.write(pending_seed);
                 }
                 CellBeat sb = make_empty_beat(0);
-                VITIS_LOOP_316_6: for (int l = 0; l < WORDS_PER_CLK; l++) {
+                VITIS_LOOP_318_6: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  if ((ap_uint<4>)l < seed_cnt) {
                         sb.lane[l] = packed_seeds[l];
@@ -6217,7 +6219,7 @@ batch_loop:
                     jets_out.write(pending_jet);
                 }
                 CellBeat jb = make_empty_beat(0);
-                VITIS_LOOP_334_7: for (int l = 0; l < WORDS_PER_CLK; l++) {
+                VITIS_LOOP_336_7: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  if ((ap_uint<4>)l < jet_cnt) {
                         jb.lane[l] = packed_jets[l];
@@ -6235,7 +6237,7 @@ batch_loop:
 
     if (has_pending_seed) {
         pending_seed.last = 1;
-        VITIS_LOOP_352_8: for (int l = 0; l < WORDS_PER_CLK; l++) {
+        VITIS_LOOP_354_8: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  if ((ap_uint<4>)l == (ap_uint<4>)(pending_seed_cnt - 1)) {
                 pending_seed.lane[l].last = 1;
@@ -6249,7 +6251,7 @@ batch_loop:
 
     if (has_pending_jet) {
         pending_jet.last = 1;
-        VITIS_LOOP_366_9: for (int l = 0; l < WORDS_PER_CLK; l++) {
+        VITIS_LOOP_368_9: for (int l = 0; l < WORDS_PER_CLK; l++) {
 #pragma HLS UNROLL
  if ((ap_uint<4>)l == (ap_uint<4>)(pending_jet_cnt - 1)) {
                 pending_jet.lane[l].last = 1;
@@ -6268,7 +6270,7 @@ __attribute__((sdx_kernel("jetFinder", 0))) void jetFinder(hls::stream<CellBeat>
                hls::stream<CellBeat> &jets_out) {
 #line 1 "directive"
 #pragma HLSDIRECTIVE TOP name=jetFinder
-# 382 "seed_finder.cpp"
+# 384 "seed_finder.cpp"
 
 #pragma HLS INTERFACE axis port=cells_in
 #pragma HLS INTERFACE axis port=seeds_out

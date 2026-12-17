@@ -1,0 +1,28 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../Kernel_Connector_4x_test.cpp in debug mode
+   Compiling ../../../../Kernel_Connector_4x.cpp in debug mode
+   Generating csim.exe
+Reading myfile_1.hex.txt
+Lane 0: 110 raw towers -> 3 final jets
+  jet: et=51 eta=14 phi=49 last=0
+  jet: et=3489 eta=54 phi=6 last=0
+  jet: et=3261 eta=59 phi=38 last=1
+Lane 1: 110 raw towers -> 3 final jets
+  jet: et=3261 eta=59 phi=38 last=0
+  jet: et=3489 eta=54 phi=6 last=0
+  jet: et=51 eta=14 phi=49 last=1
+Lane 2: 110 raw towers -> 3 final jets
+  jet: et=51 eta=14 phi=43 last=0
+  jet: et=3489 eta=54 phi=0 last=0
+  jet: et=3261 eta=59 phi=32 last=1
+Lane 3: 110 raw towers -> 3 final jets
+  jet: et=3261 eta=59 phi=0 last=0
+  jet: et=3489 eta=54 phi=32 last=0
+  jet: et=51 eta=14 phi=11 last=1
+Wrote 1 events to final_jets.txt
+Wrote 1 events to ../../../../final_jets.txt
+4-lane end-to-end verification PASSED (8 events across 4 parallel lanes)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 14
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

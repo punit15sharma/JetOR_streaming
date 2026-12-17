@@ -1,6 +1,6 @@
 
 set TopModule "jetFinder"
-set ClockPeriod 4
+set ClockPeriod 3.125
 set ClockList ap_clk
 set HasVivadoClockPeriod 0
 set CombLogicFlag 0
@@ -41,7 +41,7 @@ set ExportMCPathFlag 0
 set SCTraceFileName mytrace
 set SCTraceFileFormat vcd
 set SCTraceOption all
-set TargetInfo xcu250:-figd2104:-2L-e
+set TargetInfo xcvp1802:-vsva5601:-2MP-e-S
 set SourceFiles {sc {} c ../../seed_finder.cpp}
 set SourceFlags {sc {} c {{}}}
 set DirectiveFile {}
@@ -61,5 +61,5 @@ set DefaultPlatform DefaultPlatform
 set multiClockList {}
 set SCPortClockMap {}
 set intNbAccess 0
-set PlatformFiles {{DefaultPlatform {xilinx/virtexuplus/virtexuplus}}}
+set PlatformFiles {{DefaultPlatform {xilinx/versal/versal}}}
 set HPFPO 0

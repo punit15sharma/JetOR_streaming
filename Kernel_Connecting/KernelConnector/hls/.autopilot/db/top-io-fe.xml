@@ -1,14 +1,44 @@
 <root versionMajor = "1" versionMinor = "5">
-  <kernel src_name="Kernel_Connector" language="c" hwCtrl="ap_ctrl_hs" mem_layout="fpga64-xilinx-none">
+  <kernel src_name="Kernel_Connector_4x" language="c" hwCtrl="ap_ctrl_hs" mem_layout="fpga64-xilinx-none">
     <args>
-      <arg id="0" access_type="r" src_name="InputStream" src_type="stream&lt;int, 0&gt;&amp;" src_isptr="1" src_bitwidth="32" src_size_or_depth="1">
-        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="InputStream" hw_bitwidth="32" hw_size_or_depth="0" hw_kernel_support="true">
+      <arg id="0" access_type="r" src_name="InputStream0" src_type="stream&lt;TowerWordBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="576" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="InputStream0" hw_bitwidth="528" hw_size_or_depth="0" hw_kernel_support="true">
           <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
         </hw>
       </arg>
-      <arg id="1" access_type="w" src_name="OutStream" src_type="stream&lt;int, 0&gt;&amp;" src_isptr="1" src_bitwidth="32" src_size_or_depth="1">
-        <hw hw_usage="data" hw_interface="FIFO" hw_name="OutStream" hw_bitwidth="32" hw_size_or_depth="0" hw_kernel_support="false">
-          <constraint constraint_type="pragma interface" mode="ap_fifo" register_option="0"/>
+      <arg id="1" access_type="r" src_name="InputStream1" src_type="stream&lt;TowerWordBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="576" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="InputStream1" hw_bitwidth="528" hw_size_or_depth="0" hw_kernel_support="true">
+          <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
+        </hw>
+      </arg>
+      <arg id="2" access_type="r" src_name="InputStream2" src_type="stream&lt;TowerWordBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="576" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="InputStream2" hw_bitwidth="528" hw_size_or_depth="0" hw_kernel_support="true">
+          <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
+        </hw>
+      </arg>
+      <arg id="3" access_type="r" src_name="InputStream3" src_type="stream&lt;TowerWordBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="576" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="InputStream3" hw_bitwidth="528" hw_size_or_depth="0" hw_kernel_support="true">
+          <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
+        </hw>
+      </arg>
+      <arg id="4" access_type="w" src_name="OutStream0" src_type="stream&lt;JetBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="800" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="OutStream0" hw_bitwidth="464" hw_size_or_depth="0" hw_kernel_support="true">
+          <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
+        </hw>
+      </arg>
+      <arg id="5" access_type="w" src_name="OutStream1" src_type="stream&lt;JetBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="800" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="OutStream1" hw_bitwidth="464" hw_size_or_depth="0" hw_kernel_support="true">
+          <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
+        </hw>
+      </arg>
+      <arg id="6" access_type="w" src_name="OutStream2" src_type="stream&lt;JetBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="800" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="OutStream2" hw_bitwidth="464" hw_size_or_depth="0" hw_kernel_support="true">
+          <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
+        </hw>
+      </arg>
+      <arg id="7" access_type="w" src_name="OutStream3" src_type="stream&lt;JetBeat, 0&gt;&amp;" src_isptr="1" src_bitwidth="800" src_size_or_depth="1">
+        <hw hw_usage="data" hw_interface="AXI-Stream" hw_name="OutStream3" hw_bitwidth="464" hw_size_or_depth="0" hw_kernel_support="true">
+          <constraint constraint_type="pragma interface" mode="axis" register_option="1" register_mode="both"/>
         </hw>
       </arg>
     </args>

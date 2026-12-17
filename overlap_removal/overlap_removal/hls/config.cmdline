@@ -1,0 +1,3 @@
+relativeroot=/ssd/bnl_home/ahead_user16/far_ahead
+original_argv=--mode hls --csim --config /bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal/hls_config.cfg --work_dir /bnl_home/ahead_user16/far_ahead/overlap_removal/overlap_removal 
+

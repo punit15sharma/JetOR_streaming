@@ -44,182 +44,185 @@
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:100:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="ingest_8wide" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:131:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:105:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="ingest_8wide" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:161:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:133:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="ingest_8wide" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:163:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="off" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:169:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:171:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=c_eta complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:170:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:172:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=c_phi complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:171:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:173:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=c_pt complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:172:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:174:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=c_flags complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:173:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:175:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=c_valid complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:174:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:176:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=c_killed complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:175:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:177:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=c_sum complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:189:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:191:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="min=1 avg=2 max=4" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:195:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:197:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:198:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:200:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:215:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:217:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
-    </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:216:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="min=5 avg=14 max=29" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:218:9" msg_body="HLS pragma dump">
-        <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=t_lane complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+        <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="min=5 avg=14 max=29" ARG_PragmaType="loop_tripcount" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:220:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=t_lane complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:222:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:225:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:227:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:228:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:230:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=kill_l complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:229:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:231:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=add_l complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:236:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:238:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:269:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:271:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:276:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:278:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=raw_seeds complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:277:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:279:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=raw_jets complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:278:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:280:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=packed_seeds complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:279:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:281:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=packed_jets complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:280:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:282:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=seed_mask complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:281:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:283:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=jet_mask complete" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:284:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:286:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:317:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:319:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:335:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:337:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:353:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:355:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:367:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:369:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="eval_and_emit" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="directive:1:9" msg_body="HLS pragma dump">
         <args ARG_PragmaContext="directive" ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=jetFinder" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:383:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:385:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="axis port=cells_in" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:384:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:386:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="axis port=seeds_out" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:385:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:387:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="axis port=jets_out" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:386:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:388:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=cells_in compact=bit" ARG_PragmaType="aggregate" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:387:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:389:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=seeds_out compact=bit" ARG_PragmaType="aggregate" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:388:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:390:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=jets_out compact=bit" ARG_PragmaType="aggregate" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:389:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:391:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_ctrl_hs port=return" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:393:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:395:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=tower_buf complete dim=2" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:394:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:396:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=cand_bank complete dim=1" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:395:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:397:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=tower_buf type=ram_2p impl=lutram" ARG_PragmaType="bind_storage" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:396:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="seed_finder.cpp:398:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="jetFinder" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=cand_bank type=ram_2p impl=lutram" ARG_PragmaType="bind_storage" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:127:9" msg_body="Inlining function 'void (anonymous namespace)::compact8&lt;(anonymous namespace)::CompactCand&gt;((anonymous namespace)::CompactCand const*, bool const*, (anonymous namespace)::CompactCand*, ap_uint&lt;4&gt;&amp;)' into '(anonymous namespace)::ingest_8wide(hls::stream&lt;CellBeat, 0&gt;&amp;, (anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;&amp;, ap_uint&lt;10&gt;&amp;)'">
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:129:9" msg_body="Inlining function 'void (anonymous namespace)::compact8&lt;(anonymous namespace)::CompactCand&gt;((anonymous namespace)::CompactCand const*, bool const*, (anonymous namespace)::CompactCand*, ap_uint&lt;4&gt;&amp;)' into '(anonymous namespace)::ingest_8wide(hls::stream&lt;CellBeat, 0&gt;&amp;, (anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;&amp;, ap_uint&lt;10&gt;&amp;)'">
         <args Callee="void (anonymous namespace)::compact8&lt;(anonymous namespace)::CompactCand&gt;((anonymous namespace)::CompactCand const*, bool const*, (anonymous namespace)::CompactCand*, ap_uint&lt;4&gt;&amp;)" Callee-DebugLoc="File seed_finder.cpp Line 48 Column 0" Caller="(anonymous namespace)::ingest_8wide(hls::stream&lt;CellBeat, 0&gt;&amp;, (anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;&amp;, ap_uint&lt;10&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 80 Column 0"/>
     </msg>
     <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:37:14" msg_body="Inlining function '(anonymous namespace)::make_empty_cell()' into '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)'">
         <args Callee="(anonymous namespace)::make_empty_cell()" Callee-DebugLoc="File seed_finder.cpp Line 20 Column 0" Caller="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Caller-DebugLoc="File seed_finder.cpp Line 32 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:374:24" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:376:24" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:360:25" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:362:25" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:333:31" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:335:31" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:315:31" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:317:31" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:309:13" msg_body="Inlining function 'void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)" Callee-DebugLoc="File seed_finder.cpp Line 48 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:311:13" msg_body="Inlining function 'void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)" Callee-DebugLoc="File seed_finder.cpp Line 48 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:308:13" msg_body="Inlining function 'void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)" Callee-DebugLoc="File seed_finder.cpp Line 48 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:310:13" msg_body="Inlining function 'void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="void (anonymous namespace)::compact8&lt;Cell&gt;(Cell const*, bool const*, Cell*, ap_uint&lt;4&gt;&amp;)" Callee-DebugLoc="File seed_finder.cpp Line 48 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:181:28" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:183:28" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:177:26" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
-        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 160 Column 0"/>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="seed_finder.cpp:179:26" msg_body="Inlining function '(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)' into '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)'">
+        <args Callee="(anonymous namespace)::make_empty_beat(ap_uint&lt;1&gt;)" Callee-DebugLoc="File seed_finder.cpp Line 32 Column 0" Caller="(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;, ap_uint&lt;10&gt;, hls::stream&lt;CellBeat, 0&gt;&amp;, hls::stream&lt;CellBeat, 0&gt;&amp;)" Caller-DebugLoc="File seed_finder.cpp Line 162 Column 0"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:197:31" msg_body="Loop 'VITIS_LOOP_197_1' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_197_1"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:199:31" msg_body="Loop 'VITIS_LOOP_199_1' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_199_1"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:219:20" msg_body="Loop 'VITIS_LOOP_219_2' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_219_2"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:221:20" msg_body="Loop 'VITIS_LOOP_221_2' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_221_2"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:224:31" msg_body="Loop 'VITIS_LOOP_224_3' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_224_3"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:226:31" msg_body="Loop 'VITIS_LOOP_226_3' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_226_3"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:235:35" msg_body="Loop 'VITIS_LOOP_235_4' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_235_4"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:237:35" msg_body="Loop 'VITIS_LOOP_237_4' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_237_4"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:283:20" msg_body="Loop 'VITIS_LOOP_283_5' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_283_5"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:285:20" msg_body="Loop 'VITIS_LOOP_285_5' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_285_5"/>
     </msg>
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:54:22" msg_body="Loop 'VITIS_LOOP_54_1' is marked as complete unroll implied by the pipeline pragma">
         <args LoopName="VITIS_LOOP_54_1"/>
@@ -233,59 +236,65 @@
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:35:22" msg_body="Loop 'VITIS_LOOP_35_1' is marked as complete unroll implied by the pipeline pragma">
         <args LoopName="VITIS_LOOP_35_1"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:316:35" msg_body="Loop 'VITIS_LOOP_316_6' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_316_6"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:318:35" msg_body="Loop 'VITIS_LOOP_318_6' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_318_6"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:334:35" msg_body="Loop 'VITIS_LOOP_334_7' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_334_7"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:336:35" msg_body="Loop 'VITIS_LOOP_336_7' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_336_7"/>
     </msg>
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:99:26" msg_body="Loop 'VITIS_LOOP_99_1' is marked as complete unroll implied by the pipeline pragma">
         <args LoopName="VITIS_LOOP_99_1"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:130:27" msg_body="Loop 'VITIS_LOOP_130_2' is marked as complete unroll implied by the pipeline pragma">
-        <args LoopName="VITIS_LOOP_130_2"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:104:27" msg_body="Loop 'VITIS_LOOP_104_2' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_104_2"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_366_9' (seed_finder.cpp:366:27) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:366:27" LoopName="VITIS_LOOP_366_9"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="seed_finder.cpp:132:27" msg_body="Loop 'VITIS_LOOP_132_3' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_132_3"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_352_8' (seed_finder.cpp:352:27) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:352:27" LoopName="VITIS_LOOP_352_8"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_368_9' (seed_finder.cpp:368:27) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:368:27" LoopName="VITIS_LOOP_368_9"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_197_1' (seed_finder.cpp:197:31) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:197:31" LoopName="VITIS_LOOP_197_1"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_354_8' (seed_finder.cpp:354:27) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:354:27" LoopName="VITIS_LOOP_354_8"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_219_2' (seed_finder.cpp:219:20) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:219:20" LoopName="VITIS_LOOP_219_2"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_199_1' (seed_finder.cpp:199:31) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:199:31" LoopName="VITIS_LOOP_199_1"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_224_3' (seed_finder.cpp:224:31) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 32">
-        <args Factor="32" LoopLoc="seed_finder.cpp:224:31" LoopName="VITIS_LOOP_224_3"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_221_2' (seed_finder.cpp:221:20) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:221:20" LoopName="VITIS_LOOP_221_2"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_235_4' (seed_finder.cpp:235:35) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:235:35" LoopName="VITIS_LOOP_235_4"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_226_3' (seed_finder.cpp:226:31) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 32">
+        <args Factor="32" LoopLoc="seed_finder.cpp:226:31" LoopName="VITIS_LOOP_226_3"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_283_5' (seed_finder.cpp:283:20) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:283:20" LoopName="VITIS_LOOP_283_5"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_237_4' (seed_finder.cpp:237:35) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:237:35" LoopName="VITIS_LOOP_237_4"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_54_1' (seed_finder.cpp:54:22) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_285_5' (seed_finder.cpp:285:20) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:285:20" LoopName="VITIS_LOOP_285_5"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_54_1' (seed_finder.cpp:54:22) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
         <args Factor="8" LoopLoc="seed_finder.cpp:54:22" LoopName="VITIS_LOOP_54_1"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_61_2' (seed_finder.cpp:61:22) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_61_2' (seed_finder.cpp:61:22) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
         <args Factor="8" LoopLoc="seed_finder.cpp:61:22" LoopName="VITIS_LOOP_61_2"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_64_3' (seed_finder.cpp:64:26) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_64_3' (seed_finder.cpp:64:26) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
         <args Factor="8" LoopLoc="seed_finder.cpp:64:26" LoopName="VITIS_LOOP_64_3"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_35_1' (seed_finder.cpp:35:22) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_35_1' (seed_finder.cpp:35:22) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
         <args Factor="8" LoopLoc="seed_finder.cpp:35:22" LoopName="VITIS_LOOP_35_1"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_316_6' (seed_finder.cpp:316:35) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:316:35" LoopName="VITIS_LOOP_316_6"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_318_6' (seed_finder.cpp:318:35) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:318:35" LoopName="VITIS_LOOP_318_6"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:160:0" msg_body="Unrolling loop 'VITIS_LOOP_334_7' (seed_finder.cpp:334:35) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:334:35" LoopName="VITIS_LOOP_334_7"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:162:0" msg_body="Unrolling loop 'VITIS_LOOP_336_7' (seed_finder.cpp:336:35) in function '(anonymous namespace)::eval_and_emit' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:336:35" LoopName="VITIS_LOOP_336_7"/>
     </msg>
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:80:0" msg_body="Unrolling loop 'VITIS_LOOP_99_1' (seed_finder.cpp:99:26) in function '(anonymous namespace)::ingest_8wide' completely with a factor of 8">
         <args Factor="8" LoopLoc="seed_finder.cpp:99:26" LoopName="VITIS_LOOP_99_1"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:80:0" msg_body="Unrolling loop 'VITIS_LOOP_104_2' (seed_finder.cpp:104:27) in function '(anonymous namespace)::ingest_8wide' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:104:27" LoopName="VITIS_LOOP_104_2"/>
     </msg>
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:80:0" msg_body="Unrolling loop 'VITIS_LOOP_54_1' (seed_finder.cpp:54:22) in function '(anonymous namespace)::ingest_8wide' completely with a factor of 8">
         <args Factor="8" LoopLoc="seed_finder.cpp:54:22" LoopName="VITIS_LOOP_54_1"/>
@@ -296,8 +305,8 @@
     <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:80:0" msg_body="Unrolling loop 'VITIS_LOOP_64_3' (seed_finder.cpp:64:26) in function '(anonymous namespace)::ingest_8wide' completely with a factor of 8">
         <args Factor="8" LoopLoc="seed_finder.cpp:64:26" LoopName="VITIS_LOOP_64_3"/>
     </msg>
-    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:80:0" msg_body="Unrolling loop 'VITIS_LOOP_130_2' (seed_finder.cpp:130:27) in function '(anonymous namespace)::ingest_8wide' completely with a factor of 8">
-        <args Factor="8" LoopLoc="seed_finder.cpp:130:27" LoopName="VITIS_LOOP_130_2"/>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="seed_finder.cpp:80:0" msg_body="Unrolling loop 'VITIS_LOOP_132_3' (seed_finder.cpp:132:27) in function '(anonymous namespace)::ingest_8wide' completely with a factor of 8">
+        <args Factor="8" LoopLoc="seed_finder.cpp:132:27" LoopName="VITIS_LOOP_132_3"/>
     </msg>
     <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:92:21" msg_body="Applying array_partition to 'packed_cand.eta': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="packed_cand.eta"/>
@@ -314,62 +323,62 @@
     <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:92:21" msg_body="Applying array_partition to 'packed_cand.valid': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="packed_cand.valid"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="seed_finder.cpp:135:45" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:162:13" msg_body="Applying array_partition to 'c_eta': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-358" msg_severity="WARNING" msg_loc="seed_finder.cpp:137:52" msg_body="Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations."/>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:164:13" msg_body="Applying array_partition to 'c_eta': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="c_eta"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:163:16" msg_body="Applying array_partition to 'c_phi': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:165:16" msg_body="Applying array_partition to 'c_phi': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="c_phi"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:164:17" msg_body="Applying array_partition to 'c_pt': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:166:17" msg_body="Applying array_partition to 'c_pt': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="c_pt"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:165:16" msg_body="Applying array_partition to 'c_flags': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:167:16" msg_body="Applying array_partition to 'c_flags': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="c_flags"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:166:10" msg_body="Applying array_partition to 'c_valid': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:168:10" msg_body="Applying array_partition to 'c_valid': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="c_valid"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:167:10" msg_body="Applying array_partition to 'c_killed': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:169:10" msg_body="Applying array_partition to 'c_killed': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="c_killed"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:168:17" msg_body="Applying array_partition to 'c_sum': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:170:17" msg_body="Applying array_partition to 'c_sum': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="c_sum"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:391:15" msg_body="Applying array_partition to 'tower_buf.eta': Complete partitioning on dimension 2.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:393:15" msg_body="Applying array_partition to 'tower_buf.eta': Complete partitioning on dimension 2.">
         <args Dim="2" Mode="Complete" UOName="tower_buf.eta"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:391:15" msg_body="Applying array_partition to 'tower_buf.phi': Complete partitioning on dimension 2.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:393:15" msg_body="Applying array_partition to 'tower_buf.phi': Complete partitioning on dimension 2.">
         <args Dim="2" Mode="Complete" UOName="tower_buf.phi"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:391:15" msg_body="Applying array_partition to 'tower_buf.pt': Complete partitioning on dimension 2.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:393:15" msg_body="Applying array_partition to 'tower_buf.pt': Complete partitioning on dimension 2.">
         <args Dim="2" Mode="Complete" UOName="tower_buf.pt"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:391:15" msg_body="Applying array_partition to 'tower_buf.valid': Complete partitioning on dimension 2.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:393:15" msg_body="Applying array_partition to 'tower_buf.valid': Complete partitioning on dimension 2.">
         <args Dim="2" Mode="Complete" UOName="tower_buf.valid"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:392:17" msg_body="Applying array_partition to 'cand_bank.eta': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:394:17" msg_body="Applying array_partition to 'cand_bank.eta': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="cand_bank.eta"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:392:17" msg_body="Applying array_partition to 'cand_bank.phi': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:394:17" msg_body="Applying array_partition to 'cand_bank.phi': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="cand_bank.phi"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:392:17" msg_body="Applying array_partition to 'cand_bank.pt': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:394:17" msg_body="Applying array_partition to 'cand_bank.pt': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="cand_bank.pt"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:392:17" msg_body="Applying array_partition to 'cand_bank.flags': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:394:17" msg_body="Applying array_partition to 'cand_bank.flags': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="cand_bank.flags"/>
     </msg>
-    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:392:17" msg_body="Applying array_partition to 'cand_bank.valid': Complete partitioning on dimension 1.">
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="seed_finder.cpp:394:17" msg_body="Applying array_partition to 'cand_bank.valid': Complete partitioning on dimension 1.">
         <args Dim="1" Mode="Complete" UOName="cand_bank.valid"/>
     </msg>
-    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="seed_finder.cpp:382:0" msg_body="Aggregating axis (hls::stream) variable 'cells_in' with compact=bit mode in 376-bits">
+    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="seed_finder.cpp:384:0" msg_body="Aggregating axis (hls::stream) variable 'cells_in' with compact=bit mode in 376-bits">
         <args AggregateTypeName="compact=bit" Bitwidth="376" HwTyName="axis (hls::stream)" Name="cells_in"/>
     </msg>
-    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="seed_finder.cpp:382:0" msg_body="Aggregating axis (hls::stream) variable 'seeds_out' with compact=bit mode in 376-bits">
+    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="seed_finder.cpp:384:0" msg_body="Aggregating axis (hls::stream) variable 'seeds_out' with compact=bit mode in 376-bits">
         <args AggregateTypeName="compact=bit" Bitwidth="376" HwTyName="axis (hls::stream)" Name="seeds_out"/>
     </msg>
-    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="seed_finder.cpp:382:0" msg_body="Aggregating axis (hls::stream) variable 'jets_out' with compact=bit mode in 376-bits">
+    <msg msg_groups="PRAGMA_AGGREGATE" msg_id="214-241" msg_severity="INFO" msg_loc="seed_finder.cpp:384:0" msg_body="Aggregating axis (hls::stream) variable 'jets_out' with compact=bit mode in 376-bits">
         <args AggregateTypeName="compact=bit" Bitwidth="376" HwTyName="axis (hls::stream)" Name="jets_out"/>
     </msg>
 </xilinx:hls_fe_msgs>

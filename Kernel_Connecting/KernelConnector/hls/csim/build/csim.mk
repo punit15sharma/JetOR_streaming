@@ -23,7 +23,7 @@ __USE_VCXX_CLANG__ = 1
 
 ObjDir = obj
 
-HLS_SOURCES = ../../../../KernelConnector_test.cpp ../../../../../../Kernel1_Square/Kernel1Square.cpp ../../../../../../Kernel2_Sum/Kernel2Sum/Kernel2Sum.cpp ../../../../KernelConnector.cpp
+HLS_SOURCES = ../../../../Kernel_Connector_4x_test.cpp ../../../../../overlap_removal/overlap_removal.cpp ../../../../../seed_finder/seed_finder.cpp ../../../../Kernel_Connector_4x.cpp
 
 override TARGET := csim.exe
 
@@ -62,7 +62,7 @@ IFLAG += -D__SIM_FIR__
 
 IFLAG += -D__SIM_DDS__
 
-IFLAG += -D__DSP48E2__
+IFLAG += -D__DSP58_PRIMARY__
 IFLAG += -g
 DFLAG += -D__xilinx_ip_top= -DAESL_TB
 CCFLAG += -Werror=return-type
@@ -82,26 +82,26 @@ all: $(TARGET)
 
 
 
-$(ObjDir)/KernelConnector_test.o: ../../../../KernelConnector_test.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../../KernelConnector_test.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/Kernel_Connector_4x_test.o: ../../../../Kernel_Connector_4x_test.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../../Kernel_Connector_4x_test.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CXX) -std=gnu++14 ${CCFLAG} -c -MMD -Wno-unknown-pragmas -Wno-unknown-pragmas  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/KernelConnector_test.d
+-include $(ObjDir)/Kernel_Connector_4x_test.d
 
-$(ObjDir)/Kernel1Square.o: ../../../../../../Kernel1_Square/Kernel1Square.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../../../../Kernel1_Square/Kernel1Square.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/overlap_removal.o: ../../../../../overlap_removal/overlap_removal.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../../../overlap_removal/overlap_removal.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CXX) -std=gnu++14 ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/Kernel1Square.d
+-include $(ObjDir)/overlap_removal.d
 
-$(ObjDir)/Kernel2Sum.o: ../../../../../../Kernel2_Sum/Kernel2Sum/Kernel2Sum.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../../../../Kernel2_Sum/Kernel2Sum/Kernel2Sum.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/seed_finder.o: ../../../../../seed_finder/seed_finder.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../../../seed_finder/seed_finder.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CXX) -std=gnu++14 ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/Kernel2Sum.d
+-include $(ObjDir)/seed_finder.d
 
-$(ObjDir)/KernelConnector.o: ../../../../KernelConnector.cpp $(ObjDir)/.dir
-	$(Echo) "   Compiling ../../../../KernelConnector.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
+$(ObjDir)/Kernel_Connector_4x.o: ../../../../Kernel_Connector_4x.cpp $(ObjDir)/.dir
+	$(Echo) "   Compiling ../../../../Kernel_Connector_4x.cpp in $(BuildMode) mode" $(AVE_DIR_DLOG)
 	$(Verb)  $(CXX) -std=gnu++14 ${CCFLAG} -c -MMD  $(IFLAG) $(DFLAG) $< -o $@ ; \
 
--include $(ObjDir)/KernelConnector.d
+-include $(ObjDir)/Kernel_Connector_4x.d

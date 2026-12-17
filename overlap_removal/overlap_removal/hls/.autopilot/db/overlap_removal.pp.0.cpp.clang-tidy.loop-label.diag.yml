@@ -1,0 +1,189 @@
+---
+MainSourceFile:  /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+Diagnostics:     
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_1223_1:  '
+    FileOffset:      1223
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_base.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          55521
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_1223_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_676_1:  '
+    FileOffset:      676
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          283139
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_676_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_690_1:  '
+    FileOffset:      690
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          283603
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_690_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_704_1:  '
+    FileOffset:      704
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          284068
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_704_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_1247_1:  '
+    FileOffset:      1247
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_fixed_base.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          567703
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_1247_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_28_1:  '
+    FileOffset:      28
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          941803
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_28_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_46_1:  '
+    FileOffset:      46
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          942293
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_46_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_53_2:  '
+    FileOffset:      53
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          942444
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_53_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_56_3:  '
+    FileOffset:      56
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          942529
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_56_3: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_82_1:  '
+    FileOffset:      82
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          943226
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_82_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_94_2:  '
+    FileOffset:      94
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          943658
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_94_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_114_3:  '
+    FileOffset:      114
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          944377
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_114_3: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_137_4:  '
+    FileOffset:      137
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          945161
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_137_4: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_193_1:  '
+    FileOffset:      193
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          946932
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_193_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_214_2:  '
+    FileOffset:      214
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          947693
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_214_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_219_3:  '
+    FileOffset:      219
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          947810
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_219_3: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_228_4:  '
+    FileOffset:      228
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          948080
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_228_4: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_263_5:  '
+    FileOffset:      263
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          949481
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_263_5: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_286_6:  '
+    FileOffset:      286
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          950257
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_286_6: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_303_7:  '
+    FileOffset:      303
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/.autopilot/db/overlap_removal.pp.0.cpp
+        Offset:          950714
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_303_7: '
+  - DiagnosticName:  clang-diagnostic-error
+    Message:         'Invalid Directive: for current device, ram_2p + lutram is invalid combination for BIND_STORAGE''s option ''type + impl'''
+    FileOffset:      326
+    FilePath:        overlap_removal.cpp
+    Replacements:    
+...

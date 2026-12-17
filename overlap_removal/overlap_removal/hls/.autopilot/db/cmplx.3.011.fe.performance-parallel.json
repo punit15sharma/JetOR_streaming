@@ -1,0 +1,44 @@
+{
+  "0": {
+    "basicblocks": 1,
+    "calls": "1 2",
+    "file": "overlap_removal.cpp",
+    "fileloc": 317,
+    "instructions": 132,
+    "loads": {
+      "L": 2
+    },
+    "name": "overlap_removal",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 17781
+  },
+  "1": {
+    "basicblocks": 127,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 68,
+    "instructions": 1151,
+    "name": "or_ingest_8wide",
+    "stores": {
+      "L": 82
+    },
+    "total_instructions": 1457
+  },
+  "2": {
+    "basicblocks": 1182,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 159,
+    "instructions": 15112,
+    "loads": {
+      "L": 79
+    },
+    "name": "or_eval_and_emit",
+    "stores": {
+      "L": 14
+    },
+    "total_instructions": 16192
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "0": {
+    "basicblocks": 1,
+    "calls": "4 5",
+    "file": "overlap_removal.cpp",
+    "fileloc": 317,
+    "instructions": 37,
+    "loads": {
+      "L": 2
+    },
+    "name": "overlap_removal",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 6231
+  },
+  "1": {
+    "basicblocks": 7,
+    "calls": "6",
+    "file": "overlap_removal.cpp",
+    "fileloc": 25,
+    "instructions": 24,
+    "loads": {
+      "L": 2
+    },
+    "name": "make_empty_jet_beat",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 181
+  },
+  "2": {
+    "basicblocks": 25,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 37,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "or_compact8<jet_t>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
+  },
+  "3": {
+    "basicblocks": 25,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 37,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "or_compact8<(anonymous namespace)::CompactJet>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
+  },
+  "4": {
+    "basicblocks": 62,
+    "calls": "3",
+    "file": "overlap_removal.cpp",
+    "fileloc": 68,
+    "instructions": 457,
+    "loads": {
+      "L": 18
+    },
+    "name": "or_ingest_8wide",
+    "stores": {
+      "L": 19
+    },
+    "total_instructions": 2474
+  },
+  "5": {
+    "basicblocks": 102,
+    "calls": "1 2 1 1",
+    "file": "overlap_removal.cpp",
+    "fileloc": 159,
+    "instructions": 765,
+    "loads": {
+      "L": 35
+    },
+    "name": "or_eval_and_emit",
+    "stores": {
+      "L": 29
+    },
+    "total_instructions": 3686
+  },
+  "6": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "overlap_removal.cpp",
+    "fileloc": 13,
+    "instructions": 55,
+    "loads": {
+      "L": 6
+    },
+    "name": "make_empty_jet",
+    "stores": {
+      "L": 6
+    },
+    "total_instructions": 157
+  }
+}

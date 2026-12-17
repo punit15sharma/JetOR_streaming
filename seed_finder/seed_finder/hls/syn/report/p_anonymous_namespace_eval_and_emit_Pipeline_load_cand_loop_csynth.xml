@@ -6,11 +6,11 @@
 
 <UserAssignments>
 <unit>ns</unit>
-<ProductFamily>virtexuplus</ProductFamily>
-<Part>xcu250-figd2104-2L-e</Part>
+<ProductFamily>versalpremium</ProductFamily>
+<Part>xcvp1802-vsva5601-2MP-e-S</Part>
 <TopModelName>p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop</TopModelName>
-<TargetClockPeriod>4.00</TargetClockPeriod>
-<ClockUncertainty>1.08</ClockUncertainty>
+<TargetClockPeriod>3.12</TargetClockPeriod>
+<ClockUncertainty>0.84</ClockUncertainty>
 <FlowTarget>vivado</FlowTarget>
 </UserAssignments>
 
@@ -18,25 +18,25 @@
 <PipelineType>loop auto-rewind stp(delay=0 clock cycles(s))</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>1.346</EstimatedClockPeriod>
+<EstimatedClockPeriod>1.426</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
 <Best-caseLatency>6</Best-caseLatency>
 <Average-caseLatency>6</Average-caseLatency>
 <Worst-caseLatency>6</Worst-caseLatency>
-<Best-caseRealTimeLatency>24.000 ns</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>24.000 ns</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>24.000 ns</Worst-caseRealTimeLatency>
+<Best-caseRealTimeLatency>18.750 ns</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>18.750 ns</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>18.750 ns</Worst-caseRealTimeLatency>
 <Interval-min>5</Interval-min>
 <Interval-max>5</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <load_cand_loop>
-<Slack>2.92</Slack>
+<Slack>2.29</Slack>
 <TripCount>4</TripCount>
 <Latency>4</Latency>
-<AbsoluteTimeLatency>16</AbsoluteTimeLatency>
+<AbsoluteTimeLatency>12</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
 <PipelineDepth>2</PipelineDepth>
 <InstanceList>
@@ -46,13 +46,13 @@
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:194</SourceLocation>
+<SourceLocation>seed_finder.cpp:196</SourceLocation>
 <SummaryOfLoopViolations>
 <load_cand_loop>
 <Name>load_cand_loop</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:194</SourceLocation>
+<SourceLocation>seed_finder.cpp:196</SourceLocation>
 </load_cand_loop>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
@@ -61,17 +61,17 @@
 <AreaEstimates>
 <Resources>
 <FF>1832</FF>
-<LUT>2228</LUT>
+<LUT>3178</LUT>
 <BRAM_18K>0</BRAM_18K>
 <DSP>0</DSP>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>
-<BRAM_18K>5376</BRAM_18K>
-<DSP>12288</DSP>
-<FF>3456000</FF>
-<LUT>1728000</LUT>
-<URAM>1280</URAM>
+<BRAM_18K>9882</BRAM_18K>
+<DSP>14352</DSP>
+<FF>6721792</FF>
+<LUT>3360896</LUT>
+<URAM>2549</URAM>
 </AvailableResources>
 </AreaEstimates>
 

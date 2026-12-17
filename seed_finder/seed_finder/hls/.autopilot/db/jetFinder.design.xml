@@ -48,34 +48,34 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>4.00</TargetClockPeriod>
-<ClockUncertainty>1.08</ClockUncertainty>
-<EstimatedClockPeriod>2.568</EstimatedClockPeriod>
+<TargetClockPeriod>3.12</TargetClockPeriod>
+<ClockUncertainty>0.84</ClockUncertainty>
+<EstimatedClockPeriod>2.171</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>8</Best-caseLatency>
-<Average-caseLatency>17</Average-caseLatency>
-<Worst-caseLatency>32</Worst-caseLatency>
-<Best-caseRealTimeLatency>32.000 ns</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>68.000 ns</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>0.128 us</Worst-caseRealTimeLatency>
+<Best-caseLatency>9</Best-caseLatency>
+<Average-caseLatency>18</Average-caseLatency>
+<Worst-caseLatency>33</Worst-caseLatency>
+<Best-caseRealTimeLatency>28.125 ns</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>56.250 ns</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>0.103 us</Worst-caseRealTimeLatency>
 <PipelineInitiationInterval>5 ~ 29</PipelineInitiationInterval>
 <PipelineType>loop auto-rewind (delay=0 clock cycles(s))</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <ingest_loop>
 <Name>ingest_loop</Name>
-<Slack>2.92</Slack>
+<Slack>2.29</Slack>
 <TripCount>
 <range>
 <min>5</min>
 <max>29</max>
 </range>
 </TripCount>
-<Latency>6 ~ 30</Latency>
-<AbsoluteTimeLatency>24.000 ns ~ 0.120 us</AbsoluteTimeLatency>
+<Latency>7 ~ 31</Latency>
+<AbsoluteTimeLatency>21.875 ns ~ 96.875 ns</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
-<PipelineDepth>3</PipelineDepth>
+<PipelineDepth>4</PipelineDepth>
 <PipelineType>yes</PipelineType>
 <InstanceList>
 </InstanceList>
@@ -90,27 +90,27 @@
 <Name>ingest_loop</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:129</SourceLocation>
+<SourceLocation>seed_finder.cpp:131</SourceLocation>
 </ingest_loop>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
 </PerformanceEstimates>
 <AreaEstimates>
 <Resources>
-<FF>623</FF>
-<AVAIL_FF>3456000</AVAIL_FF>
+<FF>973</FF>
+<AVAIL_FF>6721792</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>4955</LUT>
-<AVAIL_LUT>1728000</AVAIL_LUT>
+<LUT>3548</LUT>
+<AVAIL_LUT>3360896</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
-<AVAIL_BRAM>5376</AVAIL_BRAM>
+<AVAIL_BRAM>9882</AVAIL_BRAM>
 <UTIL_BRAM>0</UTIL_BRAM>
 <DSP>0</DSP>
-<AVAIL_DSP>12288</AVAIL_DSP>
+<AVAIL_DSP>14352</AVAIL_DSP>
 <UTIL_DSP>0</UTIL_DSP>
 <URAM>0</URAM>
-<AVAIL_URAM>1280</AVAIL_URAM>
+<AVAIL_URAM>2549</AVAIL_URAM>
 <UTIL_URAM>0</UTIL_URAM>
 </Resources>
 </AreaEstimates>
@@ -3413,27 +3413,27 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>4.00</TargetClockPeriod>
-<ClockUncertainty>1.08</ClockUncertainty>
-<EstimatedClockPeriod>1.346</EstimatedClockPeriod>
+<TargetClockPeriod>3.12</TargetClockPeriod>
+<ClockUncertainty>0.84</ClockUncertainty>
+<EstimatedClockPeriod>1.426</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <Best-caseLatency>6</Best-caseLatency>
 <Average-caseLatency>6</Average-caseLatency>
 <Worst-caseLatency>6</Worst-caseLatency>
-<Best-caseRealTimeLatency>24.000 ns</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>24.000 ns</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>24.000 ns</Worst-caseRealTimeLatency>
+<Best-caseRealTimeLatency>18.750 ns</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>18.750 ns</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>18.750 ns</Worst-caseRealTimeLatency>
 <PipelineInitiationInterval>5</PipelineInitiationInterval>
 <PipelineType>loop auto-rewind (delay=0 clock cycles(s))</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <load_cand_loop>
 <Name>load_cand_loop</Name>
-<Slack>2.92</Slack>
+<Slack>2.29</Slack>
 <TripCount>4</TripCount>
 <Latency>4</Latency>
-<AbsoluteTimeLatency>16.000 ns</AbsoluteTimeLatency>
+<AbsoluteTimeLatency>12.500 ns</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
 <PipelineDepth>2</PipelineDepth>
 <PipelineType>yes</PipelineType>
@@ -3444,13 +3444,13 @@
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:194</SourceLocation>
+<SourceLocation>seed_finder.cpp:196</SourceLocation>
 <SummaryOfLoopViolations>
 <load_cand_loop>
 <Name>load_cand_loop</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:194</SourceLocation>
+<SourceLocation>seed_finder.cpp:196</SourceLocation>
 </load_cand_loop>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
@@ -3458,19 +3458,19 @@
 <AreaEstimates>
 <Resources>
 <FF>1832</FF>
-<AVAIL_FF>3456000</AVAIL_FF>
+<AVAIL_FF>6721792</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>2228</LUT>
-<AVAIL_LUT>1728000</AVAIL_LUT>
+<LUT>3178</LUT>
+<AVAIL_LUT>3360896</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
-<AVAIL_BRAM>5376</AVAIL_BRAM>
+<AVAIL_BRAM>9882</AVAIL_BRAM>
 <UTIL_BRAM>0</UTIL_BRAM>
 <DSP>0</DSP>
-<AVAIL_DSP>12288</AVAIL_DSP>
+<AVAIL_DSP>14352</AVAIL_DSP>
 <UTIL_DSP>0</UTIL_DSP>
 <URAM>0</URAM>
-<AVAIL_URAM>1280</AVAIL_URAM>
+<AVAIL_URAM>2549</AVAIL_URAM>
 <UTIL_URAM>0</UTIL_URAM>
 </Resources>
 </AreaEstimates>
@@ -12284,24 +12284,24 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>4.00</TargetClockPeriod>
-<ClockUncertainty>1.08</ClockUncertainty>
-<EstimatedClockPeriod>2.909</EstimatedClockPeriod>
+<TargetClockPeriod>3.12</TargetClockPeriod>
+<ClockUncertainty>0.84</ClockUncertainty>
+<EstimatedClockPeriod>2.208</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <Best-caseLatency>9</Best-caseLatency>
 <Average-caseLatency>18</Average-caseLatency>
 <Worst-caseLatency>33</Worst-caseLatency>
-<Best-caseRealTimeLatency>36.000 ns</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>72.000 ns</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>0.132 us</Worst-caseRealTimeLatency>
+<Best-caseRealTimeLatency>28.125 ns</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>56.250 ns</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>0.103 us</Worst-caseRealTimeLatency>
 <PipelineInitiationInterval>6 ~ 30</PipelineInitiationInterval>
 <PipelineType>loop auto-rewind (delay=0 clock cycles(s))</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <scan_beats_loop>
 <Name>scan_beats_loop</Name>
-<Slack>2.92</Slack>
+<Slack>2.29</Slack>
 <TripCount>
 <range>
 <min>5</min>
@@ -12309,7 +12309,7 @@
 </range>
 </TripCount>
 <Latency>7 ~ 31</Latency>
-<AbsoluteTimeLatency>28.000 ns ~ 0.124 us</AbsoluteTimeLatency>
+<AbsoluteTimeLatency>21.875 ns ~ 96.875 ns</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
 <PipelineDepth>4</PipelineDepth>
 <PipelineType>yes</PipelineType>
@@ -12320,33 +12320,33 @@
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:168</SourceLocation>
+<SourceLocation>seed_finder.cpp:170</SourceLocation>
 <SummaryOfLoopViolations>
 <scan_beats_loop>
 <Name>scan_beats_loop</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:262</SourceLocation>
+<SourceLocation>seed_finder.cpp:264</SourceLocation>
 </scan_beats_loop>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
 </PerformanceEstimates>
 <AreaEstimates>
 <Resources>
-<FF>2135</FF>
-<AVAIL_FF>3456000</AVAIL_FF>
+<FF>3149</FF>
+<AVAIL_FF>6721792</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>62994</LUT>
-<AVAIL_LUT>1728000</AVAIL_LUT>
-<UTIL_LUT>3</UTIL_LUT>
+<LUT>31359</LUT>
+<AVAIL_LUT>3360896</AVAIL_LUT>
+<UTIL_LUT>~0</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
-<AVAIL_BRAM>5376</AVAIL_BRAM>
+<AVAIL_BRAM>9882</AVAIL_BRAM>
 <UTIL_BRAM>0</UTIL_BRAM>
 <DSP>0</DSP>
-<AVAIL_DSP>12288</AVAIL_DSP>
+<AVAIL_DSP>14352</AVAIL_DSP>
 <UTIL_DSP>0</UTIL_DSP>
 <URAM>0</URAM>
-<AVAIL_URAM>1280</AVAIL_URAM>
+<AVAIL_URAM>2549</AVAIL_URAM>
 <UTIL_URAM>0</UTIL_URAM>
 </Resources>
 </AreaEstimates>
@@ -17013,29 +17013,29 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>4.00</TargetClockPeriod>
-<ClockUncertainty>1.08</ClockUncertainty>
-<EstimatedClockPeriod>2.827</EstimatedClockPeriod>
+<TargetClockPeriod>3.12</TargetClockPeriod>
+<ClockUncertainty>0.84</ClockUncertainty>
+<EstimatedClockPeriod>2.264</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>8</Best-caseLatency>
-<Average-caseLatency>8</Average-caseLatency>
-<Worst-caseLatency>8</Worst-caseLatency>
-<Best-caseRealTimeLatency>32.000 ns</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>32.000 ns</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>32.000 ns</Worst-caseRealTimeLatency>
+<Best-caseLatency>9</Best-caseLatency>
+<Average-caseLatency>9</Average-caseLatency>
+<Worst-caseLatency>9</Worst-caseLatency>
+<Best-caseRealTimeLatency>28.125 ns</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>28.125 ns</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>28.125 ns</Worst-caseRealTimeLatency>
 <PipelineInitiationInterval>5</PipelineInitiationInterval>
 <PipelineType>loop auto-rewind (delay=0 clock cycles(s))</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <emit_batch_loop>
 <Name>emit_batch_loop</Name>
-<Slack>2.92</Slack>
+<Slack>2.29</Slack>
 <TripCount>4</TripCount>
-<Latency>6</Latency>
-<AbsoluteTimeLatency>24.000 ns</AbsoluteTimeLatency>
+<Latency>7</Latency>
+<AbsoluteTimeLatency>21.875 ns</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
-<PipelineDepth>4</PipelineDepth>
+<PipelineDepth>5</PipelineDepth>
 <PipelineType>yes</PipelineType>
 <InstanceList>
 </InstanceList>
@@ -17044,33 +17044,33 @@
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:268</SourceLocation>
+<SourceLocation>seed_finder.cpp:270</SourceLocation>
 <SummaryOfLoopViolations>
 <emit_batch_loop>
 <Name>emit_batch_loop</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:268</SourceLocation>
+<SourceLocation>seed_finder.cpp:270</SourceLocation>
 </emit_batch_loop>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
 </PerformanceEstimates>
 <AreaEstimates>
 <Resources>
-<FF>968</FF>
-<AVAIL_FF>3456000</AVAIL_FF>
+<FF>1136</FF>
+<AVAIL_FF>6721792</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>8768</LUT>
-<AVAIL_LUT>1728000</AVAIL_LUT>
+<LUT>7701</LUT>
+<AVAIL_LUT>3360896</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
-<AVAIL_BRAM>5376</AVAIL_BRAM>
+<AVAIL_BRAM>9882</AVAIL_BRAM>
 <UTIL_BRAM>0</UTIL_BRAM>
 <DSP>0</DSP>
-<AVAIL_DSP>12288</AVAIL_DSP>
+<AVAIL_DSP>14352</AVAIL_DSP>
 <UTIL_DSP>0</UTIL_DSP>
 <URAM>0</URAM>
-<AVAIL_URAM>1280</AVAIL_URAM>
+<AVAIL_URAM>2549</AVAIL_URAM>
 <UTIL_URAM>0</UTIL_URAM>
 </Resources>
 </AreaEstimates>
@@ -22782,39 +22782,39 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>4.00</TargetClockPeriod>
-<ClockUncertainty>1.08</ClockUncertainty>
-<EstimatedClockPeriod>2.909</EstimatedClockPeriod>
+<TargetClockPeriod>3.12</TargetClockPeriod>
+<ClockUncertainty>0.84</ClockUncertainty>
+<EstimatedClockPeriod>2.264</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>32</Best-caseLatency>
-<Average-caseLatency>80</Average-caseLatency>
-<Worst-caseLatency>218</Worst-caseLatency>
-<Best-caseRealTimeLatency>0.128 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>0.320 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>0.872 us</Worst-caseRealTimeLatency>
-<PipelineInitiationInterval>32 ~ 218</PipelineInitiationInterval>
+<Best-caseLatency>33</Best-caseLatency>
+<Average-caseLatency>82</Average-caseLatency>
+<Worst-caseLatency>222</Worst-caseLatency>
+<Best-caseRealTimeLatency>0.103 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>0.256 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>0.694 us</Worst-caseRealTimeLatency>
+<PipelineInitiationInterval>33 ~ 222</PipelineInitiationInterval>
 <PipelineType>no</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <batch_loop>
 <Name>batch_loop</Name>
-<Slack>2.92</Slack>
+<Slack>2.29</Slack>
 <TripCount>
 <range>
 <min>1</min>
 <max>4</max>
 </range>
 </TripCount>
-<Latency>30 ~ 216</Latency>
-<AbsoluteTimeLatency>0.120 us ~ 0.864 us</AbsoluteTimeLatency>
+<Latency>31 ~ 220</Latency>
+<AbsoluteTimeLatency>96.875 ns ~ 0.688 us</AbsoluteTimeLatency>
 <IterationLatency>
 <range>
-<min>30</min>
-<max>54</max>
+<min>31</min>
+<max>55</max>
 </range>
 </IterationLatency>
-<PipelineDepth>30 ~ 54</PipelineDepth>
+<PipelineDepth>31 ~ 55</PipelineDepth>
 <PipelineType>no</PipelineType>
 <InstanceList>
 <Instance>grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942</Instance>
@@ -22826,33 +22826,33 @@
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:178</SourceLocation>
+<SourceLocation>seed_finder.cpp:180</SourceLocation>
 <SummaryOfLoopViolations>
 <batch_loop>
 <Name>batch_loop</Name>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:188</SourceLocation>
+<SourceLocation>seed_finder.cpp:190</SourceLocation>
 </batch_loop>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
 </PerformanceEstimates>
 <AreaEstimates>
 <Resources>
-<FF>7870</FF>
-<AVAIL_FF>3456000</AVAIL_FF>
+<FF>9052</FF>
+<AVAIL_FF>6721792</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>75313</LUT>
-<AVAIL_LUT>1728000</AVAIL_LUT>
-<UTIL_LUT>4</UTIL_LUT>
+<LUT>44348</LUT>
+<AVAIL_LUT>3360896</AVAIL_LUT>
+<UTIL_LUT>1</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
-<AVAIL_BRAM>5376</AVAIL_BRAM>
+<AVAIL_BRAM>9882</AVAIL_BRAM>
 <UTIL_BRAM>0</UTIL_BRAM>
 <DSP>0</DSP>
-<AVAIL_DSP>12288</AVAIL_DSP>
+<AVAIL_DSP>14352</AVAIL_DSP>
 <UTIL_DSP>0</UTIL_DSP>
 <URAM>0</URAM>
-<AVAIL_URAM>1280</AVAIL_URAM>
+<AVAIL_URAM>2549</AVAIL_URAM>
 <UTIL_URAM>0</UTIL_URAM>
 </Resources>
 </AreaEstimates>
@@ -25393,42 +25393,42 @@
 <Name>jetFinder</Name>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>4.00</TargetClockPeriod>
-<ClockUncertainty>1.08</ClockUncertainty>
-<EstimatedClockPeriod>2.909</EstimatedClockPeriod>
+<TargetClockPeriod>3.12</TargetClockPeriod>
+<ClockUncertainty>0.84</ClockUncertainty>
+<EstimatedClockPeriod>2.264</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>45</Best-caseLatency>
-<Average-caseLatency>102</Average-caseLatency>
-<Worst-caseLatency>255</Worst-caseLatency>
-<Best-caseRealTimeLatency>0.180 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>0.408 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>1.020 us</Worst-caseRealTimeLatency>
-<PipelineInitiationInterval>46 ~ 256</PipelineInitiationInterval>
+<Best-caseLatency>47</Best-caseLatency>
+<Average-caseLatency>105</Average-caseLatency>
+<Worst-caseLatency>260</Worst-caseLatency>
+<Best-caseRealTimeLatency>0.147 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>0.328 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>0.812 us</Worst-caseRealTimeLatency>
+<PipelineInitiationInterval>48 ~ 261</PipelineInitiationInterval>
 <PipelineType>no</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>seed_finder.cpp:380</SourceLocation>
+<SourceLocation>seed_finder.cpp:382</SourceLocation>
 </SummaryOfViolations>
 </PerformanceEstimates>
 <AreaEstimates>
 <Resources>
-<FF>9190</FF>
-<AVAIL_FF>3456000</AVAIL_FF>
+<FF>10722</FF>
+<AVAIL_FF>6721792</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>83008</LUT>
-<AVAIL_LUT>1728000</AVAIL_LUT>
-<UTIL_LUT>4</UTIL_LUT>
+<LUT>50406</LUT>
+<AVAIL_LUT>3360896</AVAIL_LUT>
+<UTIL_LUT>1</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
-<AVAIL_BRAM>5376</AVAIL_BRAM>
+<AVAIL_BRAM>9882</AVAIL_BRAM>
 <UTIL_BRAM>0</UTIL_BRAM>
 <DSP>0</DSP>
-<AVAIL_DSP>12288</AVAIL_DSP>
+<AVAIL_DSP>14352</AVAIL_DSP>
 <UTIL_DSP>0</UTIL_DSP>
 <URAM>0</URAM>
-<AVAIL_URAM>1280</AVAIL_URAM>
+<AVAIL_URAM>2549</AVAIL_URAM>
 <UTIL_URAM>0</UTIL_URAM>
 </Resources>
 </AreaEstimates>

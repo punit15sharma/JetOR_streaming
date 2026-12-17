@@ -1,0 +1,116 @@
+{
+    "0": {
+        "name": "overlap_removal",
+        "file": "overlap_removal.cpp",
+        "fileloc": "317",
+        "instructions": "91",
+        "total_instructions": "15357",
+        "calls": "4 1",
+        "basicblocks": "1"
+    },
+    "1": {
+        "name": "or_eval_and_emit",
+        "file": "overlap_removal.cpp",
+        "fileloc": "159",
+        "instructions": "2253",
+        "total_instructions": "14528",
+        "calls": "6 5 3",
+        "basicblocks": "7",
+        "loads": {
+            "L": "875"
+        },
+        "stores": {
+            "L": "419"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "2": {
+        "name": "(anonymous namespace)or_ingest_8wide_Pipeline_or_ingest_loop",
+        "file": "overlap_removal.cpp",
+        "fileloc": "73",
+        "instructions": "590",
+        "total_instructions": "590",
+        "calls": "",
+        "basicblocks": "19",
+        "loads": {
+            "L": "2"
+        },
+        "stores": {
+            "L": "44"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "3": {
+        "name": "(anonymous namespace)or_eval_and_emit_Pipeline_or_emit_loop",
+        "file": "overlap_removal.cpp",
+        "fileloc": "177",
+        "instructions": "848",
+        "total_instructions": "848",
+        "calls": "",
+        "basicblocks": "8",
+        "loads": {
+            "L": "51"
+        },
+        "stores": {
+            "L": "53"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "4": {
+        "name": "(anonymous namespace)or_ingest_8wide",
+        "file": "overlap_removal.cpp",
+        "fileloc": "69",
+        "instructions": "148",
+        "total_instructions": "738",
+        "calls": "2",
+        "basicblocks": "15",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "35"
+        }
+    },
+    "5": {
+        "name": "(anonymous namespace)or_eval_and_emit_Pipeline_or_scan_loop",
+        "file": "overlap_removal.cpp",
+        "fileloc": "169",
+        "instructions": "8951",
+        "total_instructions": "8951",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "33"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "6": {
+        "name": "(anonymous namespace)or_eval_and_emit_Pipeline_or_load_loop",
+        "file": "overlap_removal.cpp",
+        "fileloc": "164",
+        "instructions": "2476",
+        "total_instructions": "2476",
+        "calls": "",
+        "basicblocks": "13",
+        "loads": {
+            "L": "425"
+        },
+        "stores": {
+            "L": "770"
+        },
+        "loops": {
+            "L": "1"
+        }
+    }
+}

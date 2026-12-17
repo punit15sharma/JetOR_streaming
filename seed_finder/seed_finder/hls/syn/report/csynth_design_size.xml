@@ -2,45 +2,45 @@
     <item name="Total Instructions per Compilation Phase">
         <table>
             <keys size="4">Phase, Step, Instructions, Description</keys>
-            <column name="Compile/Link">,  8872, After all functions are compiled and linked into a single design</column>
+            <column name="Compile/Link">,  9066, After all functions are compiled and linked into a single design</column>
             <column name="">, , </column>
             <column name="Unroll/Inline">, , After user unroll and inline pragmas are applied</column>
-            <column name="">(1) unroll, 26090, user unroll pragmas are applied</column>
-            <column name="">(2) simplification, 15482, simplification of applied user unroll pragmas</column>
-            <column name="">(3) inline, 15483, user inline pragmas are applied</column>
-            <column name="">(4) simplification, 15548, simplification of applied user inline pragmas</column>
+            <column name="">(1) unroll, 26189, user unroll pragmas are applied</column>
+            <column name="">(2) simplification, 15506, simplification of applied user unroll pragmas</column>
+            <column name="">(3) inline, 15500, user inline pragmas are applied</column>
+            <column name="">(4) simplification, 15565, simplification of applied user inline pragmas</column>
             <column name="">, , </column>
             <column name="Array/Struct">, , After user array partition and struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(1) array partition, 16557, user array partition pragmas are applied</column>
-            <column name="">(2) simplification, 14312, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
-            <column name="">(3) aggregate/disaggregate , 14316, user struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(4) array reshape, 16779, apply array reshape pragmas</column>
-            <column name="">(5) access patterns, 17325, array access pattern optmizations</column>
+            <column name="">(1) array partition, 16574, user array partition pragmas are applied</column>
+            <column name="">(2) simplification, 14329, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
+            <column name="">(3) aggregate/disaggregate , 14333, user struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(4) array reshape, 16796, apply array reshape pragmas</column>
+            <column name="">(5) access patterns, 17342, array access pattern optmizations</column>
             <column name="">, , </column>
             <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
-            <column name="">(1) loop simplification, 16963, loop and instruction simplification</column>
-            <column name="">(2) parallelization, 16457, loops are unrolled or pipelined to meet performance targets</column>
-            <column name="">(3) array partition, 16455, arrays are partitioned to meet performance targets</column>
-            <column name="">(4) simplification, 16455, simplification of design after performance transformations</column>
+            <column name="">(1) loop simplification, 16980, loop and instruction simplification</column>
+            <column name="">(2) parallelization, 16474, loops are unrolled or pipelined to meet performance targets</column>
+            <column name="">(3) array partition, 16472, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification, 16472, simplification of design after performance transformations</column>
             <column name="">, , </column>
             <column name="HW Transforms">, , After hardware transfomations</column>
-            <column name="">(1) lowering, 16240, initial conversion to HW specific instructions</column>
-            <column name="">(2) optimizations, 17563, high level synthesis optimizations</column>
+            <column name="">(1) lowering, 16257, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations, 17580, high level synthesis optimizations</column>
         </table>
     </item>
     <item name="Instructions per Function for each Compilation Phase">
         <hiertable>
             <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
             <rows>
-                <row id="0" col0="jetFinder" col1="seed_finder.cpp:380" col2="8872" col3="15548" col4="17325" col5="16455" col6="17563">
-                    <row id="1" col0="ingest_8wide" col1="seed_finder.cpp:76" col2="1723" col3="1317" col4="1447" col5="1445" col6="1910">
-                        <row id="3" col0="compact8&lt;(anonymous namespace)::CompactCand&gt;" col1="seed_finder.cpp:45" col2="165" col3="" col4="" col5="" col6=""/>
+                <row id="0" col0="jetFinder" col1="seed_finder.cpp:382" col2="9066" col3="15565" col4="17342" col5="16472" col6="17580">
+                    <row id="5" col0="ingest_8wide" col1="seed_finder.cpp:76" col2="1917" col3="1334" col4="1464" col5="1462" col6="1927">
+                        <row id="6" col0="compact8&lt;(anonymous namespace)::CompactCand&gt;" col1="seed_finder.cpp:45" col2="165" col3="" col4="" col5="" col6=""/>
                     </row>
-                    <row id="2" col0="eval_and_emit" col1="seed_finder.cpp:155" col2="7066" col3="14179" col4="15649" col5="14781" col6="15420">
+                    <row id="1" col0="eval_and_emit" col1="seed_finder.cpp:157" col2="7066" col3="14179" col4="15649" col5="14781" col6="15420">
                         <row id="4" col0="make_empty_beat" col1="seed_finder.cpp:32" col2="1086" col2_disp="1,086 (6 calls)" col3="" col4="" col5="" col6="">
-                            <row id="6" col0="make_empty_cell" col1="seed_finder.cpp:20" col2="942" col2_disp=" 942 (6 calls)" col3="" col4="" col5="" col6=""/>
+                            <row id="3" col0="make_empty_cell" col1="seed_finder.cpp:20" col2="942" col2_disp=" 942 (6 calls)" col3="" col4="" col5="" col6=""/>
                         </row>
-                        <row id="5" col0="compact8&lt;Cell&gt;" col1="seed_finder.cpp:45" col2="330" col2_disp=" 330 (2 calls)" col3="" col4="" col5="" col6=""/>
+                        <row id="2" col0="compact8&lt;Cell&gt;" col1="seed_finder.cpp:45" col2="330" col2_disp=" 330 (2 calls)" col3="" col4="" col5="" col6=""/>
                     </row>
                 </row>
             </rows>

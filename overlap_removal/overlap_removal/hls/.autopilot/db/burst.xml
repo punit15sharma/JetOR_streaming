@@ -1,0 +1,4 @@
+<VitisHLS:BurstInfo>
+    <burst group="BURST_VERBOSE_MISSED" fe_name="CouldNotAnalyzeBoundsPatternMissed" src_info="overlap_removal.cpp:76:5" msg_id="214-252" msg_severity="INFO" msg_body="Could not analyze the loop bounds" resolution="214-252" LoopLoc="overlap_removal.cpp:76:5" LoopName="or_ingest_loop" ParentFunc="(anonymous namespace)::or_ingest_8wide(hls::stream&lt;JetBeat, 0&gt;&amp;, (anonymous namespace)::CompactJet (*) [32], ap_uint&lt;9&gt;&amp;, ap_uint&lt;6&gt;&amp;)"/>
+</VitisHLS:BurstInfo>
+

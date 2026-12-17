@@ -1,13 +1,13 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop'" level="0">
-<item name = "Date">Wed Dec 16 19:46:01 2026
+<item name = "Date">Wed Dec 16 20:09:38 2026
 </item>
 <item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
 <item name = "Project">seed_finder</item>
 <item name = "Solution">hls (Vivado IP Flow Target)</item>
-<item name = "Product family">virtexuplus</item>
-<item name = "Target device">xcu250-figd2104-2L-e</item>
+<item name = "Product family">versalpremium</item>
+<item name = "Target device">xcvp1802-vsva5601-2MP-e-S</item>
 </section>
 
 <section name = "Performance Estimates" level="0">
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">4.00 ns, 2.827 ns, 1.08 ns</column>
+<column name="ap_clk">3.12 ns, 2.264 ns, 0.84 ns</column>
 </table>
 </item>
 </section>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">8, 8, 32.000 ns, 32.000 ns, 5, 5, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="">9, 9, 28.125 ns, 28.125 ns, 5, 5, loop auto-rewind stp(delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Detail">
@@ -35,7 +35,7 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- emit_batch_loop">6, 6, 4, 1, 1, 4, yes</column>
+<column name="- emit_batch_loop">7, 7, 5, 1, 1, 4, yes</column>
 </table>
 </item>
 </section>

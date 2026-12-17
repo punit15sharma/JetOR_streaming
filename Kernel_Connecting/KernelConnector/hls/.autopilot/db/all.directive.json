@@ -1,7 +1,7 @@
 [
   {
     "functionLabel": "",
-    "functionName": "Kernel_Connector",
+    "functionName": "Kernel_Connector_4x",
     "id": 0,
     "ifcond": "",
     "insert_position": "",
@@ -11,7 +11,7 @@
       "option": [
         {
           "name": "name",
-          "value": "Kernel_Connector"
+          "value": "Kernel_Connector_4x"
         }
       ]
     },

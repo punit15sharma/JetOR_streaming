@@ -1,0 +1,111 @@
+<ENTRY>
+{
+ "thisFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/overlap_removal.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Wed Dec 16 20:22:05 2026",
+ "timestampMillis": "1797481325610",
+ "buildStep": {
+  "cmdId": "1f03e485-404f-4f30-8816-26efbb66c8fc",
+  "name": "vitis_hls",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/vitis_hls.log",
+  "commandLine": "vitis_hls",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 20:22:05 2026",
+ "timestampMillis": "1797481325610",
+ "status": {
+  "cmdId": "1f03e485-404f-4f30-8816-26efbb66c8fc",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Wed Dec 16 20:22:05 2026",
+ "timestampMillis": "1797481325612",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "overlap_removal",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/jet_types.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Wed Dec 16 20:22:05 2026",
+ "timestampMillis": "1797481325612",
+ "buildStep": {
+  "cmdId": "75185492-ac7d-45a3-accb-06db7a21410d",
+  "name": "csim_design",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal/overlap_removal/hls/hls.log",
+  "commandLine": "csim_design",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/overlap_removal"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 20:22:05 2026",
+ "timestampMillis": "1797481325612",
+ "status": {
+  "cmdId": "75185492-ac7d-45a3-accb-06db7a21410d",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Wed Dec 16 20:22:10 2026",
+ "timestampMillis": "1797481330856",
+ "status": {
+  "cmdId": "75185492-ac7d-45a3-accb-06db7a21410d",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

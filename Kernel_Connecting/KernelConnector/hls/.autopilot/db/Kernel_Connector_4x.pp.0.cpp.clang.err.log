@@ -1,0 +1,112 @@
+Kernel_Connector_4x.cpp:8:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=inline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=drain_seeds_XLX_SEP_ PragmaOptions=off_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INLINE off
+        ^
+Kernel_Connector_4x.cpp:11:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=drain_seeds_XLX_SEP_ PragmaOptions=II=1_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS PIPELINE II=1
+        ^
+Kernel_Connector_4x.cpp:12:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=drain_seeds_XLX_SEP_ PragmaOptions=min=1 avg=2 max=16_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS LOOP_TRIPCOUNT min=1 avg=2 max=16
+        ^
+Kernel_Connector_4x.cpp:22:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=inline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=cell_to_jet_XLX_SEP_ PragmaOptions=off_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INLINE off
+        ^
+Kernel_Connector_4x.cpp:25:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=cell_to_jet_XLX_SEP_ PragmaOptions=II=1_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS PIPELINE II=1
+        ^
+Kernel_Connector_4x.cpp:26:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=cell_to_jet_XLX_SEP_ PragmaOptions=min=1 avg=2 max=16_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS LOOP_TRIPCOUNT min=1 avg=2 max=16
+        ^
+Kernel_Connector_4x.cpp:31:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=unroll_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=cell_to_jet_XLX_SEP_ PragmaOptions=_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS UNROLL
+        ^
+Kernel_Connector_4x.cpp:50:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=inline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=tower_unpack_8wide_XLX_SEP_ PragmaOptions=off_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INLINE off
+        ^
+Kernel_Connector_4x.cpp:53:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=tower_unpack_8wide_XLX_SEP_ PragmaOptions=II=1 style=stp_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS PIPELINE II=1 style=stp
+        ^
+Kernel_Connector_4x.cpp:54:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=loop_tripcount_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=tower_unpack_8wide_XLX_SEP_ PragmaOptions=min=5 avg=14 max=29_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS LOOP_TRIPCOUNT min=5 avg=14 max=29
+        ^
+Kernel_Connector_4x.cpp:59:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=unroll_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=tower_unpack_8wide_XLX_SEP_ PragmaOptions=_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS UNROLL
+        ^
+Kernel_Connector_4x.cpp:69:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=unroll_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=tower_unpack_8wide_XLX_SEP_ PragmaOptions=_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS UNROLL
+        ^
+Kernel_Connector_4x.cpp:96:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=inline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=event_lane_pipeline_XLX_SEP_ PragmaOptions=off_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INLINE off
+        ^
+Kernel_Connector_4x.cpp:97:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=dataflow_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=event_lane_pipeline_XLX_SEP_ PragmaOptions=_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS DATAFLOW
+        ^
+Kernel_Connector_4x.cpp:103:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=stream_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=event_lane_pipeline_XLX_SEP_ PragmaOptions=variable=unpacked_stream depth=16_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS STREAM variable=unpacked_stream depth=16
+        ^
+Kernel_Connector_4x.cpp:104:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=stream_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=event_lane_pipeline_XLX_SEP_ PragmaOptions=variable=seeds_stream depth=16_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS STREAM variable=seeds_stream depth=16
+        ^
+Kernel_Connector_4x.cpp:105:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=stream_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=event_lane_pipeline_XLX_SEP_ PragmaOptions=variable=jets_cell_stream depth=16_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS STREAM variable=jets_cell_stream depth=16
+        ^
+Kernel_Connector_4x.cpp:106:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=stream_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=event_lane_pipeline_XLX_SEP_ PragmaOptions=variable=jets_or_in_stream depth=16_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS STREAM variable=jets_or_in_stream depth=16
+        ^
+directive:1:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=top_XLX_SEP_ PragmaContext=directive_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=name=Kernel_Connector_4x_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLSDIRECTIVE TOP name=Kernel_Connector_4x
+        ^
+Kernel_Connector_4x.cpp:123:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=InputStream0_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=InputStream0
+        ^
+Kernel_Connector_4x.cpp:124:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=InputStream1_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=InputStream1
+        ^
+Kernel_Connector_4x.cpp:125:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=InputStream2_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=InputStream2
+        ^
+Kernel_Connector_4x.cpp:126:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=InputStream3_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=InputStream3
+        ^
+Kernel_Connector_4x.cpp:127:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=OutStream0_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=OutStream0
+        ^
+Kernel_Connector_4x.cpp:128:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=OutStream1_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=OutStream1
+        ^
+Kernel_Connector_4x.cpp:129:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=OutStream2_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=OutStream2
+        ^
+Kernel_Connector_4x.cpp:130:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=axis port=OutStream3_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE axis port=OutStream3
+        ^
+Kernel_Connector_4x.cpp:131:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=InputStream0 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=InputStream0 compact=bit
+        ^
+Kernel_Connector_4x.cpp:132:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=InputStream1 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=InputStream1 compact=bit
+        ^
+Kernel_Connector_4x.cpp:133:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=InputStream2 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=InputStream2 compact=bit
+        ^
+Kernel_Connector_4x.cpp:134:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=InputStream3 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=InputStream3 compact=bit
+        ^
+Kernel_Connector_4x.cpp:135:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=OutStream0 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=OutStream0 compact=bit
+        ^
+Kernel_Connector_4x.cpp:136:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=OutStream1 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=OutStream1 compact=bit
+        ^
+Kernel_Connector_4x.cpp:137:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=OutStream2 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=OutStream2 compact=bit
+        ^
+Kernel_Connector_4x.cpp:138:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=aggregate_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=variable=OutStream3 compact=bit_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS AGGREGATE variable=OutStream3 compact=bit
+        ^
+Kernel_Connector_4x.cpp:139:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=interface_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=ap_ctrl_hs port=return_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS INTERFACE ap_ctrl_hs port=return
+        ^
+Kernel_Connector_4x.cpp:140:9: warning: HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=dataflow_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=Kernel_Connector_4x_XLX_SEP_ PragmaOptions=_XLX_SEP_ [-Wdump-hls-pragmas]
+#pragma HLS DATAFLOW
+        ^
+37 warnings generated.
