@@ -1,0 +1,157 @@
+
+
+================================================================
+== Vitis HLS Report for 'p_anonymous_namespace_cell_to_jet'
+================================================================
+* Date:           Thu Dec 17 05:06:40 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        KernelConnector
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: versalpremium
+* Target device:  xcvp1802-vsva5601-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.12 ns|  1.909 ns|     0.84 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+-----+-----------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute)  |  Interval |                    Pipeline                   |
+    |   min   |   max   |    min   |    max    | min | max |                      Type                     |
+    +---------+---------+----------+-----------+-----+-----+-----------------------------------------------+
+    |        2|       17|  6.250 ns|  53.125 ns|    1|   16|  loop auto-rewind stp(delay=0 clock cycles(s))|
+    +---------+---------+----------+-----------+-----+-----+-----------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip  |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  |  Count | Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |- cell_to_jet_loop  |        0|       15|         1|          1|          1|  1 ~ 16|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+--------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|       17|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|        -|        -|     -|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        0|       48|     -|
+|Register             |        -|      -|       10|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|       10|       65|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     2470|   3588|  1680448|   840224|   637|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     9882|  14352|  6721792|  3360896|  2549|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |           Variable Name          | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |b_29_fu_219_p2                    |         +|   0|  0|   8|           7|           1|
+    |or_cond_fu_682_p2                 |       and|   0|  0|   2|           1|           1|
+    |icmp_ln24_fu_676_p2               |      icmp|   0|  0|   3|           7|           7|
+    |ap_block_state1_pp0_stage0_iter0  |        or|   0|  0|   2|           1|           1|
+    |xor_ln40_fu_670_p2                |       xor|   0|  0|   2|           1|           2|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |Total                             |          |   0|  0|  17|          17|          12|
+    +----------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   8|          2|    1|          2|
+    |ap_sig_allocacmp_b_28    |   8|          2|    7|         14|
+    |b_fu_184                 |   8|          2|    7|         14|
+    |jets_cell_stream_blk_n   |   8|          2|    1|          2|
+    |jets_or_in_stream_blk_n  |   8|          2|    1|          2|
+    |real_start               |   8|          2|    1|          2|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  48|         12|   18|         36|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------+---+----+-----+-----------+
+    |      Name      | FF| LUT| Bits| Const Bits|
+    +----------------+---+----+-----+-----------+
+    |ap_CS_fsm       |  1|   0|    1|          0|
+    |ap_done_reg     |  1|   0|    1|          0|
+    |b_fu_184        |  7|   0|    7|          0|
+    |start_once_reg  |  1|   0|    1|          0|
+    +----------------+---+----+-----+-----------+
+    |Total           | 10|   0|   10|          0|
+    +----------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------------------+-----+-----+------------+----------------------------------+--------------+
+|             RTL Ports            | Dir | Bits|  Protocol  |           Source Object          |    C Type    |
++----------------------------------+-----+-----+------------+----------------------------------+--------------+
+|ap_clk                            |   in|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|ap_rst                            |   in|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|ap_start                          |   in|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|start_full_n                      |   in|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|ap_done                           |  out|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|ap_continue                       |   in|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|ap_idle                           |  out|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|ap_ready                          |  out|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|start_out                         |  out|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|start_write                       |  out|    1|  ap_ctrl_hs|  (anonymous namespace)cell_to_jet|  return value|
+|jets_cell_stream_dout             |   in|  369|     ap_fifo|                  jets_cell_stream|       pointer|
+|jets_cell_stream_num_data_valid   |   in|    5|     ap_fifo|                  jets_cell_stream|       pointer|
+|jets_cell_stream_fifo_cap         |   in|    5|     ap_fifo|                  jets_cell_stream|       pointer|
+|jets_cell_stream_empty_n          |   in|    1|     ap_fifo|                  jets_cell_stream|       pointer|
+|jets_cell_stream_read             |  out|    1|     ap_fifo|                  jets_cell_stream|       pointer|
+|jets_or_in_stream_din             |  out|  457|     ap_fifo|                 jets_or_in_stream|       pointer|
+|jets_or_in_stream_num_data_valid  |   in|    5|     ap_fifo|                 jets_or_in_stream|       pointer|
+|jets_or_in_stream_fifo_cap        |   in|    5|     ap_fifo|                 jets_or_in_stream|       pointer|
+|jets_or_in_stream_full_n          |   in|    1|     ap_fifo|                 jets_or_in_stream|       pointer|
+|jets_or_in_stream_write           |  out|    1|     ap_fifo|                 jets_or_in_stream|       pointer|
++----------------------------------+-----+-----+------------+----------------------------------+--------------+
+

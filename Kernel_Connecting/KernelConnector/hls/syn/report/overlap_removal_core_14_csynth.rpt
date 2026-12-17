@@ -1,0 +1,321 @@
+
+
+================================================================
+== Vitis HLS Report for 'overlap_removal_core_14'
+================================================================
+* Date:           Thu Dec 17 05:06:17 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        KernelConnector
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: versalpremium
+* Target device:  xcvp1802-vsva5601-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.12 ns|  2.204 ns|     0.84 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       49|      119|  0.153 us|  0.372 us|   49|  119|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------------------------------+----------------------------------------+---------+---------+-----------+-----------+-----+-----+---------+
+        |                                                   |                                        |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+        |                      Instance                     |                 Module                 |   min   |   max   |    min    |    max    | min | max |   Type  |
+        +---------------------------------------------------+----------------------------------------+---------+---------+-----------+-----------+-----+-----+---------+
+        |grp_p_anonymous_namespace_or_ingest_8wide_fu_194   |p_anonymous_namespace_or_ingest_8wide   |        9|       21|  28.125 ns|  65.625 ns|    9|   21|       no|
+        |grp_p_anonymous_namespace_or_eval_and_emit_fu_280  |p_anonymous_namespace_or_eval_and_emit  |       36|       94|   0.113 us|   0.294 us|   36|   94|       no|
+        +---------------------------------------------------+----------------------------------------+---------+---------+-----------+-----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|        4|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|    11867|    51407|     -|
+|Memory               |        -|      -|      528|      304|     -|
+|Multiplexer          |        -|      -|        0|     1000|     -|
+|Register             |        -|      -|       23|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|    12418|    52715|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     2470|   3588|  1680448|   840224|   637|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|       ~0|        6|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     9882|  14352|  6721792|  3360896|  2549|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|        1|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    +---------------------------------------------------+----------------------------------------+---------+----+-------+-------+-----+
+    |                      Instance                     |                 Module                 | BRAM_18K| DSP|   FF  |  LUT  | URAM|
+    +---------------------------------------------------+----------------------------------------+---------+----+-------+-------+-----+
+    |grp_p_anonymous_namespace_or_eval_and_emit_fu_280  |p_anonymous_namespace_or_eval_and_emit  |        0|   0|  10168|  45640|    0|
+    |grp_p_anonymous_namespace_or_ingest_8wide_fu_194   |p_anonymous_namespace_or_ingest_8wide   |        0|   0|   1699|   5767|    0|
+    +---------------------------------------------------+----------------------------------------+---------+----+-------+-------+-----+
+    |Total                                              |                                        |        0|   0|  11867|  51407|    0|
+    +---------------------------------------------------+----------------------------------------+---------+----+-------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +----------------------+----------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |        Memory        |                          Module                          | BRAM_18K| FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +----------------------+----------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |jet_bank_eta_U        |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_eta_1_U      |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_eta_2_U      |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_eta_3_U      |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_eta_4_U      |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_eta_5_U      |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_eta_6_U      |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_eta_7_U      |overlap_removal_core_jet_bank_eta_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    7|     1|          224|
+    |jet_bank_jet_et_U     |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_jet_et_1_U   |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_jet_et_2_U   |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_jet_et_3_U   |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_jet_et_4_U   |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_jet_et_5_U   |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_jet_et_6_U   |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_jet_et_7_U   |overlap_removal_core_jet_bank_jet_et_RAM_2P_LUTRAM_1R1W   |        0|  32|  17|    0|    32|   20|     1|          640|
+    |jet_bank_phi_U        |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_phi_1_U      |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_phi_2_U      |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_phi_3_U      |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_phi_4_U      |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_phi_5_U      |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_phi_6_U      |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_phi_7_U      |overlap_removal_core_jet_bank_phi_RAM_2P_LUTRAM_1R1W      |        0|   8|   5|    0|    32|    6|     1|          192|
+    |jet_bank_seed_et_U    |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_seed_et_1_U  |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_seed_et_2_U  |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_seed_et_3_U  |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_seed_et_4_U  |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_seed_et_5_U  |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_seed_et_6_U  |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_seed_et_7_U  |overlap_removal_core_jet_bank_seed_et_RAM_2P_LUTRAM_1R1W  |        0|  16|   9|    0|    32|   16|     1|          512|
+    |jet_bank_valid_U      |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    |jet_bank_valid_1_U    |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    |jet_bank_valid_2_U    |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    |jet_bank_valid_3_U    |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    |jet_bank_valid_4_U    |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    |jet_bank_valid_5_U    |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    |jet_bank_valid_6_U    |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    |jet_bank_valid_7_U    |overlap_removal_core_jet_bank_valid_RAM_2P_LUTRAM_1R1W    |        0|   2|   2|    0|    32|    1|     1|           32|
+    +----------------------+----------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |Total                 |                                                          |        0| 528| 304|    0|  1280|  400|    40|        12800|
+    +----------------------+----------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |                            Variable Name                            | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |grp_p_anonymous_namespace_or_eval_and_emit_fu_280_OutStream3_TREADY  |       and|   0|  0|   2|           1|           1|
+    |ap_block_state1                                                      |        or|   0|  0|   2|           1|           1|
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                                                |          |   0|  0|   4|           2|           2|
+    +---------------------------------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------------+----+-----------+-----+-----------+
+    |          Name          | LUT| Input Size| Bits| Total Bits|
+    +------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm               |  24|          6|    1|          6|
+    |ap_done                 |   8|          2|    1|          2|
+    |jet_bank_eta_1_ce0      |   8|          2|    1|          2|
+    |jet_bank_eta_1_ce1      |   8|          2|    1|          2|
+    |jet_bank_eta_1_we1      |   8|          2|    1|          2|
+    |jet_bank_eta_2_ce0      |   8|          2|    1|          2|
+    |jet_bank_eta_2_ce1      |   8|          2|    1|          2|
+    |jet_bank_eta_2_we1      |   8|          2|    1|          2|
+    |jet_bank_eta_3_ce0      |   8|          2|    1|          2|
+    |jet_bank_eta_3_ce1      |   8|          2|    1|          2|
+    |jet_bank_eta_3_we1      |   8|          2|    1|          2|
+    |jet_bank_eta_4_ce0      |   8|          2|    1|          2|
+    |jet_bank_eta_4_ce1      |   8|          2|    1|          2|
+    |jet_bank_eta_4_we1      |   8|          2|    1|          2|
+    |jet_bank_eta_5_ce0      |   8|          2|    1|          2|
+    |jet_bank_eta_5_ce1      |   8|          2|    1|          2|
+    |jet_bank_eta_5_we1      |   8|          2|    1|          2|
+    |jet_bank_eta_6_ce0      |   8|          2|    1|          2|
+    |jet_bank_eta_6_ce1      |   8|          2|    1|          2|
+    |jet_bank_eta_6_we1      |   8|          2|    1|          2|
+    |jet_bank_eta_7_ce0      |   8|          2|    1|          2|
+    |jet_bank_eta_7_ce1      |   8|          2|    1|          2|
+    |jet_bank_eta_7_we1      |   8|          2|    1|          2|
+    |jet_bank_eta_ce0        |   8|          2|    1|          2|
+    |jet_bank_eta_ce1        |   8|          2|    1|          2|
+    |jet_bank_eta_we1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_1_ce0   |   8|          2|    1|          2|
+    |jet_bank_jet_et_1_ce1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_1_we1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_2_ce0   |   8|          2|    1|          2|
+    |jet_bank_jet_et_2_ce1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_2_we1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_3_ce0   |   8|          2|    1|          2|
+    |jet_bank_jet_et_3_ce1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_3_we1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_4_ce0   |   8|          2|    1|          2|
+    |jet_bank_jet_et_4_ce1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_4_we1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_5_ce0   |   8|          2|    1|          2|
+    |jet_bank_jet_et_5_ce1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_5_we1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_6_ce0   |   8|          2|    1|          2|
+    |jet_bank_jet_et_6_ce1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_6_we1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_7_ce0   |   8|          2|    1|          2|
+    |jet_bank_jet_et_7_ce1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_7_we1   |   8|          2|    1|          2|
+    |jet_bank_jet_et_ce0     |   8|          2|    1|          2|
+    |jet_bank_jet_et_ce1     |   8|          2|    1|          2|
+    |jet_bank_jet_et_we1     |   8|          2|    1|          2|
+    |jet_bank_phi_1_ce0      |   8|          2|    1|          2|
+    |jet_bank_phi_1_ce1      |   8|          2|    1|          2|
+    |jet_bank_phi_1_we1      |   8|          2|    1|          2|
+    |jet_bank_phi_2_ce0      |   8|          2|    1|          2|
+    |jet_bank_phi_2_ce1      |   8|          2|    1|          2|
+    |jet_bank_phi_2_we1      |   8|          2|    1|          2|
+    |jet_bank_phi_3_ce0      |   8|          2|    1|          2|
+    |jet_bank_phi_3_ce1      |   8|          2|    1|          2|
+    |jet_bank_phi_3_we1      |   8|          2|    1|          2|
+    |jet_bank_phi_4_ce0      |   8|          2|    1|          2|
+    |jet_bank_phi_4_ce1      |   8|          2|    1|          2|
+    |jet_bank_phi_4_we1      |   8|          2|    1|          2|
+    |jet_bank_phi_5_ce0      |   8|          2|    1|          2|
+    |jet_bank_phi_5_ce1      |   8|          2|    1|          2|
+    |jet_bank_phi_5_we1      |   8|          2|    1|          2|
+    |jet_bank_phi_6_ce0      |   8|          2|    1|          2|
+    |jet_bank_phi_6_ce1      |   8|          2|    1|          2|
+    |jet_bank_phi_6_we1      |   8|          2|    1|          2|
+    |jet_bank_phi_7_ce0      |   8|          2|    1|          2|
+    |jet_bank_phi_7_ce1      |   8|          2|    1|          2|
+    |jet_bank_phi_7_we1      |   8|          2|    1|          2|
+    |jet_bank_phi_ce0        |   8|          2|    1|          2|
+    |jet_bank_phi_ce1        |   8|          2|    1|          2|
+    |jet_bank_phi_we1        |   8|          2|    1|          2|
+    |jet_bank_seed_et_1_ce0  |   8|          2|    1|          2|
+    |jet_bank_seed_et_1_ce1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_1_we1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_2_ce0  |   8|          2|    1|          2|
+    |jet_bank_seed_et_2_ce1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_2_we1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_3_ce0  |   8|          2|    1|          2|
+    |jet_bank_seed_et_3_ce1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_3_we1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_4_ce0  |   8|          2|    1|          2|
+    |jet_bank_seed_et_4_ce1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_4_we1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_5_ce0  |   8|          2|    1|          2|
+    |jet_bank_seed_et_5_ce1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_5_we1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_6_ce0  |   8|          2|    1|          2|
+    |jet_bank_seed_et_6_ce1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_6_we1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_7_ce0  |   8|          2|    1|          2|
+    |jet_bank_seed_et_7_ce1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_7_we1  |   8|          2|    1|          2|
+    |jet_bank_seed_et_ce0    |   8|          2|    1|          2|
+    |jet_bank_seed_et_ce1    |   8|          2|    1|          2|
+    |jet_bank_seed_et_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_1_ce0    |   8|          2|    1|          2|
+    |jet_bank_valid_1_ce1    |   8|          2|    1|          2|
+    |jet_bank_valid_1_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_2_ce0    |   8|          2|    1|          2|
+    |jet_bank_valid_2_ce1    |   8|          2|    1|          2|
+    |jet_bank_valid_2_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_3_ce0    |   8|          2|    1|          2|
+    |jet_bank_valid_3_ce1    |   8|          2|    1|          2|
+    |jet_bank_valid_3_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_4_ce0    |   8|          2|    1|          2|
+    |jet_bank_valid_4_ce1    |   8|          2|    1|          2|
+    |jet_bank_valid_4_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_5_ce0    |   8|          2|    1|          2|
+    |jet_bank_valid_5_ce1    |   8|          2|    1|          2|
+    |jet_bank_valid_5_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_6_ce0    |   8|          2|    1|          2|
+    |jet_bank_valid_6_ce1    |   8|          2|    1|          2|
+    |jet_bank_valid_6_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_7_ce0    |   8|          2|    1|          2|
+    |jet_bank_valid_7_ce1    |   8|          2|    1|          2|
+    |jet_bank_valid_7_we1    |   8|          2|    1|          2|
+    |jet_bank_valid_ce0      |   8|          2|    1|          2|
+    |jet_bank_valid_ce1      |   8|          2|    1|          2|
+    |jet_bank_valid_we1      |   8|          2|    1|          2|
+    |jets_or_in_stream_read  |   8|          2|    1|          2|
+    +------------------------+----+-----------+-----+-----------+
+    |Total                   |1000|        250|  123|        250|
+    +------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------------------------------------+---+----+-----+-----------+
+    |                              Name                              | FF| LUT| Bits| Const Bits|
+    +----------------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                       |  5|   0|    5|          0|
+    |ap_done_reg                                                     |  1|   0|    1|          0|
+    |grp_p_anonymous_namespace_or_eval_and_emit_fu_280_ap_start_reg  |  1|   0|    1|          0|
+    |grp_p_anonymous_namespace_or_ingest_8wide_fu_194_ap_start_reg   |  1|   0|    1|          0|
+    |numJets_reg_336                                                 |  9|   0|    9|          0|
+    |numPackedBeats_reg_341                                          |  6|   0|    6|          0|
+    +----------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                           | 23|   0|   23|          0|
+    +----------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------------------+-----+-----+------------+-------------------------+--------------+
+|             RTL Ports            | Dir | Bits|  Protocol  |      Source Object      |    C Type    |
++----------------------------------+-----+-----+------------+-------------------------+--------------+
+|ap_clk                            |   in|    1|  ap_ctrl_hs|  overlap_removal_core.14|  return value|
+|ap_rst                            |   in|    1|  ap_ctrl_hs|  overlap_removal_core.14|  return value|
+|ap_start                          |   in|    1|  ap_ctrl_hs|  overlap_removal_core.14|  return value|
+|ap_done                           |  out|    1|  ap_ctrl_hs|  overlap_removal_core.14|  return value|
+|ap_continue                       |   in|    1|  ap_ctrl_hs|  overlap_removal_core.14|  return value|
+|ap_idle                           |  out|    1|  ap_ctrl_hs|  overlap_removal_core.14|  return value|
+|ap_ready                          |  out|    1|  ap_ctrl_hs|  overlap_removal_core.14|  return value|
+|jets_or_in_stream_dout            |   in|  457|     ap_fifo|        jets_or_in_stream|       pointer|
+|jets_or_in_stream_num_data_valid  |   in|    5|     ap_fifo|        jets_or_in_stream|       pointer|
+|jets_or_in_stream_fifo_cap        |   in|    5|     ap_fifo|        jets_or_in_stream|       pointer|
+|jets_or_in_stream_empty_n         |   in|    1|     ap_fifo|        jets_or_in_stream|       pointer|
+|jets_or_in_stream_read            |  out|    1|     ap_fifo|        jets_or_in_stream|       pointer|
+|OutStream1_TDATA                  |  out|  464|        axis|               OutStream1|       pointer|
+|OutStream1_TVALID                 |  out|    1|        axis|               OutStream1|       pointer|
+|OutStream1_TREADY                 |   in|    1|        axis|               OutStream1|       pointer|
++----------------------------------+-----+-----+------------+-------------------------+--------------+
+

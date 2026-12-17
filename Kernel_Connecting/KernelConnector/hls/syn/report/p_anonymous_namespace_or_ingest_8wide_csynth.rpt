@@ -1,0 +1,459 @@
+
+
+================================================================
+== Vitis HLS Report for 'p_anonymous_namespace_or_ingest_8wide'
+================================================================
+* Date:           Thu Dec 17 05:04:09 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        KernelConnector
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: versalpremium
+* Target device:  xcvp1802-vsva5601-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.12 ns|  2.192 ns|     0.84 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |        9|       21|  28.125 ns|  65.625 ns|    9|   21|       no|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------------------------------------------+---------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+        |                                                                          |                                                               |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                   |
+        |                                 Instance                                 |                             Module                            |   min   |   max   |    min    |    max    | min | max |                      Type                     |
+        +--------------------------------------------------------------------------+---------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+        |grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788  |p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop  |        6|       18|  18.750 ns|  56.250 ns|    1|   13|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        +--------------------------------------------------------------------------+---------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|       32|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|     1679|     4359|     -|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        0|     1376|     -|
+|Register             |        -|      -|       20|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|     1699|     5767|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     2470|   3588|  1680448|   840224|   637|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     9882|  14352|  6721792|  3360896|  2549|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------------------------------------------+---------------------------------------------------------------+---------+----+------+------+-----+
+    |                                 Instance                                 |                             Module                            | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +--------------------------------------------------------------------------+---------------------------------------------------------------+---------+----+------+------+-----+
+    |grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788  |p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop  |        0|   0|  1679|  4359|    0|
+    +--------------------------------------------------------------------------+---------------------------------------------------------------+---------+----+------+------+-----+
+    |Total                                                                     |                                                               |        0|   0|  1679|  4359|    0|
+    +--------------------------------------------------------------------------+---------------------------------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |add_ln133_fu_881_p2      |         +|   0|  0|   9|           9|           3|
+    |last_row_fu_929_p2       |         +|   0|  0|   6|           5|           2|
+    |and_ln135_fu_913_p2      |       and|   0|  0|   2|           1|           1|
+    |icmp_ln135_1_fu_907_p2   |      icmp|   0|  0|   3|           6|           1|
+    |icmp_ln135_fu_901_p2     |      icmp|   0|  0|   1|           3|           1|
+    |icmp_ln139_1_fu_1028_p2  |      icmp|   0|  0|   3|           3|           2|
+    |icmp_ln139_2_fu_1120_p2  |      icmp|   0|  0|   3|           3|           3|
+    |icmp_ln139_3_fu_1165_p2  |      icmp|   0|  0|   3|           3|           3|
+    |icmp_ln139_4_fu_1210_p2  |      icmp|   0|  0|   1|           3|           2|
+    |icmp_ln139_fu_982_p2     |      icmp|   0|  0|   1|           2|           1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |Total                    |          |   0|  0|  32|          38|          19|
+    +-------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-----------------------------+----+-----------+-----+-----------+
+    |             Name            | LUT| Input Size| Bits| Total Bits|
+    +-----------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                    |  24|          5|    1|          5|
+    |jet_bank_eta_1_address1      |   8|          2|    5|         10|
+    |jet_bank_eta_1_ce1           |   8|          2|    1|          2|
+    |jet_bank_eta_1_d1            |   8|          2|    7|         14|
+    |jet_bank_eta_1_we1           |   8|          2|    1|          2|
+    |jet_bank_eta_2_address1      |   8|          2|    5|         10|
+    |jet_bank_eta_2_ce1           |   8|          2|    1|          2|
+    |jet_bank_eta_2_d1            |   8|          2|    7|         14|
+    |jet_bank_eta_2_we1           |   8|          2|    1|          2|
+    |jet_bank_eta_3_address1      |   8|          2|    5|         10|
+    |jet_bank_eta_3_ce1           |   8|          2|    1|          2|
+    |jet_bank_eta_3_d1            |   8|          2|    7|         14|
+    |jet_bank_eta_3_we1           |   8|          2|    1|          2|
+    |jet_bank_eta_4_address1      |   8|          2|    5|         10|
+    |jet_bank_eta_4_ce1           |   8|          2|    1|          2|
+    |jet_bank_eta_4_d1            |   8|          2|    7|         14|
+    |jet_bank_eta_4_we1           |   8|          2|    1|          2|
+    |jet_bank_eta_5_address1      |   8|          2|    5|         10|
+    |jet_bank_eta_5_ce1           |   8|          2|    1|          2|
+    |jet_bank_eta_5_d1            |   8|          2|    7|         14|
+    |jet_bank_eta_5_we1           |   8|          2|    1|          2|
+    |jet_bank_eta_6_address1      |   8|          2|    5|         10|
+    |jet_bank_eta_6_ce1           |   8|          2|    1|          2|
+    |jet_bank_eta_6_d1            |   8|          2|    7|         14|
+    |jet_bank_eta_6_we1           |   8|          2|    1|          2|
+    |jet_bank_eta_7_address1      |   8|          2|    5|         10|
+    |jet_bank_eta_7_ce1           |   8|          2|    1|          2|
+    |jet_bank_eta_7_d1            |   8|          2|    7|         14|
+    |jet_bank_eta_7_we1           |   8|          2|    1|          2|
+    |jet_bank_jet_et_1_address1   |   8|          2|    5|         10|
+    |jet_bank_jet_et_1_ce1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_1_d1         |  32|          2|   20|         40|
+    |jet_bank_jet_et_1_we1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_2_address1   |   8|          2|    5|         10|
+    |jet_bank_jet_et_2_ce1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_2_d1         |  32|          2|   20|         40|
+    |jet_bank_jet_et_2_we1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_3_address1   |   8|          2|    5|         10|
+    |jet_bank_jet_et_3_ce1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_3_d1         |  32|          2|   20|         40|
+    |jet_bank_jet_et_3_we1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_4_address1   |   8|          2|    5|         10|
+    |jet_bank_jet_et_4_ce1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_4_d1         |  32|          2|   20|         40|
+    |jet_bank_jet_et_4_we1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_5_address1   |   8|          2|    5|         10|
+    |jet_bank_jet_et_5_ce1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_5_d1         |  32|          2|   20|         40|
+    |jet_bank_jet_et_5_we1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_6_address1   |   8|          2|    5|         10|
+    |jet_bank_jet_et_6_ce1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_6_d1         |  32|          2|   20|         40|
+    |jet_bank_jet_et_6_we1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_7_address1   |   8|          2|    5|         10|
+    |jet_bank_jet_et_7_ce1        |   8|          2|    1|          2|
+    |jet_bank_jet_et_7_d1         |  32|          2|   20|         40|
+    |jet_bank_jet_et_7_we1        |   8|          2|    1|          2|
+    |jet_bank_phi_1_address1      |   8|          2|    5|         10|
+    |jet_bank_phi_1_ce1           |   8|          2|    1|          2|
+    |jet_bank_phi_1_d1            |   8|          2|    6|         12|
+    |jet_bank_phi_1_we1           |   8|          2|    1|          2|
+    |jet_bank_phi_2_address1      |   8|          2|    5|         10|
+    |jet_bank_phi_2_ce1           |   8|          2|    1|          2|
+    |jet_bank_phi_2_d1            |   8|          2|    6|         12|
+    |jet_bank_phi_2_we1           |   8|          2|    1|          2|
+    |jet_bank_phi_3_address1      |   8|          2|    5|         10|
+    |jet_bank_phi_3_ce1           |   8|          2|    1|          2|
+    |jet_bank_phi_3_d1            |   8|          2|    6|         12|
+    |jet_bank_phi_3_we1           |   8|          2|    1|          2|
+    |jet_bank_phi_4_address1      |   8|          2|    5|         10|
+    |jet_bank_phi_4_ce1           |   8|          2|    1|          2|
+    |jet_bank_phi_4_d1            |   8|          2|    6|         12|
+    |jet_bank_phi_4_we1           |   8|          2|    1|          2|
+    |jet_bank_phi_5_address1      |   8|          2|    5|         10|
+    |jet_bank_phi_5_ce1           |   8|          2|    1|          2|
+    |jet_bank_phi_5_d1            |   8|          2|    6|         12|
+    |jet_bank_phi_5_we1           |   8|          2|    1|          2|
+    |jet_bank_phi_6_address1      |   8|          2|    5|         10|
+    |jet_bank_phi_6_ce1           |   8|          2|    1|          2|
+    |jet_bank_phi_6_d1            |   8|          2|    6|         12|
+    |jet_bank_phi_6_we1           |   8|          2|    1|          2|
+    |jet_bank_phi_7_address1      |   8|          2|    5|         10|
+    |jet_bank_phi_7_ce1           |   8|          2|    1|          2|
+    |jet_bank_phi_7_d1            |   8|          2|    6|         12|
+    |jet_bank_phi_7_we1           |   8|          2|    1|          2|
+    |jet_bank_seed_et_1_address1  |   8|          2|    5|         10|
+    |jet_bank_seed_et_1_ce1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_1_d1        |  16|          2|   16|         32|
+    |jet_bank_seed_et_1_we1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_2_address1  |   8|          2|    5|         10|
+    |jet_bank_seed_et_2_ce1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_2_d1        |  16|          2|   16|         32|
+    |jet_bank_seed_et_2_we1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_3_address1  |   8|          2|    5|         10|
+    |jet_bank_seed_et_3_ce1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_3_d1        |  16|          2|   16|         32|
+    |jet_bank_seed_et_3_we1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_4_address1  |   8|          2|    5|         10|
+    |jet_bank_seed_et_4_ce1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_4_d1        |  16|          2|   16|         32|
+    |jet_bank_seed_et_4_we1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_5_address1  |   8|          2|    5|         10|
+    |jet_bank_seed_et_5_ce1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_5_d1        |  16|          2|   16|         32|
+    |jet_bank_seed_et_5_we1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_6_address1  |   8|          2|    5|         10|
+    |jet_bank_seed_et_6_ce1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_6_d1        |  16|          2|   16|         32|
+    |jet_bank_seed_et_6_we1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_7_address1  |   8|          2|    5|         10|
+    |jet_bank_seed_et_7_ce1       |   8|          2|    1|          2|
+    |jet_bank_seed_et_7_d1        |  16|          2|   16|         32|
+    |jet_bank_seed_et_7_we1       |   8|          2|    1|          2|
+    |jet_bank_valid_1_address1    |   8|          2|    5|         10|
+    |jet_bank_valid_1_ce1         |   8|          2|    1|          2|
+    |jet_bank_valid_1_d1          |   8|          2|    1|          2|
+    |jet_bank_valid_1_we1         |   8|          2|    1|          2|
+    |jet_bank_valid_2_address1    |   8|          2|    5|         10|
+    |jet_bank_valid_2_ce1         |   8|          2|    1|          2|
+    |jet_bank_valid_2_d1          |   8|          2|    1|          2|
+    |jet_bank_valid_2_we1         |   8|          2|    1|          2|
+    |jet_bank_valid_3_address1    |   8|          2|    5|         10|
+    |jet_bank_valid_3_ce1         |   8|          2|    1|          2|
+    |jet_bank_valid_3_d1          |   8|          2|    1|          2|
+    |jet_bank_valid_3_we1         |   8|          2|    1|          2|
+    |jet_bank_valid_4_address1    |   8|          2|    5|         10|
+    |jet_bank_valid_4_ce1         |   8|          2|    1|          2|
+    |jet_bank_valid_4_d1          |   8|          2|    1|          2|
+    |jet_bank_valid_4_we1         |   8|          2|    1|          2|
+    |jet_bank_valid_5_address1    |   8|          2|    5|         10|
+    |jet_bank_valid_5_ce1         |   8|          2|    1|          2|
+    |jet_bank_valid_5_d1          |   8|          2|    1|          2|
+    |jet_bank_valid_5_we1         |   8|          2|    1|          2|
+    |jet_bank_valid_6_address1    |   8|          2|    5|         10|
+    |jet_bank_valid_6_ce1         |   8|          2|    1|          2|
+    |jet_bank_valid_6_d1          |   8|          2|    1|          2|
+    |jet_bank_valid_6_we1         |   8|          2|    1|          2|
+    |jet_bank_valid_7_address1    |   8|          2|    5|         10|
+    |jet_bank_valid_7_ce1         |   8|          2|    1|          2|
+    |jet_bank_valid_7_d1          |   8|          2|    1|          2|
+    |jet_bank_valid_7_we1         |   8|          2|    1|          2|
+    |jets_or_in_stream_read       |   8|          2|    1|          2|
+    +-----------------------------+----+-----------+-----+-----------+
+    |Total                        |1376|        287|  597|       1197|
+    +-----------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------------------------------------------------------+---+----+-----+-----------+
+    |                                          Name                                         | FF| LUT| Bits| Const Bits|
+    +---------------------------------------------------------------------------------------+---+----+-----+-----------+
+    |and_ln135_reg_1328                                                                     |  1|   0|    1|          0|
+    |ap_CS_fsm                                                                              |  4|   0|    4|          0|
+    |grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788_ap_start_reg  |  1|   0|    1|          0|
+    |packed_beats_reg_1315                                                                  |  6|   0|    6|          0|
+    |tail_reg_1320                                                                          |  3|   0|    3|          0|
+    |trunc_ln1_reg_1332                                                                     |  5|   0|    5|          0|
+    +---------------------------------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                                                  | 20|   0|   20|          0|
+    +---------------------------------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------------------+-----+-----+------------+--------------------------------------+--------------+
+|             RTL Ports            | Dir | Bits|  Protocol  |             Source Object            |    C Type    |
++----------------------------------+-----+-----+------------+--------------------------------------+--------------+
+|ap_clk                            |   in|    1|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|ap_rst                            |   in|    1|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|ap_start                          |   in|    1|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|ap_done                           |  out|    1|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|ap_idle                           |  out|    1|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|ap_ready                          |  out|    1|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|ap_return_0                       |  out|    9|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|ap_return_1                       |  out|    6|  ap_ctrl_hs|  (anonymous namespace)or_ingest_8wide|  return value|
+|jets_or_in_stream_dout            |   in|  457|     ap_fifo|                     jets_or_in_stream|       pointer|
+|jets_or_in_stream_num_data_valid  |   in|    5|     ap_fifo|                     jets_or_in_stream|       pointer|
+|jets_or_in_stream_fifo_cap        |   in|    5|     ap_fifo|                     jets_or_in_stream|       pointer|
+|jets_or_in_stream_empty_n         |   in|    1|     ap_fifo|                     jets_or_in_stream|       pointer|
+|jets_or_in_stream_read            |  out|    1|     ap_fifo|                     jets_or_in_stream|       pointer|
+|jet_bank_jet_et_0_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_0|         array|
+|jet_bank_jet_et_0_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_0|         array|
+|jet_bank_jet_et_0_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_0|         array|
+|jet_bank_jet_et_0_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_0|         array|
+|jet_bank_jet_et_1_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_1|         array|
+|jet_bank_jet_et_1_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_1|         array|
+|jet_bank_jet_et_1_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_1|         array|
+|jet_bank_jet_et_1_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_1|         array|
+|jet_bank_jet_et_2_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_2|         array|
+|jet_bank_jet_et_2_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_2|         array|
+|jet_bank_jet_et_2_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_2|         array|
+|jet_bank_jet_et_2_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_2|         array|
+|jet_bank_jet_et_3_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_3|         array|
+|jet_bank_jet_et_3_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_3|         array|
+|jet_bank_jet_et_3_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_3|         array|
+|jet_bank_jet_et_3_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_3|         array|
+|jet_bank_jet_et_4_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_4|         array|
+|jet_bank_jet_et_4_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_4|         array|
+|jet_bank_jet_et_4_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_4|         array|
+|jet_bank_jet_et_4_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_4|         array|
+|jet_bank_jet_et_5_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_5|         array|
+|jet_bank_jet_et_5_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_5|         array|
+|jet_bank_jet_et_5_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_5|         array|
+|jet_bank_jet_et_5_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_5|         array|
+|jet_bank_jet_et_6_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_6|         array|
+|jet_bank_jet_et_6_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_6|         array|
+|jet_bank_jet_et_6_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_6|         array|
+|jet_bank_jet_et_6_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_6|         array|
+|jet_bank_jet_et_7_address1        |  out|    5|   ap_memory|                     jet_bank_jet_et_7|         array|
+|jet_bank_jet_et_7_ce1             |  out|    1|   ap_memory|                     jet_bank_jet_et_7|         array|
+|jet_bank_jet_et_7_we1             |  out|    1|   ap_memory|                     jet_bank_jet_et_7|         array|
+|jet_bank_jet_et_7_d1              |  out|   20|   ap_memory|                     jet_bank_jet_et_7|         array|
+|jet_bank_seed_et_0_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_0|         array|
+|jet_bank_seed_et_0_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_0|         array|
+|jet_bank_seed_et_0_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_0|         array|
+|jet_bank_seed_et_0_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_0|         array|
+|jet_bank_seed_et_1_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_1|         array|
+|jet_bank_seed_et_1_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_1|         array|
+|jet_bank_seed_et_1_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_1|         array|
+|jet_bank_seed_et_1_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_1|         array|
+|jet_bank_seed_et_2_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_2|         array|
+|jet_bank_seed_et_2_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_2|         array|
+|jet_bank_seed_et_2_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_2|         array|
+|jet_bank_seed_et_2_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_2|         array|
+|jet_bank_seed_et_3_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_3|         array|
+|jet_bank_seed_et_3_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_3|         array|
+|jet_bank_seed_et_3_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_3|         array|
+|jet_bank_seed_et_3_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_3|         array|
+|jet_bank_seed_et_4_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_4|         array|
+|jet_bank_seed_et_4_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_4|         array|
+|jet_bank_seed_et_4_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_4|         array|
+|jet_bank_seed_et_4_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_4|         array|
+|jet_bank_seed_et_5_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_5|         array|
+|jet_bank_seed_et_5_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_5|         array|
+|jet_bank_seed_et_5_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_5|         array|
+|jet_bank_seed_et_5_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_5|         array|
+|jet_bank_seed_et_6_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_6|         array|
+|jet_bank_seed_et_6_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_6|         array|
+|jet_bank_seed_et_6_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_6|         array|
+|jet_bank_seed_et_6_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_6|         array|
+|jet_bank_seed_et_7_address1       |  out|    5|   ap_memory|                    jet_bank_seed_et_7|         array|
+|jet_bank_seed_et_7_ce1            |  out|    1|   ap_memory|                    jet_bank_seed_et_7|         array|
+|jet_bank_seed_et_7_we1            |  out|    1|   ap_memory|                    jet_bank_seed_et_7|         array|
+|jet_bank_seed_et_7_d1             |  out|   16|   ap_memory|                    jet_bank_seed_et_7|         array|
+|jet_bank_eta_0_address1           |  out|    5|   ap_memory|                        jet_bank_eta_0|         array|
+|jet_bank_eta_0_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_0|         array|
+|jet_bank_eta_0_we1                |  out|    1|   ap_memory|                        jet_bank_eta_0|         array|
+|jet_bank_eta_0_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_0|         array|
+|jet_bank_eta_1_address1           |  out|    5|   ap_memory|                        jet_bank_eta_1|         array|
+|jet_bank_eta_1_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_1|         array|
+|jet_bank_eta_1_we1                |  out|    1|   ap_memory|                        jet_bank_eta_1|         array|
+|jet_bank_eta_1_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_1|         array|
+|jet_bank_eta_2_address1           |  out|    5|   ap_memory|                        jet_bank_eta_2|         array|
+|jet_bank_eta_2_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_2|         array|
+|jet_bank_eta_2_we1                |  out|    1|   ap_memory|                        jet_bank_eta_2|         array|
+|jet_bank_eta_2_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_2|         array|
+|jet_bank_eta_3_address1           |  out|    5|   ap_memory|                        jet_bank_eta_3|         array|
+|jet_bank_eta_3_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_3|         array|
+|jet_bank_eta_3_we1                |  out|    1|   ap_memory|                        jet_bank_eta_3|         array|
+|jet_bank_eta_3_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_3|         array|
+|jet_bank_eta_4_address1           |  out|    5|   ap_memory|                        jet_bank_eta_4|         array|
+|jet_bank_eta_4_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_4|         array|
+|jet_bank_eta_4_we1                |  out|    1|   ap_memory|                        jet_bank_eta_4|         array|
+|jet_bank_eta_4_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_4|         array|
+|jet_bank_eta_5_address1           |  out|    5|   ap_memory|                        jet_bank_eta_5|         array|
+|jet_bank_eta_5_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_5|         array|
+|jet_bank_eta_5_we1                |  out|    1|   ap_memory|                        jet_bank_eta_5|         array|
+|jet_bank_eta_5_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_5|         array|
+|jet_bank_eta_6_address1           |  out|    5|   ap_memory|                        jet_bank_eta_6|         array|
+|jet_bank_eta_6_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_6|         array|
+|jet_bank_eta_6_we1                |  out|    1|   ap_memory|                        jet_bank_eta_6|         array|
+|jet_bank_eta_6_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_6|         array|
+|jet_bank_eta_7_address1           |  out|    5|   ap_memory|                        jet_bank_eta_7|         array|
+|jet_bank_eta_7_ce1                |  out|    1|   ap_memory|                        jet_bank_eta_7|         array|
+|jet_bank_eta_7_we1                |  out|    1|   ap_memory|                        jet_bank_eta_7|         array|
+|jet_bank_eta_7_d1                 |  out|    7|   ap_memory|                        jet_bank_eta_7|         array|
+|jet_bank_phi_0_address1           |  out|    5|   ap_memory|                        jet_bank_phi_0|         array|
+|jet_bank_phi_0_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_0|         array|
+|jet_bank_phi_0_we1                |  out|    1|   ap_memory|                        jet_bank_phi_0|         array|
+|jet_bank_phi_0_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_0|         array|
+|jet_bank_phi_1_address1           |  out|    5|   ap_memory|                        jet_bank_phi_1|         array|
+|jet_bank_phi_1_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_1|         array|
+|jet_bank_phi_1_we1                |  out|    1|   ap_memory|                        jet_bank_phi_1|         array|
+|jet_bank_phi_1_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_1|         array|
+|jet_bank_phi_2_address1           |  out|    5|   ap_memory|                        jet_bank_phi_2|         array|
+|jet_bank_phi_2_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_2|         array|
+|jet_bank_phi_2_we1                |  out|    1|   ap_memory|                        jet_bank_phi_2|         array|
+|jet_bank_phi_2_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_2|         array|
+|jet_bank_phi_3_address1           |  out|    5|   ap_memory|                        jet_bank_phi_3|         array|
+|jet_bank_phi_3_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_3|         array|
+|jet_bank_phi_3_we1                |  out|    1|   ap_memory|                        jet_bank_phi_3|         array|
+|jet_bank_phi_3_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_3|         array|
+|jet_bank_phi_4_address1           |  out|    5|   ap_memory|                        jet_bank_phi_4|         array|
+|jet_bank_phi_4_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_4|         array|
+|jet_bank_phi_4_we1                |  out|    1|   ap_memory|                        jet_bank_phi_4|         array|
+|jet_bank_phi_4_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_4|         array|
+|jet_bank_phi_5_address1           |  out|    5|   ap_memory|                        jet_bank_phi_5|         array|
+|jet_bank_phi_5_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_5|         array|
+|jet_bank_phi_5_we1                |  out|    1|   ap_memory|                        jet_bank_phi_5|         array|
+|jet_bank_phi_5_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_5|         array|
+|jet_bank_phi_6_address1           |  out|    5|   ap_memory|                        jet_bank_phi_6|         array|
+|jet_bank_phi_6_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_6|         array|
+|jet_bank_phi_6_we1                |  out|    1|   ap_memory|                        jet_bank_phi_6|         array|
+|jet_bank_phi_6_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_6|         array|
+|jet_bank_phi_7_address1           |  out|    5|   ap_memory|                        jet_bank_phi_7|         array|
+|jet_bank_phi_7_ce1                |  out|    1|   ap_memory|                        jet_bank_phi_7|         array|
+|jet_bank_phi_7_we1                |  out|    1|   ap_memory|                        jet_bank_phi_7|         array|
+|jet_bank_phi_7_d1                 |  out|    6|   ap_memory|                        jet_bank_phi_7|         array|
+|jet_bank_valid_0_address1         |  out|    5|   ap_memory|                      jet_bank_valid_0|         array|
+|jet_bank_valid_0_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_0|         array|
+|jet_bank_valid_0_we1              |  out|    1|   ap_memory|                      jet_bank_valid_0|         array|
+|jet_bank_valid_0_d1               |  out|    1|   ap_memory|                      jet_bank_valid_0|         array|
+|jet_bank_valid_1_address1         |  out|    5|   ap_memory|                      jet_bank_valid_1|         array|
+|jet_bank_valid_1_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_1|         array|
+|jet_bank_valid_1_we1              |  out|    1|   ap_memory|                      jet_bank_valid_1|         array|
+|jet_bank_valid_1_d1               |  out|    1|   ap_memory|                      jet_bank_valid_1|         array|
+|jet_bank_valid_2_address1         |  out|    5|   ap_memory|                      jet_bank_valid_2|         array|
+|jet_bank_valid_2_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_2|         array|
+|jet_bank_valid_2_we1              |  out|    1|   ap_memory|                      jet_bank_valid_2|         array|
+|jet_bank_valid_2_d1               |  out|    1|   ap_memory|                      jet_bank_valid_2|         array|
+|jet_bank_valid_3_address1         |  out|    5|   ap_memory|                      jet_bank_valid_3|         array|
+|jet_bank_valid_3_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_3|         array|
+|jet_bank_valid_3_we1              |  out|    1|   ap_memory|                      jet_bank_valid_3|         array|
+|jet_bank_valid_3_d1               |  out|    1|   ap_memory|                      jet_bank_valid_3|         array|
+|jet_bank_valid_4_address1         |  out|    5|   ap_memory|                      jet_bank_valid_4|         array|
+|jet_bank_valid_4_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_4|         array|
+|jet_bank_valid_4_we1              |  out|    1|   ap_memory|                      jet_bank_valid_4|         array|
+|jet_bank_valid_4_d1               |  out|    1|   ap_memory|                      jet_bank_valid_4|         array|
+|jet_bank_valid_5_address1         |  out|    5|   ap_memory|                      jet_bank_valid_5|         array|
+|jet_bank_valid_5_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_5|         array|
+|jet_bank_valid_5_we1              |  out|    1|   ap_memory|                      jet_bank_valid_5|         array|
+|jet_bank_valid_5_d1               |  out|    1|   ap_memory|                      jet_bank_valid_5|         array|
+|jet_bank_valid_6_address1         |  out|    5|   ap_memory|                      jet_bank_valid_6|         array|
+|jet_bank_valid_6_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_6|         array|
+|jet_bank_valid_6_we1              |  out|    1|   ap_memory|                      jet_bank_valid_6|         array|
+|jet_bank_valid_6_d1               |  out|    1|   ap_memory|                      jet_bank_valid_6|         array|
+|jet_bank_valid_7_address1         |  out|    5|   ap_memory|                      jet_bank_valid_7|         array|
+|jet_bank_valid_7_ce1              |  out|    1|   ap_memory|                      jet_bank_valid_7|         array|
+|jet_bank_valid_7_we1              |  out|    1|   ap_memory|                      jet_bank_valid_7|         array|
+|jet_bank_valid_7_d1               |  out|    1|   ap_memory|                      jet_bank_valid_7|         array|
++----------------------------------+-----+-----+------------+--------------------------------------+--------------+
+

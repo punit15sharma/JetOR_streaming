@@ -144,3 +144,56 @@
  }
 }
 </ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 05:08:17 2026",
+ "timestampMillis": "1797512897203",
+ "report": {
+  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_DATAFLOW",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 05:08:17 2026",
+ "timestampMillis": "1797512897203",
+ "report": {
+  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_FUNCTION_CALL_GRAPH",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 05:08:17 2026",
+ "timestampMillis": "1797512897204",
+ "report": {
+  "path": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector/hls",
+  "name": "",
+  "fileType": "DIR",
+  "reportType": "HLS_SCHEDULE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 05:08:17 2026",
+ "timestampMillis": "1797512897204",
+ "status": {
+  "cmdId": "2d43ab76-3dcc-4ebd-8c34-45ea2b8f2811",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>

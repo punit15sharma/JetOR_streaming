@@ -1,0 +1,183 @@
+
+
+================================================================
+== Vitis HLS Report for 'Kernel_Connector_4x'
+================================================================
+* Date:           Thu Dec 17 05:06:47 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        KernelConnector
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: versalpremium
+* Target device:  xcvp1802-vsva5601-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.12 ns|  2.291 ns|     0.84 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+----------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+    |   min   |   max   |    min   |    max   | min | max |   Type   |
+    +---------+---------+----------+----------+-----+-----+----------+
+    |       64|      261|  0.200 us|  0.816 us|   50|  260|  dataflow|
+    +---------+---------+----------+----------+-----+-----+----------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------+------------------------+---------+---------+----------+----------+-----+-----+----------+
+        |                           |                        |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+        |          Instance         |         Module         |   min   |   max   |    min   |    max   | min | max |   Type   |
+        +---------------------------+------------------------+---------+---------+----------+----------+-----+-----+----------+
+        |event_lane_pipeline_U0     |event_lane_pipeline     |       64|      261|  0.200 us|  0.816 us|   50|  260|  dataflow|
+        |event_lane_pipeline_10_U0  |event_lane_pipeline_10  |       64|      261|  0.200 us|  0.816 us|   50|  260|  dataflow|
+        |event_lane_pipeline_11_U0  |event_lane_pipeline_11  |       64|      261|  0.200 us|  0.816 us|   50|  260|  dataflow|
+        |event_lane_pipeline_12_U0  |event_lane_pipeline_12  |       64|      261|  0.200 us|  0.816 us|   50|  260|  dataflow|
+        +---------------------------+------------------------+---------+---------+----------+----------+-----+-----+----------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|       22|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        0|      -|   102432|   421192|     -|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        0|       32|     -|
+|Register             |        -|      -|        4|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|   102436|   421246|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     2470|   3588|  1680448|   840224|   637|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|        6|       50|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     9882|  14352|  6721792|  3360896|  2549|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|        1|       12|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    +---------------------------+------------------------+---------+----+-------+--------+-----+
+    |          Instance         |         Module         | BRAM_18K| DSP|   FF  |   LUT  | URAM|
+    +---------------------------+------------------------+---------+----+-------+--------+-----+
+    |event_lane_pipeline_U0     |event_lane_pipeline     |        0|   0|  25608|  105298|    0|
+    |event_lane_pipeline_10_U0  |event_lane_pipeline_10  |        0|   0|  25608|  105298|    0|
+    |event_lane_pipeline_11_U0  |event_lane_pipeline_11  |        0|   0|  25608|  105298|    0|
+    |event_lane_pipeline_12_U0  |event_lane_pipeline_12  |        0|   0|  25608|  105298|    0|
+    +---------------------------+------------------------+---------+----+-------+--------+-----+
+    |Total                      |                        |        0|   0| 102432|  421192|    0|
+    +---------------------------+------------------------+---------+----+-------+--------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+    |                Variable Name               | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+    |ap_idle                                     |       and|   0|  0|   2|           1|           1|
+    |ap_sync_done                                |       and|   0|  0|   2|           1|           1|
+    |ap_sync_ready                               |       and|   0|  0|   2|           1|           1|
+    |event_lane_pipeline_10_U0_ap_start          |       and|   0|  0|   2|           1|           1|
+    |event_lane_pipeline_11_U0_ap_start          |       and|   0|  0|   2|           1|           1|
+    |event_lane_pipeline_12_U0_ap_start          |       and|   0|  0|   2|           1|           1|
+    |event_lane_pipeline_U0_ap_start             |       and|   0|  0|   2|           1|           1|
+    |ap_sync_event_lane_pipeline_10_U0_ap_ready  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_event_lane_pipeline_11_U0_ap_ready  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_event_lane_pipeline_12_U0_ap_ready  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_event_lane_pipeline_U0_ap_ready     |        or|   0|  0|   2|           1|           1|
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                       |          |   0|  0|  22|          11|          11|
+    +--------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------------------------------------+----+-----------+-----+-----------+
+    |                      Name                      | LUT| Input Size| Bits| Total Bits|
+    +------------------------------------------------+----+-----------+-----+-----------+
+    |ap_sync_reg_event_lane_pipeline_10_U0_ap_ready  |   8|          2|    1|          2|
+    |ap_sync_reg_event_lane_pipeline_11_U0_ap_ready  |   8|          2|    1|          2|
+    |ap_sync_reg_event_lane_pipeline_12_U0_ap_ready  |   8|          2|    1|          2|
+    |ap_sync_reg_event_lane_pipeline_U0_ap_ready     |   8|          2|    1|          2|
+    +------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                           |  32|          8|    4|          8|
+    +------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------------+---+----+-----+-----------+
+    |                      Name                      | FF| LUT| Bits| Const Bits|
+    +------------------------------------------------+---+----+-----+-----------+
+    |ap_sync_reg_event_lane_pipeline_10_U0_ap_ready  |  1|   0|    1|          0|
+    |ap_sync_reg_event_lane_pipeline_11_U0_ap_ready  |  1|   0|    1|          0|
+    |ap_sync_reg_event_lane_pipeline_12_U0_ap_ready  |  1|   0|    1|          0|
+    |ap_sync_reg_event_lane_pipeline_U0_ap_ready     |  1|   0|    1|          0|
+    +------------------------------------------------+---+----+-----+-----------+
+    |Total                                           |  4|   0|    4|          0|
+    +------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++---------------------+-----+-----+------------+---------------------+--------------+
+|      RTL Ports      | Dir | Bits|  Protocol  |    Source Object    |    C Type    |
++---------------------+-----+-----+------------+---------------------+--------------+
+|InputStream0_TDATA   |   in|  528|        axis|         InputStream0|       pointer|
+|InputStream0_TVALID  |   in|    1|        axis|         InputStream0|       pointer|
+|InputStream0_TREADY  |  out|    1|        axis|         InputStream0|       pointer|
+|InputStream1_TDATA   |   in|  528|        axis|         InputStream1|       pointer|
+|InputStream1_TVALID  |   in|    1|        axis|         InputStream1|       pointer|
+|InputStream1_TREADY  |  out|    1|        axis|         InputStream1|       pointer|
+|InputStream2_TDATA   |   in|  528|        axis|         InputStream2|       pointer|
+|InputStream2_TVALID  |   in|    1|        axis|         InputStream2|       pointer|
+|InputStream2_TREADY  |  out|    1|        axis|         InputStream2|       pointer|
+|InputStream3_TDATA   |   in|  528|        axis|         InputStream3|       pointer|
+|InputStream3_TVALID  |   in|    1|        axis|         InputStream3|       pointer|
+|InputStream3_TREADY  |  out|    1|        axis|         InputStream3|       pointer|
+|OutStream0_TDATA     |  out|  464|        axis|           OutStream0|       pointer|
+|OutStream0_TVALID    |  out|    1|        axis|           OutStream0|       pointer|
+|OutStream0_TREADY    |   in|    1|        axis|           OutStream0|       pointer|
+|OutStream1_TDATA     |  out|  464|        axis|           OutStream1|       pointer|
+|OutStream1_TVALID    |  out|    1|        axis|           OutStream1|       pointer|
+|OutStream1_TREADY    |   in|    1|        axis|           OutStream1|       pointer|
+|OutStream2_TDATA     |  out|  464|        axis|           OutStream2|       pointer|
+|OutStream2_TVALID    |  out|    1|        axis|           OutStream2|       pointer|
+|OutStream2_TREADY    |   in|    1|        axis|           OutStream2|       pointer|
+|OutStream3_TDATA     |  out|  464|        axis|           OutStream3|       pointer|
+|OutStream3_TVALID    |  out|    1|        axis|           OutStream3|       pointer|
+|OutStream3_TREADY    |   in|    1|        axis|           OutStream3|       pointer|
+|ap_clk               |   in|    1|  ap_ctrl_hs|  Kernel_Connector_4x|  return value|
+|ap_rst_n             |   in|    1|  ap_ctrl_hs|  Kernel_Connector_4x|  return value|
+|ap_start             |   in|    1|  ap_ctrl_hs|  Kernel_Connector_4x|  return value|
+|ap_done              |  out|    1|  ap_ctrl_hs|  Kernel_Connector_4x|  return value|
+|ap_ready             |  out|    1|  ap_ctrl_hs|  Kernel_Connector_4x|  return value|
+|ap_idle              |  out|    1|  ap_ctrl_hs|  Kernel_Connector_4x|  return value|
++---------------------+-----+-----+------------+---------------------+--------------+
+

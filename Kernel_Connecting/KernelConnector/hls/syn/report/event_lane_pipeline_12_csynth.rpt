@@ -1,0 +1,152 @@
+
+
+================================================================
+== Vitis HLS Report for 'event_lane_pipeline_12'
+================================================================
+* Date:           Thu Dec 17 05:06:44 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        KernelConnector
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: versalpremium
+* Target device:  xcvp1802-vsva5601-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.12 ns|  2.291 ns|     0.84 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+----------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+    |   min   |   max   |    min   |    max   | min | max |   Type   |
+    +---------+---------+----------+----------+-----+-----+----------+
+    |       64|      261|  0.200 us|  0.816 us|   50|  260|  dataflow|
+    +---------+---------+----------+----------+-----+-----+----------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------+-----------------------------------+---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+        |                                      |                                   |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                   |
+        |               Instance               |               Module              |   min   |   max   |    min    |    max    | min | max |                      Type                     |
+        +--------------------------------------+-----------------------------------+---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+        |tower_unpack_8wide_17_U0              |tower_unpack_8wide_17              |        7|       31|  21.875 ns|  96.875 ns|    5|   29|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |jetFinder_core_U0                     |jetFinder_core                     |       46|      259|   0.144 us|   0.809 us|   46|  259|                                             no|
+        |p_anonymous_namespace_drain_seeds_U0  |p_anonymous_namespace_drain_seeds  |        2|       17|   6.250 ns|  53.125 ns|    1|   16|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |p_anonymous_namespace_cell_to_jet_U0  |p_anonymous_namespace_cell_to_jet  |        2|       17|   6.250 ns|  53.125 ns|    1|   16|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |overlap_removal_core_18_U0            |overlap_removal_core_18            |       49|      119|   0.153 us|   0.372 us|   49|  119|                                             no|
+        +--------------------------------------+-----------------------------------+---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|        8|     -|
+|FIFO                 |        0|      -|     2132|     1300|     -|
+|Instance             |        -|      -|    23476|   103990|     -|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        -|        -|     -|
+|Register             |        -|      -|        -|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|    25608|   105298|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     2470|   3588|  1680448|   840224|   637|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|        1|       12|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     9882|  14352|  6721792|  3360896|  2549|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|        3|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------+-----------------------------------+---------+----+-------+-------+-----+
+    |               Instance               |               Module              | BRAM_18K| DSP|   FF  |  LUT  | URAM|
+    +--------------------------------------+-----------------------------------+---------+----+-------+-------+-----+
+    |jetFinder_core_U0                     |jetFinder_core                     |        0|   0|  10731|  50684|    0|
+    |overlap_removal_core_18_U0            |overlap_removal_core_18            |        0|   0|  12418|  52715|    0|
+    |p_anonymous_namespace_cell_to_jet_U0  |p_anonymous_namespace_cell_to_jet  |        0|   0|     10|     65|    0|
+    |p_anonymous_namespace_drain_seeds_U0  |p_anonymous_namespace_drain_seeds  |        0|   0|      9|     49|    0|
+    |tower_unpack_8wide_17_U0              |tower_unpack_8wide_17              |        0|   0|    308|    477|    0|
+    +--------------------------------------+-----------------------------------+---------+----+-------+-------+-----+
+    |Total                                 |                                   |        0|   0|  23476| 103990|    0|
+    +--------------------------------------+-----------------------------------+---------+----+-------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +---------------------+---------+-----+----+-----+------+-----+---------+
+    |         Name        | BRAM_18K|  FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +---------------------+---------+-----+----+-----+------+-----+---------+
+    |jets_cell_stream_U   |        0|  533|   0|    -|    16|  369|     5904|
+    |jets_or_in_stream_U  |        0|  533|   0|    -|    16|  457|     7312|
+    |seeds_stream_U       |        0|  533|   0|    -|    16|  369|     5904|
+    |unpacked_stream_U    |        0|  533|   0|    -|    16|  369|     5904|
+    +---------------------+---------+-----+----+-----+------+-----+---------+
+    |Total                |        0| 2132|   0|    0|    64| 1564|    25024|
+    +---------------------+---------+-----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |ap_idle                         |       and|   0|  0|   2|           1|           1|
+    |ap_sync_continue                |       and|   0|  0|   2|           1|           1|
+    |ap_sync_done                    |       and|   0|  0|   2|           1|           1|
+    |jetFinder_core_U0_start_full_n  |       and|   0|  0|   2|           1|           1|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |Total                           |          |   0|  0|   8|           4|           4|
+    +--------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    N/A
+
+    * Register: 
+    N/A
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++---------------------+-----+-----+------------+------------------------+--------------+
+|      RTL Ports      | Dir | Bits|  Protocol  |      Source Object     |    C Type    |
++---------------------+-----+-----+------------+------------------------+--------------+
+|InputStream3_TDATA   |   in|  528|        axis|            InputStream3|       pointer|
+|InputStream3_TVALID  |   in|    1|        axis|            InputStream3|       pointer|
+|InputStream3_TREADY  |  out|    1|        axis|            InputStream3|       pointer|
+|OutStream3_TDATA     |  out|  464|        axis|              OutStream3|       pointer|
+|OutStream3_TVALID    |  out|    1|        axis|              OutStream3|       pointer|
+|OutStream3_TREADY    |   in|    1|        axis|              OutStream3|       pointer|
+|ap_clk               |   in|    1|  ap_ctrl_hs|  event_lane_pipeline.12|  return value|
+|ap_rst               |   in|    1|  ap_ctrl_hs|  event_lane_pipeline.12|  return value|
+|ap_start             |   in|    1|  ap_ctrl_hs|  event_lane_pipeline.12|  return value|
+|ap_done              |  out|    1|  ap_ctrl_hs|  event_lane_pipeline.12|  return value|
+|ap_ready             |  out|    1|  ap_ctrl_hs|  event_lane_pipeline.12|  return value|
+|ap_idle              |  out|    1|  ap_ctrl_hs|  event_lane_pipeline.12|  return value|
+|ap_continue          |   in|    1|  ap_ctrl_hs|  event_lane_pipeline.12|  return value|
++---------------------+-----+-----+------------+------------------------+--------------+
+

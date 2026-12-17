@@ -1,0 +1,2441 @@
+
+
+================================================================
+== Vitis HLS Report for 'jetFinder_core_1'
+================================================================
+* Date:           Thu Dec 17 05:04:03 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        KernelConnector
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: versalpremium
+* Target device:  xcvp1802-vsva5601-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.12 ns|  2.264 ns|     0.84 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       46|      259|  0.144 us|  0.809 us|   46|  259|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +------------------------------------------------+-------------------------------------+---------+---------+-----------+----------+-----+-----+-----------------------------------------------+
+        |                                                |                                     |  Latency (cycles) |  Latency (absolute)  |  Interval |                    Pipeline                   |
+        |                    Instance                    |                Module               |   min   |   max   |    min    |    max   | min | max |                      Type                     |
+        +------------------------------------------------+-------------------------------------+---------+---------+-----------+----------+-----+-----+-----------------------------------------------+
+        |grp_p_anonymous_namespace_ingest_8wide_fu_318   |p_anonymous_namespace_ingest_8wide   |        9|       33|  28.125 ns|  0.103 us|    5|   29|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |grp_p_anonymous_namespace_eval_and_emit_fu_468  |p_anonymous_namespace_eval_and_emit  |       34|      223|   0.106 us|  0.697 us|   34|  223|                                             no|
+        +------------------------------------------------+-------------------------------------+---------+---------+-----------+----------+-----+-----+-----------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|        2|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|    10034|    48146|     -|
+|Memory               |        -|      -|      672|      744|     -|
+|Multiplexer          |        -|      -|        0|     1792|     -|
+|Register             |        -|      -|       25|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|    10731|    50684|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     2470|   3588|  1680448|   840224|   637|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|       ~0|        6|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     9882|  14352|  6721792|  3360896|  2549|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|        1|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    +------------------------------------------------+-------------------------------------+---------+----+------+-------+-----+
+    |                    Instance                    |                Module               | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +------------------------------------------------+-------------------------------------+---------+----+------+-------+-----+
+    |grp_p_anonymous_namespace_eval_and_emit_fu_468  |p_anonymous_namespace_eval_and_emit  |        0|   0|  9061|  44598|    0|
+    |grp_p_anonymous_namespace_ingest_8wide_fu_318   |p_anonymous_namespace_ingest_8wide   |        0|   0|   973|   3548|    0|
+    +------------------------------------------------+-------------------------------------+---------+----+------+-------+-----+
+    |Total                                           |                                     |        0|   0| 10034|  48146|    0|
+    +------------------------------------------------+-------------------------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +---------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |        Memory       |                        Module                       | BRAM_18K| FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +---------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |cand_bank_flags_U    |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |cand_bank_flags_1_U  |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |cand_bank_flags_2_U  |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |cand_bank_flags_3_U  |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |cand_bank_flags_4_U  |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |cand_bank_flags_5_U  |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |cand_bank_flags_6_U  |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |cand_bank_flags_7_U  |jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W  |        0|  16|  17|    0|    64|    9|     1|          576|
+    |tower_buf_eta_U      |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_eta_1_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_eta_2_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_eta_3_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_eta_4_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_eta_5_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_eta_6_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_eta_7_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_U      |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_1_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_2_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_3_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_4_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_5_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_6_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |cand_bank_eta_7_U    |jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    7|     1|          448|
+    |tower_buf_phi_U      |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_phi_1_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_phi_2_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_phi_3_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_phi_4_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_phi_5_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_phi_6_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_phi_7_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_U      |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_1_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_2_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_3_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_4_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_5_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_6_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |cand_bank_phi_7_U    |jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W    |        0|   8|   9|    0|    64|    6|     1|          384|
+    |tower_buf_pt_U       |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_pt_1_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_pt_2_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_pt_3_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_pt_4_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_pt_5_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_pt_6_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_pt_7_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_U       |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_1_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_2_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_3_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_4_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_5_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_6_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |cand_bank_pt_7_U     |jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W     |        0|  16|  17|    0|    64|   13|     1|          832|
+    |tower_buf_valid_U    |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |tower_buf_valid_1_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |tower_buf_valid_2_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |tower_buf_valid_3_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |tower_buf_valid_4_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |tower_buf_valid_5_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |tower_buf_valid_6_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |tower_buf_valid_7_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_U    |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_1_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_2_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_3_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_4_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_5_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_6_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    |cand_bank_valid_7_U  |jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W  |        0|   2|   3|    0|    64|    1|     1|           64|
+    +---------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |Total                |                                                     |        0| 672| 744|    0|  4608|  504|    72|        32256|
+    +---------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------------+----+-----------+-----+-----------+
+    |          Name          | LUT| Input Size| Bits| Total Bits|
+    +------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm               |  24|          5|    1|          5|
+    |ap_done                 |   8|          2|    1|          2|
+    |cand_bank_eta_1_ce0     |   8|          2|    1|          2|
+    |cand_bank_eta_1_ce1     |   8|          2|    1|          2|
+    |cand_bank_eta_1_we1     |   8|          2|    1|          2|
+    |cand_bank_eta_2_ce0     |   8|          2|    1|          2|
+    |cand_bank_eta_2_ce1     |   8|          2|    1|          2|
+    |cand_bank_eta_2_we1     |   8|          2|    1|          2|
+    |cand_bank_eta_3_ce0     |   8|          2|    1|          2|
+    |cand_bank_eta_3_ce1     |   8|          2|    1|          2|
+    |cand_bank_eta_3_we1     |   8|          2|    1|          2|
+    |cand_bank_eta_4_ce0     |   8|          2|    1|          2|
+    |cand_bank_eta_4_ce1     |   8|          2|    1|          2|
+    |cand_bank_eta_4_we1     |   8|          2|    1|          2|
+    |cand_bank_eta_5_ce0     |   8|          2|    1|          2|
+    |cand_bank_eta_5_ce1     |   8|          2|    1|          2|
+    |cand_bank_eta_5_we1     |   8|          2|    1|          2|
+    |cand_bank_eta_6_ce0     |   8|          2|    1|          2|
+    |cand_bank_eta_6_ce1     |   8|          2|    1|          2|
+    |cand_bank_eta_6_we1     |   8|          2|    1|          2|
+    |cand_bank_eta_7_ce0     |   8|          2|    1|          2|
+    |cand_bank_eta_7_ce1     |   8|          2|    1|          2|
+    |cand_bank_eta_7_we1     |   8|          2|    1|          2|
+    |cand_bank_eta_ce0       |   8|          2|    1|          2|
+    |cand_bank_eta_ce1       |   8|          2|    1|          2|
+    |cand_bank_eta_we1       |   8|          2|    1|          2|
+    |cand_bank_flags_1_ce0   |   8|          2|    1|          2|
+    |cand_bank_flags_1_ce1   |   8|          2|    1|          2|
+    |cand_bank_flags_1_we1   |   8|          2|    1|          2|
+    |cand_bank_flags_2_ce0   |   8|          2|    1|          2|
+    |cand_bank_flags_2_ce1   |   8|          2|    1|          2|
+    |cand_bank_flags_2_we1   |   8|          2|    1|          2|
+    |cand_bank_flags_3_ce0   |   8|          2|    1|          2|
+    |cand_bank_flags_3_ce1   |   8|          2|    1|          2|
+    |cand_bank_flags_3_we1   |   8|          2|    1|          2|
+    |cand_bank_flags_4_ce0   |   8|          2|    1|          2|
+    |cand_bank_flags_4_ce1   |   8|          2|    1|          2|
+    |cand_bank_flags_4_we1   |   8|          2|    1|          2|
+    |cand_bank_flags_5_ce0   |   8|          2|    1|          2|
+    |cand_bank_flags_5_ce1   |   8|          2|    1|          2|
+    |cand_bank_flags_5_we1   |   8|          2|    1|          2|
+    |cand_bank_flags_6_ce0   |   8|          2|    1|          2|
+    |cand_bank_flags_6_ce1   |   8|          2|    1|          2|
+    |cand_bank_flags_6_we1   |   8|          2|    1|          2|
+    |cand_bank_flags_7_ce0   |   8|          2|    1|          2|
+    |cand_bank_flags_7_ce1   |   8|          2|    1|          2|
+    |cand_bank_flags_7_we1   |   8|          2|    1|          2|
+    |cand_bank_flags_ce0     |   8|          2|    1|          2|
+    |cand_bank_flags_ce1     |   8|          2|    1|          2|
+    |cand_bank_flags_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_1_ce0     |   8|          2|    1|          2|
+    |cand_bank_phi_1_ce1     |   8|          2|    1|          2|
+    |cand_bank_phi_1_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_2_ce0     |   8|          2|    1|          2|
+    |cand_bank_phi_2_ce1     |   8|          2|    1|          2|
+    |cand_bank_phi_2_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_3_ce0     |   8|          2|    1|          2|
+    |cand_bank_phi_3_ce1     |   8|          2|    1|          2|
+    |cand_bank_phi_3_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_4_ce0     |   8|          2|    1|          2|
+    |cand_bank_phi_4_ce1     |   8|          2|    1|          2|
+    |cand_bank_phi_4_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_5_ce0     |   8|          2|    1|          2|
+    |cand_bank_phi_5_ce1     |   8|          2|    1|          2|
+    |cand_bank_phi_5_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_6_ce0     |   8|          2|    1|          2|
+    |cand_bank_phi_6_ce1     |   8|          2|    1|          2|
+    |cand_bank_phi_6_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_7_ce0     |   8|          2|    1|          2|
+    |cand_bank_phi_7_ce1     |   8|          2|    1|          2|
+    |cand_bank_phi_7_we1     |   8|          2|    1|          2|
+    |cand_bank_phi_ce0       |   8|          2|    1|          2|
+    |cand_bank_phi_ce1       |   8|          2|    1|          2|
+    |cand_bank_phi_we1       |   8|          2|    1|          2|
+    |cand_bank_pt_1_ce0      |   8|          2|    1|          2|
+    |cand_bank_pt_1_ce1      |   8|          2|    1|          2|
+    |cand_bank_pt_1_we1      |   8|          2|    1|          2|
+    |cand_bank_pt_2_ce0      |   8|          2|    1|          2|
+    |cand_bank_pt_2_ce1      |   8|          2|    1|          2|
+    |cand_bank_pt_2_we1      |   8|          2|    1|          2|
+    |cand_bank_pt_3_ce0      |   8|          2|    1|          2|
+    |cand_bank_pt_3_ce1      |   8|          2|    1|          2|
+    |cand_bank_pt_3_we1      |   8|          2|    1|          2|
+    |cand_bank_pt_4_ce0      |   8|          2|    1|          2|
+    |cand_bank_pt_4_ce1      |   8|          2|    1|          2|
+    |cand_bank_pt_4_we1      |   8|          2|    1|          2|
+    |cand_bank_pt_5_ce0      |   8|          2|    1|          2|
+    |cand_bank_pt_5_ce1      |   8|          2|    1|          2|
+    |cand_bank_pt_5_we1      |   8|          2|    1|          2|
+    |cand_bank_pt_6_ce0      |   8|          2|    1|          2|
+    |cand_bank_pt_6_ce1      |   8|          2|    1|          2|
+    |cand_bank_pt_6_we1      |   8|          2|    1|          2|
+    |cand_bank_pt_7_ce0      |   8|          2|    1|          2|
+    |cand_bank_pt_7_ce1      |   8|          2|    1|          2|
+    |cand_bank_pt_7_we1      |   8|          2|    1|          2|
+    |cand_bank_pt_ce0        |   8|          2|    1|          2|
+    |cand_bank_pt_ce1        |   8|          2|    1|          2|
+    |cand_bank_pt_we1        |   8|          2|    1|          2|
+    |cand_bank_valid_1_ce0   |   8|          2|    1|          2|
+    |cand_bank_valid_1_ce1   |   8|          2|    1|          2|
+    |cand_bank_valid_1_we1   |   8|          2|    1|          2|
+    |cand_bank_valid_2_ce0   |   8|          2|    1|          2|
+    |cand_bank_valid_2_ce1   |   8|          2|    1|          2|
+    |cand_bank_valid_2_we1   |   8|          2|    1|          2|
+    |cand_bank_valid_3_ce0   |   8|          2|    1|          2|
+    |cand_bank_valid_3_ce1   |   8|          2|    1|          2|
+    |cand_bank_valid_3_we1   |   8|          2|    1|          2|
+    |cand_bank_valid_4_ce0   |   8|          2|    1|          2|
+    |cand_bank_valid_4_ce1   |   8|          2|    1|          2|
+    |cand_bank_valid_4_we1   |   8|          2|    1|          2|
+    |cand_bank_valid_5_ce0   |   8|          2|    1|          2|
+    |cand_bank_valid_5_ce1   |   8|          2|    1|          2|
+    |cand_bank_valid_5_we1   |   8|          2|    1|          2|
+    |cand_bank_valid_6_ce0   |   8|          2|    1|          2|
+    |cand_bank_valid_6_ce1   |   8|          2|    1|          2|
+    |cand_bank_valid_6_we1   |   8|          2|    1|          2|
+    |cand_bank_valid_7_ce0   |   8|          2|    1|          2|
+    |cand_bank_valid_7_ce1   |   8|          2|    1|          2|
+    |cand_bank_valid_7_we1   |   8|          2|    1|          2|
+    |cand_bank_valid_ce0     |   8|          2|    1|          2|
+    |cand_bank_valid_ce1     |   8|          2|    1|          2|
+    |cand_bank_valid_we1     |   8|          2|    1|          2|
+    |jets_cell_stream_write  |   8|          2|    1|          2|
+    |real_start              |   8|          2|    1|          2|
+    |seeds_stream_write      |   8|          2|    1|          2|
+    |tower_buf_eta_1_ce0     |   8|          2|    1|          2|
+    |tower_buf_eta_1_ce1     |   8|          2|    1|          2|
+    |tower_buf_eta_1_we1     |   8|          2|    1|          2|
+    |tower_buf_eta_2_ce0     |   8|          2|    1|          2|
+    |tower_buf_eta_2_ce1     |   8|          2|    1|          2|
+    |tower_buf_eta_2_we1     |   8|          2|    1|          2|
+    |tower_buf_eta_3_ce0     |   8|          2|    1|          2|
+    |tower_buf_eta_3_ce1     |   8|          2|    1|          2|
+    |tower_buf_eta_3_we1     |   8|          2|    1|          2|
+    |tower_buf_eta_4_ce0     |   8|          2|    1|          2|
+    |tower_buf_eta_4_ce1     |   8|          2|    1|          2|
+    |tower_buf_eta_4_we1     |   8|          2|    1|          2|
+    |tower_buf_eta_5_ce0     |   8|          2|    1|          2|
+    |tower_buf_eta_5_ce1     |   8|          2|    1|          2|
+    |tower_buf_eta_5_we1     |   8|          2|    1|          2|
+    |tower_buf_eta_6_ce0     |   8|          2|    1|          2|
+    |tower_buf_eta_6_ce1     |   8|          2|    1|          2|
+    |tower_buf_eta_6_we1     |   8|          2|    1|          2|
+    |tower_buf_eta_7_ce0     |   8|          2|    1|          2|
+    |tower_buf_eta_7_ce1     |   8|          2|    1|          2|
+    |tower_buf_eta_7_we1     |   8|          2|    1|          2|
+    |tower_buf_eta_ce0       |   8|          2|    1|          2|
+    |tower_buf_eta_ce1       |   8|          2|    1|          2|
+    |tower_buf_eta_we1       |   8|          2|    1|          2|
+    |tower_buf_phi_1_ce0     |   8|          2|    1|          2|
+    |tower_buf_phi_1_ce1     |   8|          2|    1|          2|
+    |tower_buf_phi_1_we1     |   8|          2|    1|          2|
+    |tower_buf_phi_2_ce0     |   8|          2|    1|          2|
+    |tower_buf_phi_2_ce1     |   8|          2|    1|          2|
+    |tower_buf_phi_2_we1     |   8|          2|    1|          2|
+    |tower_buf_phi_3_ce0     |   8|          2|    1|          2|
+    |tower_buf_phi_3_ce1     |   8|          2|    1|          2|
+    |tower_buf_phi_3_we1     |   8|          2|    1|          2|
+    |tower_buf_phi_4_ce0     |   8|          2|    1|          2|
+    |tower_buf_phi_4_ce1     |   8|          2|    1|          2|
+    |tower_buf_phi_4_we1     |   8|          2|    1|          2|
+    |tower_buf_phi_5_ce0     |   8|          2|    1|          2|
+    |tower_buf_phi_5_ce1     |   8|          2|    1|          2|
+    |tower_buf_phi_5_we1     |   8|          2|    1|          2|
+    |tower_buf_phi_6_ce0     |   8|          2|    1|          2|
+    |tower_buf_phi_6_ce1     |   8|          2|    1|          2|
+    |tower_buf_phi_6_we1     |   8|          2|    1|          2|
+    |tower_buf_phi_7_ce0     |   8|          2|    1|          2|
+    |tower_buf_phi_7_ce1     |   8|          2|    1|          2|
+    |tower_buf_phi_7_we1     |   8|          2|    1|          2|
+    |tower_buf_phi_ce0       |   8|          2|    1|          2|
+    |tower_buf_phi_ce1       |   8|          2|    1|          2|
+    |tower_buf_phi_we1       |   8|          2|    1|          2|
+    |tower_buf_pt_1_ce0      |   8|          2|    1|          2|
+    |tower_buf_pt_1_ce1      |   8|          2|    1|          2|
+    |tower_buf_pt_1_we1      |   8|          2|    1|          2|
+    |tower_buf_pt_2_ce0      |   8|          2|    1|          2|
+    |tower_buf_pt_2_ce1      |   8|          2|    1|          2|
+    |tower_buf_pt_2_we1      |   8|          2|    1|          2|
+    |tower_buf_pt_3_ce0      |   8|          2|    1|          2|
+    |tower_buf_pt_3_ce1      |   8|          2|    1|          2|
+    |tower_buf_pt_3_we1      |   8|          2|    1|          2|
+    |tower_buf_pt_4_ce0      |   8|          2|    1|          2|
+    |tower_buf_pt_4_ce1      |   8|          2|    1|          2|
+    |tower_buf_pt_4_we1      |   8|          2|    1|          2|
+    |tower_buf_pt_5_ce0      |   8|          2|    1|          2|
+    |tower_buf_pt_5_ce1      |   8|          2|    1|          2|
+    |tower_buf_pt_5_we1      |   8|          2|    1|          2|
+    |tower_buf_pt_6_ce0      |   8|          2|    1|          2|
+    |tower_buf_pt_6_ce1      |   8|          2|    1|          2|
+    |tower_buf_pt_6_we1      |   8|          2|    1|          2|
+    |tower_buf_pt_7_ce0      |   8|          2|    1|          2|
+    |tower_buf_pt_7_ce1      |   8|          2|    1|          2|
+    |tower_buf_pt_7_we1      |   8|          2|    1|          2|
+    |tower_buf_pt_ce0        |   8|          2|    1|          2|
+    |tower_buf_pt_ce1        |   8|          2|    1|          2|
+    |tower_buf_pt_we1        |   8|          2|    1|          2|
+    |tower_buf_valid_1_ce0   |   8|          2|    1|          2|
+    |tower_buf_valid_1_ce1   |   8|          2|    1|          2|
+    |tower_buf_valid_1_we1   |   8|          2|    1|          2|
+    |tower_buf_valid_2_ce0   |   8|          2|    1|          2|
+    |tower_buf_valid_2_ce1   |   8|          2|    1|          2|
+    |tower_buf_valid_2_we1   |   8|          2|    1|          2|
+    |tower_buf_valid_3_ce0   |   8|          2|    1|          2|
+    |tower_buf_valid_3_ce1   |   8|          2|    1|          2|
+    |tower_buf_valid_3_we1   |   8|          2|    1|          2|
+    |tower_buf_valid_4_ce0   |   8|          2|    1|          2|
+    |tower_buf_valid_4_ce1   |   8|          2|    1|          2|
+    |tower_buf_valid_4_we1   |   8|          2|    1|          2|
+    |tower_buf_valid_5_ce0   |   8|          2|    1|          2|
+    |tower_buf_valid_5_ce1   |   8|          2|    1|          2|
+    |tower_buf_valid_5_we1   |   8|          2|    1|          2|
+    |tower_buf_valid_6_ce0   |   8|          2|    1|          2|
+    |tower_buf_valid_6_ce1   |   8|          2|    1|          2|
+    |tower_buf_valid_6_we1   |   8|          2|    1|          2|
+    |tower_buf_valid_7_ce0   |   8|          2|    1|          2|
+    |tower_buf_valid_7_ce1   |   8|          2|    1|          2|
+    |tower_buf_valid_7_we1   |   8|          2|    1|          2|
+    |tower_buf_valid_ce0     |   8|          2|    1|          2|
+    |tower_buf_valid_ce1     |   8|          2|    1|          2|
+    |tower_buf_valid_we1     |   8|          2|    1|          2|
+    |unpacked_stream_read    |   8|          2|    1|          2|
+    +------------------------+----+-----------+-----+-----------+
+    |Total                   |1792|        447|  222|        447|
+    +------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------------------------------------------+----+----+-----+-----------+
+    |                             Name                            | FF | LUT| Bits| Const Bits|
+    +-------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                    |   4|   0|    4|          0|
+    |ap_done_reg                                                  |   1|   0|    1|          0|
+    |grp_p_anonymous_namespace_eval_and_emit_fu_468_ap_start_reg  |   1|   0|    1|          0|
+    |grp_p_anonymous_namespace_ingest_8wide_fu_318_ap_start_reg   |   1|   0|    1|          0|
+    |numBeats_reg_558                                             |   7|   0|    7|          0|
+    |numCands_reg_563                                             |  10|   0|   10|          0|
+    |start_once_reg                                               |   1|   0|    1|          0|
+    +-------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                        |  25|   0|   25|          0|
+    +-------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++---------------------------------+-----+-----+------------+------------------+--------------+
+|            RTL Ports            | Dir | Bits|  Protocol  |   Source Object  |    C Type    |
++---------------------------------+-----+-----+------------+------------------+--------------+
+|ap_clk                           |   in|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|ap_rst                           |   in|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|ap_start                         |   in|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|start_full_n                     |   in|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|ap_done                          |  out|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|ap_continue                      |   in|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|ap_idle                          |  out|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|ap_ready                         |  out|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|start_out                        |  out|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|start_write                      |  out|    1|  ap_ctrl_hs|  jetFinder_core.1|  return value|
+|unpacked_stream_dout             |   in|  369|     ap_fifo|   unpacked_stream|       pointer|
+|unpacked_stream_num_data_valid   |   in|    5|     ap_fifo|   unpacked_stream|       pointer|
+|unpacked_stream_fifo_cap         |   in|    5|     ap_fifo|   unpacked_stream|       pointer|
+|unpacked_stream_empty_n          |   in|    1|     ap_fifo|   unpacked_stream|       pointer|
+|unpacked_stream_read             |  out|    1|     ap_fifo|   unpacked_stream|       pointer|
+|seeds_stream_din                 |  out|  369|     ap_fifo|      seeds_stream|       pointer|
+|seeds_stream_num_data_valid      |   in|    5|     ap_fifo|      seeds_stream|       pointer|
+|seeds_stream_fifo_cap            |   in|    5|     ap_fifo|      seeds_stream|       pointer|
+|seeds_stream_full_n              |   in|    1|     ap_fifo|      seeds_stream|       pointer|
+|seeds_stream_write               |  out|    1|     ap_fifo|      seeds_stream|       pointer|
+|jets_cell_stream_din             |  out|  369|     ap_fifo|  jets_cell_stream|       pointer|
+|jets_cell_stream_num_data_valid  |   in|    5|     ap_fifo|  jets_cell_stream|       pointer|
+|jets_cell_stream_fifo_cap        |   in|    5|     ap_fifo|  jets_cell_stream|       pointer|
+|jets_cell_stream_full_n          |   in|    1|     ap_fifo|  jets_cell_stream|       pointer|
+|jets_cell_stream_write           |  out|    1|     ap_fifo|  jets_cell_stream|       pointer|
++---------------------------------+-----+-----+------------+------------------+--------------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 4
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.09>
+ST_1 : Operation 5 [1/1] (0.08ns)   --->   "%tower_buf_eta = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 5 'alloca' 'tower_buf_eta' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 6 [1/1] (0.08ns)   --->   "%tower_buf_eta_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 6 'alloca' 'tower_buf_eta_1' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 7 [1/1] (0.08ns)   --->   "%tower_buf_eta_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 7 'alloca' 'tower_buf_eta_2' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 8 [1/1] (0.08ns)   --->   "%tower_buf_eta_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 8 'alloca' 'tower_buf_eta_3' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 9 [1/1] (0.08ns)   --->   "%tower_buf_eta_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 9 'alloca' 'tower_buf_eta_4' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 10 [1/1] (0.08ns)   --->   "%tower_buf_eta_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 10 'alloca' 'tower_buf_eta_5' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 11 [1/1] (0.08ns)   --->   "%tower_buf_eta_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 11 'alloca' 'tower_buf_eta_6' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 12 [1/1] (0.08ns)   --->   "%tower_buf_eta_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 12 'alloca' 'tower_buf_eta_7' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 13 [1/1] (0.08ns)   --->   "%tower_buf_phi = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 13 'alloca' 'tower_buf_phi' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 14 [1/1] (0.08ns)   --->   "%tower_buf_phi_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 14 'alloca' 'tower_buf_phi_1' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 15 [1/1] (0.08ns)   --->   "%tower_buf_phi_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 15 'alloca' 'tower_buf_phi_2' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 16 [1/1] (0.08ns)   --->   "%tower_buf_phi_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 16 'alloca' 'tower_buf_phi_3' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 17 [1/1] (0.08ns)   --->   "%tower_buf_phi_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 17 'alloca' 'tower_buf_phi_4' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 18 [1/1] (0.08ns)   --->   "%tower_buf_phi_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 18 'alloca' 'tower_buf_phi_5' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 19 [1/1] (0.08ns)   --->   "%tower_buf_phi_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 19 'alloca' 'tower_buf_phi_6' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 20 [1/1] (0.08ns)   --->   "%tower_buf_phi_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 20 'alloca' 'tower_buf_phi_7' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 21 [1/1] (0.09ns)   --->   "%tower_buf_pt = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 21 'alloca' 'tower_buf_pt' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 22 [1/1] (0.09ns)   --->   "%tower_buf_pt_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 22 'alloca' 'tower_buf_pt_1' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 23 [1/1] (0.09ns)   --->   "%tower_buf_pt_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 23 'alloca' 'tower_buf_pt_2' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 24 [1/1] (0.09ns)   --->   "%tower_buf_pt_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 24 'alloca' 'tower_buf_pt_3' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 25 [1/1] (0.09ns)   --->   "%tower_buf_pt_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 25 'alloca' 'tower_buf_pt_4' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 26 [1/1] (0.09ns)   --->   "%tower_buf_pt_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 26 'alloca' 'tower_buf_pt_5' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 27 [1/1] (0.09ns)   --->   "%tower_buf_pt_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 27 'alloca' 'tower_buf_pt_6' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 28 [1/1] (0.09ns)   --->   "%tower_buf_pt_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 28 'alloca' 'tower_buf_pt_7' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 29 [1/1] (0.09ns)   --->   "%tower_buf_valid = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 29 'alloca' 'tower_buf_valid' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 30 [1/1] (0.09ns)   --->   "%tower_buf_valid_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 30 'alloca' 'tower_buf_valid_1' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 31 [1/1] (0.09ns)   --->   "%tower_buf_valid_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 31 'alloca' 'tower_buf_valid_2' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 32 [1/1] (0.09ns)   --->   "%tower_buf_valid_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 32 'alloca' 'tower_buf_valid_3' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 33 [1/1] (0.09ns)   --->   "%tower_buf_valid_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 33 'alloca' 'tower_buf_valid_4' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 34 [1/1] (0.09ns)   --->   "%tower_buf_valid_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 34 'alloca' 'tower_buf_valid_5' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 35 [1/1] (0.09ns)   --->   "%tower_buf_valid_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 35 'alloca' 'tower_buf_valid_6' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 36 [1/1] (0.09ns)   --->   "%tower_buf_valid_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:386]   --->   Operation 36 'alloca' 'tower_buf_valid_7' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 37 [1/1] (0.08ns)   --->   "%cand_bank_eta = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 37 'alloca' 'cand_bank_eta' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 38 [1/1] (0.08ns)   --->   "%cand_bank_eta_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 38 'alloca' 'cand_bank_eta_1' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 39 [1/1] (0.08ns)   --->   "%cand_bank_eta_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 39 'alloca' 'cand_bank_eta_2' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 40 [1/1] (0.08ns)   --->   "%cand_bank_eta_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 40 'alloca' 'cand_bank_eta_3' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 41 [1/1] (0.08ns)   --->   "%cand_bank_eta_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 41 'alloca' 'cand_bank_eta_4' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 42 [1/1] (0.08ns)   --->   "%cand_bank_eta_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 42 'alloca' 'cand_bank_eta_5' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 43 [1/1] (0.08ns)   --->   "%cand_bank_eta_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 43 'alloca' 'cand_bank_eta_6' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 44 [1/1] (0.08ns)   --->   "%cand_bank_eta_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 44 'alloca' 'cand_bank_eta_7' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 64> <RAM>
+ST_1 : Operation 45 [1/1] (0.08ns)   --->   "%cand_bank_phi = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 45 'alloca' 'cand_bank_phi' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 46 [1/1] (0.08ns)   --->   "%cand_bank_phi_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 46 'alloca' 'cand_bank_phi_1' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 47 [1/1] (0.08ns)   --->   "%cand_bank_phi_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 47 'alloca' 'cand_bank_phi_2' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 48 [1/1] (0.08ns)   --->   "%cand_bank_phi_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 48 'alloca' 'cand_bank_phi_3' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 49 [1/1] (0.08ns)   --->   "%cand_bank_phi_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 49 'alloca' 'cand_bank_phi_4' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 50 [1/1] (0.08ns)   --->   "%cand_bank_phi_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 50 'alloca' 'cand_bank_phi_5' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 51 [1/1] (0.08ns)   --->   "%cand_bank_phi_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 51 'alloca' 'cand_bank_phi_6' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 52 [1/1] (0.08ns)   --->   "%cand_bank_phi_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 52 'alloca' 'cand_bank_phi_7' <Predicate = true> <Delay = 0.08> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.44> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 64> <RAM>
+ST_1 : Operation 53 [1/1] (0.09ns)   --->   "%cand_bank_pt = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 53 'alloca' 'cand_bank_pt' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 54 [1/1] (0.09ns)   --->   "%cand_bank_pt_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 54 'alloca' 'cand_bank_pt_1' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 55 [1/1] (0.09ns)   --->   "%cand_bank_pt_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 55 'alloca' 'cand_bank_pt_2' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 56 [1/1] (0.09ns)   --->   "%cand_bank_pt_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 56 'alloca' 'cand_bank_pt_3' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 57 [1/1] (0.09ns)   --->   "%cand_bank_pt_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 57 'alloca' 'cand_bank_pt_4' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 58 [1/1] (0.09ns)   --->   "%cand_bank_pt_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 58 'alloca' 'cand_bank_pt_5' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 59 [1/1] (0.09ns)   --->   "%cand_bank_pt_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 59 'alloca' 'cand_bank_pt_6' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 60 [1/1] (0.09ns)   --->   "%cand_bank_pt_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 60 'alloca' 'cand_bank_pt_7' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 13> <Depth = 64> <RAM>
+ST_1 : Operation 61 [1/1] (0.09ns)   --->   "%cand_bank_flags = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 61 'alloca' 'cand_bank_flags' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 62 [1/1] (0.09ns)   --->   "%cand_bank_flags_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 62 'alloca' 'cand_bank_flags_1' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 63 [1/1] (0.09ns)   --->   "%cand_bank_flags_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 63 'alloca' 'cand_bank_flags_2' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 64 [1/1] (0.09ns)   --->   "%cand_bank_flags_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 64 'alloca' 'cand_bank_flags_3' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 65 [1/1] (0.09ns)   --->   "%cand_bank_flags_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 65 'alloca' 'cand_bank_flags_4' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 66 [1/1] (0.09ns)   --->   "%cand_bank_flags_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 66 'alloca' 'cand_bank_flags_5' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 67 [1/1] (0.09ns)   --->   "%cand_bank_flags_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 67 'alloca' 'cand_bank_flags_6' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 68 [1/1] (0.09ns)   --->   "%cand_bank_flags_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 68 'alloca' 'cand_bank_flags_7' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.41> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 9> <Depth = 64> <RAM>
+ST_1 : Operation 69 [1/1] (0.09ns)   --->   "%cand_bank_valid = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 69 'alloca' 'cand_bank_valid' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 70 [1/1] (0.09ns)   --->   "%cand_bank_valid_1 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 70 'alloca' 'cand_bank_valid_1' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 71 [1/1] (0.09ns)   --->   "%cand_bank_valid_2 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 71 'alloca' 'cand_bank_valid_2' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 72 [1/1] (0.09ns)   --->   "%cand_bank_valid_3 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 72 'alloca' 'cand_bank_valid_3' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 73 [1/1] (0.09ns)   --->   "%cand_bank_valid_4 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 73 'alloca' 'cand_bank_valid_4' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 74 [1/1] (0.09ns)   --->   "%cand_bank_valid_5 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 74 'alloca' 'cand_bank_valid_5' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 75 [1/1] (0.09ns)   --->   "%cand_bank_valid_6 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 75 'alloca' 'cand_bank_valid_6' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 76 [1/1] (0.09ns)   --->   "%cand_bank_valid_7 = alloca i64 1" [../seed_finder/seed_finder.cpp:387]   --->   Operation 76 'alloca' 'cand_bank_valid_7' <Predicate = true> <Delay = 0.09> <CoreInst = "RAM_2P_LUTRAM">   --->   Core 96 'RAM_2P_LUTRAM' <Latency = 1> <II = 1> <Delay = 0.37> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 64> <RAM>
+ST_1 : Operation 77 [2/2] (0.00ns)   --->   "%call_ret = call i17 @(anonymous namespace)ingest_8wide, i369 %unpacked_stream, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7" [../seed_finder/seed_finder.cpp:396]   --->   Operation 77 'call' 'call_ret' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 2 <SV = 1> <Delay = 2.13>
+ST_2 : Operation 78 [1/2] (2.13ns)   --->   "%call_ret = call i17 @(anonymous namespace)ingest_8wide, i369 %unpacked_stream, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7" [../seed_finder/seed_finder.cpp:396]   --->   Operation 78 'call' 'call_ret' <Predicate = true> <Delay = 2.13> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_2 : Operation 79 [1/1] (0.00ns)   --->   "%numBeats = extractvalue i17 %call_ret" [../seed_finder/seed_finder.cpp:396]   --->   Operation 79 'extractvalue' 'numBeats' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 80 [1/1] (0.00ns)   --->   "%numCands = extractvalue i17 %call_ret" [../seed_finder/seed_finder.cpp:396]   --->   Operation 80 'extractvalue' 'numCands' <Predicate = true> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 0.72>
+ST_3 : Operation 81 [2/2] (0.72ns)   --->   "%call_ln397 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i369 %seeds_stream, i369 %jets_cell_stream" [../seed_finder/seed_finder.cpp:397]   --->   Operation 81 'call' 'call_ln397' <Predicate = true> <Delay = 0.72> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 82 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i369 %jets_cell_stream, void @empty_4, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0"   --->   Operation 82 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 83 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i369 %seeds_stream, void @empty_4, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0"   --->   Operation 83 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 84 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i369 %unpacked_stream, void @empty_4, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0"   --->   Operation 84 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 85 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 85 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 86 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 86 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 87 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 87 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 88 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 88 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 89 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 89 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 90 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 90 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 91 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 91 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 92 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 92 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 93 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 93 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 94 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 94 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 95 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 95 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 96 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 96 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 97 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 97 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 98 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 98 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 99 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 99 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 100 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 100 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 101 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 101 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 102 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 102 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 103 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 103 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 104 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 104 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 105 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 105 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 106 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 106 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 107 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 107 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 108 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 108 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 109 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 109 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 110 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 110 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 111 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 111 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 112 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 112 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 113 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 113 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 114 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 114 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 115 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 115 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 116 [1/1] (0.00ns)   --->   "%specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:390]   --->   Operation 116 'specmemcore' 'specmemcore_ln390' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 117 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 117 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 118 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 118 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 119 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 119 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 120 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 120 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 121 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 121 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 122 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 122 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 123 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 123 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 124 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 124 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 125 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 125 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 126 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 126 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 127 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 127 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 128 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 128 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 129 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 129 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 130 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 130 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 131 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 131 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 132 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 132 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 133 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 133 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 134 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 134 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 135 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 135 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 136 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 136 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 137 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 137 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 138 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 138 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 139 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 139 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 140 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 140 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 141 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 141 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 142 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 142 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 143 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 143 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 144 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 144 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 145 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 145 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 146 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 146 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 147 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 147 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 148 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 148 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 149 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_7, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 149 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 150 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_6, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 150 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 151 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_5, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 151 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 152 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_4, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 152 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 153 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_3, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 153 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 154 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_2, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 154 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 155 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_1, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 155 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 156 [1/1] (0.00ns)   --->   "%specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid, i64 666, i64 23, i64 18446744073709551615" [../seed_finder/seed_finder.cpp:391]   --->   Operation 156 'specmemcore' 'specmemcore_ln391' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 157 [1/2] (0.00ns)   --->   "%call_ln397 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i369 %seeds_stream, i369 %jets_cell_stream" [../seed_finder/seed_finder.cpp:397]   --->   Operation 157 'call' 'call_ln397' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_4 : Operation 158 [1/1] (0.00ns)   --->   "%ret_ln398 = ret" [../seed_finder/seed_finder.cpp:398]   --->   Operation 158 'ret' 'ret_ln398' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+STG Binding: 
+---------------- STG Properties BEGIN ----------------
+- Is combinational: 0
+- Is one-state seq: 0
+- Is datapath-only: 0
+- Is pipelined: 0
+- Is top level: 0
+Port [ Return ] is wired: 1; IO mode=ap_ctrl_hs:ce=0
+Port [ unpacked_stream]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=3; pingpong=0; private_global=0; IO mode=ap_fifo:ce=0
+Port [ seeds_stream]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=1; type=3; pingpong=0; private_global=0; IO mode=ap_fifo:ce=0
+Port [ jets_cell_stream]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=1; type=3; pingpong=0; private_global=0; IO mode=ap_fifo:ce=0
+---------------- STG Properties END ------------------
+
+---------------- Datapath Model BEGIN ----------------
+
+<LifeTime>
+<method=bitvector/>
+tower_buf_eta     (alloca       ) [ 00111]
+tower_buf_eta_1   (alloca       ) [ 00111]
+tower_buf_eta_2   (alloca       ) [ 00111]
+tower_buf_eta_3   (alloca       ) [ 00111]
+tower_buf_eta_4   (alloca       ) [ 00111]
+tower_buf_eta_5   (alloca       ) [ 00111]
+tower_buf_eta_6   (alloca       ) [ 00111]
+tower_buf_eta_7   (alloca       ) [ 00111]
+tower_buf_phi     (alloca       ) [ 00111]
+tower_buf_phi_1   (alloca       ) [ 00111]
+tower_buf_phi_2   (alloca       ) [ 00111]
+tower_buf_phi_3   (alloca       ) [ 00111]
+tower_buf_phi_4   (alloca       ) [ 00111]
+tower_buf_phi_5   (alloca       ) [ 00111]
+tower_buf_phi_6   (alloca       ) [ 00111]
+tower_buf_phi_7   (alloca       ) [ 00111]
+tower_buf_pt      (alloca       ) [ 00111]
+tower_buf_pt_1    (alloca       ) [ 00111]
+tower_buf_pt_2    (alloca       ) [ 00111]
+tower_buf_pt_3    (alloca       ) [ 00111]
+tower_buf_pt_4    (alloca       ) [ 00111]
+tower_buf_pt_5    (alloca       ) [ 00111]
+tower_buf_pt_6    (alloca       ) [ 00111]
+tower_buf_pt_7    (alloca       ) [ 00111]
+tower_buf_valid   (alloca       ) [ 00111]
+tower_buf_valid_1 (alloca       ) [ 00111]
+tower_buf_valid_2 (alloca       ) [ 00111]
+tower_buf_valid_3 (alloca       ) [ 00111]
+tower_buf_valid_4 (alloca       ) [ 00111]
+tower_buf_valid_5 (alloca       ) [ 00111]
+tower_buf_valid_6 (alloca       ) [ 00111]
+tower_buf_valid_7 (alloca       ) [ 00111]
+cand_bank_eta     (alloca       ) [ 00111]
+cand_bank_eta_1   (alloca       ) [ 00111]
+cand_bank_eta_2   (alloca       ) [ 00111]
+cand_bank_eta_3   (alloca       ) [ 00111]
+cand_bank_eta_4   (alloca       ) [ 00111]
+cand_bank_eta_5   (alloca       ) [ 00111]
+cand_bank_eta_6   (alloca       ) [ 00111]
+cand_bank_eta_7   (alloca       ) [ 00111]
+cand_bank_phi     (alloca       ) [ 00111]
+cand_bank_phi_1   (alloca       ) [ 00111]
+cand_bank_phi_2   (alloca       ) [ 00111]
+cand_bank_phi_3   (alloca       ) [ 00111]
+cand_bank_phi_4   (alloca       ) [ 00111]
+cand_bank_phi_5   (alloca       ) [ 00111]
+cand_bank_phi_6   (alloca       ) [ 00111]
+cand_bank_phi_7   (alloca       ) [ 00111]
+cand_bank_pt      (alloca       ) [ 00111]
+cand_bank_pt_1    (alloca       ) [ 00111]
+cand_bank_pt_2    (alloca       ) [ 00111]
+cand_bank_pt_3    (alloca       ) [ 00111]
+cand_bank_pt_4    (alloca       ) [ 00111]
+cand_bank_pt_5    (alloca       ) [ 00111]
+cand_bank_pt_6    (alloca       ) [ 00111]
+cand_bank_pt_7    (alloca       ) [ 00111]
+cand_bank_flags   (alloca       ) [ 00111]
+cand_bank_flags_1 (alloca       ) [ 00111]
+cand_bank_flags_2 (alloca       ) [ 00111]
+cand_bank_flags_3 (alloca       ) [ 00111]
+cand_bank_flags_4 (alloca       ) [ 00111]
+cand_bank_flags_5 (alloca       ) [ 00111]
+cand_bank_flags_6 (alloca       ) [ 00111]
+cand_bank_flags_7 (alloca       ) [ 00111]
+cand_bank_valid   (alloca       ) [ 00111]
+cand_bank_valid_1 (alloca       ) [ 00111]
+cand_bank_valid_2 (alloca       ) [ 00111]
+cand_bank_valid_3 (alloca       ) [ 00111]
+cand_bank_valid_4 (alloca       ) [ 00111]
+cand_bank_valid_5 (alloca       ) [ 00111]
+cand_bank_valid_6 (alloca       ) [ 00111]
+cand_bank_valid_7 (alloca       ) [ 00111]
+call_ret          (call         ) [ 00000]
+numBeats          (extractvalue ) [ 00011]
+numCands          (extractvalue ) [ 00011]
+specinterface_ln0 (specinterface) [ 00000]
+specinterface_ln0 (specinterface) [ 00000]
+specinterface_ln0 (specinterface) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln390 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+specmemcore_ln391 (specmemcore  ) [ 00000]
+call_ln397        (call         ) [ 00000]
+ret_ln398         (ret          ) [ 00000]
+</LifeTime>
+
+<model>
+
+<comp_list>
+<comp id="0" class="1000" name="unpacked_stream">
+<pin_list>
+<pin id="1" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="unpacked_stream"/></StgValue>
+</bind>
+</comp>
+
+<comp id="2" class="1000" name="seeds_stream">
+<pin_list>
+<pin id="3" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="seeds_stream"/></StgValue>
+</bind>
+</comp>
+
+<comp id="4" class="1000" name="jets_cell_stream">
+<pin_list>
+<pin id="5" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="jets_cell_stream"/></StgValue>
+</bind>
+</comp>
+
+<comp id="6" class="1001" name="const_6">
+<pin_list>
+<pin id="7" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="8" class="1001" name="const_8">
+<pin_list>
+<pin id="9" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="(anonymous namespace)ingest_8wide"/></StgValue>
+</bind>
+</comp>
+
+<comp id="10" class="1001" name="const_10">
+<pin_list>
+<pin id="11" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="(anonymous namespace)eval_and_emit"/></StgValue>
+</bind>
+</comp>
+
+<comp id="12" class="1001" name="const_12">
+<pin_list>
+<pin id="13" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecInterface"/></StgValue>
+</bind>
+</comp>
+
+<comp id="14" class="1001" name="const_14">
+<pin_list>
+<pin id="15" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_4"/></StgValue>
+</bind>
+</comp>
+
+<comp id="16" class="1001" name="const_16">
+<pin_list>
+<pin id="17" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="18" class="1001" name="const_18">
+<pin_list>
+<pin id="19" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_3"/></StgValue>
+</bind>
+</comp>
+
+<comp id="20" class="1001" name="const_20">
+<pin_list>
+<pin id="21" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="22" class="1001" name="const_22">
+<pin_list>
+<pin id="23" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecMemCore"/></StgValue>
+</bind>
+</comp>
+
+<comp id="24" class="1001" name="const_24">
+<pin_list>
+<pin id="25" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="26" class="1001" name="const_26">
+<pin_list>
+<pin id="27" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="28" class="1001" name="const_28">
+<pin_list>
+<pin id="29" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="30" class="1004" name="tower_buf_eta_alloca_fu_30">
+<pin_list>
+<pin id="31" dir="0" index="0" bw="1" slack="0"/>
+<pin id="32" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta/1 "/>
+</bind>
+</comp>
+
+<comp id="34" class="1004" name="tower_buf_eta_1_alloca_fu_34">
+<pin_list>
+<pin id="35" dir="0" index="0" bw="1" slack="0"/>
+<pin id="36" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta_1/1 "/>
+</bind>
+</comp>
+
+<comp id="38" class="1004" name="tower_buf_eta_2_alloca_fu_38">
+<pin_list>
+<pin id="39" dir="0" index="0" bw="1" slack="0"/>
+<pin id="40" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta_2/1 "/>
+</bind>
+</comp>
+
+<comp id="42" class="1004" name="tower_buf_eta_3_alloca_fu_42">
+<pin_list>
+<pin id="43" dir="0" index="0" bw="1" slack="0"/>
+<pin id="44" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta_3/1 "/>
+</bind>
+</comp>
+
+<comp id="46" class="1004" name="tower_buf_eta_4_alloca_fu_46">
+<pin_list>
+<pin id="47" dir="0" index="0" bw="1" slack="0"/>
+<pin id="48" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta_4/1 "/>
+</bind>
+</comp>
+
+<comp id="50" class="1004" name="tower_buf_eta_5_alloca_fu_50">
+<pin_list>
+<pin id="51" dir="0" index="0" bw="1" slack="0"/>
+<pin id="52" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta_5/1 "/>
+</bind>
+</comp>
+
+<comp id="54" class="1004" name="tower_buf_eta_6_alloca_fu_54">
+<pin_list>
+<pin id="55" dir="0" index="0" bw="1" slack="0"/>
+<pin id="56" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta_6/1 "/>
+</bind>
+</comp>
+
+<comp id="58" class="1004" name="tower_buf_eta_7_alloca_fu_58">
+<pin_list>
+<pin id="59" dir="0" index="0" bw="1" slack="0"/>
+<pin id="60" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_eta_7/1 "/>
+</bind>
+</comp>
+
+<comp id="62" class="1004" name="tower_buf_phi_alloca_fu_62">
+<pin_list>
+<pin id="63" dir="0" index="0" bw="1" slack="0"/>
+<pin id="64" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi/1 "/>
+</bind>
+</comp>
+
+<comp id="66" class="1004" name="tower_buf_phi_1_alloca_fu_66">
+<pin_list>
+<pin id="67" dir="0" index="0" bw="1" slack="0"/>
+<pin id="68" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi_1/1 "/>
+</bind>
+</comp>
+
+<comp id="70" class="1004" name="tower_buf_phi_2_alloca_fu_70">
+<pin_list>
+<pin id="71" dir="0" index="0" bw="1" slack="0"/>
+<pin id="72" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi_2/1 "/>
+</bind>
+</comp>
+
+<comp id="74" class="1004" name="tower_buf_phi_3_alloca_fu_74">
+<pin_list>
+<pin id="75" dir="0" index="0" bw="1" slack="0"/>
+<pin id="76" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi_3/1 "/>
+</bind>
+</comp>
+
+<comp id="78" class="1004" name="tower_buf_phi_4_alloca_fu_78">
+<pin_list>
+<pin id="79" dir="0" index="0" bw="1" slack="0"/>
+<pin id="80" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi_4/1 "/>
+</bind>
+</comp>
+
+<comp id="82" class="1004" name="tower_buf_phi_5_alloca_fu_82">
+<pin_list>
+<pin id="83" dir="0" index="0" bw="1" slack="0"/>
+<pin id="84" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi_5/1 "/>
+</bind>
+</comp>
+
+<comp id="86" class="1004" name="tower_buf_phi_6_alloca_fu_86">
+<pin_list>
+<pin id="87" dir="0" index="0" bw="1" slack="0"/>
+<pin id="88" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi_6/1 "/>
+</bind>
+</comp>
+
+<comp id="90" class="1004" name="tower_buf_phi_7_alloca_fu_90">
+<pin_list>
+<pin id="91" dir="0" index="0" bw="1" slack="0"/>
+<pin id="92" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_phi_7/1 "/>
+</bind>
+</comp>
+
+<comp id="94" class="1004" name="tower_buf_pt_alloca_fu_94">
+<pin_list>
+<pin id="95" dir="0" index="0" bw="1" slack="0"/>
+<pin id="96" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt/1 "/>
+</bind>
+</comp>
+
+<comp id="98" class="1004" name="tower_buf_pt_1_alloca_fu_98">
+<pin_list>
+<pin id="99" dir="0" index="0" bw="1" slack="0"/>
+<pin id="100" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt_1/1 "/>
+</bind>
+</comp>
+
+<comp id="102" class="1004" name="tower_buf_pt_2_alloca_fu_102">
+<pin_list>
+<pin id="103" dir="0" index="0" bw="1" slack="0"/>
+<pin id="104" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt_2/1 "/>
+</bind>
+</comp>
+
+<comp id="106" class="1004" name="tower_buf_pt_3_alloca_fu_106">
+<pin_list>
+<pin id="107" dir="0" index="0" bw="1" slack="0"/>
+<pin id="108" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt_3/1 "/>
+</bind>
+</comp>
+
+<comp id="110" class="1004" name="tower_buf_pt_4_alloca_fu_110">
+<pin_list>
+<pin id="111" dir="0" index="0" bw="1" slack="0"/>
+<pin id="112" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt_4/1 "/>
+</bind>
+</comp>
+
+<comp id="114" class="1004" name="tower_buf_pt_5_alloca_fu_114">
+<pin_list>
+<pin id="115" dir="0" index="0" bw="1" slack="0"/>
+<pin id="116" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt_5/1 "/>
+</bind>
+</comp>
+
+<comp id="118" class="1004" name="tower_buf_pt_6_alloca_fu_118">
+<pin_list>
+<pin id="119" dir="0" index="0" bw="1" slack="0"/>
+<pin id="120" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt_6/1 "/>
+</bind>
+</comp>
+
+<comp id="122" class="1004" name="tower_buf_pt_7_alloca_fu_122">
+<pin_list>
+<pin id="123" dir="0" index="0" bw="1" slack="0"/>
+<pin id="124" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_pt_7/1 "/>
+</bind>
+</comp>
+
+<comp id="126" class="1004" name="tower_buf_valid_alloca_fu_126">
+<pin_list>
+<pin id="127" dir="0" index="0" bw="1" slack="0"/>
+<pin id="128" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid/1 "/>
+</bind>
+</comp>
+
+<comp id="130" class="1004" name="tower_buf_valid_1_alloca_fu_130">
+<pin_list>
+<pin id="131" dir="0" index="0" bw="1" slack="0"/>
+<pin id="132" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid_1/1 "/>
+</bind>
+</comp>
+
+<comp id="134" class="1004" name="tower_buf_valid_2_alloca_fu_134">
+<pin_list>
+<pin id="135" dir="0" index="0" bw="1" slack="0"/>
+<pin id="136" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid_2/1 "/>
+</bind>
+</comp>
+
+<comp id="138" class="1004" name="tower_buf_valid_3_alloca_fu_138">
+<pin_list>
+<pin id="139" dir="0" index="0" bw="1" slack="0"/>
+<pin id="140" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid_3/1 "/>
+</bind>
+</comp>
+
+<comp id="142" class="1004" name="tower_buf_valid_4_alloca_fu_142">
+<pin_list>
+<pin id="143" dir="0" index="0" bw="1" slack="0"/>
+<pin id="144" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid_4/1 "/>
+</bind>
+</comp>
+
+<comp id="146" class="1004" name="tower_buf_valid_5_alloca_fu_146">
+<pin_list>
+<pin id="147" dir="0" index="0" bw="1" slack="0"/>
+<pin id="148" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid_5/1 "/>
+</bind>
+</comp>
+
+<comp id="150" class="1004" name="tower_buf_valid_6_alloca_fu_150">
+<pin_list>
+<pin id="151" dir="0" index="0" bw="1" slack="0"/>
+<pin id="152" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid_6/1 "/>
+</bind>
+</comp>
+
+<comp id="154" class="1004" name="tower_buf_valid_7_alloca_fu_154">
+<pin_list>
+<pin id="155" dir="0" index="0" bw="1" slack="0"/>
+<pin id="156" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="tower_buf_valid_7/1 "/>
+</bind>
+</comp>
+
+<comp id="158" class="1004" name="cand_bank_eta_alloca_fu_158">
+<pin_list>
+<pin id="159" dir="0" index="0" bw="1" slack="0"/>
+<pin id="160" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta/1 "/>
+</bind>
+</comp>
+
+<comp id="162" class="1004" name="cand_bank_eta_1_alloca_fu_162">
+<pin_list>
+<pin id="163" dir="0" index="0" bw="1" slack="0"/>
+<pin id="164" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta_1/1 "/>
+</bind>
+</comp>
+
+<comp id="166" class="1004" name="cand_bank_eta_2_alloca_fu_166">
+<pin_list>
+<pin id="167" dir="0" index="0" bw="1" slack="0"/>
+<pin id="168" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta_2/1 "/>
+</bind>
+</comp>
+
+<comp id="170" class="1004" name="cand_bank_eta_3_alloca_fu_170">
+<pin_list>
+<pin id="171" dir="0" index="0" bw="1" slack="0"/>
+<pin id="172" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta_3/1 "/>
+</bind>
+</comp>
+
+<comp id="174" class="1004" name="cand_bank_eta_4_alloca_fu_174">
+<pin_list>
+<pin id="175" dir="0" index="0" bw="1" slack="0"/>
+<pin id="176" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta_4/1 "/>
+</bind>
+</comp>
+
+<comp id="178" class="1004" name="cand_bank_eta_5_alloca_fu_178">
+<pin_list>
+<pin id="179" dir="0" index="0" bw="1" slack="0"/>
+<pin id="180" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta_5/1 "/>
+</bind>
+</comp>
+
+<comp id="182" class="1004" name="cand_bank_eta_6_alloca_fu_182">
+<pin_list>
+<pin id="183" dir="0" index="0" bw="1" slack="0"/>
+<pin id="184" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta_6/1 "/>
+</bind>
+</comp>
+
+<comp id="186" class="1004" name="cand_bank_eta_7_alloca_fu_186">
+<pin_list>
+<pin id="187" dir="0" index="0" bw="1" slack="0"/>
+<pin id="188" dir="1" index="1" bw="7" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_eta_7/1 "/>
+</bind>
+</comp>
+
+<comp id="190" class="1004" name="cand_bank_phi_alloca_fu_190">
+<pin_list>
+<pin id="191" dir="0" index="0" bw="1" slack="0"/>
+<pin id="192" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi/1 "/>
+</bind>
+</comp>
+
+<comp id="194" class="1004" name="cand_bank_phi_1_alloca_fu_194">
+<pin_list>
+<pin id="195" dir="0" index="0" bw="1" slack="0"/>
+<pin id="196" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi_1/1 "/>
+</bind>
+</comp>
+
+<comp id="198" class="1004" name="cand_bank_phi_2_alloca_fu_198">
+<pin_list>
+<pin id="199" dir="0" index="0" bw="1" slack="0"/>
+<pin id="200" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi_2/1 "/>
+</bind>
+</comp>
+
+<comp id="202" class="1004" name="cand_bank_phi_3_alloca_fu_202">
+<pin_list>
+<pin id="203" dir="0" index="0" bw="1" slack="0"/>
+<pin id="204" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi_3/1 "/>
+</bind>
+</comp>
+
+<comp id="206" class="1004" name="cand_bank_phi_4_alloca_fu_206">
+<pin_list>
+<pin id="207" dir="0" index="0" bw="1" slack="0"/>
+<pin id="208" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi_4/1 "/>
+</bind>
+</comp>
+
+<comp id="210" class="1004" name="cand_bank_phi_5_alloca_fu_210">
+<pin_list>
+<pin id="211" dir="0" index="0" bw="1" slack="0"/>
+<pin id="212" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi_5/1 "/>
+</bind>
+</comp>
+
+<comp id="214" class="1004" name="cand_bank_phi_6_alloca_fu_214">
+<pin_list>
+<pin id="215" dir="0" index="0" bw="1" slack="0"/>
+<pin id="216" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi_6/1 "/>
+</bind>
+</comp>
+
+<comp id="218" class="1004" name="cand_bank_phi_7_alloca_fu_218">
+<pin_list>
+<pin id="219" dir="0" index="0" bw="1" slack="0"/>
+<pin id="220" dir="1" index="1" bw="6" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_phi_7/1 "/>
+</bind>
+</comp>
+
+<comp id="222" class="1004" name="cand_bank_pt_alloca_fu_222">
+<pin_list>
+<pin id="223" dir="0" index="0" bw="1" slack="0"/>
+<pin id="224" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt/1 "/>
+</bind>
+</comp>
+
+<comp id="226" class="1004" name="cand_bank_pt_1_alloca_fu_226">
+<pin_list>
+<pin id="227" dir="0" index="0" bw="1" slack="0"/>
+<pin id="228" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt_1/1 "/>
+</bind>
+</comp>
+
+<comp id="230" class="1004" name="cand_bank_pt_2_alloca_fu_230">
+<pin_list>
+<pin id="231" dir="0" index="0" bw="1" slack="0"/>
+<pin id="232" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt_2/1 "/>
+</bind>
+</comp>
+
+<comp id="234" class="1004" name="cand_bank_pt_3_alloca_fu_234">
+<pin_list>
+<pin id="235" dir="0" index="0" bw="1" slack="0"/>
+<pin id="236" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt_3/1 "/>
+</bind>
+</comp>
+
+<comp id="238" class="1004" name="cand_bank_pt_4_alloca_fu_238">
+<pin_list>
+<pin id="239" dir="0" index="0" bw="1" slack="0"/>
+<pin id="240" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt_4/1 "/>
+</bind>
+</comp>
+
+<comp id="242" class="1004" name="cand_bank_pt_5_alloca_fu_242">
+<pin_list>
+<pin id="243" dir="0" index="0" bw="1" slack="0"/>
+<pin id="244" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt_5/1 "/>
+</bind>
+</comp>
+
+<comp id="246" class="1004" name="cand_bank_pt_6_alloca_fu_246">
+<pin_list>
+<pin id="247" dir="0" index="0" bw="1" slack="0"/>
+<pin id="248" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt_6/1 "/>
+</bind>
+</comp>
+
+<comp id="250" class="1004" name="cand_bank_pt_7_alloca_fu_250">
+<pin_list>
+<pin id="251" dir="0" index="0" bw="1" slack="0"/>
+<pin id="252" dir="1" index="1" bw="13" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_pt_7/1 "/>
+</bind>
+</comp>
+
+<comp id="254" class="1004" name="cand_bank_flags_alloca_fu_254">
+<pin_list>
+<pin id="255" dir="0" index="0" bw="1" slack="0"/>
+<pin id="256" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags/1 "/>
+</bind>
+</comp>
+
+<comp id="258" class="1004" name="cand_bank_flags_1_alloca_fu_258">
+<pin_list>
+<pin id="259" dir="0" index="0" bw="1" slack="0"/>
+<pin id="260" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags_1/1 "/>
+</bind>
+</comp>
+
+<comp id="262" class="1004" name="cand_bank_flags_2_alloca_fu_262">
+<pin_list>
+<pin id="263" dir="0" index="0" bw="1" slack="0"/>
+<pin id="264" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags_2/1 "/>
+</bind>
+</comp>
+
+<comp id="266" class="1004" name="cand_bank_flags_3_alloca_fu_266">
+<pin_list>
+<pin id="267" dir="0" index="0" bw="1" slack="0"/>
+<pin id="268" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags_3/1 "/>
+</bind>
+</comp>
+
+<comp id="270" class="1004" name="cand_bank_flags_4_alloca_fu_270">
+<pin_list>
+<pin id="271" dir="0" index="0" bw="1" slack="0"/>
+<pin id="272" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags_4/1 "/>
+</bind>
+</comp>
+
+<comp id="274" class="1004" name="cand_bank_flags_5_alloca_fu_274">
+<pin_list>
+<pin id="275" dir="0" index="0" bw="1" slack="0"/>
+<pin id="276" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags_5/1 "/>
+</bind>
+</comp>
+
+<comp id="278" class="1004" name="cand_bank_flags_6_alloca_fu_278">
+<pin_list>
+<pin id="279" dir="0" index="0" bw="1" slack="0"/>
+<pin id="280" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags_6/1 "/>
+</bind>
+</comp>
+
+<comp id="282" class="1004" name="cand_bank_flags_7_alloca_fu_282">
+<pin_list>
+<pin id="283" dir="0" index="0" bw="1" slack="0"/>
+<pin id="284" dir="1" index="1" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_flags_7/1 "/>
+</bind>
+</comp>
+
+<comp id="286" class="1004" name="cand_bank_valid_alloca_fu_286">
+<pin_list>
+<pin id="287" dir="0" index="0" bw="1" slack="0"/>
+<pin id="288" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid/1 "/>
+</bind>
+</comp>
+
+<comp id="290" class="1004" name="cand_bank_valid_1_alloca_fu_290">
+<pin_list>
+<pin id="291" dir="0" index="0" bw="1" slack="0"/>
+<pin id="292" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid_1/1 "/>
+</bind>
+</comp>
+
+<comp id="294" class="1004" name="cand_bank_valid_2_alloca_fu_294">
+<pin_list>
+<pin id="295" dir="0" index="0" bw="1" slack="0"/>
+<pin id="296" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid_2/1 "/>
+</bind>
+</comp>
+
+<comp id="298" class="1004" name="cand_bank_valid_3_alloca_fu_298">
+<pin_list>
+<pin id="299" dir="0" index="0" bw="1" slack="0"/>
+<pin id="300" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid_3/1 "/>
+</bind>
+</comp>
+
+<comp id="302" class="1004" name="cand_bank_valid_4_alloca_fu_302">
+<pin_list>
+<pin id="303" dir="0" index="0" bw="1" slack="0"/>
+<pin id="304" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid_4/1 "/>
+</bind>
+</comp>
+
+<comp id="306" class="1004" name="cand_bank_valid_5_alloca_fu_306">
+<pin_list>
+<pin id="307" dir="0" index="0" bw="1" slack="0"/>
+<pin id="308" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid_5/1 "/>
+</bind>
+</comp>
+
+<comp id="310" class="1004" name="cand_bank_valid_6_alloca_fu_310">
+<pin_list>
+<pin id="311" dir="0" index="0" bw="1" slack="0"/>
+<pin id="312" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid_6/1 "/>
+</bind>
+</comp>
+
+<comp id="314" class="1004" name="cand_bank_valid_7_alloca_fu_314">
+<pin_list>
+<pin id="315" dir="0" index="0" bw="1" slack="0"/>
+<pin id="316" dir="1" index="1" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="cand_bank_valid_7/1 "/>
+</bind>
+</comp>
+
+<comp id="318" class="1004" name="grp_p_anonymous_namespace_ingest_8wide_fu_318">
+<pin_list>
+<pin id="319" dir="0" index="0" bw="17" slack="0"/>
+<pin id="320" dir="0" index="1" bw="369" slack="0"/>
+<pin id="321" dir="0" index="2" bw="7" slack="0"/>
+<pin id="322" dir="0" index="3" bw="7" slack="0"/>
+<pin id="323" dir="0" index="4" bw="7" slack="0"/>
+<pin id="324" dir="0" index="5" bw="7" slack="0"/>
+<pin id="325" dir="0" index="6" bw="7" slack="0"/>
+<pin id="326" dir="0" index="7" bw="7" slack="0"/>
+<pin id="327" dir="0" index="8" bw="7" slack="0"/>
+<pin id="328" dir="0" index="9" bw="7" slack="0"/>
+<pin id="329" dir="0" index="10" bw="6" slack="0"/>
+<pin id="330" dir="0" index="11" bw="6" slack="0"/>
+<pin id="331" dir="0" index="12" bw="6" slack="0"/>
+<pin id="332" dir="0" index="13" bw="6" slack="0"/>
+<pin id="333" dir="0" index="14" bw="6" slack="0"/>
+<pin id="334" dir="0" index="15" bw="6" slack="0"/>
+<pin id="335" dir="0" index="16" bw="6" slack="0"/>
+<pin id="336" dir="0" index="17" bw="6" slack="0"/>
+<pin id="337" dir="0" index="18" bw="13" slack="0"/>
+<pin id="338" dir="0" index="19" bw="13" slack="0"/>
+<pin id="339" dir="0" index="20" bw="13" slack="0"/>
+<pin id="340" dir="0" index="21" bw="13" slack="0"/>
+<pin id="341" dir="0" index="22" bw="13" slack="0"/>
+<pin id="342" dir="0" index="23" bw="13" slack="0"/>
+<pin id="343" dir="0" index="24" bw="13" slack="0"/>
+<pin id="344" dir="0" index="25" bw="13" slack="0"/>
+<pin id="345" dir="0" index="26" bw="1" slack="0"/>
+<pin id="346" dir="0" index="27" bw="1" slack="0"/>
+<pin id="347" dir="0" index="28" bw="1" slack="0"/>
+<pin id="348" dir="0" index="29" bw="1" slack="0"/>
+<pin id="349" dir="0" index="30" bw="1" slack="0"/>
+<pin id="350" dir="0" index="31" bw="1" slack="0"/>
+<pin id="351" dir="0" index="32" bw="1" slack="0"/>
+<pin id="352" dir="0" index="33" bw="1" slack="0"/>
+<pin id="353" dir="0" index="34" bw="7" slack="0"/>
+<pin id="354" dir="0" index="35" bw="7" slack="0"/>
+<pin id="355" dir="0" index="36" bw="7" slack="0"/>
+<pin id="356" dir="0" index="37" bw="7" slack="0"/>
+<pin id="357" dir="0" index="38" bw="7" slack="0"/>
+<pin id="358" dir="0" index="39" bw="7" slack="0"/>
+<pin id="359" dir="0" index="40" bw="7" slack="0"/>
+<pin id="360" dir="0" index="41" bw="7" slack="0"/>
+<pin id="361" dir="0" index="42" bw="6" slack="0"/>
+<pin id="362" dir="0" index="43" bw="6" slack="0"/>
+<pin id="363" dir="0" index="44" bw="6" slack="0"/>
+<pin id="364" dir="0" index="45" bw="6" slack="0"/>
+<pin id="365" dir="0" index="46" bw="6" slack="0"/>
+<pin id="366" dir="0" index="47" bw="6" slack="0"/>
+<pin id="367" dir="0" index="48" bw="6" slack="0"/>
+<pin id="368" dir="0" index="49" bw="6" slack="0"/>
+<pin id="369" dir="0" index="50" bw="13" slack="0"/>
+<pin id="370" dir="0" index="51" bw="13" slack="0"/>
+<pin id="371" dir="0" index="52" bw="13" slack="0"/>
+<pin id="372" dir="0" index="53" bw="13" slack="0"/>
+<pin id="373" dir="0" index="54" bw="13" slack="0"/>
+<pin id="374" dir="0" index="55" bw="13" slack="0"/>
+<pin id="375" dir="0" index="56" bw="13" slack="0"/>
+<pin id="376" dir="0" index="57" bw="13" slack="0"/>
+<pin id="377" dir="0" index="58" bw="9" slack="0"/>
+<pin id="378" dir="0" index="59" bw="9" slack="0"/>
+<pin id="379" dir="0" index="60" bw="9" slack="0"/>
+<pin id="380" dir="0" index="61" bw="9" slack="0"/>
+<pin id="381" dir="0" index="62" bw="9" slack="0"/>
+<pin id="382" dir="0" index="63" bw="9" slack="0"/>
+<pin id="383" dir="0" index="64" bw="9" slack="0"/>
+<pin id="384" dir="0" index="65" bw="9" slack="0"/>
+<pin id="385" dir="0" index="66" bw="1" slack="0"/>
+<pin id="386" dir="0" index="67" bw="1" slack="0"/>
+<pin id="387" dir="0" index="68" bw="1" slack="0"/>
+<pin id="388" dir="0" index="69" bw="1" slack="0"/>
+<pin id="389" dir="0" index="70" bw="1" slack="0"/>
+<pin id="390" dir="0" index="71" bw="1" slack="0"/>
+<pin id="391" dir="0" index="72" bw="1" slack="0"/>
+<pin id="392" dir="0" index="73" bw="1" slack="0"/>
+<pin id="393" dir="1" index="74" bw="17" slack="0"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ret/1 "/>
+</bind>
+</comp>
+
+<comp id="468" class="1004" name="grp_p_anonymous_namespace_eval_and_emit_fu_468">
+<pin_list>
+<pin id="469" dir="0" index="0" bw="0" slack="0"/>
+<pin id="470" dir="0" index="1" bw="7" slack="2147483647"/>
+<pin id="471" dir="0" index="2" bw="7" slack="2147483647"/>
+<pin id="472" dir="0" index="3" bw="7" slack="2147483647"/>
+<pin id="473" dir="0" index="4" bw="7" slack="2147483647"/>
+<pin id="474" dir="0" index="5" bw="7" slack="2147483647"/>
+<pin id="475" dir="0" index="6" bw="7" slack="2147483647"/>
+<pin id="476" dir="0" index="7" bw="7" slack="2147483647"/>
+<pin id="477" dir="0" index="8" bw="7" slack="2147483647"/>
+<pin id="478" dir="0" index="9" bw="6" slack="2147483647"/>
+<pin id="479" dir="0" index="10" bw="6" slack="2147483647"/>
+<pin id="480" dir="0" index="11" bw="6" slack="2147483647"/>
+<pin id="481" dir="0" index="12" bw="6" slack="2147483647"/>
+<pin id="482" dir="0" index="13" bw="6" slack="2147483647"/>
+<pin id="483" dir="0" index="14" bw="6" slack="2147483647"/>
+<pin id="484" dir="0" index="15" bw="6" slack="2147483647"/>
+<pin id="485" dir="0" index="16" bw="6" slack="2147483647"/>
+<pin id="486" dir="0" index="17" bw="13" slack="2147483647"/>
+<pin id="487" dir="0" index="18" bw="13" slack="2147483647"/>
+<pin id="488" dir="0" index="19" bw="13" slack="2147483647"/>
+<pin id="489" dir="0" index="20" bw="13" slack="2147483647"/>
+<pin id="490" dir="0" index="21" bw="13" slack="2147483647"/>
+<pin id="491" dir="0" index="22" bw="13" slack="2147483647"/>
+<pin id="492" dir="0" index="23" bw="13" slack="2147483647"/>
+<pin id="493" dir="0" index="24" bw="13" slack="2147483647"/>
+<pin id="494" dir="0" index="25" bw="1" slack="2147483647"/>
+<pin id="495" dir="0" index="26" bw="1" slack="2147483647"/>
+<pin id="496" dir="0" index="27" bw="1" slack="2147483647"/>
+<pin id="497" dir="0" index="28" bw="1" slack="2147483647"/>
+<pin id="498" dir="0" index="29" bw="1" slack="2147483647"/>
+<pin id="499" dir="0" index="30" bw="1" slack="2147483647"/>
+<pin id="500" dir="0" index="31" bw="1" slack="2147483647"/>
+<pin id="501" dir="0" index="32" bw="1" slack="2147483647"/>
+<pin id="502" dir="0" index="33" bw="7" slack="2147483647"/>
+<pin id="503" dir="0" index="34" bw="7" slack="2147483647"/>
+<pin id="504" dir="0" index="35" bw="7" slack="2147483647"/>
+<pin id="505" dir="0" index="36" bw="7" slack="2147483647"/>
+<pin id="506" dir="0" index="37" bw="7" slack="2147483647"/>
+<pin id="507" dir="0" index="38" bw="7" slack="2147483647"/>
+<pin id="508" dir="0" index="39" bw="7" slack="2147483647"/>
+<pin id="509" dir="0" index="40" bw="7" slack="2147483647"/>
+<pin id="510" dir="0" index="41" bw="6" slack="2147483647"/>
+<pin id="511" dir="0" index="42" bw="6" slack="2147483647"/>
+<pin id="512" dir="0" index="43" bw="6" slack="2147483647"/>
+<pin id="513" dir="0" index="44" bw="6" slack="2147483647"/>
+<pin id="514" dir="0" index="45" bw="6" slack="2147483647"/>
+<pin id="515" dir="0" index="46" bw="6" slack="2147483647"/>
+<pin id="516" dir="0" index="47" bw="6" slack="2147483647"/>
+<pin id="517" dir="0" index="48" bw="6" slack="2147483647"/>
+<pin id="518" dir="0" index="49" bw="13" slack="2147483647"/>
+<pin id="519" dir="0" index="50" bw="13" slack="2147483647"/>
+<pin id="520" dir="0" index="51" bw="13" slack="2147483647"/>
+<pin id="521" dir="0" index="52" bw="13" slack="2147483647"/>
+<pin id="522" dir="0" index="53" bw="13" slack="2147483647"/>
+<pin id="523" dir="0" index="54" bw="13" slack="2147483647"/>
+<pin id="524" dir="0" index="55" bw="13" slack="2147483647"/>
+<pin id="525" dir="0" index="56" bw="13" slack="2147483647"/>
+<pin id="526" dir="0" index="57" bw="9" slack="2147483647"/>
+<pin id="527" dir="0" index="58" bw="9" slack="2147483647"/>
+<pin id="528" dir="0" index="59" bw="9" slack="2147483647"/>
+<pin id="529" dir="0" index="60" bw="9" slack="2147483647"/>
+<pin id="530" dir="0" index="61" bw="9" slack="2147483647"/>
+<pin id="531" dir="0" index="62" bw="9" slack="2147483647"/>
+<pin id="532" dir="0" index="63" bw="9" slack="2147483647"/>
+<pin id="533" dir="0" index="64" bw="9" slack="2147483647"/>
+<pin id="534" dir="0" index="65" bw="1" slack="2147483647"/>
+<pin id="535" dir="0" index="66" bw="1" slack="2147483647"/>
+<pin id="536" dir="0" index="67" bw="1" slack="2147483647"/>
+<pin id="537" dir="0" index="68" bw="1" slack="2147483647"/>
+<pin id="538" dir="0" index="69" bw="1" slack="2147483647"/>
+<pin id="539" dir="0" index="70" bw="1" slack="2147483647"/>
+<pin id="540" dir="0" index="71" bw="1" slack="2147483647"/>
+<pin id="541" dir="0" index="72" bw="1" slack="2147483647"/>
+<pin id="542" dir="0" index="73" bw="7" slack="1"/>
+<pin id="543" dir="0" index="74" bw="10" slack="1"/>
+<pin id="544" dir="0" index="75" bw="369" slack="0"/>
+<pin id="545" dir="0" index="76" bw="369" slack="0"/>
+<pin id="546" dir="1" index="77" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln397/3 "/>
+</bind>
+</comp>
+
+<comp id="550" class="1004" name="numBeats_fu_550">
+<pin_list>
+<pin id="551" dir="0" index="0" bw="17" slack="0"/>
+<pin id="552" dir="1" index="1" bw="7" slack="1"/>
+</pin_list>
+<bind>
+<opcode="extractvalue(56) " fcode="extractvalue"/>
+<opset="numBeats/2 "/>
+</bind>
+</comp>
+
+<comp id="554" class="1004" name="numCands_fu_554">
+<pin_list>
+<pin id="555" dir="0" index="0" bw="17" slack="0"/>
+<pin id="556" dir="1" index="1" bw="10" slack="1"/>
+</pin_list>
+<bind>
+<opcode="extractvalue(56) " fcode="extractvalue"/>
+<opset="numCands/2 "/>
+</bind>
+</comp>
+
+<comp id="558" class="1005" name="numBeats_reg_558">
+<pin_list>
+<pin id="559" dir="0" index="0" bw="7" slack="1"/>
+<pin id="560" dir="1" index="1" bw="7" slack="1"/>
+</pin_list>
+<bind>
+<opset="numBeats "/>
+</bind>
+</comp>
+
+<comp id="563" class="1005" name="numCands_reg_563">
+<pin_list>
+<pin id="564" dir="0" index="0" bw="10" slack="1"/>
+<pin id="565" dir="1" index="1" bw="10" slack="1"/>
+</pin_list>
+<bind>
+<opset="numCands "/>
+</bind>
+</comp>
+
+</comp_list>
+
+<net_list>
+<net id="33"><net_src comp="6" pin="0"/><net_sink comp="30" pin=0"/></net>
+
+<net id="37"><net_src comp="6" pin="0"/><net_sink comp="34" pin=0"/></net>
+
+<net id="41"><net_src comp="6" pin="0"/><net_sink comp="38" pin=0"/></net>
+
+<net id="45"><net_src comp="6" pin="0"/><net_sink comp="42" pin=0"/></net>
+
+<net id="49"><net_src comp="6" pin="0"/><net_sink comp="46" pin=0"/></net>
+
+<net id="53"><net_src comp="6" pin="0"/><net_sink comp="50" pin=0"/></net>
+
+<net id="57"><net_src comp="6" pin="0"/><net_sink comp="54" pin=0"/></net>
+
+<net id="61"><net_src comp="6" pin="0"/><net_sink comp="58" pin=0"/></net>
+
+<net id="65"><net_src comp="6" pin="0"/><net_sink comp="62" pin=0"/></net>
+
+<net id="69"><net_src comp="6" pin="0"/><net_sink comp="66" pin=0"/></net>
+
+<net id="73"><net_src comp="6" pin="0"/><net_sink comp="70" pin=0"/></net>
+
+<net id="77"><net_src comp="6" pin="0"/><net_sink comp="74" pin=0"/></net>
+
+<net id="81"><net_src comp="6" pin="0"/><net_sink comp="78" pin=0"/></net>
+
+<net id="85"><net_src comp="6" pin="0"/><net_sink comp="82" pin=0"/></net>
+
+<net id="89"><net_src comp="6" pin="0"/><net_sink comp="86" pin=0"/></net>
+
+<net id="93"><net_src comp="6" pin="0"/><net_sink comp="90" pin=0"/></net>
+
+<net id="97"><net_src comp="6" pin="0"/><net_sink comp="94" pin=0"/></net>
+
+<net id="101"><net_src comp="6" pin="0"/><net_sink comp="98" pin=0"/></net>
+
+<net id="105"><net_src comp="6" pin="0"/><net_sink comp="102" pin=0"/></net>
+
+<net id="109"><net_src comp="6" pin="0"/><net_sink comp="106" pin=0"/></net>
+
+<net id="113"><net_src comp="6" pin="0"/><net_sink comp="110" pin=0"/></net>
+
+<net id="117"><net_src comp="6" pin="0"/><net_sink comp="114" pin=0"/></net>
+
+<net id="121"><net_src comp="6" pin="0"/><net_sink comp="118" pin=0"/></net>
+
+<net id="125"><net_src comp="6" pin="0"/><net_sink comp="122" pin=0"/></net>
+
+<net id="129"><net_src comp="6" pin="0"/><net_sink comp="126" pin=0"/></net>
+
+<net id="133"><net_src comp="6" pin="0"/><net_sink comp="130" pin=0"/></net>
+
+<net id="137"><net_src comp="6" pin="0"/><net_sink comp="134" pin=0"/></net>
+
+<net id="141"><net_src comp="6" pin="0"/><net_sink comp="138" pin=0"/></net>
+
+<net id="145"><net_src comp="6" pin="0"/><net_sink comp="142" pin=0"/></net>
+
+<net id="149"><net_src comp="6" pin="0"/><net_sink comp="146" pin=0"/></net>
+
+<net id="153"><net_src comp="6" pin="0"/><net_sink comp="150" pin=0"/></net>
+
+<net id="157"><net_src comp="6" pin="0"/><net_sink comp="154" pin=0"/></net>
+
+<net id="161"><net_src comp="6" pin="0"/><net_sink comp="158" pin=0"/></net>
+
+<net id="165"><net_src comp="6" pin="0"/><net_sink comp="162" pin=0"/></net>
+
+<net id="169"><net_src comp="6" pin="0"/><net_sink comp="166" pin=0"/></net>
+
+<net id="173"><net_src comp="6" pin="0"/><net_sink comp="170" pin=0"/></net>
+
+<net id="177"><net_src comp="6" pin="0"/><net_sink comp="174" pin=0"/></net>
+
+<net id="181"><net_src comp="6" pin="0"/><net_sink comp="178" pin=0"/></net>
+
+<net id="185"><net_src comp="6" pin="0"/><net_sink comp="182" pin=0"/></net>
+
+<net id="189"><net_src comp="6" pin="0"/><net_sink comp="186" pin=0"/></net>
+
+<net id="193"><net_src comp="6" pin="0"/><net_sink comp="190" pin=0"/></net>
+
+<net id="197"><net_src comp="6" pin="0"/><net_sink comp="194" pin=0"/></net>
+
+<net id="201"><net_src comp="6" pin="0"/><net_sink comp="198" pin=0"/></net>
+
+<net id="205"><net_src comp="6" pin="0"/><net_sink comp="202" pin=0"/></net>
+
+<net id="209"><net_src comp="6" pin="0"/><net_sink comp="206" pin=0"/></net>
+
+<net id="213"><net_src comp="6" pin="0"/><net_sink comp="210" pin=0"/></net>
+
+<net id="217"><net_src comp="6" pin="0"/><net_sink comp="214" pin=0"/></net>
+
+<net id="221"><net_src comp="6" pin="0"/><net_sink comp="218" pin=0"/></net>
+
+<net id="225"><net_src comp="6" pin="0"/><net_sink comp="222" pin=0"/></net>
+
+<net id="229"><net_src comp="6" pin="0"/><net_sink comp="226" pin=0"/></net>
+
+<net id="233"><net_src comp="6" pin="0"/><net_sink comp="230" pin=0"/></net>
+
+<net id="237"><net_src comp="6" pin="0"/><net_sink comp="234" pin=0"/></net>
+
+<net id="241"><net_src comp="6" pin="0"/><net_sink comp="238" pin=0"/></net>
+
+<net id="245"><net_src comp="6" pin="0"/><net_sink comp="242" pin=0"/></net>
+
+<net id="249"><net_src comp="6" pin="0"/><net_sink comp="246" pin=0"/></net>
+
+<net id="253"><net_src comp="6" pin="0"/><net_sink comp="250" pin=0"/></net>
+
+<net id="257"><net_src comp="6" pin="0"/><net_sink comp="254" pin=0"/></net>
+
+<net id="261"><net_src comp="6" pin="0"/><net_sink comp="258" pin=0"/></net>
+
+<net id="265"><net_src comp="6" pin="0"/><net_sink comp="262" pin=0"/></net>
+
+<net id="269"><net_src comp="6" pin="0"/><net_sink comp="266" pin=0"/></net>
+
+<net id="273"><net_src comp="6" pin="0"/><net_sink comp="270" pin=0"/></net>
+
+<net id="277"><net_src comp="6" pin="0"/><net_sink comp="274" pin=0"/></net>
+
+<net id="281"><net_src comp="6" pin="0"/><net_sink comp="278" pin=0"/></net>
+
+<net id="285"><net_src comp="6" pin="0"/><net_sink comp="282" pin=0"/></net>
+
+<net id="289"><net_src comp="6" pin="0"/><net_sink comp="286" pin=0"/></net>
+
+<net id="293"><net_src comp="6" pin="0"/><net_sink comp="290" pin=0"/></net>
+
+<net id="297"><net_src comp="6" pin="0"/><net_sink comp="294" pin=0"/></net>
+
+<net id="301"><net_src comp="6" pin="0"/><net_sink comp="298" pin=0"/></net>
+
+<net id="305"><net_src comp="6" pin="0"/><net_sink comp="302" pin=0"/></net>
+
+<net id="309"><net_src comp="6" pin="0"/><net_sink comp="306" pin=0"/></net>
+
+<net id="313"><net_src comp="6" pin="0"/><net_sink comp="310" pin=0"/></net>
+
+<net id="317"><net_src comp="6" pin="0"/><net_sink comp="314" pin=0"/></net>
+
+<net id="394"><net_src comp="8" pin="0"/><net_sink comp="318" pin=0"/></net>
+
+<net id="395"><net_src comp="0" pin="0"/><net_sink comp="318" pin=1"/></net>
+
+<net id="396"><net_src comp="30" pin="1"/><net_sink comp="318" pin=2"/></net>
+
+<net id="397"><net_src comp="34" pin="1"/><net_sink comp="318" pin=3"/></net>
+
+<net id="398"><net_src comp="38" pin="1"/><net_sink comp="318" pin=4"/></net>
+
+<net id="399"><net_src comp="42" pin="1"/><net_sink comp="318" pin=5"/></net>
+
+<net id="400"><net_src comp="46" pin="1"/><net_sink comp="318" pin=6"/></net>
+
+<net id="401"><net_src comp="50" pin="1"/><net_sink comp="318" pin=7"/></net>
+
+<net id="402"><net_src comp="54" pin="1"/><net_sink comp="318" pin=8"/></net>
+
+<net id="403"><net_src comp="58" pin="1"/><net_sink comp="318" pin=9"/></net>
+
+<net id="404"><net_src comp="62" pin="1"/><net_sink comp="318" pin=10"/></net>
+
+<net id="405"><net_src comp="66" pin="1"/><net_sink comp="318" pin=11"/></net>
+
+<net id="406"><net_src comp="70" pin="1"/><net_sink comp="318" pin=12"/></net>
+
+<net id="407"><net_src comp="74" pin="1"/><net_sink comp="318" pin=13"/></net>
+
+<net id="408"><net_src comp="78" pin="1"/><net_sink comp="318" pin=14"/></net>
+
+<net id="409"><net_src comp="82" pin="1"/><net_sink comp="318" pin=15"/></net>
+
+<net id="410"><net_src comp="86" pin="1"/><net_sink comp="318" pin=16"/></net>
+
+<net id="411"><net_src comp="90" pin="1"/><net_sink comp="318" pin=17"/></net>
+
+<net id="412"><net_src comp="94" pin="1"/><net_sink comp="318" pin=18"/></net>
+
+<net id="413"><net_src comp="98" pin="1"/><net_sink comp="318" pin=19"/></net>
+
+<net id="414"><net_src comp="102" pin="1"/><net_sink comp="318" pin=20"/></net>
+
+<net id="415"><net_src comp="106" pin="1"/><net_sink comp="318" pin=21"/></net>
+
+<net id="416"><net_src comp="110" pin="1"/><net_sink comp="318" pin=22"/></net>
+
+<net id="417"><net_src comp="114" pin="1"/><net_sink comp="318" pin=23"/></net>
+
+<net id="418"><net_src comp="118" pin="1"/><net_sink comp="318" pin=24"/></net>
+
+<net id="419"><net_src comp="122" pin="1"/><net_sink comp="318" pin=25"/></net>
+
+<net id="420"><net_src comp="126" pin="1"/><net_sink comp="318" pin=26"/></net>
+
+<net id="421"><net_src comp="130" pin="1"/><net_sink comp="318" pin=27"/></net>
+
+<net id="422"><net_src comp="134" pin="1"/><net_sink comp="318" pin=28"/></net>
+
+<net id="423"><net_src comp="138" pin="1"/><net_sink comp="318" pin=29"/></net>
+
+<net id="424"><net_src comp="142" pin="1"/><net_sink comp="318" pin=30"/></net>
+
+<net id="425"><net_src comp="146" pin="1"/><net_sink comp="318" pin=31"/></net>
+
+<net id="426"><net_src comp="150" pin="1"/><net_sink comp="318" pin=32"/></net>
+
+<net id="427"><net_src comp="154" pin="1"/><net_sink comp="318" pin=33"/></net>
+
+<net id="428"><net_src comp="158" pin="1"/><net_sink comp="318" pin=34"/></net>
+
+<net id="429"><net_src comp="162" pin="1"/><net_sink comp="318" pin=35"/></net>
+
+<net id="430"><net_src comp="166" pin="1"/><net_sink comp="318" pin=36"/></net>
+
+<net id="431"><net_src comp="170" pin="1"/><net_sink comp="318" pin=37"/></net>
+
+<net id="432"><net_src comp="174" pin="1"/><net_sink comp="318" pin=38"/></net>
+
+<net id="433"><net_src comp="178" pin="1"/><net_sink comp="318" pin=39"/></net>
+
+<net id="434"><net_src comp="182" pin="1"/><net_sink comp="318" pin=40"/></net>
+
+<net id="435"><net_src comp="186" pin="1"/><net_sink comp="318" pin=41"/></net>
+
+<net id="436"><net_src comp="190" pin="1"/><net_sink comp="318" pin=42"/></net>
+
+<net id="437"><net_src comp="194" pin="1"/><net_sink comp="318" pin=43"/></net>
+
+<net id="438"><net_src comp="198" pin="1"/><net_sink comp="318" pin=44"/></net>
+
+<net id="439"><net_src comp="202" pin="1"/><net_sink comp="318" pin=45"/></net>
+
+<net id="440"><net_src comp="206" pin="1"/><net_sink comp="318" pin=46"/></net>
+
+<net id="441"><net_src comp="210" pin="1"/><net_sink comp="318" pin=47"/></net>
+
+<net id="442"><net_src comp="214" pin="1"/><net_sink comp="318" pin=48"/></net>
+
+<net id="443"><net_src comp="218" pin="1"/><net_sink comp="318" pin=49"/></net>
+
+<net id="444"><net_src comp="222" pin="1"/><net_sink comp="318" pin=50"/></net>
+
+<net id="445"><net_src comp="226" pin="1"/><net_sink comp="318" pin=51"/></net>
+
+<net id="446"><net_src comp="230" pin="1"/><net_sink comp="318" pin=52"/></net>
+
+<net id="447"><net_src comp="234" pin="1"/><net_sink comp="318" pin=53"/></net>
+
+<net id="448"><net_src comp="238" pin="1"/><net_sink comp="318" pin=54"/></net>
+
+<net id="449"><net_src comp="242" pin="1"/><net_sink comp="318" pin=55"/></net>
+
+<net id="450"><net_src comp="246" pin="1"/><net_sink comp="318" pin=56"/></net>
+
+<net id="451"><net_src comp="250" pin="1"/><net_sink comp="318" pin=57"/></net>
+
+<net id="452"><net_src comp="254" pin="1"/><net_sink comp="318" pin=58"/></net>
+
+<net id="453"><net_src comp="258" pin="1"/><net_sink comp="318" pin=59"/></net>
+
+<net id="454"><net_src comp="262" pin="1"/><net_sink comp="318" pin=60"/></net>
+
+<net id="455"><net_src comp="266" pin="1"/><net_sink comp="318" pin=61"/></net>
+
+<net id="456"><net_src comp="270" pin="1"/><net_sink comp="318" pin=62"/></net>
+
+<net id="457"><net_src comp="274" pin="1"/><net_sink comp="318" pin=63"/></net>
+
+<net id="458"><net_src comp="278" pin="1"/><net_sink comp="318" pin=64"/></net>
+
+<net id="459"><net_src comp="282" pin="1"/><net_sink comp="318" pin=65"/></net>
+
+<net id="460"><net_src comp="286" pin="1"/><net_sink comp="318" pin=66"/></net>
+
+<net id="461"><net_src comp="290" pin="1"/><net_sink comp="318" pin=67"/></net>
+
+<net id="462"><net_src comp="294" pin="1"/><net_sink comp="318" pin=68"/></net>
+
+<net id="463"><net_src comp="298" pin="1"/><net_sink comp="318" pin=69"/></net>
+
+<net id="464"><net_src comp="302" pin="1"/><net_sink comp="318" pin=70"/></net>
+
+<net id="465"><net_src comp="306" pin="1"/><net_sink comp="318" pin=71"/></net>
+
+<net id="466"><net_src comp="310" pin="1"/><net_sink comp="318" pin=72"/></net>
+
+<net id="467"><net_src comp="314" pin="1"/><net_sink comp="318" pin=73"/></net>
+
+<net id="547"><net_src comp="10" pin="0"/><net_sink comp="468" pin=0"/></net>
+
+<net id="548"><net_src comp="2" pin="0"/><net_sink comp="468" pin=75"/></net>
+
+<net id="549"><net_src comp="4" pin="0"/><net_sink comp="468" pin=76"/></net>
+
+<net id="553"><net_src comp="318" pin="74"/><net_sink comp="550" pin=0"/></net>
+
+<net id="557"><net_src comp="318" pin="74"/><net_sink comp="554" pin=0"/></net>
+
+<net id="561"><net_src comp="550" pin="1"/><net_sink comp="558" pin=0"/></net>
+
+<net id="562"><net_src comp="558" pin="1"/><net_sink comp="468" pin=73"/></net>
+
+<net id="566"><net_src comp="554" pin="1"/><net_sink comp="563" pin=0"/></net>
+
+<net id="567"><net_src comp="563" pin="1"/><net_sink comp="468" pin=74"/></net>
+
+</net_list>
+
+</model> 
+---------------- Datapath Model END ------------------
+
+* FSMD analyzer results:
+  - Output states:
+	Port: seeds_stream | {3 4 }
+	Port: jets_cell_stream | {3 4 }
+ - Input state : 
+	Port: jetFinder_core.1 : unpacked_stream | {1 2 }
+  - Chain level:
+	State 1
+		call_ret : 1
+	State 2
+		numBeats : 1
+		numCands : 1
+	State 3
+	State 4
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+
+* Functional unit list:
+|----------|------------------------------------------------|---------|---------|---------|
+| Operation|                 Functional Unit                |  Delay  |    FF   |   LUT   |
+|----------|------------------------------------------------|---------|---------|---------|
+|   call   |  grp_p_anonymous_namespace_ingest_8wide_fu_318 |    0    |   858   |   3472  |
+|          | grp_p_anonymous_namespace_eval_and_emit_fu_468 |  35.706 |  14416  |  37094  |
+|----------|------------------------------------------------|---------|---------|---------|
+|extractvalue|                 numBeats_fu_550                |    0    |    0    |    0    |
+|          |                 numCands_fu_554                |    0    |    0    |    0    |
+|----------|------------------------------------------------|---------|---------|---------|
+|   Total  |                                                |  35.706 |  15274  |  40566  |
+|----------|------------------------------------------------|---------|---------|---------|
+
+Memories:
++-----------------+--------+--------+
+|                 |   FF   |   LUT  |
++-----------------+--------+--------+
+|  cand_bank_eta  |    8   |    9   |
+| cand_bank_eta_1 |    8   |    9   |
+| cand_bank_eta_2 |    8   |    9   |
+| cand_bank_eta_3 |    8   |    9   |
+| cand_bank_eta_4 |    8   |    9   |
+| cand_bank_eta_5 |    8   |    9   |
+| cand_bank_eta_6 |    8   |    9   |
+| cand_bank_eta_7 |    8   |    9   |
+| cand_bank_flags |   16   |   17   |
+|cand_bank_flags_1|   16   |   17   |
+|cand_bank_flags_2|   16   |   17   |
+|cand_bank_flags_3|   16   |   17   |
+|cand_bank_flags_4|   16   |   17   |
+|cand_bank_flags_5|   16   |   17   |
+|cand_bank_flags_6|   16   |   17   |
+|cand_bank_flags_7|   16   |   17   |
+|  cand_bank_phi  |    8   |    9   |
+| cand_bank_phi_1 |    8   |    9   |
+| cand_bank_phi_2 |    8   |    9   |
+| cand_bank_phi_3 |    8   |    9   |
+| cand_bank_phi_4 |    8   |    9   |
+| cand_bank_phi_5 |    8   |    9   |
+| cand_bank_phi_6 |    8   |    9   |
+| cand_bank_phi_7 |    8   |    9   |
+|   cand_bank_pt  |   16   |   17   |
+|  cand_bank_pt_1 |   16   |   17   |
+|  cand_bank_pt_2 |   16   |   17   |
+|  cand_bank_pt_3 |   16   |   17   |
+|  cand_bank_pt_4 |   16   |   17   |
+|  cand_bank_pt_5 |   16   |   17   |
+|  cand_bank_pt_6 |   16   |   17   |
+|  cand_bank_pt_7 |   16   |   17   |
+| cand_bank_valid |    2   |    3   |
+|cand_bank_valid_1|    2   |    3   |
+|cand_bank_valid_2|    2   |    3   |
+|cand_bank_valid_3|    2   |    3   |
+|cand_bank_valid_4|    2   |    3   |
+|cand_bank_valid_5|    2   |    3   |
+|cand_bank_valid_6|    2   |    3   |
+|cand_bank_valid_7|    2   |    3   |
+|  tower_buf_eta  |    8   |    9   |
+| tower_buf_eta_1 |    8   |    9   |
+| tower_buf_eta_2 |    8   |    9   |
+| tower_buf_eta_3 |    8   |    9   |
+| tower_buf_eta_4 |    8   |    9   |
+| tower_buf_eta_5 |    8   |    9   |
+| tower_buf_eta_6 |    8   |    9   |
+| tower_buf_eta_7 |    8   |    9   |
+|  tower_buf_phi  |    8   |    9   |
+| tower_buf_phi_1 |    8   |    9   |
+| tower_buf_phi_2 |    8   |    9   |
+| tower_buf_phi_3 |    8   |    9   |
+| tower_buf_phi_4 |    8   |    9   |
+| tower_buf_phi_5 |    8   |    9   |
+| tower_buf_phi_6 |    8   |    9   |
+| tower_buf_phi_7 |    8   |    9   |
+|   tower_buf_pt  |   16   |   17   |
+|  tower_buf_pt_1 |   16   |   17   |
+|  tower_buf_pt_2 |   16   |   17   |
+|  tower_buf_pt_3 |   16   |   17   |
+|  tower_buf_pt_4 |   16   |   17   |
+|  tower_buf_pt_5 |   16   |   17   |
+|  tower_buf_pt_6 |   16   |   17   |
+|  tower_buf_pt_7 |   16   |   17   |
+| tower_buf_valid |    2   |    3   |
+|tower_buf_valid_1|    2   |    3   |
+|tower_buf_valid_2|    2   |    3   |
+|tower_buf_valid_3|    2   |    3   |
+|tower_buf_valid_4|    2   |    3   |
+|tower_buf_valid_5|    2   |    3   |
+|tower_buf_valid_6|    2   |    3   |
+|tower_buf_valid_7|    2   |    3   |
++-----------------+--------+--------+
+|      Total      |   672  |   744  |
++-----------------+--------+--------+
+
+* Register list:
++----------------+--------+
+|                |   FF   |
++----------------+--------+
+|numBeats_reg_558|    7   |
+|numCands_reg_563|   10   |
++----------------+--------+
+|      Total     |   17   |
++----------------+--------+
+
+* Multiplexer (MUX) list: 
+|--------|------|------|------|--------|
+|  Comp  |  Pin | Size |  BW  | S x BW |
+|--------|------|------|------|--------|
+|  Total |      |      |      |    0   |
+|--------|------|------|------|--------|
+
+
+
+* Summary:
++-----------+--------+--------+--------+
+|           |  Delay |   FF   |   LUT  |
++-----------+--------+--------+--------+
+|  Function |   35   |  15274 |  40566 |
+|   Memory  |    -   |   672  |   744  |
+|Multiplexer|    -   |    -   |    -   |
+|  Register |    -   |   17   |    -   |
++-----------+--------+--------+--------+
+|   Total   |   35   |  15963 |  41310 |
++-----------+--------+--------+--------+

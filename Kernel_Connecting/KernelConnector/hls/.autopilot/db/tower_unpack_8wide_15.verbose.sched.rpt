@@ -1,0 +1,272 @@
+
+
+================================================================
+== Vitis HLS Report for 'tower_unpack_8wide_15'
+================================================================
+* Date:           Thu Dec 17 05:02:54 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        KernelConnector
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: versalpremium
+* Target device:  xcvp1802-vsva5601-2MP-e-S
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.12 ns|  2.206 ns|     0.84 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                   |
+    |   min   |   max   |    min    |    max    | min | max |                      Type                     |
+    +---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+    |        7|       31|  21.875 ns|  96.875 ns|    5|   29|  loop auto-rewind stp(delay=0 clock cycles(s))|
+    +---------+---------+-----------+-----------+-----+-----+-----------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |                     |  Latency (cycles) | Iteration|  Initiation Interval  |  Trip  |          |
+        |      Loop Name      |   min   |   max   |  Latency |  achieved |   target  |  Count | Pipelined|
+        +---------------------+---------+---------+----------+-----------+-----------+--------+----------+
+        |- unpack_8wide_loop  |        5|       29|         2|          1|          1|  5 ~ 29|       yes|
+        +---------------------+---------+---------+----------+-----------+-----------+--------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 2
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 2
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 2, States = { 1 2 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.20>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%b = alloca i32 1" [Kernel_Connector_4x.cpp:52]   --->   Operation 5 'alloca' 'b' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i369 %unpacked_stream, void @empty_4, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0"   --->   Operation 6 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i528 %InputStream2, void @empty_1, i32 1, i32 1, void @empty_2, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0"   --->   Operation 7 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%muxLogicData_to_store_ln52 = muxlogic i6 0"   --->   Operation 8 'muxlogic' 'muxLogicData_to_store_ln52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%muxLogicAddr_to_store_ln52 = muxlogic i6 %b"   --->   Operation 9 'muxlogic' 'muxLogicAddr_to_store_ln52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.38ns)   --->   "%store_ln52 = store i6 0, i6 %b" [Kernel_Connector_4x.cpp:52]   --->   Operation 10 'store' 'store_ln52' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%br_ln52 = br void %VITIS_LOOP_58_1_ifconv" [Kernel_Connector_4x.cpp:52]   --->   Operation 11 'br' 'br_ln52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%MuxLogicAddr_to_b_4 = muxlogic i6 %b"   --->   Operation 12 'muxlogic' 'MuxLogicAddr_to_b_4' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%b_4 = load i6 %b" [Kernel_Connector_4x.cpp:53]   --->   Operation 13 'load' 'b_4' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%zext_ln53 = zext i6 %b_4" [Kernel_Connector_4x.cpp:53]   --->   Operation 14 'zext' 'zext_ln53' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%muxLogicCE_to_InputStream2_read = muxlogic"   --->   Operation 15 'muxlogic' 'muxLogicCE_to_InputStream2_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.09ns)   --->   "%InputStream2_read = read i528 @_ssdm_op_Read.axis.volatile.i528P128A, i528 %InputStream2" [Kernel_Connector_4x.cpp:55]   --->   Operation 16 'read' 'InputStream2_read' <Predicate = true> <Delay = 0.09> <CoreInst = "regslice">   --->   Core 159 'regslice' <Latency = 0> <II = 1> <Delay = 1.01> <Adapter> <Opcode : 'read' 'write'>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%wb_data = trunc i528 %InputStream2_read" [Kernel_Connector_4x.cpp:55]   --->   Operation 17 'trunc' 'wb_data' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%wb_data_16 = partselect i64 @_ssdm_op_PartSelect.i64.i528.i32.i32, i528 %InputStream2_read, i32 64, i32 127" [Kernel_Connector_4x.cpp:55]   --->   Operation 18 'partselect' 'wb_data_16' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%wb_data_17 = partselect i64 @_ssdm_op_PartSelect.i64.i528.i32.i32, i528 %InputStream2_read, i32 128, i32 191" [Kernel_Connector_4x.cpp:55]   --->   Operation 19 'partselect' 'wb_data_17' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%wb_data_18 = partselect i64 @_ssdm_op_PartSelect.i64.i528.i32.i32, i528 %InputStream2_read, i32 192, i32 255" [Kernel_Connector_4x.cpp:55]   --->   Operation 20 'partselect' 'wb_data_18' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (0.00ns)   --->   "%wb_data_19 = partselect i64 @_ssdm_op_PartSelect.i64.i528.i32.i32, i528 %InputStream2_read, i32 256, i32 319" [Kernel_Connector_4x.cpp:55]   --->   Operation 21 'partselect' 'wb_data_19' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%wb_data_20 = partselect i64 @_ssdm_op_PartSelect.i64.i528.i32.i32, i528 %InputStream2_read, i32 320, i32 383" [Kernel_Connector_4x.cpp:55]   --->   Operation 22 'partselect' 'wb_data_20' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%wb_data_21 = partselect i64 @_ssdm_op_PartSelect.i64.i528.i32.i32, i528 %InputStream2_read, i32 384, i32 447" [Kernel_Connector_4x.cpp:55]   --->   Operation 23 'partselect' 'wb_data_21' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%wb_data_22 = partselect i64 @_ssdm_op_PartSelect.i64.i528.i32.i32, i528 %InputStream2_read, i32 448, i32 511" [Kernel_Connector_4x.cpp:55]   --->   Operation 24 'partselect' 'wb_data_22' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%wb_last = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 520" [Kernel_Connector_4x.cpp:55]   --->   Operation 25 'bitselect' 'wb_last' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%tmp = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 512" [Kernel_Connector_4x.cpp:60]   --->   Operation 26 'bitselect' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 27 [1/1] (0.74ns)   --->   "%icmp_ln60 = icmp_eq  i64 %wb_data, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 27 'icmp' 'icmp_ln60' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 28 [1/1] (0.27ns)   --->   "%is_eoe = and i1 %tmp, i1 %icmp_ln60" [Kernel_Connector_4x.cpp:60]   --->   Operation 28 'and' 'is_eoe' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%tmp_30 = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 513" [Kernel_Connector_4x.cpp:60]   --->   Operation 29 'bitselect' 'tmp_30' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 30 [1/1] (0.74ns)   --->   "%icmp_ln60_8 = icmp_eq  i64 %wb_data_16, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 30 'icmp' 'icmp_ln60_8' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 31 [1/1] (0.27ns)   --->   "%is_eoe_8 = and i1 %tmp_30, i1 %icmp_ln60_8" [Kernel_Connector_4x.cpp:60]   --->   Operation 31 'and' 'is_eoe_8' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 32 [1/1] (0.00ns)   --->   "%tmp_31 = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 514" [Kernel_Connector_4x.cpp:60]   --->   Operation 32 'bitselect' 'tmp_31' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 33 [1/1] (0.74ns)   --->   "%icmp_ln60_9 = icmp_eq  i64 %wb_data_17, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 33 'icmp' 'icmp_ln60_9' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 34 [1/1] (0.27ns)   --->   "%is_eoe_9 = and i1 %tmp_31, i1 %icmp_ln60_9" [Kernel_Connector_4x.cpp:60]   --->   Operation 34 'and' 'is_eoe_9' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 35 [1/1] (0.00ns)   --->   "%tmp_32 = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 515" [Kernel_Connector_4x.cpp:60]   --->   Operation 35 'bitselect' 'tmp_32' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 36 [1/1] (0.74ns)   --->   "%icmp_ln60_10 = icmp_eq  i64 %wb_data_18, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 36 'icmp' 'icmp_ln60_10' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 37 [1/1] (0.27ns)   --->   "%is_eoe_10 = and i1 %tmp_32, i1 %icmp_ln60_10" [Kernel_Connector_4x.cpp:60]   --->   Operation 37 'and' 'is_eoe_10' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 38 [1/1] (0.00ns)   --->   "%tmp_33 = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 516" [Kernel_Connector_4x.cpp:60]   --->   Operation 38 'bitselect' 'tmp_33' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 39 [1/1] (0.74ns)   --->   "%icmp_ln60_11 = icmp_eq  i64 %wb_data_19, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 39 'icmp' 'icmp_ln60_11' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 40 [1/1] (0.27ns)   --->   "%is_eoe_11 = and i1 %tmp_33, i1 %icmp_ln60_11" [Kernel_Connector_4x.cpp:60]   --->   Operation 40 'and' 'is_eoe_11' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 41 [1/1] (0.00ns)   --->   "%tmp_34 = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 517" [Kernel_Connector_4x.cpp:60]   --->   Operation 41 'bitselect' 'tmp_34' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 42 [1/1] (0.74ns)   --->   "%icmp_ln60_12 = icmp_eq  i64 %wb_data_20, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 42 'icmp' 'icmp_ln60_12' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 43 [1/1] (0.27ns)   --->   "%is_eoe_12 = and i1 %tmp_34, i1 %icmp_ln60_12" [Kernel_Connector_4x.cpp:60]   --->   Operation 43 'and' 'is_eoe_12' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 44 [1/1] (0.00ns)   --->   "%tmp_35 = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 518" [Kernel_Connector_4x.cpp:60]   --->   Operation 44 'bitselect' 'tmp_35' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 45 [1/1] (0.74ns)   --->   "%icmp_ln60_13 = icmp_eq  i64 %wb_data_21, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 45 'icmp' 'icmp_ln60_13' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 46 [1/1] (0.27ns)   --->   "%is_eoe_13 = and i1 %tmp_35, i1 %icmp_ln60_13" [Kernel_Connector_4x.cpp:60]   --->   Operation 46 'and' 'is_eoe_13' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 47 [1/1] (0.00ns)   --->   "%tmp_56 = bitselect i1 @_ssdm_op_BitSelect.i1.i528.i32, i528 %InputStream2_read, i32 519" [Kernel_Connector_4x.cpp:60]   --->   Operation 47 'bitselect' 'tmp_56' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 48 [1/1] (0.74ns)   --->   "%icmp_ln60_14 = icmp_eq  i64 %wb_data_22, i64 18446744073709551615" [Kernel_Connector_4x.cpp:60]   --->   Operation 48 'icmp' 'icmp_ln60_14' <Predicate = true> <Delay = 0.74> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.74> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 49 [1/1] (0.00ns) (grouped into LUT with out node icmp_ln65)   --->   "%is_eoe_14 = and i1 %tmp_56, i1 %icmp_ln60_14" [Kernel_Connector_4x.cpp:60]   --->   Operation 49 'and' 'is_eoe_14' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 50 [1/1] (0.00ns) (grouped into LUT with out node icmp_ln65)   --->   "%eoe_mask = bitconcatenate i8 @_ssdm_op_BitConcatenate.i8.i1.i1.i1.i1.i1.i1.i1.i1, i1 %is_eoe_14, i1 %is_eoe_13, i1 %is_eoe_12, i1 %is_eoe_11, i1 %is_eoe_10, i1 %is_eoe_9, i1 %is_eoe_8, i1 %is_eoe" [Kernel_Connector_4x.cpp:61]   --->   Operation 50 'bitconcatenate' 'eoe_mask' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 51 [1/1] (0.55ns) (out node of the LUT)   --->   "%icmp_ln65 = icmp_ne  i8 %eoe_mask, i8 0" [Kernel_Connector_4x.cpp:65]   --->   Operation 51 'icmp' 'icmp_ln65' <Predicate = true> <Delay = 0.55> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.55> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 52 [1/1] (0.27ns)   --->   "%cb_last = or i1 %wb_last, i1 %icmp_ln65" [Kernel_Connector_4x.cpp:65]   --->   Operation 52 'or' 'cb_last' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 53 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid)   --->   "%active = xor i1 %is_eoe, i1 %tmp" [Kernel_Connector_4x.cpp:71]   --->   Operation 53 'xor' 'active' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 54 [1/1] (0.00ns)   --->   "%ptt = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 15, i32 26" [Kernel_Connector_4x.cpp:76]   --->   Operation 54 'partselect' 'ptt' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 55 [1/1] (0.63ns)   --->   "%icmp_ln83 = icmp_ne  i12 %ptt, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 55 'icmp' 'icmp_ln83' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 56 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid = and i1 %active, i1 %icmp_ln83" [Kernel_Connector_4x.cpp:83]   --->   Operation 56 'and' 'cb_lane_valid' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 57 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_8)   --->   "%xor_ln71 = xor i1 %tmp_30, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 57 'xor' 'xor_ln71' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 58 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_8)   --->   "%or_ln71 = or i1 %is_eoe, i1 %xor_ln71" [Kernel_Connector_4x.cpp:71]   --->   Operation 58 'or' 'or_ln71' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 59 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_8)   --->   "%active_8_demorgan = or i1 %or_ln71, i1 %is_eoe_8" [Kernel_Connector_4x.cpp:71]   --->   Operation 59 'or' 'active_8_demorgan' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 60 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_8)   --->   "%active_8 = xor i1 %active_8_demorgan, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 60 'xor' 'active_8' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 61 [1/1] (0.00ns)   --->   "%ptt_8 = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 79, i32 90" [Kernel_Connector_4x.cpp:76]   --->   Operation 61 'partselect' 'ptt_8' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 62 [1/1] (0.63ns)   --->   "%icmp_ln83_8 = icmp_ne  i12 %ptt_8, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 62 'icmp' 'icmp_ln83_8' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 63 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid_8 = and i1 %icmp_ln83_8, i1 %active_8" [Kernel_Connector_4x.cpp:83]   --->   Operation 63 'and' 'cb_lane_valid_8' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 64 [1/1] (0.00ns)   --->   "%tmp_s = bitconcatenate i2 @_ssdm_op_BitConcatenate.i2.i1.i1, i1 %is_eoe_8, i1 %is_eoe" [Kernel_Connector_4x.cpp:70]   --->   Operation 64 'bitconcatenate' 'tmp_s' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 65 [1/1] (0.30ns)   --->   "%icmp_ln71 = icmp_ne  i2 %tmp_s, i2 0" [Kernel_Connector_4x.cpp:71]   --->   Operation 65 'icmp' 'icmp_ln71' <Predicate = true> <Delay = 0.30> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 66 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_9)   --->   "%xor_ln71_15 = xor i1 %tmp_31, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 66 'xor' 'xor_ln71_15' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 67 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_9)   --->   "%or_ln71_19 = or i1 %icmp_ln60_9, i1 %xor_ln71_15" [Kernel_Connector_4x.cpp:71]   --->   Operation 67 'or' 'or_ln71_19' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 68 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_9)   --->   "%or_ln71_13 = or i1 %or_ln71_19, i1 %icmp_ln71" [Kernel_Connector_4x.cpp:71]   --->   Operation 68 'or' 'or_ln71_13' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 69 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_9)   --->   "%active_9 = xor i1 %or_ln71_13, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 69 'xor' 'active_9' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 70 [1/1] (0.00ns)   --->   "%ptt_9 = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 143, i32 154" [Kernel_Connector_4x.cpp:76]   --->   Operation 70 'partselect' 'ptt_9' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 71 [1/1] (0.63ns)   --->   "%icmp_ln83_9 = icmp_ne  i12 %ptt_9, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 71 'icmp' 'icmp_ln83_9' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 72 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid_9 = and i1 %icmp_ln83_9, i1 %active_9" [Kernel_Connector_4x.cpp:83]   --->   Operation 72 'and' 'cb_lane_valid_9' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 73 [1/1] (0.00ns)   --->   "%tmp_28 = bitconcatenate i3 @_ssdm_op_BitConcatenate.i3.i1.i1.i1, i1 %is_eoe_9, i1 %is_eoe_8, i1 %is_eoe" [Kernel_Connector_4x.cpp:70]   --->   Operation 73 'bitconcatenate' 'tmp_28' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 74 [1/1] (0.36ns)   --->   "%icmp_ln71_6 = icmp_ne  i3 %tmp_28, i3 0" [Kernel_Connector_4x.cpp:71]   --->   Operation 74 'icmp' 'icmp_ln71_6' <Predicate = true> <Delay = 0.36> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.36> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 75 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_10)   --->   "%xor_ln71_17 = xor i1 %tmp_32, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 75 'xor' 'xor_ln71_17' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 76 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_10)   --->   "%or_ln71_20 = or i1 %icmp_ln60_10, i1 %xor_ln71_17" [Kernel_Connector_4x.cpp:71]   --->   Operation 76 'or' 'or_ln71_20' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 77 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_10)   --->   "%or_ln71_14 = or i1 %or_ln71_20, i1 %icmp_ln71_6" [Kernel_Connector_4x.cpp:71]   --->   Operation 77 'or' 'or_ln71_14' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 78 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_10)   --->   "%active_10 = xor i1 %or_ln71_14, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 78 'xor' 'active_10' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 79 [1/1] (0.00ns)   --->   "%ptt_10 = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 207, i32 218" [Kernel_Connector_4x.cpp:76]   --->   Operation 79 'partselect' 'ptt_10' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 80 [1/1] (0.63ns)   --->   "%icmp_ln83_10 = icmp_ne  i12 %ptt_10, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 80 'icmp' 'icmp_ln83_10' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 81 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid_10 = and i1 %icmp_ln83_10, i1 %active_10" [Kernel_Connector_4x.cpp:83]   --->   Operation 81 'and' 'cb_lane_valid_10' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 82 [1/1] (0.00ns)   --->   "%tmp_36 = bitconcatenate i4 @_ssdm_op_BitConcatenate.i4.i1.i1.i1.i1, i1 %is_eoe_10, i1 %is_eoe_9, i1 %is_eoe_8, i1 %is_eoe" [Kernel_Connector_4x.cpp:70]   --->   Operation 82 'bitconcatenate' 'tmp_36' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 83 [1/1] (0.42ns)   --->   "%icmp_ln71_7 = icmp_ne  i4 %tmp_36, i4 0" [Kernel_Connector_4x.cpp:71]   --->   Operation 83 'icmp' 'icmp_ln71_7' <Predicate = true> <Delay = 0.42> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.42> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 84 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_11)   --->   "%xor_ln71_19 = xor i1 %tmp_33, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 84 'xor' 'xor_ln71_19' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 85 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_11)   --->   "%or_ln71_21 = or i1 %icmp_ln60_11, i1 %xor_ln71_19" [Kernel_Connector_4x.cpp:71]   --->   Operation 85 'or' 'or_ln71_21' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 86 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_11)   --->   "%or_ln71_15 = or i1 %or_ln71_21, i1 %icmp_ln71_7" [Kernel_Connector_4x.cpp:71]   --->   Operation 86 'or' 'or_ln71_15' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 87 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_11)   --->   "%active_11 = xor i1 %or_ln71_15, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 87 'xor' 'active_11' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 88 [1/1] (0.00ns)   --->   "%ptt_11 = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 271, i32 282" [Kernel_Connector_4x.cpp:76]   --->   Operation 88 'partselect' 'ptt_11' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 89 [1/1] (0.63ns)   --->   "%icmp_ln83_11 = icmp_ne  i12 %ptt_11, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 89 'icmp' 'icmp_ln83_11' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 90 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid_11 = and i1 %icmp_ln83_11, i1 %active_11" [Kernel_Connector_4x.cpp:83]   --->   Operation 90 'and' 'cb_lane_valid_11' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 91 [1/1] (0.00ns)   --->   "%tmp_37 = bitconcatenate i5 @_ssdm_op_BitConcatenate.i5.i1.i1.i1.i1.i1, i1 %is_eoe_11, i1 %is_eoe_10, i1 %is_eoe_9, i1 %is_eoe_8, i1 %is_eoe" [Kernel_Connector_4x.cpp:70]   --->   Operation 91 'bitconcatenate' 'tmp_37' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 92 [1/1] (0.48ns)   --->   "%icmp_ln71_8 = icmp_ne  i5 %tmp_37, i5 0" [Kernel_Connector_4x.cpp:71]   --->   Operation 92 'icmp' 'icmp_ln71_8' <Predicate = true> <Delay = 0.48> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.48> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 93 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_12)   --->   "%xor_ln71_21 = xor i1 %tmp_34, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 93 'xor' 'xor_ln71_21' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 94 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_12)   --->   "%or_ln71_22 = or i1 %icmp_ln60_12, i1 %xor_ln71_21" [Kernel_Connector_4x.cpp:71]   --->   Operation 94 'or' 'or_ln71_22' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 95 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_12)   --->   "%or_ln71_16 = or i1 %or_ln71_22, i1 %icmp_ln71_8" [Kernel_Connector_4x.cpp:71]   --->   Operation 95 'or' 'or_ln71_16' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 96 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_12)   --->   "%active_12 = xor i1 %or_ln71_16, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 96 'xor' 'active_12' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 97 [1/1] (0.00ns)   --->   "%ptt_12 = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 335, i32 346" [Kernel_Connector_4x.cpp:76]   --->   Operation 97 'partselect' 'ptt_12' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 98 [1/1] (0.63ns)   --->   "%icmp_ln83_12 = icmp_ne  i12 %ptt_12, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 98 'icmp' 'icmp_ln83_12' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 99 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid_12 = and i1 %icmp_ln83_12, i1 %active_12" [Kernel_Connector_4x.cpp:83]   --->   Operation 99 'and' 'cb_lane_valid_12' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 100 [1/1] (0.00ns)   --->   "%tmp_38 = bitconcatenate i6 @_ssdm_op_BitConcatenate.i6.i1.i1.i1.i1.i1.i1, i1 %is_eoe_12, i1 %is_eoe_11, i1 %is_eoe_10, i1 %is_eoe_9, i1 %is_eoe_8, i1 %is_eoe" [Kernel_Connector_4x.cpp:70]   --->   Operation 100 'bitconcatenate' 'tmp_38' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 101 [1/1] (0.54ns)   --->   "%icmp_ln71_9 = icmp_ne  i6 %tmp_38, i6 0" [Kernel_Connector_4x.cpp:71]   --->   Operation 101 'icmp' 'icmp_ln71_9' <Predicate = true> <Delay = 0.54> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.54> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 102 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_13)   --->   "%xor_ln71_23 = xor i1 %tmp_35, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 102 'xor' 'xor_ln71_23' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 103 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_13)   --->   "%or_ln71_23 = or i1 %icmp_ln60_13, i1 %xor_ln71_23" [Kernel_Connector_4x.cpp:71]   --->   Operation 103 'or' 'or_ln71_23' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 104 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_13)   --->   "%or_ln71_17 = or i1 %or_ln71_23, i1 %icmp_ln71_9" [Kernel_Connector_4x.cpp:71]   --->   Operation 104 'or' 'or_ln71_17' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 105 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_13)   --->   "%active_13 = xor i1 %or_ln71_17, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 105 'xor' 'active_13' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 106 [1/1] (0.00ns)   --->   "%ptt_13 = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 399, i32 410" [Kernel_Connector_4x.cpp:76]   --->   Operation 106 'partselect' 'ptt_13' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 107 [1/1] (0.63ns)   --->   "%icmp_ln83_13 = icmp_ne  i12 %ptt_13, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 107 'icmp' 'icmp_ln83_13' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 108 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid_13 = and i1 %icmp_ln83_13, i1 %active_13" [Kernel_Connector_4x.cpp:83]   --->   Operation 108 'and' 'cb_lane_valid_13' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 109 [1/1] (0.00ns)   --->   "%tmp_39 = bitconcatenate i7 @_ssdm_op_BitConcatenate.i7.i1.i1.i1.i1.i1.i1.i1, i1 %is_eoe_13, i1 %is_eoe_12, i1 %is_eoe_11, i1 %is_eoe_10, i1 %is_eoe_9, i1 %is_eoe_8, i1 %is_eoe" [Kernel_Connector_4x.cpp:70]   --->   Operation 109 'bitconcatenate' 'tmp_39' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 110 [1/1] (0.53ns)   --->   "%icmp_ln71_10 = icmp_ne  i7 %tmp_39, i7 0" [Kernel_Connector_4x.cpp:71]   --->   Operation 110 'icmp' 'icmp_ln71_10' <Predicate = true> <Delay = 0.53> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.53> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 111 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_14)   --->   "%xor_ln71_25 = xor i1 %tmp_56, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 111 'xor' 'xor_ln71_25' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 112 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_14)   --->   "%or_ln71_24 = or i1 %icmp_ln60_14, i1 %xor_ln71_25" [Kernel_Connector_4x.cpp:71]   --->   Operation 112 'or' 'or_ln71_24' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 113 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_14)   --->   "%or_ln71_18 = or i1 %or_ln71_24, i1 %icmp_ln71_10" [Kernel_Connector_4x.cpp:71]   --->   Operation 113 'or' 'or_ln71_18' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 114 [1/1] (0.00ns) (grouped into LUT with out node cb_lane_valid_14)   --->   "%active_14 = xor i1 %or_ln71_18, i1 1" [Kernel_Connector_4x.cpp:71]   --->   Operation 114 'xor' 'active_14' <Predicate = true> <Delay = 0.00> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 115 [1/1] (0.00ns)   --->   "%ptt_14 = partselect i12 @_ssdm_op_PartSelect.i12.i528.i32.i32, i528 %InputStream2_read, i32 463, i32 474" [Kernel_Connector_4x.cpp:76]   --->   Operation 115 'partselect' 'ptt_14' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 116 [1/1] (0.63ns)   --->   "%icmp_ln83_14 = icmp_ne  i12 %ptt_14, i12 0" [Kernel_Connector_4x.cpp:83]   --->   Operation 116 'icmp' 'icmp_ln83_14' <Predicate = true> <Delay = 0.63> <CoreInst = "ICmp_EQ">   --->   Core 156 'ICmp_EQ' <Latency = 0> <II = 1> <Delay = 0.63> <FuncUnit> <Opcode : 'seteq' 'setne'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 117 [1/1] (0.27ns) (out node of the LUT)   --->   "%cb_lane_valid_14 = and i1 %icmp_ln83_14, i1 %active_14" [Kernel_Connector_4x.cpp:83]   --->   Operation 117 'and' 'cb_lane_valid_14' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 118 [1/1] (0.00ns)   --->   "%tmp_29 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 27, i32 35" [Kernel_Connector_4x.cpp:87]   --->   Operation 118 'partselect' 'tmp_29' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 119 [1/1] (0.00ns)   --->   "%tmp_40 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 91, i32 99" [Kernel_Connector_4x.cpp:87]   --->   Operation 119 'partselect' 'tmp_40' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 120 [1/1] (0.00ns)   --->   "%tmp_41 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 155, i32 163" [Kernel_Connector_4x.cpp:87]   --->   Operation 120 'partselect' 'tmp_41' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 121 [1/1] (0.00ns)   --->   "%tmp_42 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 219, i32 227" [Kernel_Connector_4x.cpp:87]   --->   Operation 121 'partselect' 'tmp_42' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 122 [1/1] (0.00ns)   --->   "%tmp_43 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 283, i32 291" [Kernel_Connector_4x.cpp:87]   --->   Operation 122 'partselect' 'tmp_43' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 123 [1/1] (0.00ns)   --->   "%tmp_44 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 347, i32 355" [Kernel_Connector_4x.cpp:87]   --->   Operation 123 'partselect' 'tmp_44' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 124 [1/1] (0.00ns)   --->   "%tmp_45 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 411, i32 419" [Kernel_Connector_4x.cpp:87]   --->   Operation 124 'partselect' 'tmp_45' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 125 [1/1] (0.00ns)   --->   "%tmp_46 = partselect i9 @_ssdm_op_PartSelect.i9.i528.i32.i32, i528 %InputStream2_read, i32 475, i32 483" [Kernel_Connector_4x.cpp:87]   --->   Operation 125 'partselect' 'tmp_46' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 126 [1/1] (0.00ns)   --->   "%tmp_47 = partselect i27 @_ssdm_op_PartSelect.i27.i528.i32.i32, i528 %InputStream2_read, i32 448, i32 474" [Kernel_Connector_4x.cpp:87]   --->   Operation 126 'partselect' 'tmp_47' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 127 [1/1] (0.00ns)   --->   "%tmp_48 = partselect i27 @_ssdm_op_PartSelect.i27.i528.i32.i32, i528 %InputStream2_read, i32 384, i32 410" [Kernel_Connector_4x.cpp:87]   --->   Operation 127 'partselect' 'tmp_48' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 128 [1/1] (0.00ns)   --->   "%tmp_49 = partselect i27 @_ssdm_op_PartSelect.i27.i528.i32.i32, i528 %InputStream2_read, i32 320, i32 346" [Kernel_Connector_4x.cpp:87]   --->   Operation 128 'partselect' 'tmp_49' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 129 [1/1] (0.00ns)   --->   "%tmp_50 = partselect i27 @_ssdm_op_PartSelect.i27.i528.i32.i32, i528 %InputStream2_read, i32 256, i32 282" [Kernel_Connector_4x.cpp:87]   --->   Operation 129 'partselect' 'tmp_50' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 130 [1/1] (0.00ns)   --->   "%tmp_51 = partselect i27 @_ssdm_op_PartSelect.i27.i528.i32.i32, i528 %InputStream2_read, i32 192, i32 218" [Kernel_Connector_4x.cpp:87]   --->   Operation 130 'partselect' 'tmp_51' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 131 [1/1] (0.00ns)   --->   "%tmp_52 = partselect i27 @_ssdm_op_PartSelect.i27.i528.i32.i32, i528 %InputStream2_read, i32 128, i32 154" [Kernel_Connector_4x.cpp:87]   --->   Operation 131 'partselect' 'tmp_52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 132 [1/1] (0.00ns)   --->   "%tmp_53 = partselect i27 @_ssdm_op_PartSelect.i27.i528.i32.i32, i528 %InputStream2_read, i32 64, i32 90" [Kernel_Connector_4x.cpp:87]   --->   Operation 132 'partselect' 'tmp_53' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 133 [1/1] (0.00ns)   --->   "%trunc_ln87 = trunc i528 %InputStream2_read" [Kernel_Connector_4x.cpp:87]   --->   Operation 133 'trunc' 'trunc_ln87' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 134 [1/1] (0.66ns)   --->   "%b_5 = add i7 %zext_ln53, i7 1" [Kernel_Connector_4x.cpp:52]   --->   Operation 134 'add' 'b_5' <Predicate = true> <Delay = 0.66> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.66> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 135 [1/1] (0.00ns)   --->   "%trunc_ln52 = trunc i7 %b_5" [Kernel_Connector_4x.cpp:52]   --->   Operation 135 'trunc' 'trunc_ln52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 136 [1/1] (0.00ns)   --->   "%tmp_57 = bitselect i1 @_ssdm_op_BitSelect.i1.i7.i32, i7 %b_5, i32 6" [Kernel_Connector_4x.cpp:52]   --->   Operation 136 'bitselect' 'tmp_57' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 137 [1/1] (0.27ns)   --->   "%or_cond338_demorgan = or i1 %tmp_57, i1 %cb_last" [Kernel_Connector_4x.cpp:52]   --->   Operation 137 'or' 'or_cond338_demorgan' <Predicate = true> <Delay = 0.27> <CoreInst = "LogicGate">   --->   Core 78 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.27> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 138 [1/1] (0.00ns)   --->   "%muxLogicData_to_store_ln52 = muxlogic i6 %trunc_ln52"   --->   Operation 138 'muxlogic' 'muxLogicData_to_store_ln52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 139 [1/1] (0.00ns)   --->   "%muxLogicAddr_to_store_ln52 = muxlogic i6 %b"   --->   Operation 139 'muxlogic' 'muxLogicAddr_to_store_ln52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 140 [1/1] (0.38ns)   --->   "%store_ln52 = store i6 %trunc_ln52, i6 %b" [Kernel_Connector_4x.cpp:52]   --->   Operation 140 'store' 'store_ln52' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 141 [1/1] (0.00ns)   --->   "%br_ln52 = br i1 %or_cond338_demorgan, void %VITIS_LOOP_58_1_ifconv, void %for.end84" [Kernel_Connector_4x.cpp:52]   --->   Operation 141 'br' 'br_ln52' <Predicate = true> <Delay = 0.00>
+
+State 2 <SV = 1> <Delay = 0.96>
+ST_2 : Operation 142 [1/1] (0.00ns)   --->   "%specpipeline_ln53 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 1, i32 0, i32 0, void @empty_3" [Kernel_Connector_4x.cpp:53]   --->   Operation 142 'specpipeline' 'specpipeline_ln53' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 143 [1/1] (0.00ns)   --->   "%speclooptripcount_ln54 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 5, i64 29, i64 14" [Kernel_Connector_4x.cpp:54]   --->   Operation 143 'speclooptripcount' 'speclooptripcount_ln54' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 144 [1/1] (0.00ns)   --->   "%specloopname_ln52 = specloopname void @_ssdm_op_SpecLoopName, void @empty_9" [Kernel_Connector_4x.cpp:52]   --->   Operation 144 'specloopname' 'specloopname_ln52' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 145 [1/1] (0.00ns)   --->   "%tmp_54 = bitconcatenate i369 @_ssdm_op_BitConcatenate.i369.i1.i1.i1.i9.i8.i27.i1.i1.i9.i8.i27.i1.i1.i9.i8.i27.i1.i1.i9.i8.i27.i1.i1.i9.i8.i27.i1.i1.i9.i8.i27.i1.i1.i9.i8.i27.i1.i1.i9.i8.i27, i1 %cb_last, i1 0, i1 %cb_lane_valid_14, i9 %tmp_46, i8 0, i27 %tmp_47, i1 0, i1 %cb_lane_valid_13, i9 %tmp_45, i8 0, i27 %tmp_48, i1 0, i1 %cb_lane_valid_12, i9 %tmp_44, i8 0, i27 %tmp_49, i1 0, i1 %cb_lane_valid_11, i9 %tmp_43, i8 0, i27 %tmp_50, i1 0, i1 %cb_lane_valid_10, i9 %tmp_42, i8 0, i27 %tmp_51, i1 0, i1 %cb_lane_valid_9, i9 %tmp_41, i8 0, i27 %tmp_52, i1 0, i1 %cb_lane_valid_8, i9 %tmp_40, i8 0, i27 %tmp_53, i1 0, i1 %cb_lane_valid, i9 %tmp_29, i8 0, i27 %trunc_ln87" [Kernel_Connector_4x.cpp:87]   --->   Operation 145 'bitconcatenate' 'tmp_54' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 146 [1/1] (0.00ns)   --->   "%muxLogicData_to_write_ln87 = muxlogic i369 %tmp_54"   --->   Operation 146 'muxlogic' 'muxLogicData_to_write_ln87' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 147 [1/1] (0.96ns)   --->   "%write_ln87 = write void @_ssdm_op_Write.ap_fifo.volatile.i369P0A, i369 %unpacked_stream, i369 %tmp_54" [Kernel_Connector_4x.cpp:87]   --->   Operation 147 'write' 'write_ln87' <Predicate = true> <Delay = 0.96> <CoreInst = "FIFO">   --->   Core 81 'FIFO' <Latency = 0> <II = 1> <Delay = 1.06> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 369> <Depth = 16> <FIFO>
+ST_2 : Operation 148 [1/1] (0.38ns)   --->   "%ret_ln92 = ret" [Kernel_Connector_4x.cpp:92]   --->   Operation 148 'ret' 'ret_ln92' <Predicate = (or_cond338_demorgan)> <Delay = 0.38>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 3.125ns, clock uncertainty: 0.844ns.
+
+ <State 1>: 2.206ns
+The critical path consists of the following:
+	'muxlogic' operation 528 bit ('muxLogicCE_to_InputStream2_read') [17]  (0.000 ns)
+	axis read operation ('InputStream2_read', Kernel_Connector_4x.cpp:55) on port 'InputStream2' (Kernel_Connector_4x.cpp:55) [18]  (0.091 ns)
+	'icmp' operation 1 bit ('icmp_ln60_13', Kernel_Connector_4x.cpp:60) [47]  (0.747 ns)
+	'and' operation 1 bit ('is_eoe', Kernel_Connector_4x.cpp:60) [48]  (0.270 ns)
+	'icmp' operation 1 bit ('icmp_ln65', Kernel_Connector_4x.cpp:65) [53]  (0.558 ns)
+	'or' operation 1 bit ('cb.last', Kernel_Connector_4x.cpp:65) [54]  (0.270 ns)
+	'or' operation 1 bit ('or_cond338_demorgan', Kernel_Connector_4x.cpp:52) [142]  (0.270 ns)
+
+ <State 2>: 0.962ns
+The critical path consists of the following:
+	'muxlogic' operation 0 bit ('muxLogicData_to_write_ln87') [137]  (0.000 ns)
+	fifo write operation ('write_ln87', Kernel_Connector_4x.cpp:87) on port 'unpacked_stream' (Kernel_Connector_4x.cpp:87) [138]  (0.962 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

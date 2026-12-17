@@ -1,0 +1,723 @@
+{
+	"version": "1.0",
+	"modules": {
+		"Kernel_Connector_4x": {
+			"proto_instances": {
+				"/AESL_inst_Kernel_Connector_4x_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst_n"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/event_lane_pipeline_10_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/jetFinder_core_4_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/jetFinder_core_4_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/jetFinder_core_4_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/jetFinder_core_4_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_fu_468_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/jetFinder_core_4_U0/grp_p_anonymous_namespace_ingest_8wide_fu_318/grp_p_anonymous_namespace_ingest_8wide_fu_318_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/jetFinder_core_4_U0/jetFinder_core_4_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/overlap_removal_core_14_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/overlap_removal_core_14_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/overlap_removal_core_14_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/overlap_removal_core_14_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_fu_280_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/overlap_removal_core_14_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/overlap_removal_core_14_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_fu_194_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/overlap_removal_core_14_U0/overlap_removal_core_14_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/p_anonymous_namespace_cell_to_jet_6_U0/p_anonymous_namespace_cell_to_jet_6_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/p_anonymous_namespace_drain_seeds_5_U0/p_anonymous_namespace_drain_seeds_5_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_10_U0/tower_unpack_8wide_13_U0/tower_unpack_8wide_13_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/event_lane_pipeline_11_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/jetFinder_core_7_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/jetFinder_core_7_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/jetFinder_core_7_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/jetFinder_core_7_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_fu_468_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/jetFinder_core_7_U0/grp_p_anonymous_namespace_ingest_8wide_fu_318/grp_p_anonymous_namespace_ingest_8wide_fu_318_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/jetFinder_core_7_U0/jetFinder_core_7_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/overlap_removal_core_16_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/overlap_removal_core_16_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/overlap_removal_core_16_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/overlap_removal_core_16_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_fu_280_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/overlap_removal_core_16_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/overlap_removal_core_16_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_fu_194_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/overlap_removal_core_16_U0/overlap_removal_core_16_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/p_anonymous_namespace_cell_to_jet_9_U0/p_anonymous_namespace_cell_to_jet_9_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/p_anonymous_namespace_drain_seeds_8_U0/p_anonymous_namespace_drain_seeds_8_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_11_U0/tower_unpack_8wide_15_U0/tower_unpack_8wide_15_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/event_lane_pipeline_12_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/jetFinder_core_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/jetFinder_core_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/jetFinder_core_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/jetFinder_core_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_fu_468_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/jetFinder_core_U0/grp_p_anonymous_namespace_ingest_8wide_fu_318/grp_p_anonymous_namespace_ingest_8wide_fu_318_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/jetFinder_core_U0/jetFinder_core_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/overlap_removal_core_18_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/overlap_removal_core_18_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/overlap_removal_core_18_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/overlap_removal_core_18_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_fu_280_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/overlap_removal_core_18_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/overlap_removal_core_18_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_fu_194_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/overlap_removal_core_18_U0/overlap_removal_core_18_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/p_anonymous_namespace_cell_to_jet_U0/p_anonymous_namespace_cell_to_jet_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/p_anonymous_namespace_drain_seeds_U0/p_anonymous_namespace_drain_seeds_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_12_U0/tower_unpack_8wide_17_U0/tower_unpack_8wide_17_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/event_lane_pipeline_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/jetFinder_core_1_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3799_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/jetFinder_core_1_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2940_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/jetFinder_core_1_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3474_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/jetFinder_core_1_U0/grp_p_anonymous_namespace_eval_and_emit_fu_468/grp_p_anonymous_namespace_eval_and_emit_fu_468_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/jetFinder_core_1_U0/grp_p_anonymous_namespace_ingest_8wide_fu_318/grp_p_anonymous_namespace_ingest_8wide_fu_318_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/jetFinder_core_1_U0/jetFinder_core_1_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/overlap_removal_core_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_emit_loop_fu_5109_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/overlap_removal_core_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_load_loop_fu_3802_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/overlap_removal_core_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656/grp_p_anonymous_namespace_or_eval_and_emit_Pipeline_or_scan_loop_fu_4656_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/overlap_removal_core_U0/grp_p_anonymous_namespace_or_eval_and_emit_fu_280/grp_p_anonymous_namespace_or_eval_and_emit_fu_280_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/overlap_removal_core_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788/grp_p_anonymous_namespace_or_ingest_8wide_Pipeline_or_ingest_loop_fu_788_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/overlap_removal_core_U0/grp_p_anonymous_namespace_or_ingest_8wide_fu_194/grp_p_anonymous_namespace_or_ingest_8wide_fu_194_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/overlap_removal_core_U0/overlap_removal_core_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/p_anonymous_namespace_cell_to_jet_3_U0/p_anonymous_namespace_cell_to_jet_3_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/p_anonymous_namespace_drain_seeds_2_U0/p_anonymous_namespace_drain_seeds_2_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"event_lane_pipeline_U0/tower_unpack_8wide_U0/tower_unpack_8wide_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				}
+			}
+		}
+	}
+}

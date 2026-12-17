@@ -1,0 +1,433 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'jetFinder_core_1'" level="0">
+<item name = "Date">Thu Dec 17 05:04:03 2026
+</item>
+<item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
+<item name = "Project">KernelConnector</item>
+<item name = "Solution">hls (Vivado IP Flow Target)</item>
+<item name = "Product family">versalpremium</item>
+<item name = "Target device">xcvp1802-vsva5601-2MP-e-S</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">3.12 ns, 2.264 ns, 0.84 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">46, 259, 0.144 us, 0.809 us, 46, 259, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_p_anonymous_namespace_ingest_8wide_fu_318">p_anonymous_namespace_ingest_8wide, 9, 33, 28.125 ns, 0.103 us, 5, 29, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_p_anonymous_namespace_eval_and_emit_fu_468">p_anonymous_namespace_eval_and_emit, 34, 223, 0.106 us, 0.697 us, 34, 223, no</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 2, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, -, 10034, 48146, -</column>
+<column name="Memory">-, -, 672, 744, -</column>
+<column name="Multiplexer">-, -, 0, 1792, -</column>
+<column name="Register">-, -, 25, -, -</column>
+<specialColumn name="Available SLR">2470, 3588, 1680448, 840224, 637</specialColumn>
+<specialColumn name="Utilization SLR (%)">0, 0, ~0, 6, 0</specialColumn>
+<specialColumn name="Available">9882, 14352, 6721792, 3360896, 2549</specialColumn>
+<specialColumn name="Utilization (%)">0, 0, ~0, 1, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="grp_p_anonymous_namespace_eval_and_emit_fu_468">p_anonymous_namespace_eval_and_emit, 0, 0, 9061, 44598, 0</column>
+<column name="grp_p_anonymous_namespace_ingest_8wide_fu_318">p_anonymous_namespace_ingest_8wide, 0, 0, 973, 3548, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+<column name="cand_bank_flags_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="cand_bank_flags_1_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="cand_bank_flags_2_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="cand_bank_flags_3_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="cand_bank_flags_4_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="cand_bank_flags_5_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="cand_bank_flags_6_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="cand_bank_flags_7_U">jetFinder_core_1_cand_bank_flags_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 9, 1, 576</column>
+<column name="tower_buf_eta_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_eta_1_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_eta_2_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_eta_3_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_eta_4_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_eta_5_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_eta_6_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_eta_7_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_1_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_2_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_3_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_4_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_5_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_6_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="cand_bank_eta_7_U">jetFinder_core_1_tower_buf_eta_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 7, 1, 448</column>
+<column name="tower_buf_phi_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_phi_1_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_phi_2_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_phi_3_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_phi_4_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_phi_5_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_phi_6_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_phi_7_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_1_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_2_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_3_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_4_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_5_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_6_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="cand_bank_phi_7_U">jetFinder_core_1_tower_buf_phi_RAM_2P_LUTRAM_1R1W, 0, 8, 9, 0, 64, 6, 1, 384</column>
+<column name="tower_buf_pt_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_pt_1_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_pt_2_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_pt_3_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_pt_4_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_pt_5_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_pt_6_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_pt_7_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_1_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_2_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_3_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_4_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_5_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_6_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="cand_bank_pt_7_U">jetFinder_core_1_tower_buf_pt_RAM_2P_LUTRAM_1R1W, 0, 16, 17, 0, 64, 13, 1, 832</column>
+<column name="tower_buf_valid_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="tower_buf_valid_1_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="tower_buf_valid_2_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="tower_buf_valid_3_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="tower_buf_valid_4_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="tower_buf_valid_5_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="tower_buf_valid_6_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="tower_buf_valid_7_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_1_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_2_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_3_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_4_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_5_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_6_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+<column name="cand_bank_valid_7_U">jetFinder_core_1_tower_buf_valid_RAM_2P_LUTRAM_1R1W, 0, 2, 3, 0, 64, 1, 1, 64</column>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="ap_NS_fsm">24, 5, 1, 5</column>
+<column name="ap_done">8, 2, 1, 2</column>
+<column name="cand_bank_eta_1_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_1_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_1_we1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_2_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_2_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_2_we1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_3_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_3_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_3_we1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_4_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_4_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_4_we1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_5_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_5_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_5_we1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_6_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_6_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_6_we1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_7_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_7_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_7_we1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_eta_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_eta_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_1_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_1_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_1_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_2_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_2_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_2_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_3_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_3_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_3_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_4_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_4_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_4_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_5_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_5_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_5_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_6_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_6_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_6_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_7_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_7_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_7_we1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_flags_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_flags_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_1_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_1_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_1_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_2_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_2_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_2_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_3_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_3_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_3_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_4_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_4_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_4_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_5_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_5_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_5_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_6_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_6_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_6_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_7_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_7_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_7_we1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_phi_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_phi_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_1_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_1_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_1_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_2_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_2_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_2_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_3_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_3_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_3_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_4_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_4_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_4_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_5_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_5_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_5_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_6_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_6_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_6_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_7_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_7_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_7_we1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_pt_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_pt_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_1_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_1_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_1_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_2_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_2_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_2_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_3_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_3_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_3_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_4_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_4_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_4_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_5_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_5_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_5_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_6_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_6_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_6_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_7_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_7_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_7_we1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_ce0">8, 2, 1, 2</column>
+<column name="cand_bank_valid_ce1">8, 2, 1, 2</column>
+<column name="cand_bank_valid_we1">8, 2, 1, 2</column>
+<column name="jets_cell_stream_write">8, 2, 1, 2</column>
+<column name="real_start">8, 2, 1, 2</column>
+<column name="seeds_stream_write">8, 2, 1, 2</column>
+<column name="tower_buf_eta_1_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_1_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_1_we1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_2_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_2_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_2_we1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_3_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_3_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_3_we1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_4_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_4_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_4_we1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_5_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_5_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_5_we1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_6_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_6_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_6_we1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_7_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_7_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_7_we1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_eta_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_eta_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_1_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_1_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_1_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_2_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_2_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_2_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_3_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_3_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_3_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_4_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_4_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_4_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_5_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_5_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_5_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_6_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_6_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_6_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_7_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_7_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_7_we1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_phi_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_phi_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_1_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_1_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_1_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_2_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_2_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_2_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_3_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_3_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_3_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_4_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_4_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_4_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_5_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_5_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_5_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_6_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_6_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_6_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_7_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_7_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_7_we1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_pt_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_pt_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_1_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_1_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_1_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_2_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_2_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_2_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_3_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_3_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_3_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_4_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_4_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_4_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_5_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_5_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_5_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_6_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_6_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_6_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_7_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_7_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_7_we1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_ce0">8, 2, 1, 2</column>
+<column name="tower_buf_valid_ce1">8, 2, 1, 2</column>
+<column name="tower_buf_valid_we1">8, 2, 1, 2</column>
+<column name="unpacked_stream_read">8, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="ap_CS_fsm">4, 0, 4, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="grp_p_anonymous_namespace_eval_and_emit_fu_468_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_p_anonymous_namespace_ingest_8wide_fu_318_ap_start_reg">1, 0, 1, 0</column>
+<column name="numBeats_reg_558">7, 0, 7, 0</column>
+<column name="numCands_reg_563">10, 0, 10, 0</column>
+<column name="start_once_reg">1, 0, 1, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="start_full_n">in, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="ap_continue">in, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="start_out">out, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="start_write">out, 1, ap_ctrl_hs, jetFinder_core.1, return value</column>
+<column name="unpacked_stream_dout">in, 369, ap_fifo, unpacked_stream, pointer</column>
+<column name="unpacked_stream_num_data_valid">in, 5, ap_fifo, unpacked_stream, pointer</column>
+<column name="unpacked_stream_fifo_cap">in, 5, ap_fifo, unpacked_stream, pointer</column>
+<column name="unpacked_stream_empty_n">in, 1, ap_fifo, unpacked_stream, pointer</column>
+<column name="unpacked_stream_read">out, 1, ap_fifo, unpacked_stream, pointer</column>
+<column name="seeds_stream_din">out, 369, ap_fifo, seeds_stream, pointer</column>
+<column name="seeds_stream_num_data_valid">in, 5, ap_fifo, seeds_stream, pointer</column>
+<column name="seeds_stream_fifo_cap">in, 5, ap_fifo, seeds_stream, pointer</column>
+<column name="seeds_stream_full_n">in, 1, ap_fifo, seeds_stream, pointer</column>
+<column name="seeds_stream_write">out, 1, ap_fifo, seeds_stream, pointer</column>
+<column name="jets_cell_stream_din">out, 369, ap_fifo, jets_cell_stream, pointer</column>
+<column name="jets_cell_stream_num_data_valid">in, 5, ap_fifo, jets_cell_stream, pointer</column>
+<column name="jets_cell_stream_fifo_cap">in, 5, ap_fifo, jets_cell_stream, pointer</column>
+<column name="jets_cell_stream_full_n">in, 1, ap_fifo, jets_cell_stream, pointer</column>
+<column name="jets_cell_stream_write">out, 1, ap_fifo, jets_cell_stream, pointer</column>
+</table>
+</item>
+</section>
+</profile>

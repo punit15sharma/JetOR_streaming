@@ -1,0 +1,2361 @@
+<stg><name>jetFinder_core.4</name>
+
+
+<trans_list>
+
+<trans id="159" from="1" to="2">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="160" from="2" to="3">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+
+<trans id="161" from="3" to="4">
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+</trans>
+</trans_list>
+
+
+
+<state_list>
+
+<state id="1" st_id="1">
+
+<operation id="5" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="7" bw="7" op_0_bw="64">
+<![CDATA[
+entry:3 %tower_buf_eta = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta"/></StgValue>
+</operation>
+
+<operation id="6" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="8" bw="7" op_0_bw="64">
+<![CDATA[
+entry:4 %tower_buf_eta_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta_1"/></StgValue>
+</operation>
+
+<operation id="7" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="9" bw="7" op_0_bw="64">
+<![CDATA[
+entry:5 %tower_buf_eta_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta_2"/></StgValue>
+</operation>
+
+<operation id="8" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="10" bw="7" op_0_bw="64">
+<![CDATA[
+entry:6 %tower_buf_eta_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta_3"/></StgValue>
+</operation>
+
+<operation id="9" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="11" bw="7" op_0_bw="64">
+<![CDATA[
+entry:7 %tower_buf_eta_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta_4"/></StgValue>
+</operation>
+
+<operation id="10" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="12" bw="7" op_0_bw="64">
+<![CDATA[
+entry:8 %tower_buf_eta_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta_5"/></StgValue>
+</operation>
+
+<operation id="11" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="13" bw="7" op_0_bw="64">
+<![CDATA[
+entry:9 %tower_buf_eta_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta_6"/></StgValue>
+</operation>
+
+<operation id="12" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="14" bw="7" op_0_bw="64">
+<![CDATA[
+entry:10 %tower_buf_eta_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_eta_7"/></StgValue>
+</operation>
+
+<operation id="13" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="15" bw="6" op_0_bw="64">
+<![CDATA[
+entry:11 %tower_buf_phi = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi"/></StgValue>
+</operation>
+
+<operation id="14" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="16" bw="6" op_0_bw="64">
+<![CDATA[
+entry:12 %tower_buf_phi_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi_1"/></StgValue>
+</operation>
+
+<operation id="15" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="17" bw="6" op_0_bw="64">
+<![CDATA[
+entry:13 %tower_buf_phi_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi_2"/></StgValue>
+</operation>
+
+<operation id="16" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="18" bw="6" op_0_bw="64">
+<![CDATA[
+entry:14 %tower_buf_phi_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi_3"/></StgValue>
+</operation>
+
+<operation id="17" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="19" bw="6" op_0_bw="64">
+<![CDATA[
+entry:15 %tower_buf_phi_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi_4"/></StgValue>
+</operation>
+
+<operation id="18" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="20" bw="6" op_0_bw="64">
+<![CDATA[
+entry:16 %tower_buf_phi_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi_5"/></StgValue>
+</operation>
+
+<operation id="19" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="21" bw="6" op_0_bw="64">
+<![CDATA[
+entry:17 %tower_buf_phi_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi_6"/></StgValue>
+</operation>
+
+<operation id="20" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="22" bw="6" op_0_bw="64">
+<![CDATA[
+entry:18 %tower_buf_phi_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_phi_7"/></StgValue>
+</operation>
+
+<operation id="21" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="23" bw="13" op_0_bw="64">
+<![CDATA[
+entry:19 %tower_buf_pt = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt"/></StgValue>
+</operation>
+
+<operation id="22" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="24" bw="13" op_0_bw="64">
+<![CDATA[
+entry:20 %tower_buf_pt_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt_1"/></StgValue>
+</operation>
+
+<operation id="23" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="25" bw="13" op_0_bw="64">
+<![CDATA[
+entry:21 %tower_buf_pt_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt_2"/></StgValue>
+</operation>
+
+<operation id="24" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="26" bw="13" op_0_bw="64">
+<![CDATA[
+entry:22 %tower_buf_pt_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt_3"/></StgValue>
+</operation>
+
+<operation id="25" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="27" bw="13" op_0_bw="64">
+<![CDATA[
+entry:23 %tower_buf_pt_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt_4"/></StgValue>
+</operation>
+
+<operation id="26" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="28" bw="13" op_0_bw="64">
+<![CDATA[
+entry:24 %tower_buf_pt_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt_5"/></StgValue>
+</operation>
+
+<operation id="27" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="29" bw="13" op_0_bw="64">
+<![CDATA[
+entry:25 %tower_buf_pt_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt_6"/></StgValue>
+</operation>
+
+<operation id="28" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="30" bw="13" op_0_bw="64">
+<![CDATA[
+entry:26 %tower_buf_pt_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_pt_7"/></StgValue>
+</operation>
+
+<operation id="29" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="31" bw="1" op_0_bw="64">
+<![CDATA[
+entry:27 %tower_buf_valid = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid"/></StgValue>
+</operation>
+
+<operation id="30" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="32" bw="1" op_0_bw="64">
+<![CDATA[
+entry:28 %tower_buf_valid_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid_1"/></StgValue>
+</operation>
+
+<operation id="31" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="33" bw="1" op_0_bw="64">
+<![CDATA[
+entry:29 %tower_buf_valid_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid_2"/></StgValue>
+</operation>
+
+<operation id="32" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="34" bw="1" op_0_bw="64">
+<![CDATA[
+entry:30 %tower_buf_valid_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid_3"/></StgValue>
+</operation>
+
+<operation id="33" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="35" bw="1" op_0_bw="64">
+<![CDATA[
+entry:31 %tower_buf_valid_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid_4"/></StgValue>
+</operation>
+
+<operation id="34" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="36" bw="1" op_0_bw="64">
+<![CDATA[
+entry:32 %tower_buf_valid_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid_5"/></StgValue>
+</operation>
+
+<operation id="35" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="37" bw="1" op_0_bw="64">
+<![CDATA[
+entry:33 %tower_buf_valid_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid_6"/></StgValue>
+</operation>
+
+<operation id="36" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="38" bw="1" op_0_bw="64">
+<![CDATA[
+entry:34 %tower_buf_valid_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="tower_buf_valid_7"/></StgValue>
+</operation>
+
+<operation id="37" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="39" bw="7" op_0_bw="64">
+<![CDATA[
+entry:35 %cand_bank_eta = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta"/></StgValue>
+</operation>
+
+<operation id="38" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="40" bw="7" op_0_bw="64">
+<![CDATA[
+entry:36 %cand_bank_eta_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta_1"/></StgValue>
+</operation>
+
+<operation id="39" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="41" bw="7" op_0_bw="64">
+<![CDATA[
+entry:37 %cand_bank_eta_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta_2"/></StgValue>
+</operation>
+
+<operation id="40" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="42" bw="7" op_0_bw="64">
+<![CDATA[
+entry:38 %cand_bank_eta_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta_3"/></StgValue>
+</operation>
+
+<operation id="41" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="43" bw="7" op_0_bw="64">
+<![CDATA[
+entry:39 %cand_bank_eta_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta_4"/></StgValue>
+</operation>
+
+<operation id="42" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="44" bw="7" op_0_bw="64">
+<![CDATA[
+entry:40 %cand_bank_eta_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta_5"/></StgValue>
+</operation>
+
+<operation id="43" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="45" bw="7" op_0_bw="64">
+<![CDATA[
+entry:41 %cand_bank_eta_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta_6"/></StgValue>
+</operation>
+
+<operation id="44" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="46" bw="7" op_0_bw="64">
+<![CDATA[
+entry:42 %cand_bank_eta_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_eta_7"/></StgValue>
+</operation>
+
+<operation id="45" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="47" bw="6" op_0_bw="64">
+<![CDATA[
+entry:43 %cand_bank_phi = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi"/></StgValue>
+</operation>
+
+<operation id="46" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="48" bw="6" op_0_bw="64">
+<![CDATA[
+entry:44 %cand_bank_phi_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi_1"/></StgValue>
+</operation>
+
+<operation id="47" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="49" bw="6" op_0_bw="64">
+<![CDATA[
+entry:45 %cand_bank_phi_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi_2"/></StgValue>
+</operation>
+
+<operation id="48" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="50" bw="6" op_0_bw="64">
+<![CDATA[
+entry:46 %cand_bank_phi_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi_3"/></StgValue>
+</operation>
+
+<operation id="49" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="51" bw="6" op_0_bw="64">
+<![CDATA[
+entry:47 %cand_bank_phi_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi_4"/></StgValue>
+</operation>
+
+<operation id="50" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="52" bw="6" op_0_bw="64">
+<![CDATA[
+entry:48 %cand_bank_phi_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi_5"/></StgValue>
+</operation>
+
+<operation id="51" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="53" bw="6" op_0_bw="64">
+<![CDATA[
+entry:49 %cand_bank_phi_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi_6"/></StgValue>
+</operation>
+
+<operation id="52" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="54" bw="6" op_0_bw="64">
+<![CDATA[
+entry:50 %cand_bank_phi_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_phi_7"/></StgValue>
+</operation>
+
+<operation id="53" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="55" bw="13" op_0_bw="64">
+<![CDATA[
+entry:51 %cand_bank_pt = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt"/></StgValue>
+</operation>
+
+<operation id="54" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="56" bw="13" op_0_bw="64">
+<![CDATA[
+entry:52 %cand_bank_pt_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt_1"/></StgValue>
+</operation>
+
+<operation id="55" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="57" bw="13" op_0_bw="64">
+<![CDATA[
+entry:53 %cand_bank_pt_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt_2"/></StgValue>
+</operation>
+
+<operation id="56" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="58" bw="13" op_0_bw="64">
+<![CDATA[
+entry:54 %cand_bank_pt_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt_3"/></StgValue>
+</operation>
+
+<operation id="57" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="59" bw="13" op_0_bw="64">
+<![CDATA[
+entry:55 %cand_bank_pt_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt_4"/></StgValue>
+</operation>
+
+<operation id="58" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="60" bw="13" op_0_bw="64">
+<![CDATA[
+entry:56 %cand_bank_pt_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt_5"/></StgValue>
+</operation>
+
+<operation id="59" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="61" bw="13" op_0_bw="64">
+<![CDATA[
+entry:57 %cand_bank_pt_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt_6"/></StgValue>
+</operation>
+
+<operation id="60" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="62" bw="13" op_0_bw="64">
+<![CDATA[
+entry:58 %cand_bank_pt_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_pt_7"/></StgValue>
+</operation>
+
+<operation id="61" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="63" bw="9" op_0_bw="64">
+<![CDATA[
+entry:59 %cand_bank_flags = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags"/></StgValue>
+</operation>
+
+<operation id="62" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="64" bw="9" op_0_bw="64">
+<![CDATA[
+entry:60 %cand_bank_flags_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags_1"/></StgValue>
+</operation>
+
+<operation id="63" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="65" bw="9" op_0_bw="64">
+<![CDATA[
+entry:61 %cand_bank_flags_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags_2"/></StgValue>
+</operation>
+
+<operation id="64" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="66" bw="9" op_0_bw="64">
+<![CDATA[
+entry:62 %cand_bank_flags_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags_3"/></StgValue>
+</operation>
+
+<operation id="65" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="67" bw="9" op_0_bw="64">
+<![CDATA[
+entry:63 %cand_bank_flags_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags_4"/></StgValue>
+</operation>
+
+<operation id="66" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="68" bw="9" op_0_bw="64">
+<![CDATA[
+entry:64 %cand_bank_flags_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags_5"/></StgValue>
+</operation>
+
+<operation id="67" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="69" bw="9" op_0_bw="64">
+<![CDATA[
+entry:65 %cand_bank_flags_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags_6"/></StgValue>
+</operation>
+
+<operation id="68" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="70" bw="9" op_0_bw="64">
+<![CDATA[
+entry:66 %cand_bank_flags_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_flags_7"/></StgValue>
+</operation>
+
+<operation id="69" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="71" bw="1" op_0_bw="64">
+<![CDATA[
+entry:67 %cand_bank_valid = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid"/></StgValue>
+</operation>
+
+<operation id="70" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="72" bw="1" op_0_bw="64">
+<![CDATA[
+entry:68 %cand_bank_valid_1 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid_1"/></StgValue>
+</operation>
+
+<operation id="71" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="73" bw="1" op_0_bw="64">
+<![CDATA[
+entry:69 %cand_bank_valid_2 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid_2"/></StgValue>
+</operation>
+
+<operation id="72" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="74" bw="1" op_0_bw="64">
+<![CDATA[
+entry:70 %cand_bank_valid_3 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid_3"/></StgValue>
+</operation>
+
+<operation id="73" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="75" bw="1" op_0_bw="64">
+<![CDATA[
+entry:71 %cand_bank_valid_4 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid_4"/></StgValue>
+</operation>
+
+<operation id="74" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="76" bw="1" op_0_bw="64">
+<![CDATA[
+entry:72 %cand_bank_valid_5 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid_5"/></StgValue>
+</operation>
+
+<operation id="75" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="77" bw="1" op_0_bw="64">
+<![CDATA[
+entry:73 %cand_bank_valid_6 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid_6"/></StgValue>
+</operation>
+
+<operation id="76" st_id="1" stage="1" lat="1">
+<core>RAM_2P_LUTRAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="78" bw="1" op_0_bw="64">
+<![CDATA[
+entry:74 %cand_bank_valid_7 = alloca i64 1
+
+]]></Node>
+<StgValue><ssdm name="cand_bank_valid_7"/></StgValue>
+</operation>
+
+<operation id="77" st_id="1" stage="2" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="151" bw="17" op_0_bw="17" op_1_bw="369" op_2_bw="7" op_3_bw="7" op_4_bw="7" op_5_bw="7" op_6_bw="7" op_7_bw="7" op_8_bw="7" op_9_bw="7" op_10_bw="6" op_11_bw="6" op_12_bw="6" op_13_bw="6" op_14_bw="6" op_15_bw="6" op_16_bw="6" op_17_bw="6" op_18_bw="13" op_19_bw="13" op_20_bw="13" op_21_bw="13" op_22_bw="13" op_23_bw="13" op_24_bw="13" op_25_bw="13" op_26_bw="1" op_27_bw="1" op_28_bw="1" op_29_bw="1" op_30_bw="1" op_31_bw="1" op_32_bw="1" op_33_bw="1" op_34_bw="7" op_35_bw="7" op_36_bw="7" op_37_bw="7" op_38_bw="7" op_39_bw="7" op_40_bw="7" op_41_bw="7" op_42_bw="6" op_43_bw="6" op_44_bw="6" op_45_bw="6" op_46_bw="6" op_47_bw="6" op_48_bw="6" op_49_bw="6" op_50_bw="13" op_51_bw="13" op_52_bw="13" op_53_bw="13" op_54_bw="13" op_55_bw="13" op_56_bw="13" op_57_bw="13" op_58_bw="9" op_59_bw="9" op_60_bw="9" op_61_bw="9" op_62_bw="9" op_63_bw="9" op_64_bw="9" op_65_bw="9" op_66_bw="1" op_67_bw="1" op_68_bw="1" op_69_bw="1" op_70_bw="1" op_71_bw="1" op_72_bw="1" op_73_bw="1">
+<![CDATA[
+entry:147 %call_ret = call i17 @(anonymous namespace)ingest_8wide, i369 %unpacked_stream, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7
+
+]]></Node>
+<StgValue><ssdm name="call_ret"/></StgValue>
+</operation>
+</state>
+
+<state id="2" st_id="2">
+
+<operation id="78" st_id="2" stage="1" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="151" bw="17" op_0_bw="17" op_1_bw="369" op_2_bw="7" op_3_bw="7" op_4_bw="7" op_5_bw="7" op_6_bw="7" op_7_bw="7" op_8_bw="7" op_9_bw="7" op_10_bw="6" op_11_bw="6" op_12_bw="6" op_13_bw="6" op_14_bw="6" op_15_bw="6" op_16_bw="6" op_17_bw="6" op_18_bw="13" op_19_bw="13" op_20_bw="13" op_21_bw="13" op_22_bw="13" op_23_bw="13" op_24_bw="13" op_25_bw="13" op_26_bw="1" op_27_bw="1" op_28_bw="1" op_29_bw="1" op_30_bw="1" op_31_bw="1" op_32_bw="1" op_33_bw="1" op_34_bw="7" op_35_bw="7" op_36_bw="7" op_37_bw="7" op_38_bw="7" op_39_bw="7" op_40_bw="7" op_41_bw="7" op_42_bw="6" op_43_bw="6" op_44_bw="6" op_45_bw="6" op_46_bw="6" op_47_bw="6" op_48_bw="6" op_49_bw="6" op_50_bw="13" op_51_bw="13" op_52_bw="13" op_53_bw="13" op_54_bw="13" op_55_bw="13" op_56_bw="13" op_57_bw="13" op_58_bw="9" op_59_bw="9" op_60_bw="9" op_61_bw="9" op_62_bw="9" op_63_bw="9" op_64_bw="9" op_65_bw="9" op_66_bw="1" op_67_bw="1" op_68_bw="1" op_69_bw="1" op_70_bw="1" op_71_bw="1" op_72_bw="1" op_73_bw="1">
+<![CDATA[
+entry:147 %call_ret = call i17 @(anonymous namespace)ingest_8wide, i369 %unpacked_stream, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7
+
+]]></Node>
+<StgValue><ssdm name="call_ret"/></StgValue>
+</operation>
+
+<operation id="79" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="152" bw="7" op_0_bw="17">
+<![CDATA[
+entry:148 %numBeats = extractvalue i17 %call_ret
+
+]]></Node>
+<StgValue><ssdm name="numBeats"/></StgValue>
+</operation>
+
+<operation id="80" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="153" bw="10" op_0_bw="17">
+<![CDATA[
+entry:149 %numCands = extractvalue i17 %call_ret
+
+]]></Node>
+<StgValue><ssdm name="numCands"/></StgValue>
+</operation>
+</state>
+
+<state id="3" st_id="3">
+
+<operation id="81" st_id="3" stage="2" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="154" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="7" op_3_bw="7" op_4_bw="7" op_5_bw="7" op_6_bw="7" op_7_bw="7" op_8_bw="7" op_9_bw="6" op_10_bw="6" op_11_bw="6" op_12_bw="6" op_13_bw="6" op_14_bw="6" op_15_bw="6" op_16_bw="6" op_17_bw="13" op_18_bw="13" op_19_bw="13" op_20_bw="13" op_21_bw="13" op_22_bw="13" op_23_bw="13" op_24_bw="13" op_25_bw="1" op_26_bw="1" op_27_bw="1" op_28_bw="1" op_29_bw="1" op_30_bw="1" op_31_bw="1" op_32_bw="1" op_33_bw="7" op_34_bw="7" op_35_bw="7" op_36_bw="7" op_37_bw="7" op_38_bw="7" op_39_bw="7" op_40_bw="7" op_41_bw="6" op_42_bw="6" op_43_bw="6" op_44_bw="6" op_45_bw="6" op_46_bw="6" op_47_bw="6" op_48_bw="6" op_49_bw="13" op_50_bw="13" op_51_bw="13" op_52_bw="13" op_53_bw="13" op_54_bw="13" op_55_bw="13" op_56_bw="13" op_57_bw="9" op_58_bw="9" op_59_bw="9" op_60_bw="9" op_61_bw="9" op_62_bw="9" op_63_bw="9" op_64_bw="9" op_65_bw="1" op_66_bw="1" op_67_bw="1" op_68_bw="1" op_69_bw="1" op_70_bw="1" op_71_bw="1" op_72_bw="1" op_73_bw="7" op_74_bw="10" op_75_bw="369" op_76_bw="369" op_77_bw="0" op_78_bw="0">
+<![CDATA[
+entry:150 %call_ln397 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i369 %seeds_stream, i369 %jets_cell_stream
+
+]]></Node>
+<StgValue><ssdm name="call_ln397"/></StgValue>
+</operation>
+</state>
+
+<state id="4" st_id="4">
+
+<operation id="82" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="4" bw="0" op_0_bw="0" op_1_bw="369" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
+<![CDATA[
+entry:0 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i369 %jets_cell_stream, void @empty_4, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0
+
+]]></Node>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
+</operation>
+
+<operation id="83" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="5" bw="0" op_0_bw="0" op_1_bw="369" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
+<![CDATA[
+entry:1 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i369 %seeds_stream, void @empty_4, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0
+
+]]></Node>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
+</operation>
+
+<operation id="84" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="6" bw="0" op_0_bw="0" op_1_bw="369" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32">
+<![CDATA[
+entry:2 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i369 %unpacked_stream, void @empty_4, i32 0, i32 0, void @empty_3, i32 0, i32 0, void @empty_3, void @empty_3, void @empty_3, i32 0, i32 0, i32 0, i32 0, void @empty_3, void @empty_3, i32 4294967295, i32 0, i32 0
+
+]]></Node>
+<StgValue><ssdm name="specinterface_ln0"/></StgValue>
+</operation>
+
+<operation id="85" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="79" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:75 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="86" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="80" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:76 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="87" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="81" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:77 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="88" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="82" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:78 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="89" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="83" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:79 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="90" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="84" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:80 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="91" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="85" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:81 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="92" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="86" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:82 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i7 %tower_buf_eta, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="93" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="87" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:83 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="94" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="88" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:84 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="95" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="89" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:85 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="96" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="90" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:86 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="97" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="91" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:87 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="98" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="92" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:88 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="99" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="93" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:89 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="100" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="94" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:90 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i6 %tower_buf_phi, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="101" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="95" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:91 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="102" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="96" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:92 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="103" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="97" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:93 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="104" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="98" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:94 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="105" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="99" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:95 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="106" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="100" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:96 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="107" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="101" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:97 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="108" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="102" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:98 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i13 %tower_buf_pt, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="109" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="103" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:99 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="110" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="104" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:100 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="111" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="105" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:101 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="112" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="106" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:102 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="113" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="107" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:103 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="114" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="108" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:104 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="115" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="109" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:105 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="116" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="110" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:106 %specmemcore_ln390 = specmemcore void @_ssdm_op_SpecMemCore, i1 %tower_buf_valid, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln390"/></StgValue>
+</operation>
+
+<operation id="117" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="111" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:107 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="118" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="112" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:108 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="119" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="113" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:109 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="120" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="114" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:110 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="121" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="115" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:111 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="122" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="116" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:112 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="123" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="117" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:113 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="124" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="118" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:114 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i7 %cand_bank_eta, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="125" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="119" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:115 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="126" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="120" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:116 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="127" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="121" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:117 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="128" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="122" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:118 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="129" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="123" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:119 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="130" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="124" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:120 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="131" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="125" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:121 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="132" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="126" bw="0" op_0_bw="0" op_1_bw="6" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:122 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i6 %cand_bank_phi, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="133" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="127" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:123 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="134" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="128" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:124 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="135" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="129" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:125 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="136" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="130" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:126 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="137" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="131" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:127 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="138" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="132" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:128 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="139" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="133" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:129 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="140" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="134" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:130 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i13 %cand_bank_pt, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="141" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="135" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:131 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="142" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="136" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:132 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="143" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="137" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:133 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="144" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="138" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:134 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="145" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="139" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:135 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="146" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="140" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:136 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="147" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="141" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:137 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="148" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="142" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:138 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i9 %cand_bank_flags, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="149" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="143" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:139 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_7, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="150" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="144" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:140 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_6, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="151" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="145" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:141 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_5, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="152" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="146" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:142 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_4, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="153" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="147" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:143 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_3, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="154" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="148" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:144 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_2, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="155" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="149" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:145 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid_1, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="156" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="150" bw="0" op_0_bw="0" op_1_bw="1" op_2_bw="64" op_3_bw="64" op_4_bw="64">
+<![CDATA[
+entry:146 %specmemcore_ln391 = specmemcore void @_ssdm_op_SpecMemCore, i1 %cand_bank_valid, i64 666, i64 23, i64 18446744073709551615
+
+]]></Node>
+<StgValue><ssdm name="specmemcore_ln391"/></StgValue>
+</operation>
+
+<operation id="157" st_id="4" stage="1" lat="2">
+<core></core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="154" bw="0" op_0_bw="0" op_1_bw="7" op_2_bw="7" op_3_bw="7" op_4_bw="7" op_5_bw="7" op_6_bw="7" op_7_bw="7" op_8_bw="7" op_9_bw="6" op_10_bw="6" op_11_bw="6" op_12_bw="6" op_13_bw="6" op_14_bw="6" op_15_bw="6" op_16_bw="6" op_17_bw="13" op_18_bw="13" op_19_bw="13" op_20_bw="13" op_21_bw="13" op_22_bw="13" op_23_bw="13" op_24_bw="13" op_25_bw="1" op_26_bw="1" op_27_bw="1" op_28_bw="1" op_29_bw="1" op_30_bw="1" op_31_bw="1" op_32_bw="1" op_33_bw="7" op_34_bw="7" op_35_bw="7" op_36_bw="7" op_37_bw="7" op_38_bw="7" op_39_bw="7" op_40_bw="7" op_41_bw="6" op_42_bw="6" op_43_bw="6" op_44_bw="6" op_45_bw="6" op_46_bw="6" op_47_bw="6" op_48_bw="6" op_49_bw="13" op_50_bw="13" op_51_bw="13" op_52_bw="13" op_53_bw="13" op_54_bw="13" op_55_bw="13" op_56_bw="13" op_57_bw="9" op_58_bw="9" op_59_bw="9" op_60_bw="9" op_61_bw="9" op_62_bw="9" op_63_bw="9" op_64_bw="9" op_65_bw="1" op_66_bw="1" op_67_bw="1" op_68_bw="1" op_69_bw="1" op_70_bw="1" op_71_bw="1" op_72_bw="1" op_73_bw="7" op_74_bw="10" op_75_bw="369" op_76_bw="369" op_77_bw="0" op_78_bw="0">
+<![CDATA[
+entry:150 %call_ln397 = call void @(anonymous namespace)eval_and_emit, i7 %tower_buf_eta, i7 %tower_buf_eta_1, i7 %tower_buf_eta_2, i7 %tower_buf_eta_3, i7 %tower_buf_eta_4, i7 %tower_buf_eta_5, i7 %tower_buf_eta_6, i7 %tower_buf_eta_7, i6 %tower_buf_phi, i6 %tower_buf_phi_1, i6 %tower_buf_phi_2, i6 %tower_buf_phi_3, i6 %tower_buf_phi_4, i6 %tower_buf_phi_5, i6 %tower_buf_phi_6, i6 %tower_buf_phi_7, i13 %tower_buf_pt, i13 %tower_buf_pt_1, i13 %tower_buf_pt_2, i13 %tower_buf_pt_3, i13 %tower_buf_pt_4, i13 %tower_buf_pt_5, i13 %tower_buf_pt_6, i13 %tower_buf_pt_7, i1 %tower_buf_valid, i1 %tower_buf_valid_1, i1 %tower_buf_valid_2, i1 %tower_buf_valid_3, i1 %tower_buf_valid_4, i1 %tower_buf_valid_5, i1 %tower_buf_valid_6, i1 %tower_buf_valid_7, i7 %cand_bank_eta, i7 %cand_bank_eta_1, i7 %cand_bank_eta_2, i7 %cand_bank_eta_3, i7 %cand_bank_eta_4, i7 %cand_bank_eta_5, i7 %cand_bank_eta_6, i7 %cand_bank_eta_7, i6 %cand_bank_phi, i6 %cand_bank_phi_1, i6 %cand_bank_phi_2, i6 %cand_bank_phi_3, i6 %cand_bank_phi_4, i6 %cand_bank_phi_5, i6 %cand_bank_phi_6, i6 %cand_bank_phi_7, i13 %cand_bank_pt, i13 %cand_bank_pt_1, i13 %cand_bank_pt_2, i13 %cand_bank_pt_3, i13 %cand_bank_pt_4, i13 %cand_bank_pt_5, i13 %cand_bank_pt_6, i13 %cand_bank_pt_7, i9 %cand_bank_flags, i9 %cand_bank_flags_1, i9 %cand_bank_flags_2, i9 %cand_bank_flags_3, i9 %cand_bank_flags_4, i9 %cand_bank_flags_5, i9 %cand_bank_flags_6, i9 %cand_bank_flags_7, i1 %cand_bank_valid, i1 %cand_bank_valid_1, i1 %cand_bank_valid_2, i1 %cand_bank_valid_3, i1 %cand_bank_valid_4, i1 %cand_bank_valid_5, i1 %cand_bank_valid_6, i1 %cand_bank_valid_7, i7 %numBeats, i10 %numCands, i369 %seeds_stream, i369 %jets_cell_stream
+
+]]></Node>
+<StgValue><ssdm name="call_ln397"/></StgValue>
+</operation>
+
+<operation id="158" st_id="4" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp></and_exp></or_exp>
+</condition>
+
+<Node id="155" bw="0">
+<![CDATA[
+entry:151 %ret_ln398 = ret
+
+]]></Node>
+<StgValue><ssdm name="ret_ln398"/></StgValue>
+</operation>
+</state>
+</state_list>
+
+
+<ports>
+</ports>
+
+
+<dataflows>
+</dataflows>
+
+
+</stg>
