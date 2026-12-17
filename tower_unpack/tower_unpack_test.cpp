@@ -45,7 +45,7 @@ bool read_words(std::vector<unsigned long long> &words) {
 }
 
 // Returns the number of towers written, or -1 on failure.
-// The end marker is not included in words. The last word carries last=1.
+// The end marker is not included in words.
 int check_event(int event, const std::vector<unsigned long long> &words,
                 std::string &line_out) {
     if ((int)words.size() > MAX_TOWERS) {
@@ -57,10 +57,15 @@ int check_event(int event, const std::vector<unsigned long long> &words,
     hls::stream<tower_word_t> in;
     hls::stream<tower_t> out;
     const int n = (int)words.size();
-    for (int i = 0; i < n; i++) {
+
+    // Pack 8 towers per word. Unused slots in the last word stay 0,
+    // which the cut drops.
+    for (int i = 0; i < n; i += TOWERS_PER_WORD) {
         tower_word_t word;
-        word.data = words[i];
-        word.last = (i == n - 1) ? 1 : 0;
+        word.data = 0;
+        for (int j = 0; j < TOWERS_PER_WORD && i + j < n; j++)
+            word.data.range(64 * j + 63, 64 * j) = words[i + j];
+        word.last = (i + TOWERS_PER_WORD >= n) ? 1 : 0;
         in.write(word);
     }
 
@@ -70,55 +75,70 @@ int check_event(int event, const std::vector<unsigned long long> &words,
         return -1;
     }
 
-    std::ostringstream dumped;
-    int kept = 0;
+    // Towers that should survive the cut, in order
+    std::vector<unsigned long long> keep;
     for (int i = 0; i < n; i++) {
-        unsigned long long data = words[i];
-        unsigned eta = (unsigned)(data & 0xFFULL);
-        unsigned phi = (unsigned)((data >> 8) & 0x7FULL);
-        unsigned ptt = (unsigned)((data >> 15) & 0xFFFULL);
-        unsigned flags = (unsigned)((data >> 27) & 0x1FFULL);
-        unsigned last = (i == n - 1) ? 1u : 0u;
-        if (ptt == 0 && last == 0) {
-            continue;
+        unsigned ptt = (unsigned)((words[i] >> 15) & 0xFFFULL);
+        if (ptt >= MIN_TOWER_PT) keep.push_back(words[i]);
+    }
+
+    std::ostringstream dumped;
+    int kept = 0, written = 0;
+    bool ended = false;
+    while (!out.empty()) {
+        tower_t got = out.read();
+        if (ended) {
+            std::cerr << "Event " << event << " produced towers after last\n";
+            return -1;
         }
-        if (out.empty()) {
-            std::cerr << "Event " << event << " ended early at tower " << kept << "\n";
+        ended = got.last;
+
+        if (got.ptt != 0) {   // a real tower: must match the next expected one
+            if (kept >= (int)keep.size()) {
+                std::cerr << "Event " << event << " produced extra towers\n";
+                return -1;
+            }
+            unsigned long long data = keep[kept];
+            unsigned eta = (unsigned)(data & 0xFFULL);
+            unsigned phi = (unsigned)((data >> 8) & 0x7FULL);
+            unsigned ptt = (unsigned)((data >> 15) & 0xFFFULL);
+            unsigned flags = (unsigned)((data >> 27) & 0x1FFULL);
+            if ((unsigned)got.ptt != ptt || (unsigned)got.eta != eta ||
+                (unsigned)got.phi != phi || (unsigned)got.flags != flags) {
+                std::cerr << "Event " << event << " tower " << kept << " mismatch\n"
+                          << "  got  ptt=" << (unsigned)got.ptt
+                          << " eta=" << (unsigned)got.eta
+                          << " phi=" << (unsigned)got.phi
+                          << " flags=" << (unsigned)got.flags << "\n"
+                          << "  want ptt=" << ptt
+                          << " eta=" << eta
+                          << " phi=" << phi
+                          << " flags=" << flags << "\n";
+                return -1;
+            }
+            kept++;
+        } else if (!got.last) {   // an empty tower is only allowed as the end marker
+            std::cerr << "Event " << event << " sent an empty tower without last\n";
             return -1;
         }
 
-        tower_t got = out.read();
-        if ((unsigned)got.ptt != ptt || (unsigned)got.eta != eta ||
-            (unsigned)got.phi != phi || (unsigned)got.flags != flags ||
-            (unsigned)got.last != last) {
-            std::cerr << "Event " << event << " tower " << kept << " mismatch\n"
-                      << "  got  ptt=" << (unsigned)got.ptt
-                      << " eta=" << (unsigned)got.eta
-                      << " phi=" << (unsigned)got.phi
-                      << " flags=" << (unsigned)got.flags
-                      << " last=" << (unsigned)got.last << "\n"
-                      << "  want ptt=" << ptt
-                      << " eta=" << eta
-                      << " phi=" << phi
-                      << " flags=" << flags
-                      << " last=" << last << "\n";
-            return -1;
-        }
-        if (kept > 0) {
+        if (written > 0) {
             dumped << " ";
         }
         dumped << (unsigned)got.ptt << " " << (unsigned)got.eta << " "
                << (unsigned)got.phi << " " << (unsigned)got.flags << " "
                << (unsigned)got.last;
-        kept++;
+        written++;
     }
-    line_out = dumped.str();
 
-    if (!out.empty()) {
-        std::cerr << "Event " << event << " produced extra towers\n";
+    if (!ended || kept != (int)keep.size()) {
+        std::cerr << "Event " << event << " ended early: " << kept
+                  << " of " << keep.size() << " towers\n";
         return -1;
     }
-    return kept;
+
+    line_out = dumped.str();
+    return written;
 }
 
 bool write_towers(const std::vector<std::string> &events) {
