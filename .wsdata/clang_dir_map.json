@@ -1,0 +1,19 @@
+{
+  "workspaceRoot": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming",
+  "mapping": {
+    "tower_unpack/tower_unpack_test.cpp": "hls_component",
+    "tower_unpack/tower_unpack.cpp": "hls_component",
+    "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp": "tower_unpack/tower_unpack",
+    "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/grid.txt": "seed_finder",
+    "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp": "seed_finder",
+    "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.h": "seed_finder",
+    "/ssd/bnl_home/ahead_user16/jet_pipeline/myfile_1.hex.txt": "tower_unpack/tower_unpack",
+    "Kernel_Connecting/Kernel_Connector_4x.cpp": "hls_component",
+    "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/jet_types.h": "tower_unpack/tower_unpack",
+    "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp": "tower_unpack/tower_unpack",
+    "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.h": "tower_unpack/tower_unpack",
+    "Kernel_Connecting/Kernel_Connector_4x_test.cpp": "hls_component",
+    "seed_finder/seed_finder.cpp": "seed_finder",
+    "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp": "seed_finder"
+  }
+}

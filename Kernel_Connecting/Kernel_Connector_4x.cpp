@@ -22,7 +22,7 @@ void Kernel_Connector_4x(hls::stream<int>& InputStream, hls::stream<int>& OutStr
     #pragma HLS INTERFACE axis port = intermediateStream3 depth=MaxN
 
     tower_unpack(InputStream, intermediateStream1);
-    seed_finding(intermediateStream1, intermediateStream2);
+    seed_finder(intermediateStream1, intermediateStream2);
     jet_tracking(intermediateStream2, intermediateStream3);
     overlap_removing(intermediateStream3, OutStream);
 

@@ -1,6 +1,6 @@
 [
   {
-    "directory": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack",
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack",
     "arguments": [
       "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls",
@@ -12,7 +12,19 @@
     "file": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack.cpp"
   },
   {
-    "directory": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack",
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack",
+    "arguments": [
+      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "-fhls",
+      "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
+      "",
+      "-c",
+      "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack.cpp"
+    ],
+    "file": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack.cpp"
+  },
+  {
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack",
     "arguments": [
       "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls-tb",
@@ -22,5 +34,17 @@
       "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp"
     ],
     "file": "/ssd/bnl_home/ahead_user16/jet_pipeline/tower_unpack/tower_unpack_test.cpp"
+  },
+  {
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack",
+    "arguments": [
+      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include",
+      "",
+      "-c",
+      "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack_test.cpp"
+    ],
+    "file": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/tower_unpack/tower_unpack_test.cpp"
   }
 ]

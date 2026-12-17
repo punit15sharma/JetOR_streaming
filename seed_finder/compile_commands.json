@@ -1,10 +1,34 @@
 [
   {
-    "directory": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder",
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/seed_finder",
     "arguments": [
-      "/state/opt/tools/Xilinx/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls",
-      "-hls-syn-headers-dir=/state/opt/tools/Xilinx/Vitis_HLS/2024.1/common/technology/autopilot",
+      "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
+      "",
+      "-c",
+      "/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp"
+    ],
+    "file": "/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp"
+  },
+  {
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/seed_finder",
+    "arguments": [
+      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "-fhls",
+      "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
+      "",
+      "-c",
+      "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/seed_finder/seed_finder.cpp"
+    ],
+    "file": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/seed_finder/seed_finder.cpp"
+  },
+  {
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/seed_finder",
+    "arguments": [
+      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "-fhls",
+      "-hls-syn-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot",
       "",
       "-c",
       "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp"
@@ -12,15 +36,27 @@
     "file": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder.cpp"
   },
   {
-    "directory": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder",
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/seed_finder",
     "arguments": [
-      "/state/opt/tools/Xilinx/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
       "-fhls-tb",
-      "-hls-sim-headers-dir=/state/opt/tools/Xilinx/Vitis_HLS/2024.1/include",
+      "-hls-sim-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include",
       "",
       "-c",
       "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp"
     ],
     "file": "/state/bnl_home/ahead_user20/far_ahead_26/seed_finder/seed_finder_tb.cpp"
+  },
+  {
+    "directory": "/ssd/bnl_home/ahead_user04/far_ahead/old_streaming/JetOR_streaming/seed_finder",
+    "arguments": [
+      "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/vcxx/libexec/clang++",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include",
+      "",
+      "-c",
+      "/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp"
+    ],
+    "file": "/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder_tb.cpp"
   }
 ]

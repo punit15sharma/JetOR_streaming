@@ -1,3 +1,5 @@
+#include "hls_stream.h"
+#include "KernelConnector4x.h"
 
 int main(){
 
