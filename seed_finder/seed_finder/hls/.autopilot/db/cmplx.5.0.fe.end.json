@@ -1,73 +1,71 @@
 {
     "1": {
-        "name": "jetFinder_Pipeline_VITIS_LOOP_58_2",
+        "name": "(anonymous namespace)eval_and_emit_Pipeline_scan_beats_loop",
         "file": "seed_finder.cpp",
-        "fileloc": "111",
-        "instructions": "123",
-        "total_instructions": "123",
+        "fileloc": "167",
+        "instructions": "7487",
+        "total_instructions": "7487",
         "calls": "",
-        "basicblocks": "6",
+        "basicblocks": "4",
         "loads": {
-            "L": "12"
+            "L": "97"
         },
         "stores": {
-            "L": "5",
-            "T": "1"
+            "L": "66"
         },
         "loops": {
             "L": "1"
         }
     },
     "2": {
-        "name": "jetFinder_Pipeline_VITIS_LOOP_20_3",
+        "name": "(anonymous namespace)eval_and_emit_Pipeline_load_cand_loop",
         "file": "seed_finder.cpp",
-        "fileloc": "110",
-        "instructions": "41",
-        "total_instructions": "41",
+        "fileloc": "162",
+        "instructions": "1512",
+        "total_instructions": "1512",
         "calls": "",
-        "basicblocks": "7",
+        "basicblocks": "9",
         "loads": {
-            "L": "2",
-            "T": "1"
+            "L": "265"
         },
         "stores": {
-            "L": "4"
+            "L": "450"
         },
         "loops": {
             "L": "1"
         }
     },
     "3": {
-        "name": "jetFinder_Pipeline_VITIS_LOOP_82_2",
+        "name": "(anonymous namespace)eval_and_emit_Pipeline_emit_batch_loop",
         "file": "seed_finder.cpp",
-        "fileloc": "112",
-        "instructions": "107",
-        "total_instructions": "107",
+        "fileloc": "177",
+        "instructions": "1091",
+        "total_instructions": "1091",
         "calls": "",
-        "basicblocks": "4",
+        "basicblocks": "12",
         "loads": {
-            "L": "12"
+            "L": "101"
         },
         "stores": {
-            "L": "4"
+            "L": "120"
         },
         "loops": {
             "L": "1"
         }
     },
     "4": {
-        "name": "jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2",
+        "name": "eval_and_emit",
         "file": "seed_finder.cpp",
-        "fileloc": "110",
-        "instructions": "34",
-        "total_instructions": "34",
-        "calls": "",
-        "basicblocks": "4",
+        "fileloc": "155",
+        "instructions": "1660",
+        "total_instructions": "11750",
+        "calls": "2 1 3",
+        "basicblocks": "10",
         "loads": {
-            "L": "3"
+            "L": "597"
         },
         "stores": {
-            "L": "8"
+            "L": "308"
         },
         "loops": {
             "L": "1"
@@ -76,21 +74,28 @@
     "0": {
         "name": "jetFinder",
         "file": "seed_finder.cpp",
-        "fileloc": "106",
-        "instructions": "188",
-        "total_instructions": "493",
-        "calls": "4 2 1 3",
-        "basicblocks": "17",
+        "fileloc": "380",
+        "instructions": "157",
+        "total_instructions": "12646",
+        "calls": "5 4",
+        "basicblocks": "1"
+    },
+    "5": {
+        "name": "(anonymous namespace)ingest_8wide",
+        "file": "seed_finder.cpp",
+        "fileloc": "77",
+        "instructions": "739",
+        "total_instructions": "739",
+        "calls": "",
+        "basicblocks": "19",
         "loads": {
-            "L": "7",
-            "T": "3"
+            "L": "2"
         },
         "stores": {
-            "L": "7",
-            "T": "3"
+            "L": "76"
         },
         "loops": {
-            "L": "2"
+            "L": "1"
         }
     }
 }

@@ -19,25 +19,20 @@
 using namespace std;
 
 // wrapc file define:
-#define AUTOTB_TVIN_cells "../tv/cdatafile/c.jetFinder.autotvin_cells.dat"
-#define AUTOTB_TVOUT_cells "../tv/cdatafile/c.jetFinder.autotvout_cells.dat"
-#define AUTOTB_TVIN_numCells "../tv/cdatafile/c.jetFinder.autotvin_numCells.dat"
-#define AUTOTB_TVOUT_numCells "../tv/cdatafile/c.jetFinder.autotvout_numCells.dat"
-#define AUTOTB_TVIN_seeds "../tv/cdatafile/c.jetFinder.autotvin_seeds.dat"
-#define AUTOTB_TVOUT_seeds "../tv/cdatafile/c.jetFinder.autotvout_seeds.dat"
-#define AUTOTB_TVIN_numSeeds "../tv/cdatafile/c.jetFinder.autotvin_numSeeds.dat"
-#define AUTOTB_TVOUT_numSeeds "../tv/cdatafile/c.jetFinder.autotvout_numSeeds.dat"
-#define AUTOTB_TVIN_jets "../tv/cdatafile/c.jetFinder.autotvin_jets.dat"
-#define AUTOTB_TVOUT_jets "../tv/cdatafile/c.jetFinder.autotvout_jets.dat"
-#define AUTOTB_TVIN_numJets "../tv/cdatafile/c.jetFinder.autotvin_numJets.dat"
-#define AUTOTB_TVOUT_numJets "../tv/cdatafile/c.jetFinder.autotvout_numJets.dat"
+#define AUTOTB_TVIN_cells_in "../tv/cdatafile/c.jetFinder.autotvin_cells_in.dat"
+#define WRAPC_STREAM_SIZE_IN_cells_in "../tv/stream_size/stream_size_in_cells_in.dat"
+#define WRAPC_STREAM_INGRESS_STATUS_cells_in "../tv/stream_size/stream_ingress_status_cells_in.dat"
+#define AUTOTB_TVOUT_seeds_out "../tv/cdatafile/c.jetFinder.autotvout_seeds_out.dat"
+#define WRAPC_STREAM_SIZE_OUT_seeds_out "../tv/stream_size/stream_size_out_seeds_out.dat"
+#define WRAPC_STREAM_EGRESS_STATUS_seeds_out "../tv/stream_size/stream_egress_status_seeds_out.dat"
+#define AUTOTB_TVOUT_jets_out "../tv/cdatafile/c.jetFinder.autotvout_jets_out.dat"
+#define WRAPC_STREAM_SIZE_OUT_jets_out "../tv/stream_size/stream_size_out_jets_out.dat"
+#define WRAPC_STREAM_EGRESS_STATUS_jets_out "../tv/stream_size/stream_egress_status_jets_out.dat"
 
 
 // tvout file define:
-#define AUTOTB_TVOUT_PC_seeds "../tv/rtldatafile/rtl.jetFinder.autotvout_seeds.dat"
-#define AUTOTB_TVOUT_PC_numSeeds "../tv/rtldatafile/rtl.jetFinder.autotvout_numSeeds.dat"
-#define AUTOTB_TVOUT_PC_jets "../tv/rtldatafile/rtl.jetFinder.autotvout_jets.dat"
-#define AUTOTB_TVOUT_PC_numJets "../tv/rtldatafile/rtl.jetFinder.autotvout_numJets.dat"
+#define AUTOTB_TVOUT_PC_seeds_out "../tv/rtldatafile/rtl.jetFinder.autotvout_seeds_out.dat"
+#define AUTOTB_TVOUT_PC_jets_out "../tv/rtldatafile/rtl.jetFinder.autotvout_jets_out.dat"
 
 
 namespace hls::sim
@@ -1168,165 +1163,77 @@ namespace hls::sim
 
 
 extern "C"
-void jetFinder_hw_stub_wrapper(void*, hls::sim::Byte<4>, void*, void*, void*, void*);
+void jetFinder_hw_stub_wrapper(void*, void*, void*);
 
 extern "C"
-void apatb_jetFinder_hw(void* __xlx_apatb_param_cells, hls::sim::Byte<4> __xlx_apatb_param_numCells, void* __xlx_apatb_param_seeds, void* __xlx_apatb_param_numSeeds, void* __xlx_apatb_param_jets, void* __xlx_apatb_param_numJets)
+void apatb_jetFinder_hw(void* __xlx_apatb_param_cells_in, void* __xlx_apatb_param_seeds_out, void* __xlx_apatb_param_jets_out)
 {
-  static hls::sim::Register port0 {
-    .name = "numCells",
-    .width = 32,
+  static hls::sim::Stream<hls::sim::Byte<64>> port0 {
+    .width = 376,
+    .name = "cells_in",
 #ifdef POST_CHECK
+    .reader = new hls::sim::Reader(WRAPC_STREAM_SIZE_IN_cells_in),
 #else
-    .owriter = nullptr,
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_numCells),
+    .writer = new hls::sim::Writer(AUTOTB_TVIN_cells_in),
+    .swriter = new hls::sim::Writer(WRAPC_STREAM_SIZE_IN_cells_in),
+    .gwriter = new hls::sim::Writer(WRAPC_STREAM_INGRESS_STATUS_cells_in),
 #endif
   };
-  port0.param = &__xlx_apatb_param_numCells;
+  port0.param = (hls::stream<hls::sim::Byte<64>>*)__xlx_apatb_param_cells_in;
+  port0.hasWrite = false;
 
-  static hls::sim::Register port1 {
-    .name = "numSeeds",
-    .width = 32,
+  static hls::sim::Stream<hls::sim::Byte<64>> port1 {
+    .width = 376,
+    .name = "seeds_out",
 #ifdef POST_CHECK
-    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_numSeeds),
+    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_seeds_out),
 #else
-    .owriter = new hls::sim::Writer(AUTOTB_TVOUT_numSeeds),
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_numSeeds),
+    .writer = new hls::sim::Writer(AUTOTB_TVOUT_seeds_out),
+    .swriter = new hls::sim::Writer(WRAPC_STREAM_SIZE_OUT_seeds_out),
+    .gwriter = new hls::sim::Writer(WRAPC_STREAM_EGRESS_STATUS_seeds_out),
 #endif
   };
-  port1.param = __xlx_apatb_param_numSeeds;
+  port1.param = (hls::stream<hls::sim::Byte<64>>*)__xlx_apatb_param_seeds_out;
+  port1.hasWrite = true;
 
-  static hls::sim::Register port2 {
-    .name = "numJets",
-    .width = 32,
+  static hls::sim::Stream<hls::sim::Byte<64>> port2 {
+    .width = 376,
+    .name = "jets_out",
 #ifdef POST_CHECK
-    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_numJets),
+    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_jets_out),
 #else
-    .owriter = new hls::sim::Writer(AUTOTB_TVOUT_numJets),
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_numJets),
+    .writer = new hls::sim::Writer(AUTOTB_TVOUT_jets_out),
+    .swriter = new hls::sim::Writer(WRAPC_STREAM_SIZE_OUT_jets_out),
+    .gwriter = new hls::sim::Writer(WRAPC_STREAM_EGRESS_STATUS_jets_out),
 #endif
   };
-  port2.param = __xlx_apatb_param_numJets;
-
-#ifdef USE_BINARY_TV_FILE
-  static hls::sim::Memory<hls::sim::Input, hls::sim::Output> port3 {
-#else
-  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port3 {
-#endif
-    .width = 160,
-    .asize = 32,
-    .hbm = false,
-    .name = { "cells" },
-#ifdef POST_CHECK
-#else
-    .owriter = nullptr,
-#ifdef USE_BINARY_TV_FILE
-    .iwriter = new hls::sim::Output(AUTOTB_TVIN_cells),
-#else
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_cells),
-#endif
-#endif
-  };
-  port3.param = { __xlx_apatb_param_cells };
-  port3.nbytes = { 200704 };
-  port3.offset = {  };
-  port3.hasWrite = { false };
-
-#ifdef USE_BINARY_TV_FILE
-  static hls::sim::Memory<hls::sim::Input, hls::sim::Output> port4 {
-#else
-  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port4 {
-#endif
-    .width = 160,
-    .asize = 32,
-    .hbm = false,
-    .name = { "seeds" },
-#ifdef POST_CHECK
-#ifdef USE_BINARY_TV_FILE
-    .reader = new hls::sim::Input(AUTOTB_TVOUT_PC_seeds),
-#else
-    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_seeds),
-#endif
-#else
-#ifdef USE_BINARY_TV_FILE
-    .owriter = new hls::sim::Output(AUTOTB_TVOUT_seeds),
-#else
-    .owriter = new hls::sim::Writer(AUTOTB_TVOUT_seeds),
-#endif
-#ifdef USE_BINARY_TV_FILE
-    .iwriter = new hls::sim::Output(AUTOTB_TVIN_seeds),
-#else
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_seeds),
-#endif
-#endif
-  };
-  port4.param = { __xlx_apatb_param_seeds };
-  port4.nbytes = { 50176 };
-  port4.offset = {  };
-  port4.hasWrite = { true };
-
-#ifdef USE_BINARY_TV_FILE
-  static hls::sim::Memory<hls::sim::Input, hls::sim::Output> port5 {
-#else
-  static hls::sim::Memory<hls::sim::Reader, hls::sim::Writer> port5 {
-#endif
-    .width = 160,
-    .asize = 32,
-    .hbm = false,
-    .name = { "jets" },
-#ifdef POST_CHECK
-#ifdef USE_BINARY_TV_FILE
-    .reader = new hls::sim::Input(AUTOTB_TVOUT_PC_jets),
-#else
-    .reader = new hls::sim::Reader(AUTOTB_TVOUT_PC_jets),
-#endif
-#else
-#ifdef USE_BINARY_TV_FILE
-    .owriter = new hls::sim::Output(AUTOTB_TVOUT_jets),
-#else
-    .owriter = new hls::sim::Writer(AUTOTB_TVOUT_jets),
-#endif
-#ifdef USE_BINARY_TV_FILE
-    .iwriter = new hls::sim::Output(AUTOTB_TVIN_jets),
-#else
-    .iwriter = new hls::sim::Writer(AUTOTB_TVIN_jets),
-#endif
-#endif
-  };
-  port5.param = { __xlx_apatb_param_jets };
-  port5.nbytes = { 50176 };
-  port5.offset = {  };
-  port5.hasWrite = { true };
+  port2.param = (hls::stream<hls::sim::Byte<64>>*)__xlx_apatb_param_jets_out;
+  port2.hasWrite = true;
 
   try {
 #ifdef POST_CHECK
     CodeState = ENTER_WRAPC_PC;
+    check(port0);
     check(port1);
     check(port2);
-    check(port4);
-    check(port5);
 #else
     static hls::sim::RefTCL tcl("../tv/cdatafile/ref.tcl");
     CodeState = DUMP_INPUTS;
-    dump(port0, port0.iwriter, tcl.AESL_transaction);
-    dump(port1, port1.iwriter, tcl.AESL_transaction);
-    dump(port2, port2.iwriter, tcl.AESL_transaction);
-    dump(port3, port3.iwriter, tcl.AESL_transaction);
-    dump(port4, port4.iwriter, tcl.AESL_transaction);
-    dump(port5, port5.iwriter, tcl.AESL_transaction);
+    port0.markSize();
+    port0.buffer();
+    port1.markSize();
+    port2.markSize();
+    CodeState = CALL_C_DUT;
+    jetFinder_hw_stub_wrapper(__xlx_apatb_param_cells_in, __xlx_apatb_param_seeds_out, __xlx_apatb_param_jets_out);
+    port1.buffer();
+    port2.buffer();
+    dump(port0, tcl.AESL_transaction);
     port0.doTCL(tcl);
+    CodeState = DUMP_OUTPUTS;
+    dump(port1, tcl.AESL_transaction);
+    dump(port2, tcl.AESL_transaction);
     port1.doTCL(tcl);
     port2.doTCL(tcl);
-    port3.doTCL(tcl);
-    port4.doTCL(tcl);
-    port5.doTCL(tcl);
-    CodeState = CALL_C_DUT;
-    jetFinder_hw_stub_wrapper(__xlx_apatb_param_cells, __xlx_apatb_param_numCells, __xlx_apatb_param_seeds, __xlx_apatb_param_numSeeds, __xlx_apatb_param_jets, __xlx_apatb_param_numJets);
-    CodeState = DUMP_OUTPUTS;
-    dump(port1, port1.owriter, tcl.AESL_transaction);
-    dump(port2, port2.owriter, tcl.AESL_transaction);
-    dump(port4, port4.owriter, tcl.AESL_transaction);
-    dump(port5, port5.owriter, tcl.AESL_transaction);
     tcl.AESL_transaction++;
 #endif
   } catch (const hls::sim::SimException &e) {

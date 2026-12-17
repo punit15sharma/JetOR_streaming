@@ -242,48 +242,30 @@ class AESL_RUNTIME_BC {
     fstream file_token;
     string mName;
 };
+unsigned int ap_apatb_cells_in_cap_bc;
+static AESL_RUNTIME_BC __xlx_cells_in_V_size_Reader("../tv/stream_size/stream_size_in_cells_in.dat");
+unsigned int ap_apatb_seeds_out_cap_bc;
+static AESL_RUNTIME_BC __xlx_seeds_out_V_size_Reader("../tv/stream_size/stream_size_out_seeds_out.dat");
+unsigned int ap_apatb_jets_out_cap_bc;
+static AESL_RUNTIME_BC __xlx_jets_out_V_size_Reader("../tv/stream_size/stream_size_out_jets_out.dat");
 using hls::sim::Byte;
-struct __cosim_s20__ { char data[20]; };
-struct __cosim_s32__ { char data[32]; };
-extern "C" void jetFinder(Byte<32>*, int, Byte<32>*, volatile void *, Byte<32>*, volatile void *);
-extern "C" void apatb_jetFinder_hw(volatile void * __xlx_apatb_param_cells, int __xlx_apatb_param_numCells, volatile void * __xlx_apatb_param_seeds, volatile void * __xlx_apatb_param_numSeeds, volatile void * __xlx_apatb_param_jets, volatile void * __xlx_apatb_param_numJets) {
+struct __cosim_s47__ { char data[64]; };
+struct __cosim_s64__ { char data[64]; };
+extern "C" void jetFinder(__cosim_s47__*, __cosim_s47__*, __cosim_s47__*);
+extern "C" void apatb_jetFinder_hw(volatile void * __xlx_apatb_param_cells_in, volatile void * __xlx_apatb_param_seeds_out, volatile void * __xlx_apatb_param_jets_out) {
 using hls::sim::createStream;
-  // Collect __xlx_cells__tmp_vec
-std::vector<Byte<32>> __xlx_cells__tmp_vec;
-for (size_t i = 0; i < 6272; ++i){
-__xlx_cells__tmp_vec.push_back(((Byte<32>*)__xlx_apatb_param_cells)[i]);
-}
-  int __xlx_size_param_cells = 6272;
-  int __xlx_offset_param_cells = 0;
-  int __xlx_offset_byte_param_cells = 0*32;
-  // Collect __xlx_seeds__tmp_vec
-std::vector<Byte<32>> __xlx_seeds__tmp_vec;
-for (size_t i = 0; i < 1568; ++i){
-__xlx_seeds__tmp_vec.push_back(((Byte<32>*)__xlx_apatb_param_seeds)[i]);
-}
-  int __xlx_size_param_seeds = 1568;
-  int __xlx_offset_param_seeds = 0;
-  int __xlx_offset_byte_param_seeds = 0*32;
-  // Collect __xlx_jets__tmp_vec
-std::vector<Byte<32>> __xlx_jets__tmp_vec;
-for (size_t i = 0; i < 1568; ++i){
-__xlx_jets__tmp_vec.push_back(((Byte<32>*)__xlx_apatb_param_jets)[i]);
-}
-  int __xlx_size_param_jets = 1568;
-  int __xlx_offset_param_jets = 0;
-  int __xlx_offset_byte_param_jets = 0*32;
+auto* scells_in = createStream((hls::stream<__cosim_s47__>*)__xlx_apatb_param_cells_in);
+  //Create input buffer for seeds_out
+  ap_apatb_seeds_out_cap_bc = __xlx_seeds_out_V_size_Reader.read_size();
+  __cosim_s47__* __xlx_seeds_out_input_buffer= new __cosim_s47__[ap_apatb_seeds_out_cap_bc];
+auto* sseeds_out = createStream((hls::stream<__cosim_s47__>*)__xlx_apatb_param_seeds_out);
+  //Create input buffer for jets_out
+  ap_apatb_jets_out_cap_bc = __xlx_jets_out_V_size_Reader.read_size();
+  __cosim_s47__* __xlx_jets_out_input_buffer= new __cosim_s47__[ap_apatb_jets_out_cap_bc];
+auto* sjets_out = createStream((hls::stream<__cosim_s47__>*)__xlx_apatb_param_jets_out);
   // DUT call
-  jetFinder(__xlx_cells__tmp_vec.data(), __xlx_apatb_param_numCells, __xlx_seeds__tmp_vec.data(), __xlx_apatb_param_numSeeds, __xlx_jets__tmp_vec.data(), __xlx_apatb_param_numJets);
-// print __xlx_apatb_param_cells
-for (size_t i = 0; i < __xlx_size_param_cells; ++i) {
-((Byte<32>*)__xlx_apatb_param_cells)[i] = __xlx_cells__tmp_vec[__xlx_offset_param_cells+i];
-}
-// print __xlx_apatb_param_seeds
-for (size_t i = 0; i < __xlx_size_param_seeds; ++i) {
-((Byte<32>*)__xlx_apatb_param_seeds)[i] = __xlx_seeds__tmp_vec[__xlx_offset_param_seeds+i];
-}
-// print __xlx_apatb_param_jets
-for (size_t i = 0; i < __xlx_size_param_jets; ++i) {
-((Byte<32>*)__xlx_apatb_param_jets)[i] = __xlx_jets__tmp_vec[__xlx_offset_param_jets+i];
-}
+  jetFinder(scells_in->data<__cosim_s47__>(), sseeds_out->data<__cosim_s47__>(), sjets_out->data<__cosim_s47__>());
+scells_in->transfer((hls::stream<__cosim_s47__>*)__xlx_apatb_param_cells_in);
+sseeds_out->transfer((hls::stream<__cosim_s47__>*)__xlx_apatb_param_seeds_out);
+sjets_out->transfer((hls::stream<__cosim_s47__>*)__xlx_apatb_param_jets_out);
 }

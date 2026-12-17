@@ -6,631 +6,2561 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="jetFinder_jetFinder,hls_ip_2024_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=6.572875,HLS_SYN_LAT=-1,HLS_SYN_TPT=none,HLS_SYN_MEM=144,HLS_SYN_DSP=0,HLS_SYN_FF=1251,HLS_SYN_LUT=4131,HLS_VERSION=2024_1}" *)
+(* CORE_GENERATION_INFO="jetFinder_jetFinder,hls_ip_2024_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=4.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=2.908500,HLS_SYN_LAT=102,HLS_SYN_TPT=none,HLS_SYN_MEM=0,HLS_SYN_DSP=0,HLS_SYN_FF=9190,HLS_SYN_LUT=83008,HLS_VERSION=2024_1}" *)
 
 module jetFinder (
         ap_clk,
-        ap_rst,
+        ap_rst_n,
         ap_start,
         ap_done,
         ap_idle,
         ap_ready,
-        cells_address0,
-        cells_ce0,
-        cells_q0,
-        numCells,
-        seeds_address0,
-        seeds_ce0,
-        seeds_we0,
-        seeds_d0,
-        seeds_q0,
-        numSeeds,
-        numSeeds_ap_vld,
-        jets_address0,
-        jets_ce0,
-        jets_we0,
-        jets_d0,
-        jets_q0,
-        numJets,
-        numJets_ap_vld
+        cells_in_TDATA,
+        cells_in_TVALID,
+        cells_in_TREADY,
+        seeds_out_TDATA,
+        seeds_out_TVALID,
+        seeds_out_TREADY,
+        jets_out_TDATA,
+        jets_out_TVALID,
+        jets_out_TREADY
 );
 
-parameter    ap_ST_fsm_state1 = 15'd1;
-parameter    ap_ST_fsm_state2 = 15'd2;
-parameter    ap_ST_fsm_state3 = 15'd4;
-parameter    ap_ST_fsm_state4 = 15'd8;
-parameter    ap_ST_fsm_state5 = 15'd16;
-parameter    ap_ST_fsm_state6 = 15'd32;
-parameter    ap_ST_fsm_state7 = 15'd64;
-parameter    ap_ST_fsm_state8 = 15'd128;
-parameter    ap_ST_fsm_state9 = 15'd256;
-parameter    ap_ST_fsm_state10 = 15'd512;
-parameter    ap_ST_fsm_state11 = 15'd1024;
-parameter    ap_ST_fsm_state12 = 15'd2048;
-parameter    ap_ST_fsm_state13 = 15'd4096;
-parameter    ap_ST_fsm_state14 = 15'd8192;
-parameter    ap_ST_fsm_state15 = 15'd16384;
+parameter    ap_ST_fsm_state1 = 6'd1;
+parameter    ap_ST_fsm_state2 = 6'd2;
+parameter    ap_ST_fsm_state3 = 6'd4;
+parameter    ap_ST_fsm_state4 = 6'd8;
+parameter    ap_ST_fsm_state5 = 6'd16;
+parameter    ap_ST_fsm_state6 = 6'd32;
 
 input   ap_clk;
-input   ap_rst;
+input   ap_rst_n;
 input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-output  [12:0] cells_address0;
-output   cells_ce0;
-input  [159:0] cells_q0;
-input  [31:0] numCells;
-output  [10:0] seeds_address0;
-output   seeds_ce0;
-output   seeds_we0;
-output  [159:0] seeds_d0;
-input  [159:0] seeds_q0;
-output  [31:0] numSeeds;
-output   numSeeds_ap_vld;
-output  [10:0] jets_address0;
-output   jets_ce0;
-output   jets_we0;
-output  [159:0] jets_d0;
-input  [159:0] jets_q0;
-output  [31:0] numJets;
-output   numJets_ap_vld;
+input  [375:0] cells_in_TDATA;
+input   cells_in_TVALID;
+output   cells_in_TREADY;
+output  [375:0] seeds_out_TDATA;
+output   seeds_out_TVALID;
+input   seeds_out_TREADY;
+output  [375:0] jets_out_TDATA;
+output   jets_out_TVALID;
+input   jets_out_TREADY;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg[10:0] seeds_address0;
-reg seeds_ce0;
-reg seeds_we0;
-reg[159:0] seeds_d0;
-reg numSeeds_ap_vld;
-reg numJets_ap_vld;
 
-(* fsm_encoding = "none" *) reg   [14:0] ap_CS_fsm;
+ reg    ap_rst_n_inv;
+(* fsm_encoding = "none" *) reg   [5:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-wire   [30:0] empty_fu_349_p1;
-reg   [30:0] empty_reg_1149;
-wire    ap_CS_fsm_state2;
-wire   [0:0] icmp_ln20_fu_353_p2;
-reg   [0:0] icmp_ln20_reg_1154;
-reg   [6:0] eta_1_reg_1175;
-wire    ap_CS_fsm_state5;
-wire   [6:0] empty_27_fu_378_p2;
-reg   [6:0] empty_27_reg_1186;
-reg   [31:0] count_load_1_reg_1192;
-reg   [10:0] seeds_addr_reg_1214;
-wire   [30:0] trunc_ln77_fu_410_p1;
-reg   [30:0] trunc_ln77_reg_1219;
-wire   [12:0] tmp_5_fu_424_p3;
-reg   [12:0] tmp_5_reg_1224;
-wire    ap_CS_fsm_state6;
-wire   [7:0] empty_28_fu_435_p2;
-reg   [7:0] empty_28_reg_1229;
-wire   [12:0] tmp_6_fu_446_p3;
-reg   [12:0] tmp_6_reg_1234;
-wire   [12:0] tmp_7_fu_455_p3;
-reg   [12:0] tmp_7_reg_1239;
-reg   [31:0] count_4_reg_1244;
-wire    ap_CS_fsm_state9;
-wire   [30:0] add_ln77_fu_491_p2;
-reg   [30:0] add_ln77_reg_1253;
-reg   [159:0] seeds_load_1_reg_1263;
-wire    ap_CS_fsm_state10;
-wire   [31:0] etaC_fu_502_p1;
-reg   [31:0] etaC_reg_1268;
-wire   [6:0] trunc_ln79_1_fu_507_p1;
-reg   [6:0] trunc_ln79_1_reg_1273;
-wire   [12:0] trunc_ln80_1_fu_521_p4;
-reg   [12:0] trunc_ln80_1_reg_1278;
-reg   [0:0] tmp_16_reg_1283;
-wire   [12:0] phi_assign_1_fu_550_p2;
-reg   [12:0] phi_assign_1_reg_1288;
-reg   [0:0] tmp_17_reg_1293;
-wire   [12:0] phi_assign_13_fu_598_p3;
-reg   [12:0] phi_assign_13_reg_1298;
-wire   [12:0] phi_assign_16_fu_607_p2;
-reg   [12:0] phi_assign_16_reg_1303;
-reg   [0:0] tmp_19_reg_1308;
-wire   [12:0] phi_assign_2_fu_655_p3;
-reg   [12:0] phi_assign_2_reg_1313;
-wire   [12:0] phi_assign_19_fu_664_p2;
-reg   [12:0] phi_assign_19_reg_1318;
-reg   [0:0] tmp_21_reg_1323;
-wire   [12:0] phi_assign_3_fu_712_p3;
-reg   [12:0] phi_assign_3_reg_1328;
-wire   [12:0] phi_assign_22_fu_721_p2;
-reg   [12:0] phi_assign_22_reg_1333;
-reg   [0:0] tmp_23_reg_1338;
-wire   [12:0] phi_assign_4_fu_759_p3;
-reg   [12:0] phi_assign_4_reg_1343;
-wire   [12:0] phi_assign_25_fu_768_p2;
-reg   [12:0] phi_assign_25_reg_1348;
-reg   [0:0] tmp_25_reg_1353;
-wire   [12:0] phi_assign_5_fu_816_p3;
-reg   [12:0] phi_assign_5_reg_1358;
-wire   [12:0] phi_assign_28_fu_825_p2;
-reg   [12:0] phi_assign_28_reg_1363;
-reg   [0:0] tmp_27_reg_1368;
-wire   [12:0] phi_assign_6_fu_873_p3;
-reg   [12:0] phi_assign_6_reg_1373;
-wire   [12:0] phi_assign_31_fu_882_p2;
-reg   [12:0] phi_assign_31_reg_1378;
-reg   [0:0] tmp_29_reg_1383;
-wire   [12:0] phi_assign_7_fu_930_p3;
-reg   [12:0] phi_assign_7_reg_1388;
-wire   [12:0] phi_assign_34_fu_939_p2;
-reg   [12:0] phi_assign_34_reg_1393;
-reg   [0:0] tmp_31_reg_1398;
-wire   [12:0] phi_assign_8_fu_987_p3;
-reg   [12:0] phi_assign_8_reg_1403;
-wire   [12:0] phi_assign_37_fu_996_p2;
-reg   [12:0] phi_assign_37_reg_1408;
-wire   [12:0] phi_assign_9_fu_1025_p3;
-reg   [12:0] phi_assign_9_reg_1413;
-wire   [0:0] and_ln90_fu_1055_p2;
-reg   [0:0] and_ln90_reg_1421;
-wire    ap_CS_fsm_state12;
-wire   [63:0] trunc_ln95_fu_1071_p1;
-reg   [63:0] trunc_ln95_reg_1430;
-wire   [0:0] icmp_ln100_fu_1109_p2;
-reg   [0:0] icmp_ln100_reg_1435;
-wire    ap_CS_fsm_state14;
-reg   [10:0] jets_addr_reg_1439;
-reg   [12:0] A_address0;
-reg    A_ce0;
-reg    A_we0;
-reg   [31:0] A_d0;
-wire   [31:0] A_q0;
-reg   [12:0] A_address1;
-reg    A_ce1;
-wire   [31:0] A_q1;
-reg   [12:0] A_address2;
-reg    A_ce2;
-wire   [31:0] A_q2;
-reg   [12:0] A_address3;
-reg    A_ce3;
-wire   [31:0] A_q3;
-reg   [12:0] A_address4;
-reg    A_ce4;
-wire   [31:0] A_q4;
-reg   [12:0] A_address5;
-reg    A_ce5;
-wire   [31:0] A_q5;
-reg   [12:0] A_address6;
-reg    A_ce6;
-wire   [31:0] A_q6;
-reg   [12:0] A_address7;
-reg    A_ce7;
-wire   [31:0] A_q7;
-reg   [12:0] A_address8;
-reg    A_ce8;
-wire   [31:0] A_q8;
-reg   [12:0] F_address0;
-reg    F_ce0;
-reg    F_we0;
-reg   [31:0] F_d0;
-wire   [31:0] F_q0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_done;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_idle;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_ready;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_ce0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_we0;
-wire   [31:0] grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_d0;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_ce0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_we0;
-wire   [31:0] grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_d0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_done;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_idle;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_ready;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_cells_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_cells_ce0;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_ce0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_we0;
-wire   [31:0] grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_d0;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_ce0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_we0;
-wire   [31:0] grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_d0;
-wire   [0:0] grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_return;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_done;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_idle;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_ready;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_F_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_F_ce0;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce0;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address1;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce1;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address2;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce2;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address3;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce3;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address4;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce4;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address5;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce5;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address6;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce6;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address7;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce7;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address8;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce8;
-wire   [10:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_ce0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_we0;
-wire   [159:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_d0;
-wire   [31:0] grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_count_2_out;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_count_2_out_ap_vld;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_done;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_idle;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_ready;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address0;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce0;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address1;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce1;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address2;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce2;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address3;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce3;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address4;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce4;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address5;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce5;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address6;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce6;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address7;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce7;
-wire   [12:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address8;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce8;
-wire   [31:0] grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_sum_out;
-wire    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_sum_out_ap_vld;
-reg   [31:0] count_0_lcssa_i_reg_264;
-wire   [0:0] icmp_ln57_fu_372_p2;
-wire   [0:0] icmp_ln69_fu_393_p2;
-wire   [0:0] icmp_ln77_fu_486_p2;
-reg    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start_reg;
-reg    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start_reg;
+reg   [6:0] numBeats_reg_498;
 wire    ap_CS_fsm_state3;
+reg   [9:0] numCands_reg_503;
+reg    tower_buf_eta_ce0;
+wire   [6:0] tower_buf_eta_q0;
+reg    tower_buf_eta_ce1;
+reg    tower_buf_eta_we1;
+reg    tower_buf_eta_1_ce0;
+wire   [6:0] tower_buf_eta_1_q0;
+reg    tower_buf_eta_1_ce1;
+reg    tower_buf_eta_1_we1;
+reg    tower_buf_eta_2_ce0;
+wire   [6:0] tower_buf_eta_2_q0;
+reg    tower_buf_eta_2_ce1;
+reg    tower_buf_eta_2_we1;
+reg    tower_buf_eta_3_ce0;
+wire   [6:0] tower_buf_eta_3_q0;
+reg    tower_buf_eta_3_ce1;
+reg    tower_buf_eta_3_we1;
+reg    tower_buf_eta_4_ce0;
+wire   [6:0] tower_buf_eta_4_q0;
+reg    tower_buf_eta_4_ce1;
+reg    tower_buf_eta_4_we1;
+reg    tower_buf_eta_5_ce0;
+wire   [6:0] tower_buf_eta_5_q0;
+reg    tower_buf_eta_5_ce1;
+reg    tower_buf_eta_5_we1;
+reg    tower_buf_eta_6_ce0;
+wire   [6:0] tower_buf_eta_6_q0;
+reg    tower_buf_eta_6_ce1;
+reg    tower_buf_eta_6_we1;
+reg    tower_buf_eta_7_ce0;
+wire   [6:0] tower_buf_eta_7_q0;
+reg    tower_buf_eta_7_ce1;
+reg    tower_buf_eta_7_we1;
+reg    tower_buf_phi_ce0;
+wire   [5:0] tower_buf_phi_q0;
+reg    tower_buf_phi_ce1;
+reg    tower_buf_phi_we1;
+reg    tower_buf_phi_1_ce0;
+wire   [5:0] tower_buf_phi_1_q0;
+reg    tower_buf_phi_1_ce1;
+reg    tower_buf_phi_1_we1;
+reg    tower_buf_phi_2_ce0;
+wire   [5:0] tower_buf_phi_2_q0;
+reg    tower_buf_phi_2_ce1;
+reg    tower_buf_phi_2_we1;
+reg    tower_buf_phi_3_ce0;
+wire   [5:0] tower_buf_phi_3_q0;
+reg    tower_buf_phi_3_ce1;
+reg    tower_buf_phi_3_we1;
+reg    tower_buf_phi_4_ce0;
+wire   [5:0] tower_buf_phi_4_q0;
+reg    tower_buf_phi_4_ce1;
+reg    tower_buf_phi_4_we1;
+reg    tower_buf_phi_5_ce0;
+wire   [5:0] tower_buf_phi_5_q0;
+reg    tower_buf_phi_5_ce1;
+reg    tower_buf_phi_5_we1;
+reg    tower_buf_phi_6_ce0;
+wire   [5:0] tower_buf_phi_6_q0;
+reg    tower_buf_phi_6_ce1;
+reg    tower_buf_phi_6_we1;
+reg    tower_buf_phi_7_ce0;
+wire   [5:0] tower_buf_phi_7_q0;
+reg    tower_buf_phi_7_ce1;
+reg    tower_buf_phi_7_we1;
+reg    tower_buf_pt_ce0;
+wire   [12:0] tower_buf_pt_q0;
+reg    tower_buf_pt_ce1;
+reg    tower_buf_pt_we1;
+reg    tower_buf_pt_1_ce0;
+wire   [12:0] tower_buf_pt_1_q0;
+reg    tower_buf_pt_1_ce1;
+reg    tower_buf_pt_1_we1;
+reg    tower_buf_pt_2_ce0;
+wire   [12:0] tower_buf_pt_2_q0;
+reg    tower_buf_pt_2_ce1;
+reg    tower_buf_pt_2_we1;
+reg    tower_buf_pt_3_ce0;
+wire   [12:0] tower_buf_pt_3_q0;
+reg    tower_buf_pt_3_ce1;
+reg    tower_buf_pt_3_we1;
+reg    tower_buf_pt_4_ce0;
+wire   [12:0] tower_buf_pt_4_q0;
+reg    tower_buf_pt_4_ce1;
+reg    tower_buf_pt_4_we1;
+reg    tower_buf_pt_5_ce0;
+wire   [12:0] tower_buf_pt_5_q0;
+reg    tower_buf_pt_5_ce1;
+reg    tower_buf_pt_5_we1;
+reg    tower_buf_pt_6_ce0;
+wire   [12:0] tower_buf_pt_6_q0;
+reg    tower_buf_pt_6_ce1;
+reg    tower_buf_pt_6_we1;
+reg    tower_buf_pt_7_ce0;
+wire   [12:0] tower_buf_pt_7_q0;
+reg    tower_buf_pt_7_ce1;
+reg    tower_buf_pt_7_we1;
+reg    tower_buf_valid_ce0;
+wire   [0:0] tower_buf_valid_q0;
+reg    tower_buf_valid_ce1;
+reg    tower_buf_valid_we1;
+reg    tower_buf_valid_1_ce0;
+wire   [0:0] tower_buf_valid_1_q0;
+reg    tower_buf_valid_1_ce1;
+reg    tower_buf_valid_1_we1;
+reg    tower_buf_valid_2_ce0;
+wire   [0:0] tower_buf_valid_2_q0;
+reg    tower_buf_valid_2_ce1;
+reg    tower_buf_valid_2_we1;
+reg    tower_buf_valid_3_ce0;
+wire   [0:0] tower_buf_valid_3_q0;
+reg    tower_buf_valid_3_ce1;
+reg    tower_buf_valid_3_we1;
+reg    tower_buf_valid_4_ce0;
+wire   [0:0] tower_buf_valid_4_q0;
+reg    tower_buf_valid_4_ce1;
+reg    tower_buf_valid_4_we1;
+reg    tower_buf_valid_5_ce0;
+wire   [0:0] tower_buf_valid_5_q0;
+reg    tower_buf_valid_5_ce1;
+reg    tower_buf_valid_5_we1;
+reg    tower_buf_valid_6_ce0;
+wire   [0:0] tower_buf_valid_6_q0;
+reg    tower_buf_valid_6_ce1;
+reg    tower_buf_valid_6_we1;
+reg    tower_buf_valid_7_ce0;
+wire   [0:0] tower_buf_valid_7_q0;
+reg    tower_buf_valid_7_ce1;
+reg    tower_buf_valid_7_we1;
+reg    cand_bank_eta_ce0;
+wire   [6:0] cand_bank_eta_q0;
+reg    cand_bank_eta_ce1;
+reg    cand_bank_eta_we1;
+reg    cand_bank_eta_1_ce0;
+wire   [6:0] cand_bank_eta_1_q0;
+reg    cand_bank_eta_1_ce1;
+reg    cand_bank_eta_1_we1;
+reg    cand_bank_eta_2_ce0;
+wire   [6:0] cand_bank_eta_2_q0;
+reg    cand_bank_eta_2_ce1;
+reg    cand_bank_eta_2_we1;
+reg    cand_bank_eta_3_ce0;
+wire   [6:0] cand_bank_eta_3_q0;
+reg    cand_bank_eta_3_ce1;
+reg    cand_bank_eta_3_we1;
+reg    cand_bank_eta_4_ce0;
+wire   [6:0] cand_bank_eta_4_q0;
+reg    cand_bank_eta_4_ce1;
+reg    cand_bank_eta_4_we1;
+reg    cand_bank_eta_5_ce0;
+wire   [6:0] cand_bank_eta_5_q0;
+reg    cand_bank_eta_5_ce1;
+reg    cand_bank_eta_5_we1;
+reg    cand_bank_eta_6_ce0;
+wire   [6:0] cand_bank_eta_6_q0;
+reg    cand_bank_eta_6_ce1;
+reg    cand_bank_eta_6_we1;
+reg    cand_bank_eta_7_ce0;
+wire   [6:0] cand_bank_eta_7_q0;
+reg    cand_bank_eta_7_ce1;
+reg    cand_bank_eta_7_we1;
+reg    cand_bank_phi_ce0;
+wire   [5:0] cand_bank_phi_q0;
+reg    cand_bank_phi_ce1;
+reg    cand_bank_phi_we1;
+reg    cand_bank_phi_1_ce0;
+wire   [5:0] cand_bank_phi_1_q0;
+reg    cand_bank_phi_1_ce1;
+reg    cand_bank_phi_1_we1;
+reg    cand_bank_phi_2_ce0;
+wire   [5:0] cand_bank_phi_2_q0;
+reg    cand_bank_phi_2_ce1;
+reg    cand_bank_phi_2_we1;
+reg    cand_bank_phi_3_ce0;
+wire   [5:0] cand_bank_phi_3_q0;
+reg    cand_bank_phi_3_ce1;
+reg    cand_bank_phi_3_we1;
+reg    cand_bank_phi_4_ce0;
+wire   [5:0] cand_bank_phi_4_q0;
+reg    cand_bank_phi_4_ce1;
+reg    cand_bank_phi_4_we1;
+reg    cand_bank_phi_5_ce0;
+wire   [5:0] cand_bank_phi_5_q0;
+reg    cand_bank_phi_5_ce1;
+reg    cand_bank_phi_5_we1;
+reg    cand_bank_phi_6_ce0;
+wire   [5:0] cand_bank_phi_6_q0;
+reg    cand_bank_phi_6_ce1;
+reg    cand_bank_phi_6_we1;
+reg    cand_bank_phi_7_ce0;
+wire   [5:0] cand_bank_phi_7_q0;
+reg    cand_bank_phi_7_ce1;
+reg    cand_bank_phi_7_we1;
+reg    cand_bank_pt_ce0;
+wire   [12:0] cand_bank_pt_q0;
+reg    cand_bank_pt_ce1;
+reg    cand_bank_pt_we1;
+reg    cand_bank_pt_1_ce0;
+wire   [12:0] cand_bank_pt_1_q0;
+reg    cand_bank_pt_1_ce1;
+reg    cand_bank_pt_1_we1;
+reg    cand_bank_pt_2_ce0;
+wire   [12:0] cand_bank_pt_2_q0;
+reg    cand_bank_pt_2_ce1;
+reg    cand_bank_pt_2_we1;
+reg    cand_bank_pt_3_ce0;
+wire   [12:0] cand_bank_pt_3_q0;
+reg    cand_bank_pt_3_ce1;
+reg    cand_bank_pt_3_we1;
+reg    cand_bank_pt_4_ce0;
+wire   [12:0] cand_bank_pt_4_q0;
+reg    cand_bank_pt_4_ce1;
+reg    cand_bank_pt_4_we1;
+reg    cand_bank_pt_5_ce0;
+wire   [12:0] cand_bank_pt_5_q0;
+reg    cand_bank_pt_5_ce1;
+reg    cand_bank_pt_5_we1;
+reg    cand_bank_pt_6_ce0;
+wire   [12:0] cand_bank_pt_6_q0;
+reg    cand_bank_pt_6_ce1;
+reg    cand_bank_pt_6_we1;
+reg    cand_bank_pt_7_ce0;
+wire   [12:0] cand_bank_pt_7_q0;
+reg    cand_bank_pt_7_ce1;
+reg    cand_bank_pt_7_we1;
+reg    cand_bank_flags_ce0;
+wire   [8:0] cand_bank_flags_q0;
+reg    cand_bank_flags_ce1;
+reg    cand_bank_flags_we1;
+reg    cand_bank_flags_1_ce0;
+wire   [8:0] cand_bank_flags_1_q0;
+reg    cand_bank_flags_1_ce1;
+reg    cand_bank_flags_1_we1;
+reg    cand_bank_flags_2_ce0;
+wire   [8:0] cand_bank_flags_2_q0;
+reg    cand_bank_flags_2_ce1;
+reg    cand_bank_flags_2_we1;
+reg    cand_bank_flags_3_ce0;
+wire   [8:0] cand_bank_flags_3_q0;
+reg    cand_bank_flags_3_ce1;
+reg    cand_bank_flags_3_we1;
+reg    cand_bank_flags_4_ce0;
+wire   [8:0] cand_bank_flags_4_q0;
+reg    cand_bank_flags_4_ce1;
+reg    cand_bank_flags_4_we1;
+reg    cand_bank_flags_5_ce0;
+wire   [8:0] cand_bank_flags_5_q0;
+reg    cand_bank_flags_5_ce1;
+reg    cand_bank_flags_5_we1;
+reg    cand_bank_flags_6_ce0;
+wire   [8:0] cand_bank_flags_6_q0;
+reg    cand_bank_flags_6_ce1;
+reg    cand_bank_flags_6_we1;
+reg    cand_bank_flags_7_ce0;
+wire   [8:0] cand_bank_flags_7_q0;
+reg    cand_bank_flags_7_ce1;
+reg    cand_bank_flags_7_we1;
+reg    cand_bank_valid_ce0;
+wire   [0:0] cand_bank_valid_q0;
+reg    cand_bank_valid_ce1;
+reg    cand_bank_valid_we1;
+reg    cand_bank_valid_1_ce0;
+wire   [0:0] cand_bank_valid_1_q0;
+reg    cand_bank_valid_1_ce1;
+reg    cand_bank_valid_1_we1;
+reg    cand_bank_valid_2_ce0;
+wire   [0:0] cand_bank_valid_2_q0;
+reg    cand_bank_valid_2_ce1;
+reg    cand_bank_valid_2_we1;
+reg    cand_bank_valid_3_ce0;
+wire   [0:0] cand_bank_valid_3_q0;
+reg    cand_bank_valid_3_ce1;
+reg    cand_bank_valid_3_we1;
+reg    cand_bank_valid_4_ce0;
+wire   [0:0] cand_bank_valid_4_q0;
+reg    cand_bank_valid_4_ce1;
+reg    cand_bank_valid_4_we1;
+reg    cand_bank_valid_5_ce0;
+wire   [0:0] cand_bank_valid_5_q0;
+reg    cand_bank_valid_5_ce1;
+reg    cand_bank_valid_5_we1;
+reg    cand_bank_valid_6_ce0;
+wire   [0:0] cand_bank_valid_6_q0;
+reg    cand_bank_valid_6_ce1;
+reg    cand_bank_valid_6_we1;
+reg    cand_bank_valid_7_ce0;
+wire   [0:0] cand_bank_valid_7_q0;
+reg    cand_bank_valid_7_ce1;
+reg    cand_bank_valid_7_we1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_done;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_idle;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_ready;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cells_in_TREADY;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_we1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_we1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_we1;
+wire   [12:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_we1;
+wire   [8:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_d1;
+wire   [5:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_address1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_ce1;
+wire    grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_we1;
+wire   [0:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_d1;
+wire   [6:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_return_0;
+wire   [9:0] grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_return_1;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_done;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_idle;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_ready;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_7_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_0_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_0_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_1_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_1_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_2_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_2_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_3_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_3_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_4_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_4_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_5_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_5_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_6_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_6_ce0;
+wire   [5:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_7_address0;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_7_ce0;
+wire   [375:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TDATA;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TVALID;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TREADY;
+wire   [375:0] grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TDATA;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TVALID;
+wire    grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TREADY;
+reg    grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start_reg;
+wire    ap_CS_fsm_state2;
+reg    grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start_reg;
 wire    ap_CS_fsm_state4;
-reg    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start_reg;
-wire    ap_CS_fsm_state7;
-reg   [31:0] count_fu_174;
-reg    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start_reg;
-wire    ap_CS_fsm_state11;
-wire   [63:0] zext_ln70_fu_405_p1;
-wire   [63:0] zext_ln77_fu_497_p1;
-wire   [63:0] zext_ln95_1_fu_1066_p1;
-wire   [63:0] zext_ln92_fu_1084_p1;
-wire    ap_CS_fsm_state13;
-wire   [63:0] zext_ln101_fu_1121_p1;
-reg    ap_block_state4_on_subcall_done;
-reg   [6:0] eta_fu_178;
-reg   [30:0] s_fu_182;
-reg   [31:0] count_3_fu_186;
-wire   [31:0] count_5_fu_1074_p2;
-wire    ap_CS_fsm_state15;
-reg    seeds_ce0_local;
-reg   [10:0] seeds_address0_local;
-reg    seeds_we0_local;
-wire    ap_CS_fsm_state8;
-wire   [159:0] zext_ln70_1_fu_475_p1;
-reg    F_ce0_local;
-reg    jets_we0_local;
-reg   [159:0] jets_d0_local;
-wire   [159:0] zext_ln95_fu_1096_p1;
-reg    jets_ce0_local;
-reg   [10:0] jets_address0_local;
-wire   [159:0] zext_ln101_1_fu_1138_p1;
-wire   [10:0] trunc_ln57_fu_389_p1;
-wire   [10:0] add_ln70_fu_399_p2;
-wire   [7:0] eta_1_cast_fu_432_p1;
-wire   [6:0] trunc_ln47_fu_442_p1;
-wire   [127:0] trunc_ln70_fu_463_p1;
-wire   [128:0] zext_ln70_1_cast_fu_467_p3;
-wire   [31:0] phiC_fu_511_p4;
-wire   [31:0] phi_assign_fu_531_p2;
-wire   [31:0] phi_assign_15_fu_557_p2;
-wire   [25:0] tmp_18_fu_576_p4;
-wire   [0:0] icmp30_fu_586_p2;
-wire   [12:0] sub_i_i_fu_592_p2;
-wire   [12:0] empty_29_fu_537_p1;
-wire   [31:0] phi_assign_18_fu_614_p2;
-wire   [25:0] tmp_20_fu_633_p4;
-wire   [0:0] icmp35_fu_643_p2;
-wire   [12:0] sub_i_i_1_fu_649_p2;
-wire   [12:0] empty_30_fu_563_p1;
-wire   [31:0] phi_assign_21_fu_671_p2;
-wire   [25:0] tmp_22_fu_690_p4;
-wire   [0:0] icmp40_fu_700_p2;
-wire   [12:0] sub_i_i_2_fu_706_p2;
-wire   [12:0] empty_31_fu_620_p1;
-wire   [25:0] tmp_24_fu_737_p4;
-wire   [0:0] icmp45_fu_747_p2;
-wire   [12:0] sub_i_i_3_fu_753_p2;
-wire   [12:0] empty_32_fu_677_p1;
-wire   [31:0] phi_assign_27_fu_775_p2;
-wire   [25:0] tmp_26_fu_794_p4;
-wire   [0:0] icmp50_fu_804_p2;
-wire   [12:0] sub_i_i_4_fu_810_p2;
-wire   [31:0] phi_assign_30_fu_832_p2;
-wire   [25:0] tmp_28_fu_851_p4;
-wire   [0:0] icmp55_fu_861_p2;
-wire   [12:0] sub_i_i_5_fu_867_p2;
-wire   [12:0] empty_33_fu_781_p1;
-wire   [31:0] phi_assign_33_fu_889_p2;
-wire   [25:0] tmp_30_fu_908_p4;
-wire   [0:0] icmp60_fu_918_p2;
-wire   [12:0] sub_i_i_6_fu_924_p2;
-wire   [12:0] empty_34_fu_838_p1;
-wire   [31:0] phi_assign_36_fu_946_p2;
-wire   [25:0] tmp_32_fu_965_p4;
-wire   [0:0] icmp65_fu_975_p2;
-wire   [12:0] sub_i_i_7_fu_981_p2;
-wire   [12:0] empty_35_fu_895_p1;
-wire   [25:0] tmp_33_fu_1003_p4;
-wire   [0:0] icmp68_fu_1013_p2;
-wire   [12:0] sub_i_i_8_fu_1019_p2;
-wire   [12:0] empty_36_fu_952_p1;
-wire   [0:0] icmp_ln90_fu_1044_p2;
-wire   [0:0] icmp_ln90_1_fu_1050_p2;
-wire   [12:0] tmp_s_fu_1034_p3;
-wire   [12:0] add_ln95_fu_1061_p2;
-wire   [127:0] tmp_fu_1088_p4;
-wire   [10:0] trunc_ln100_fu_1105_p1;
-wire   [10:0] add_ln101_fu_1115_p2;
-wire   [127:0] trunc_ln101_fu_1126_p1;
-wire   [128:0] zext_ln101_1_cast_fu_1130_p3;
-reg   [14:0] ap_NS_fsm;
+wire    ap_CS_fsm_state5;
+wire    ap_CS_fsm_state6;
+wire    regslice_both_seeds_out_U_apdone_blk;
+wire    regslice_both_jets_out_U_apdone_blk;
+reg    ap_block_state6;
+reg   [5:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
-reg    ap_ST_fsm_state2_blk;
-wire    ap_ST_fsm_state3_blk;
-reg    ap_ST_fsm_state4_blk;
-wire    ap_ST_fsm_state5_blk;
-wire    ap_ST_fsm_state6_blk;
-reg    ap_ST_fsm_state7_blk;
-wire    ap_ST_fsm_state8_blk;
-wire    ap_ST_fsm_state9_blk;
-wire    ap_ST_fsm_state10_blk;
-reg    ap_ST_fsm_state11_blk;
-wire    ap_ST_fsm_state12_blk;
-wire    ap_ST_fsm_state13_blk;
-wire    ap_ST_fsm_state14_blk;
-wire    ap_ST_fsm_state15_blk;
+wire    ap_ST_fsm_state2_blk;
+reg    ap_ST_fsm_state3_blk;
+wire    ap_ST_fsm_state4_blk;
+reg    ap_ST_fsm_state5_blk;
+reg    ap_ST_fsm_state6_blk;
+wire    regslice_both_cells_in_U_apdone_blk;
+wire   [375:0] cells_in_TDATA_int_regslice;
+wire    cells_in_TVALID_int_regslice;
+reg    cells_in_TREADY_int_regslice;
+wire    regslice_both_cells_in_U_ack_in;
+wire    seeds_out_TREADY_int_regslice;
+wire    regslice_both_seeds_out_U_vld_out;
+wire    jets_out_TREADY_int_regslice;
+wire    regslice_both_jets_out_U_vld_out;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 ap_CS_fsm = 15'd1;
-#0 grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start_reg = 1'b0;
-#0 grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start_reg = 1'b0;
-#0 grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start_reg = 1'b0;
-#0 count_fu_174 = 32'd0;
-#0 grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start_reg = 1'b0;
-#0 eta_fu_178 = 7'd0;
-#0 s_fu_182 = 31'd0;
-#0 count_3_fu_186 = 32'd0;
+#0 ap_CS_fsm = 6'd1;
+#0 grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start_reg = 1'b0;
+#0 grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start_reg = 1'b0;
 end
 
-jetFinder_A_RAM_1WNR_AUTO_1R1W #(
-    .DataWidth( 32 ),
-    .AddressRange( 6272 ),
-    .AddressWidth( 13 ))
-A_U(
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_U(
     .clk(ap_clk),
-    .reset(ap_rst),
-    .address0(A_address0),
-    .ce0(A_ce0),
-    .we0(A_we0),
-    .d0(A_d0),
-    .q0(A_q0),
-    .address1(A_address1),
-    .ce1(A_ce1),
-    .q1(A_q1),
-    .address2(A_address2),
-    .ce2(A_ce2),
-    .q2(A_q2),
-    .address3(A_address3),
-    .ce3(A_ce3),
-    .q3(A_q3),
-    .address4(A_address4),
-    .ce4(A_ce4),
-    .q4(A_q4),
-    .address5(A_address5),
-    .ce5(A_ce5),
-    .q5(A_q5),
-    .address6(A_address6),
-    .ce6(A_ce6),
-    .q6(A_q6),
-    .address7(A_address7),
-    .ce7(A_ce7),
-    .q7(A_q7),
-    .address8(A_address8),
-    .ce8(A_ce8),
-    .q8(A_q8)
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_0_address0),
+    .ce0(tower_buf_eta_ce0),
+    .q0(tower_buf_eta_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_address1),
+    .ce1(tower_buf_eta_ce1),
+    .we1(tower_buf_eta_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_d1)
 );
 
-jetFinder_F_RAM_AUTO_1R1W #(
-    .DataWidth( 32 ),
-    .AddressRange( 6272 ),
-    .AddressWidth( 13 ))
-F_U(
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_1_U(
     .clk(ap_clk),
-    .reset(ap_rst),
-    .address0(F_address0),
-    .ce0(F_ce0),
-    .we0(F_we0),
-    .d0(F_d0),
-    .q0(F_q0)
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_1_address0),
+    .ce0(tower_buf_eta_1_ce0),
+    .q0(tower_buf_eta_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_address1),
+    .ce1(tower_buf_eta_1_ce1),
+    .we1(tower_buf_eta_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_d1)
 );
 
-jetFinder_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst),
-    .ap_start(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start),
-    .ap_done(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_done),
-    .ap_idle(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_idle),
-    .ap_ready(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_ready),
-    .A_address0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_address0),
-    .A_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_ce0),
-    .A_we0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_we0),
-    .A_d0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_d0),
-    .F_address0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_address0),
-    .F_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_ce0),
-    .F_we0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_we0),
-    .F_d0(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_d0)
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_2_address0),
+    .ce0(tower_buf_eta_2_ce0),
+    .q0(tower_buf_eta_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_address1),
+    .ce1(tower_buf_eta_2_ce1),
+    .we1(tower_buf_eta_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_d1)
 );
 
-jetFinder_jetFinder_Pipeline_VITIS_LOOP_20_3 grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst),
-    .ap_start(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start),
-    .ap_done(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_done),
-    .ap_idle(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_idle),
-    .ap_ready(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_ready),
-    .numCells(empty_reg_1149),
-    .cells_address0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_cells_address0),
-    .cells_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_cells_ce0),
-    .cells_q0(cells_q0),
-    .A_address0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_address0),
-    .A_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_ce0),
-    .A_we0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_we0),
-    .A_d0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_d0),
-    .A_q0(A_q0),
-    .F_address0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_address0),
-    .F_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_ce0),
-    .F_we0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_we0),
-    .F_d0(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_d0),
-    .ap_return(grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_return)
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_3_address0),
+    .ce0(tower_buf_eta_3_ce0),
+    .q0(tower_buf_eta_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_address1),
+    .ce1(tower_buf_eta_3_ce1),
+    .we1(tower_buf_eta_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_d1)
 );
 
-jetFinder_jetFinder_Pipeline_VITIS_LOOP_58_2 grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst),
-    .ap_start(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start),
-    .ap_done(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_done),
-    .ap_idle(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_idle),
-    .ap_ready(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_ready),
-    .count(count_load_1_reg_1192),
-    .zext_ln64_1(tmp_5_reg_1224),
-    .F_address0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_F_address0),
-    .F_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_F_ce0),
-    .F_q0(F_q0),
-    .eta_1(eta_1_reg_1175),
-    .A_address0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address0),
-    .A_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce0),
-    .A_q0(A_q0),
-    .A_address1(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address1),
-    .A_ce1(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce1),
-    .A_q1(A_q1),
-    .A_address2(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address2),
-    .A_ce2(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce2),
-    .A_q2(A_q2),
-    .A_address3(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address3),
-    .A_ce3(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce3),
-    .A_q3(A_q3),
-    .A_address4(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address4),
-    .A_ce4(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce4),
-    .A_q4(A_q4),
-    .A_address5(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address5),
-    .A_ce5(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce5),
-    .A_q5(A_q5),
-    .A_address6(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address6),
-    .A_ce6(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce6),
-    .A_q6(A_q6),
-    .A_address7(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address7),
-    .A_ce7(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce7),
-    .A_q7(A_q7),
-    .A_address8(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address8),
-    .A_ce8(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce8),
-    .A_q8(A_q8),
-    .empty_24(empty_28_reg_1229),
-    .empty(empty_27_reg_1186),
-    .zext_ln47_1(tmp_6_reg_1234),
-    .zext_ln47_2(tmp_7_reg_1239),
-    .eta_assign(eta_1_reg_1175),
-    .seeds_address0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_address0),
-    .seeds_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_ce0),
-    .seeds_we0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_we0),
-    .seeds_d0(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_d0),
-    .count_2_out(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_count_2_out),
-    .count_2_out_ap_vld(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_count_2_out_ap_vld)
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_4_address0),
+    .ce0(tower_buf_eta_4_ce0),
+    .q0(tower_buf_eta_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_address1),
+    .ce1(tower_buf_eta_4_ce1),
+    .we1(tower_buf_eta_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_d1)
 );
 
-jetFinder_jetFinder_Pipeline_VITIS_LOOP_82_2 grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311(
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_5_address0),
+    .ce0(tower_buf_eta_5_ce0),
+    .q0(tower_buf_eta_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_address1),
+    .ce1(tower_buf_eta_5_ce1),
+    .we1(tower_buf_eta_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_6_address0),
+    .ce0(tower_buf_eta_6_ce0),
+    .q0(tower_buf_eta_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_address1),
+    .ce1(tower_buf_eta_6_ce1),
+    .we1(tower_buf_eta_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_eta_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_7_address0),
+    .ce0(tower_buf_eta_7_ce0),
+    .q0(tower_buf_eta_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_address1),
+    .ce1(tower_buf_eta_7_ce1),
+    .we1(tower_buf_eta_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_0_address0),
+    .ce0(tower_buf_phi_ce0),
+    .q0(tower_buf_phi_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_address1),
+    .ce1(tower_buf_phi_ce1),
+    .we1(tower_buf_phi_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_1_address0),
+    .ce0(tower_buf_phi_1_ce0),
+    .q0(tower_buf_phi_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_address1),
+    .ce1(tower_buf_phi_1_ce1),
+    .we1(tower_buf_phi_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_2_address0),
+    .ce0(tower_buf_phi_2_ce0),
+    .q0(tower_buf_phi_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_address1),
+    .ce1(tower_buf_phi_2_ce1),
+    .we1(tower_buf_phi_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_3_address0),
+    .ce0(tower_buf_phi_3_ce0),
+    .q0(tower_buf_phi_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_address1),
+    .ce1(tower_buf_phi_3_ce1),
+    .we1(tower_buf_phi_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_4_address0),
+    .ce0(tower_buf_phi_4_ce0),
+    .q0(tower_buf_phi_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_address1),
+    .ce1(tower_buf_phi_4_ce1),
+    .we1(tower_buf_phi_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_5_address0),
+    .ce0(tower_buf_phi_5_ce0),
+    .q0(tower_buf_phi_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_address1),
+    .ce1(tower_buf_phi_5_ce1),
+    .we1(tower_buf_phi_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_6_address0),
+    .ce0(tower_buf_phi_6_ce0),
+    .q0(tower_buf_phi_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_address1),
+    .ce1(tower_buf_phi_6_ce1),
+    .we1(tower_buf_phi_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_phi_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_7_address0),
+    .ce0(tower_buf_phi_7_ce0),
+    .q0(tower_buf_phi_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_address1),
+    .ce1(tower_buf_phi_7_ce1),
+    .we1(tower_buf_phi_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_0_address0),
+    .ce0(tower_buf_pt_ce0),
+    .q0(tower_buf_pt_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_address1),
+    .ce1(tower_buf_pt_ce1),
+    .we1(tower_buf_pt_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_1_address0),
+    .ce0(tower_buf_pt_1_ce0),
+    .q0(tower_buf_pt_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_address1),
+    .ce1(tower_buf_pt_1_ce1),
+    .we1(tower_buf_pt_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_2_address0),
+    .ce0(tower_buf_pt_2_ce0),
+    .q0(tower_buf_pt_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_address1),
+    .ce1(tower_buf_pt_2_ce1),
+    .we1(tower_buf_pt_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_3_address0),
+    .ce0(tower_buf_pt_3_ce0),
+    .q0(tower_buf_pt_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_address1),
+    .ce1(tower_buf_pt_3_ce1),
+    .we1(tower_buf_pt_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_4_address0),
+    .ce0(tower_buf_pt_4_ce0),
+    .q0(tower_buf_pt_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_address1),
+    .ce1(tower_buf_pt_4_ce1),
+    .we1(tower_buf_pt_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_5_address0),
+    .ce0(tower_buf_pt_5_ce0),
+    .q0(tower_buf_pt_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_address1),
+    .ce1(tower_buf_pt_5_ce1),
+    .we1(tower_buf_pt_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_6_address0),
+    .ce0(tower_buf_pt_6_ce0),
+    .q0(tower_buf_pt_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_address1),
+    .ce1(tower_buf_pt_6_ce1),
+    .we1(tower_buf_pt_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_pt_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_7_address0),
+    .ce0(tower_buf_pt_7_ce0),
+    .q0(tower_buf_pt_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_address1),
+    .ce1(tower_buf_pt_7_ce1),
+    .we1(tower_buf_pt_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_0_address0),
+    .ce0(tower_buf_valid_ce0),
+    .q0(tower_buf_valid_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_address1),
+    .ce1(tower_buf_valid_ce1),
+    .we1(tower_buf_valid_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_1_address0),
+    .ce0(tower_buf_valid_1_ce0),
+    .q0(tower_buf_valid_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_address1),
+    .ce1(tower_buf_valid_1_ce1),
+    .we1(tower_buf_valid_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_2_address0),
+    .ce0(tower_buf_valid_2_ce0),
+    .q0(tower_buf_valid_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_address1),
+    .ce1(tower_buf_valid_2_ce1),
+    .we1(tower_buf_valid_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_3_address0),
+    .ce0(tower_buf_valid_3_ce0),
+    .q0(tower_buf_valid_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_address1),
+    .ce1(tower_buf_valid_3_ce1),
+    .we1(tower_buf_valid_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_4_address0),
+    .ce0(tower_buf_valid_4_ce0),
+    .q0(tower_buf_valid_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_address1),
+    .ce1(tower_buf_valid_4_ce1),
+    .we1(tower_buf_valid_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_5_address0),
+    .ce0(tower_buf_valid_5_ce0),
+    .q0(tower_buf_valid_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_address1),
+    .ce1(tower_buf_valid_5_ce1),
+    .we1(tower_buf_valid_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_6_address0),
+    .ce0(tower_buf_valid_6_ce0),
+    .q0(tower_buf_valid_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_address1),
+    .ce1(tower_buf_valid_6_ce1),
+    .we1(tower_buf_valid_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+tower_buf_valid_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_7_address0),
+    .ce0(tower_buf_valid_7_ce0),
+    .q0(tower_buf_valid_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_address1),
+    .ce1(tower_buf_valid_7_ce1),
+    .we1(tower_buf_valid_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_0_address0),
+    .ce0(cand_bank_eta_ce0),
+    .q0(cand_bank_eta_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_address1),
+    .ce1(cand_bank_eta_ce1),
+    .we1(cand_bank_eta_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_1_address0),
+    .ce0(cand_bank_eta_1_ce0),
+    .q0(cand_bank_eta_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_address1),
+    .ce1(cand_bank_eta_1_ce1),
+    .we1(cand_bank_eta_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_2_address0),
+    .ce0(cand_bank_eta_2_ce0),
+    .q0(cand_bank_eta_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_address1),
+    .ce1(cand_bank_eta_2_ce1),
+    .we1(cand_bank_eta_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_3_address0),
+    .ce0(cand_bank_eta_3_ce0),
+    .q0(cand_bank_eta_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_address1),
+    .ce1(cand_bank_eta_3_ce1),
+    .we1(cand_bank_eta_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_4_address0),
+    .ce0(cand_bank_eta_4_ce0),
+    .q0(cand_bank_eta_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_address1),
+    .ce1(cand_bank_eta_4_ce1),
+    .we1(cand_bank_eta_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_5_address0),
+    .ce0(cand_bank_eta_5_ce0),
+    .q0(cand_bank_eta_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_address1),
+    .ce1(cand_bank_eta_5_ce1),
+    .we1(cand_bank_eta_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_6_address0),
+    .ce0(cand_bank_eta_6_ce0),
+    .q0(cand_bank_eta_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_address1),
+    .ce1(cand_bank_eta_6_ce1),
+    .we1(cand_bank_eta_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_d1)
+);
+
+jetFinder_tower_buf_eta_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 7 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_eta_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_7_address0),
+    .ce0(cand_bank_eta_7_ce0),
+    .q0(cand_bank_eta_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_address1),
+    .ce1(cand_bank_eta_7_ce1),
+    .we1(cand_bank_eta_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_0_address0),
+    .ce0(cand_bank_phi_ce0),
+    .q0(cand_bank_phi_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_address1),
+    .ce1(cand_bank_phi_ce1),
+    .we1(cand_bank_phi_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_1_address0),
+    .ce0(cand_bank_phi_1_ce0),
+    .q0(cand_bank_phi_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_address1),
+    .ce1(cand_bank_phi_1_ce1),
+    .we1(cand_bank_phi_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_2_address0),
+    .ce0(cand_bank_phi_2_ce0),
+    .q0(cand_bank_phi_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_address1),
+    .ce1(cand_bank_phi_2_ce1),
+    .we1(cand_bank_phi_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_3_address0),
+    .ce0(cand_bank_phi_3_ce0),
+    .q0(cand_bank_phi_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_address1),
+    .ce1(cand_bank_phi_3_ce1),
+    .we1(cand_bank_phi_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_4_address0),
+    .ce0(cand_bank_phi_4_ce0),
+    .q0(cand_bank_phi_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_address1),
+    .ce1(cand_bank_phi_4_ce1),
+    .we1(cand_bank_phi_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_5_address0),
+    .ce0(cand_bank_phi_5_ce0),
+    .q0(cand_bank_phi_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_address1),
+    .ce1(cand_bank_phi_5_ce1),
+    .we1(cand_bank_phi_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_6_address0),
+    .ce0(cand_bank_phi_6_ce0),
+    .q0(cand_bank_phi_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_address1),
+    .ce1(cand_bank_phi_6_ce1),
+    .we1(cand_bank_phi_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_d1)
+);
+
+jetFinder_tower_buf_phi_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 6 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_phi_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_7_address0),
+    .ce0(cand_bank_phi_7_ce0),
+    .q0(cand_bank_phi_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_address1),
+    .ce1(cand_bank_phi_7_ce1),
+    .we1(cand_bank_phi_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_0_address0),
+    .ce0(cand_bank_pt_ce0),
+    .q0(cand_bank_pt_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_address1),
+    .ce1(cand_bank_pt_ce1),
+    .we1(cand_bank_pt_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_1_address0),
+    .ce0(cand_bank_pt_1_ce0),
+    .q0(cand_bank_pt_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_address1),
+    .ce1(cand_bank_pt_1_ce1),
+    .we1(cand_bank_pt_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_2_address0),
+    .ce0(cand_bank_pt_2_ce0),
+    .q0(cand_bank_pt_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_address1),
+    .ce1(cand_bank_pt_2_ce1),
+    .we1(cand_bank_pt_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_3_address0),
+    .ce0(cand_bank_pt_3_ce0),
+    .q0(cand_bank_pt_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_address1),
+    .ce1(cand_bank_pt_3_ce1),
+    .we1(cand_bank_pt_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_4_address0),
+    .ce0(cand_bank_pt_4_ce0),
+    .q0(cand_bank_pt_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_address1),
+    .ce1(cand_bank_pt_4_ce1),
+    .we1(cand_bank_pt_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_5_address0),
+    .ce0(cand_bank_pt_5_ce0),
+    .q0(cand_bank_pt_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_address1),
+    .ce1(cand_bank_pt_5_ce1),
+    .we1(cand_bank_pt_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_6_address0),
+    .ce0(cand_bank_pt_6_ce0),
+    .q0(cand_bank_pt_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_address1),
+    .ce1(cand_bank_pt_6_ce1),
+    .we1(cand_bank_pt_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_d1)
+);
+
+jetFinder_tower_buf_pt_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 13 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_pt_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_7_address0),
+    .ce0(cand_bank_pt_7_ce0),
+    .q0(cand_bank_pt_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_address1),
+    .ce1(cand_bank_pt_7_ce1),
+    .we1(cand_bank_pt_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_0_address0),
+    .ce0(cand_bank_flags_ce0),
+    .q0(cand_bank_flags_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_address1),
+    .ce1(cand_bank_flags_ce1),
+    .we1(cand_bank_flags_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_1_address0),
+    .ce0(cand_bank_flags_1_ce0),
+    .q0(cand_bank_flags_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_address1),
+    .ce1(cand_bank_flags_1_ce1),
+    .we1(cand_bank_flags_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_2_address0),
+    .ce0(cand_bank_flags_2_ce0),
+    .q0(cand_bank_flags_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_address1),
+    .ce1(cand_bank_flags_2_ce1),
+    .we1(cand_bank_flags_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_3_address0),
+    .ce0(cand_bank_flags_3_ce0),
+    .q0(cand_bank_flags_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_address1),
+    .ce1(cand_bank_flags_3_ce1),
+    .we1(cand_bank_flags_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_4_address0),
+    .ce0(cand_bank_flags_4_ce0),
+    .q0(cand_bank_flags_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_address1),
+    .ce1(cand_bank_flags_4_ce1),
+    .we1(cand_bank_flags_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_5_address0),
+    .ce0(cand_bank_flags_5_ce0),
+    .q0(cand_bank_flags_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_address1),
+    .ce1(cand_bank_flags_5_ce1),
+    .we1(cand_bank_flags_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_6_address0),
+    .ce0(cand_bank_flags_6_ce0),
+    .q0(cand_bank_flags_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_address1),
+    .ce1(cand_bank_flags_6_ce1),
+    .we1(cand_bank_flags_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_d1)
+);
+
+jetFinder_cand_bank_flags_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 9 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_flags_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_7_address0),
+    .ce0(cand_bank_flags_7_ce0),
+    .q0(cand_bank_flags_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_address1),
+    .ce1(cand_bank_flags_7_ce1),
+    .we1(cand_bank_flags_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_0_address0),
+    .ce0(cand_bank_valid_ce0),
+    .q0(cand_bank_valid_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_address1),
+    .ce1(cand_bank_valid_ce1),
+    .we1(cand_bank_valid_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_1_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_1_address0),
+    .ce0(cand_bank_valid_1_ce0),
+    .q0(cand_bank_valid_1_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_address1),
+    .ce1(cand_bank_valid_1_ce1),
+    .we1(cand_bank_valid_1_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_2_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_2_address0),
+    .ce0(cand_bank_valid_2_ce0),
+    .q0(cand_bank_valid_2_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_address1),
+    .ce1(cand_bank_valid_2_ce1),
+    .we1(cand_bank_valid_2_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_3_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_3_address0),
+    .ce0(cand_bank_valid_3_ce0),
+    .q0(cand_bank_valid_3_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_address1),
+    .ce1(cand_bank_valid_3_ce1),
+    .we1(cand_bank_valid_3_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_4_address0),
+    .ce0(cand_bank_valid_4_ce0),
+    .q0(cand_bank_valid_4_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_address1),
+    .ce1(cand_bank_valid_4_ce1),
+    .we1(cand_bank_valid_4_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_5_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_5_address0),
+    .ce0(cand_bank_valid_5_ce0),
+    .q0(cand_bank_valid_5_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_address1),
+    .ce1(cand_bank_valid_5_ce1),
+    .we1(cand_bank_valid_5_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_6_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_6_address0),
+    .ce0(cand_bank_valid_6_ce0),
+    .q0(cand_bank_valid_6_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_address1),
+    .ce1(cand_bank_valid_6_ce1),
+    .we1(cand_bank_valid_6_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_d1)
+);
+
+jetFinder_tower_buf_valid_RAM_2P_LUTRAM_1R1W #(
+    .DataWidth( 1 ),
+    .AddressRange( 64 ),
+    .AddressWidth( 6 ))
+cand_bank_valid_7_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_7_address0),
+    .ce0(cand_bank_valid_7_ce0),
+    .q0(cand_bank_valid_7_q0),
+    .address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_address1),
+    .ce1(cand_bank_valid_7_ce1),
+    .we1(cand_bank_valid_7_we1),
+    .d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_d1)
+);
+
+jetFinder_p_anonymous_namespace_ingest_8wide grp_p_anonymous_namespace_ingest_8wide_fu_330(
     .ap_clk(ap_clk),
-    .ap_rst(ap_rst),
-    .ap_start(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start),
-    .ap_done(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_done),
-    .ap_idle(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_idle),
-    .ap_ready(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_ready),
-    .empty_15(etaC_reg_1268),
-    .empty_16(tmp_16_reg_1283),
-    .phi_assign_1(phi_assign_1_reg_1288),
-    .phi_assign_13(phi_assign_13_reg_1298),
-    .A_address0(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address0),
-    .A_ce0(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce0),
-    .A_q0(A_q0),
-    .A_address1(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address1),
-    .A_ce1(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce1),
-    .A_q1(A_q1),
-    .A_address2(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address2),
-    .A_ce2(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce2),
-    .A_q2(A_q2),
-    .A_address3(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address3),
-    .A_ce3(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce3),
-    .A_q3(A_q3),
-    .A_address4(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address4),
-    .A_ce4(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce4),
-    .A_q4(A_q4),
-    .A_address5(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address5),
-    .A_ce5(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce5),
-    .A_q5(A_q5),
-    .A_address6(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address6),
-    .A_ce6(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce6),
-    .A_q6(A_q6),
-    .A_address7(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address7),
-    .A_ce7(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce7),
-    .A_q7(A_q7),
-    .A_address8(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address8),
-    .A_ce8(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce8),
-    .A_q8(A_q8),
-    .empty_17(tmp_17_reg_1293),
-    .phi_assign_16(phi_assign_16_reg_1303),
-    .phi_assign_2(phi_assign_2_reg_1313),
-    .empty_18(tmp_19_reg_1308),
-    .phi_assign_19(phi_assign_19_reg_1318),
-    .phi_assign_3(phi_assign_3_reg_1328),
-    .empty_19(tmp_21_reg_1323),
-    .phi_assign_22(phi_assign_22_reg_1333),
-    .phi_assign_4(phi_assign_4_reg_1343),
-    .empty_20(tmp_23_reg_1338),
-    .phi_assign_25(phi_assign_25_reg_1348),
-    .phi_assign_5(phi_assign_5_reg_1358),
-    .empty_21(tmp_25_reg_1353),
-    .phi_assign_28(phi_assign_28_reg_1363),
-    .phi_assign_6(phi_assign_6_reg_1373),
-    .empty_22(tmp_27_reg_1368),
-    .phi_assign_31(phi_assign_31_reg_1378),
-    .phi_assign_7(phi_assign_7_reg_1388),
-    .empty_23(tmp_29_reg_1383),
-    .phi_assign_34(phi_assign_34_reg_1393),
-    .phi_assign_8(phi_assign_8_reg_1403),
-    .empty(tmp_31_reg_1398),
-    .phi_assign_37(phi_assign_37_reg_1408),
-    .phi_assign_9(phi_assign_9_reg_1413),
-    .sum_out(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_sum_out),
-    .sum_out_ap_vld(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_sum_out_ap_vld)
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start),
+    .ap_done(grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_done),
+    .ap_idle(grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_idle),
+    .ap_ready(grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_ready),
+    .cells_in_TVALID(cells_in_TVALID_int_regslice),
+    .cells_in_TDATA(cells_in_TDATA_int_regslice),
+    .cells_in_TREADY(grp_p_anonymous_namespace_ingest_8wide_fu_330_cells_in_TREADY),
+    .tower_buf_eta_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_address1),
+    .tower_buf_eta_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_ce1),
+    .tower_buf_eta_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_we1),
+    .tower_buf_eta_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_d1),
+    .tower_buf_eta_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_address1),
+    .tower_buf_eta_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_ce1),
+    .tower_buf_eta_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_we1),
+    .tower_buf_eta_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_d1),
+    .tower_buf_eta_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_address1),
+    .tower_buf_eta_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_ce1),
+    .tower_buf_eta_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_we1),
+    .tower_buf_eta_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_d1),
+    .tower_buf_eta_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_address1),
+    .tower_buf_eta_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_ce1),
+    .tower_buf_eta_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_we1),
+    .tower_buf_eta_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_d1),
+    .tower_buf_eta_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_address1),
+    .tower_buf_eta_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_ce1),
+    .tower_buf_eta_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_we1),
+    .tower_buf_eta_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_d1),
+    .tower_buf_eta_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_address1),
+    .tower_buf_eta_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_ce1),
+    .tower_buf_eta_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_we1),
+    .tower_buf_eta_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_d1),
+    .tower_buf_eta_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_address1),
+    .tower_buf_eta_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_ce1),
+    .tower_buf_eta_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_we1),
+    .tower_buf_eta_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_d1),
+    .tower_buf_eta_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_address1),
+    .tower_buf_eta_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_ce1),
+    .tower_buf_eta_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_we1),
+    .tower_buf_eta_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_d1),
+    .tower_buf_phi_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_address1),
+    .tower_buf_phi_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_ce1),
+    .tower_buf_phi_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_we1),
+    .tower_buf_phi_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_d1),
+    .tower_buf_phi_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_address1),
+    .tower_buf_phi_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_ce1),
+    .tower_buf_phi_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_we1),
+    .tower_buf_phi_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_d1),
+    .tower_buf_phi_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_address1),
+    .tower_buf_phi_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_ce1),
+    .tower_buf_phi_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_we1),
+    .tower_buf_phi_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_d1),
+    .tower_buf_phi_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_address1),
+    .tower_buf_phi_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_ce1),
+    .tower_buf_phi_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_we1),
+    .tower_buf_phi_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_d1),
+    .tower_buf_phi_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_address1),
+    .tower_buf_phi_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_ce1),
+    .tower_buf_phi_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_we1),
+    .tower_buf_phi_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_d1),
+    .tower_buf_phi_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_address1),
+    .tower_buf_phi_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_ce1),
+    .tower_buf_phi_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_we1),
+    .tower_buf_phi_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_d1),
+    .tower_buf_phi_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_address1),
+    .tower_buf_phi_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_ce1),
+    .tower_buf_phi_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_we1),
+    .tower_buf_phi_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_d1),
+    .tower_buf_phi_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_address1),
+    .tower_buf_phi_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_ce1),
+    .tower_buf_phi_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_we1),
+    .tower_buf_phi_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_d1),
+    .tower_buf_pt_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_address1),
+    .tower_buf_pt_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_ce1),
+    .tower_buf_pt_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_we1),
+    .tower_buf_pt_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_d1),
+    .tower_buf_pt_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_address1),
+    .tower_buf_pt_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_ce1),
+    .tower_buf_pt_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_we1),
+    .tower_buf_pt_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_d1),
+    .tower_buf_pt_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_address1),
+    .tower_buf_pt_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_ce1),
+    .tower_buf_pt_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_we1),
+    .tower_buf_pt_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_d1),
+    .tower_buf_pt_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_address1),
+    .tower_buf_pt_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_ce1),
+    .tower_buf_pt_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_we1),
+    .tower_buf_pt_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_d1),
+    .tower_buf_pt_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_address1),
+    .tower_buf_pt_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_ce1),
+    .tower_buf_pt_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_we1),
+    .tower_buf_pt_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_d1),
+    .tower_buf_pt_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_address1),
+    .tower_buf_pt_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_ce1),
+    .tower_buf_pt_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_we1),
+    .tower_buf_pt_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_d1),
+    .tower_buf_pt_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_address1),
+    .tower_buf_pt_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_ce1),
+    .tower_buf_pt_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_we1),
+    .tower_buf_pt_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_d1),
+    .tower_buf_pt_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_address1),
+    .tower_buf_pt_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_ce1),
+    .tower_buf_pt_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_we1),
+    .tower_buf_pt_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_d1),
+    .tower_buf_valid_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_address1),
+    .tower_buf_valid_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_ce1),
+    .tower_buf_valid_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_we1),
+    .tower_buf_valid_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_d1),
+    .tower_buf_valid_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_address1),
+    .tower_buf_valid_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_ce1),
+    .tower_buf_valid_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_we1),
+    .tower_buf_valid_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_d1),
+    .tower_buf_valid_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_address1),
+    .tower_buf_valid_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_ce1),
+    .tower_buf_valid_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_we1),
+    .tower_buf_valid_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_d1),
+    .tower_buf_valid_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_address1),
+    .tower_buf_valid_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_ce1),
+    .tower_buf_valid_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_we1),
+    .tower_buf_valid_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_d1),
+    .tower_buf_valid_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_address1),
+    .tower_buf_valid_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_ce1),
+    .tower_buf_valid_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_we1),
+    .tower_buf_valid_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_d1),
+    .tower_buf_valid_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_address1),
+    .tower_buf_valid_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_ce1),
+    .tower_buf_valid_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_we1),
+    .tower_buf_valid_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_d1),
+    .tower_buf_valid_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_address1),
+    .tower_buf_valid_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_ce1),
+    .tower_buf_valid_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_we1),
+    .tower_buf_valid_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_d1),
+    .tower_buf_valid_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_address1),
+    .tower_buf_valid_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_ce1),
+    .tower_buf_valid_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_we1),
+    .tower_buf_valid_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_d1),
+    .cand_bank_eta_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_address1),
+    .cand_bank_eta_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_ce1),
+    .cand_bank_eta_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_we1),
+    .cand_bank_eta_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_d1),
+    .cand_bank_eta_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_address1),
+    .cand_bank_eta_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_ce1),
+    .cand_bank_eta_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_we1),
+    .cand_bank_eta_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_d1),
+    .cand_bank_eta_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_address1),
+    .cand_bank_eta_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_ce1),
+    .cand_bank_eta_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_we1),
+    .cand_bank_eta_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_d1),
+    .cand_bank_eta_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_address1),
+    .cand_bank_eta_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_ce1),
+    .cand_bank_eta_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_we1),
+    .cand_bank_eta_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_d1),
+    .cand_bank_eta_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_address1),
+    .cand_bank_eta_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_ce1),
+    .cand_bank_eta_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_we1),
+    .cand_bank_eta_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_d1),
+    .cand_bank_eta_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_address1),
+    .cand_bank_eta_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_ce1),
+    .cand_bank_eta_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_we1),
+    .cand_bank_eta_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_d1),
+    .cand_bank_eta_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_address1),
+    .cand_bank_eta_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_ce1),
+    .cand_bank_eta_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_we1),
+    .cand_bank_eta_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_d1),
+    .cand_bank_eta_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_address1),
+    .cand_bank_eta_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_ce1),
+    .cand_bank_eta_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_we1),
+    .cand_bank_eta_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_d1),
+    .cand_bank_phi_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_address1),
+    .cand_bank_phi_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_ce1),
+    .cand_bank_phi_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_we1),
+    .cand_bank_phi_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_d1),
+    .cand_bank_phi_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_address1),
+    .cand_bank_phi_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_ce1),
+    .cand_bank_phi_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_we1),
+    .cand_bank_phi_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_d1),
+    .cand_bank_phi_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_address1),
+    .cand_bank_phi_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_ce1),
+    .cand_bank_phi_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_we1),
+    .cand_bank_phi_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_d1),
+    .cand_bank_phi_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_address1),
+    .cand_bank_phi_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_ce1),
+    .cand_bank_phi_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_we1),
+    .cand_bank_phi_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_d1),
+    .cand_bank_phi_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_address1),
+    .cand_bank_phi_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_ce1),
+    .cand_bank_phi_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_we1),
+    .cand_bank_phi_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_d1),
+    .cand_bank_phi_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_address1),
+    .cand_bank_phi_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_ce1),
+    .cand_bank_phi_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_we1),
+    .cand_bank_phi_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_d1),
+    .cand_bank_phi_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_address1),
+    .cand_bank_phi_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_ce1),
+    .cand_bank_phi_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_we1),
+    .cand_bank_phi_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_d1),
+    .cand_bank_phi_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_address1),
+    .cand_bank_phi_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_ce1),
+    .cand_bank_phi_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_we1),
+    .cand_bank_phi_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_d1),
+    .cand_bank_pt_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_address1),
+    .cand_bank_pt_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_ce1),
+    .cand_bank_pt_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_we1),
+    .cand_bank_pt_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_d1),
+    .cand_bank_pt_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_address1),
+    .cand_bank_pt_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_ce1),
+    .cand_bank_pt_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_we1),
+    .cand_bank_pt_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_d1),
+    .cand_bank_pt_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_address1),
+    .cand_bank_pt_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_ce1),
+    .cand_bank_pt_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_we1),
+    .cand_bank_pt_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_d1),
+    .cand_bank_pt_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_address1),
+    .cand_bank_pt_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_ce1),
+    .cand_bank_pt_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_we1),
+    .cand_bank_pt_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_d1),
+    .cand_bank_pt_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_address1),
+    .cand_bank_pt_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_ce1),
+    .cand_bank_pt_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_we1),
+    .cand_bank_pt_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_d1),
+    .cand_bank_pt_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_address1),
+    .cand_bank_pt_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_ce1),
+    .cand_bank_pt_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_we1),
+    .cand_bank_pt_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_d1),
+    .cand_bank_pt_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_address1),
+    .cand_bank_pt_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_ce1),
+    .cand_bank_pt_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_we1),
+    .cand_bank_pt_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_d1),
+    .cand_bank_pt_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_address1),
+    .cand_bank_pt_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_ce1),
+    .cand_bank_pt_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_we1),
+    .cand_bank_pt_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_d1),
+    .cand_bank_flags_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_address1),
+    .cand_bank_flags_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_ce1),
+    .cand_bank_flags_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_we1),
+    .cand_bank_flags_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_d1),
+    .cand_bank_flags_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_address1),
+    .cand_bank_flags_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_ce1),
+    .cand_bank_flags_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_we1),
+    .cand_bank_flags_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_d1),
+    .cand_bank_flags_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_address1),
+    .cand_bank_flags_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_ce1),
+    .cand_bank_flags_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_we1),
+    .cand_bank_flags_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_d1),
+    .cand_bank_flags_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_address1),
+    .cand_bank_flags_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_ce1),
+    .cand_bank_flags_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_we1),
+    .cand_bank_flags_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_d1),
+    .cand_bank_flags_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_address1),
+    .cand_bank_flags_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_ce1),
+    .cand_bank_flags_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_we1),
+    .cand_bank_flags_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_d1),
+    .cand_bank_flags_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_address1),
+    .cand_bank_flags_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_ce1),
+    .cand_bank_flags_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_we1),
+    .cand_bank_flags_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_d1),
+    .cand_bank_flags_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_address1),
+    .cand_bank_flags_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_ce1),
+    .cand_bank_flags_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_we1),
+    .cand_bank_flags_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_d1),
+    .cand_bank_flags_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_address1),
+    .cand_bank_flags_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_ce1),
+    .cand_bank_flags_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_we1),
+    .cand_bank_flags_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_d1),
+    .cand_bank_valid_0_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_address1),
+    .cand_bank_valid_0_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_ce1),
+    .cand_bank_valid_0_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_we1),
+    .cand_bank_valid_0_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_d1),
+    .cand_bank_valid_1_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_address1),
+    .cand_bank_valid_1_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_ce1),
+    .cand_bank_valid_1_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_we1),
+    .cand_bank_valid_1_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_d1),
+    .cand_bank_valid_2_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_address1),
+    .cand_bank_valid_2_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_ce1),
+    .cand_bank_valid_2_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_we1),
+    .cand_bank_valid_2_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_d1),
+    .cand_bank_valid_3_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_address1),
+    .cand_bank_valid_3_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_ce1),
+    .cand_bank_valid_3_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_we1),
+    .cand_bank_valid_3_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_d1),
+    .cand_bank_valid_4_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_address1),
+    .cand_bank_valid_4_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_ce1),
+    .cand_bank_valid_4_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_we1),
+    .cand_bank_valid_4_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_d1),
+    .cand_bank_valid_5_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_address1),
+    .cand_bank_valid_5_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_ce1),
+    .cand_bank_valid_5_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_we1),
+    .cand_bank_valid_5_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_d1),
+    .cand_bank_valid_6_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_address1),
+    .cand_bank_valid_6_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_ce1),
+    .cand_bank_valid_6_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_we1),
+    .cand_bank_valid_6_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_d1),
+    .cand_bank_valid_7_address1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_address1),
+    .cand_bank_valid_7_ce1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_ce1),
+    .cand_bank_valid_7_we1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_we1),
+    .cand_bank_valid_7_d1(grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_d1),
+    .ap_return_0(grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_return_0),
+    .ap_return_1(grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_return_1)
+);
+
+jetFinder_p_anonymous_namespace_eval_and_emit grp_p_anonymous_namespace_eval_and_emit_fu_408(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start),
+    .ap_done(grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_done),
+    .ap_idle(grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_idle),
+    .ap_ready(grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_ready),
+    .tower_buf_eta_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_0_address0),
+    .tower_buf_eta_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_0_ce0),
+    .tower_buf_eta_0_q0(tower_buf_eta_q0),
+    .tower_buf_eta_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_1_address0),
+    .tower_buf_eta_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_1_ce0),
+    .tower_buf_eta_1_q0(tower_buf_eta_1_q0),
+    .tower_buf_eta_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_2_address0),
+    .tower_buf_eta_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_2_ce0),
+    .tower_buf_eta_2_q0(tower_buf_eta_2_q0),
+    .tower_buf_eta_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_3_address0),
+    .tower_buf_eta_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_3_ce0),
+    .tower_buf_eta_3_q0(tower_buf_eta_3_q0),
+    .tower_buf_eta_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_4_address0),
+    .tower_buf_eta_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_4_ce0),
+    .tower_buf_eta_4_q0(tower_buf_eta_4_q0),
+    .tower_buf_eta_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_5_address0),
+    .tower_buf_eta_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_5_ce0),
+    .tower_buf_eta_5_q0(tower_buf_eta_5_q0),
+    .tower_buf_eta_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_6_address0),
+    .tower_buf_eta_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_6_ce0),
+    .tower_buf_eta_6_q0(tower_buf_eta_6_q0),
+    .tower_buf_eta_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_7_address0),
+    .tower_buf_eta_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_7_ce0),
+    .tower_buf_eta_7_q0(tower_buf_eta_7_q0),
+    .tower_buf_phi_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_0_address0),
+    .tower_buf_phi_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_0_ce0),
+    .tower_buf_phi_0_q0(tower_buf_phi_q0),
+    .tower_buf_phi_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_1_address0),
+    .tower_buf_phi_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_1_ce0),
+    .tower_buf_phi_1_q0(tower_buf_phi_1_q0),
+    .tower_buf_phi_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_2_address0),
+    .tower_buf_phi_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_2_ce0),
+    .tower_buf_phi_2_q0(tower_buf_phi_2_q0),
+    .tower_buf_phi_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_3_address0),
+    .tower_buf_phi_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_3_ce0),
+    .tower_buf_phi_3_q0(tower_buf_phi_3_q0),
+    .tower_buf_phi_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_4_address0),
+    .tower_buf_phi_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_4_ce0),
+    .tower_buf_phi_4_q0(tower_buf_phi_4_q0),
+    .tower_buf_phi_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_5_address0),
+    .tower_buf_phi_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_5_ce0),
+    .tower_buf_phi_5_q0(tower_buf_phi_5_q0),
+    .tower_buf_phi_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_6_address0),
+    .tower_buf_phi_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_6_ce0),
+    .tower_buf_phi_6_q0(tower_buf_phi_6_q0),
+    .tower_buf_phi_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_7_address0),
+    .tower_buf_phi_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_7_ce0),
+    .tower_buf_phi_7_q0(tower_buf_phi_7_q0),
+    .tower_buf_pt_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_0_address0),
+    .tower_buf_pt_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_0_ce0),
+    .tower_buf_pt_0_q0(tower_buf_pt_q0),
+    .tower_buf_pt_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_1_address0),
+    .tower_buf_pt_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_1_ce0),
+    .tower_buf_pt_1_q0(tower_buf_pt_1_q0),
+    .tower_buf_pt_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_2_address0),
+    .tower_buf_pt_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_2_ce0),
+    .tower_buf_pt_2_q0(tower_buf_pt_2_q0),
+    .tower_buf_pt_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_3_address0),
+    .tower_buf_pt_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_3_ce0),
+    .tower_buf_pt_3_q0(tower_buf_pt_3_q0),
+    .tower_buf_pt_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_4_address0),
+    .tower_buf_pt_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_4_ce0),
+    .tower_buf_pt_4_q0(tower_buf_pt_4_q0),
+    .tower_buf_pt_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_5_address0),
+    .tower_buf_pt_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_5_ce0),
+    .tower_buf_pt_5_q0(tower_buf_pt_5_q0),
+    .tower_buf_pt_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_6_address0),
+    .tower_buf_pt_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_6_ce0),
+    .tower_buf_pt_6_q0(tower_buf_pt_6_q0),
+    .tower_buf_pt_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_7_address0),
+    .tower_buf_pt_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_7_ce0),
+    .tower_buf_pt_7_q0(tower_buf_pt_7_q0),
+    .tower_buf_valid_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_0_address0),
+    .tower_buf_valid_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_0_ce0),
+    .tower_buf_valid_0_q0(tower_buf_valid_q0),
+    .tower_buf_valid_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_1_address0),
+    .tower_buf_valid_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_1_ce0),
+    .tower_buf_valid_1_q0(tower_buf_valid_1_q0),
+    .tower_buf_valid_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_2_address0),
+    .tower_buf_valid_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_2_ce0),
+    .tower_buf_valid_2_q0(tower_buf_valid_2_q0),
+    .tower_buf_valid_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_3_address0),
+    .tower_buf_valid_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_3_ce0),
+    .tower_buf_valid_3_q0(tower_buf_valid_3_q0),
+    .tower_buf_valid_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_4_address0),
+    .tower_buf_valid_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_4_ce0),
+    .tower_buf_valid_4_q0(tower_buf_valid_4_q0),
+    .tower_buf_valid_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_5_address0),
+    .tower_buf_valid_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_5_ce0),
+    .tower_buf_valid_5_q0(tower_buf_valid_5_q0),
+    .tower_buf_valid_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_6_address0),
+    .tower_buf_valid_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_6_ce0),
+    .tower_buf_valid_6_q0(tower_buf_valid_6_q0),
+    .tower_buf_valid_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_7_address0),
+    .tower_buf_valid_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_7_ce0),
+    .tower_buf_valid_7_q0(tower_buf_valid_7_q0),
+    .cand_bank_eta_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_0_address0),
+    .cand_bank_eta_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_0_ce0),
+    .cand_bank_eta_0_q0(cand_bank_eta_q0),
+    .cand_bank_eta_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_1_address0),
+    .cand_bank_eta_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_1_ce0),
+    .cand_bank_eta_1_q0(cand_bank_eta_1_q0),
+    .cand_bank_eta_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_2_address0),
+    .cand_bank_eta_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_2_ce0),
+    .cand_bank_eta_2_q0(cand_bank_eta_2_q0),
+    .cand_bank_eta_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_3_address0),
+    .cand_bank_eta_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_3_ce0),
+    .cand_bank_eta_3_q0(cand_bank_eta_3_q0),
+    .cand_bank_eta_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_4_address0),
+    .cand_bank_eta_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_4_ce0),
+    .cand_bank_eta_4_q0(cand_bank_eta_4_q0),
+    .cand_bank_eta_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_5_address0),
+    .cand_bank_eta_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_5_ce0),
+    .cand_bank_eta_5_q0(cand_bank_eta_5_q0),
+    .cand_bank_eta_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_6_address0),
+    .cand_bank_eta_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_6_ce0),
+    .cand_bank_eta_6_q0(cand_bank_eta_6_q0),
+    .cand_bank_eta_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_7_address0),
+    .cand_bank_eta_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_7_ce0),
+    .cand_bank_eta_7_q0(cand_bank_eta_7_q0),
+    .cand_bank_phi_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_0_address0),
+    .cand_bank_phi_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_0_ce0),
+    .cand_bank_phi_0_q0(cand_bank_phi_q0),
+    .cand_bank_phi_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_1_address0),
+    .cand_bank_phi_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_1_ce0),
+    .cand_bank_phi_1_q0(cand_bank_phi_1_q0),
+    .cand_bank_phi_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_2_address0),
+    .cand_bank_phi_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_2_ce0),
+    .cand_bank_phi_2_q0(cand_bank_phi_2_q0),
+    .cand_bank_phi_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_3_address0),
+    .cand_bank_phi_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_3_ce0),
+    .cand_bank_phi_3_q0(cand_bank_phi_3_q0),
+    .cand_bank_phi_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_4_address0),
+    .cand_bank_phi_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_4_ce0),
+    .cand_bank_phi_4_q0(cand_bank_phi_4_q0),
+    .cand_bank_phi_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_5_address0),
+    .cand_bank_phi_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_5_ce0),
+    .cand_bank_phi_5_q0(cand_bank_phi_5_q0),
+    .cand_bank_phi_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_6_address0),
+    .cand_bank_phi_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_6_ce0),
+    .cand_bank_phi_6_q0(cand_bank_phi_6_q0),
+    .cand_bank_phi_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_7_address0),
+    .cand_bank_phi_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_7_ce0),
+    .cand_bank_phi_7_q0(cand_bank_phi_7_q0),
+    .cand_bank_pt_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_0_address0),
+    .cand_bank_pt_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_0_ce0),
+    .cand_bank_pt_0_q0(cand_bank_pt_q0),
+    .cand_bank_pt_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_1_address0),
+    .cand_bank_pt_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_1_ce0),
+    .cand_bank_pt_1_q0(cand_bank_pt_1_q0),
+    .cand_bank_pt_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_2_address0),
+    .cand_bank_pt_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_2_ce0),
+    .cand_bank_pt_2_q0(cand_bank_pt_2_q0),
+    .cand_bank_pt_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_3_address0),
+    .cand_bank_pt_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_3_ce0),
+    .cand_bank_pt_3_q0(cand_bank_pt_3_q0),
+    .cand_bank_pt_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_4_address0),
+    .cand_bank_pt_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_4_ce0),
+    .cand_bank_pt_4_q0(cand_bank_pt_4_q0),
+    .cand_bank_pt_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_5_address0),
+    .cand_bank_pt_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_5_ce0),
+    .cand_bank_pt_5_q0(cand_bank_pt_5_q0),
+    .cand_bank_pt_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_6_address0),
+    .cand_bank_pt_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_6_ce0),
+    .cand_bank_pt_6_q0(cand_bank_pt_6_q0),
+    .cand_bank_pt_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_7_address0),
+    .cand_bank_pt_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_7_ce0),
+    .cand_bank_pt_7_q0(cand_bank_pt_7_q0),
+    .cand_bank_flags_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_0_address0),
+    .cand_bank_flags_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_0_ce0),
+    .cand_bank_flags_0_q0(cand_bank_flags_q0),
+    .cand_bank_flags_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_1_address0),
+    .cand_bank_flags_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_1_ce0),
+    .cand_bank_flags_1_q0(cand_bank_flags_1_q0),
+    .cand_bank_flags_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_2_address0),
+    .cand_bank_flags_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_2_ce0),
+    .cand_bank_flags_2_q0(cand_bank_flags_2_q0),
+    .cand_bank_flags_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_3_address0),
+    .cand_bank_flags_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_3_ce0),
+    .cand_bank_flags_3_q0(cand_bank_flags_3_q0),
+    .cand_bank_flags_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_4_address0),
+    .cand_bank_flags_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_4_ce0),
+    .cand_bank_flags_4_q0(cand_bank_flags_4_q0),
+    .cand_bank_flags_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_5_address0),
+    .cand_bank_flags_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_5_ce0),
+    .cand_bank_flags_5_q0(cand_bank_flags_5_q0),
+    .cand_bank_flags_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_6_address0),
+    .cand_bank_flags_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_6_ce0),
+    .cand_bank_flags_6_q0(cand_bank_flags_6_q0),
+    .cand_bank_flags_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_7_address0),
+    .cand_bank_flags_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_7_ce0),
+    .cand_bank_flags_7_q0(cand_bank_flags_7_q0),
+    .cand_bank_valid_0_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_0_address0),
+    .cand_bank_valid_0_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_0_ce0),
+    .cand_bank_valid_0_q0(cand_bank_valid_q0),
+    .cand_bank_valid_1_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_1_address0),
+    .cand_bank_valid_1_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_1_ce0),
+    .cand_bank_valid_1_q0(cand_bank_valid_1_q0),
+    .cand_bank_valid_2_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_2_address0),
+    .cand_bank_valid_2_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_2_ce0),
+    .cand_bank_valid_2_q0(cand_bank_valid_2_q0),
+    .cand_bank_valid_3_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_3_address0),
+    .cand_bank_valid_3_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_3_ce0),
+    .cand_bank_valid_3_q0(cand_bank_valid_3_q0),
+    .cand_bank_valid_4_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_4_address0),
+    .cand_bank_valid_4_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_4_ce0),
+    .cand_bank_valid_4_q0(cand_bank_valid_4_q0),
+    .cand_bank_valid_5_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_5_address0),
+    .cand_bank_valid_5_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_5_ce0),
+    .cand_bank_valid_5_q0(cand_bank_valid_5_q0),
+    .cand_bank_valid_6_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_6_address0),
+    .cand_bank_valid_6_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_6_ce0),
+    .cand_bank_valid_6_q0(cand_bank_valid_6_q0),
+    .cand_bank_valid_7_address0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_7_address0),
+    .cand_bank_valid_7_ce0(grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_7_ce0),
+    .cand_bank_valid_7_q0(cand_bank_valid_7_q0),
+    .numBeats(numBeats_reg_498),
+    .numCands(numCands_reg_503),
+    .seeds_out_TDATA(grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TDATA),
+    .seeds_out_TVALID(grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TVALID),
+    .seeds_out_TREADY(grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TREADY),
+    .jets_out_TDATA(grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TDATA),
+    .jets_out_TVALID(grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TVALID),
+    .jets_out_TREADY(grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TREADY)
+);
+
+jetFinder_regslice_both #(
+    .DataWidth( 376 ))
+regslice_both_cells_in_U(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .data_in(cells_in_TDATA),
+    .vld_in(cells_in_TVALID),
+    .ack_in(regslice_both_cells_in_U_ack_in),
+    .data_out(cells_in_TDATA_int_regslice),
+    .vld_out(cells_in_TVALID_int_regslice),
+    .ack_out(cells_in_TREADY_int_regslice),
+    .apdone_blk(regslice_both_cells_in_U_apdone_blk)
+);
+
+jetFinder_regslice_both #(
+    .DataWidth( 376 ))
+regslice_both_seeds_out_U(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .data_in(grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TDATA),
+    .vld_in(grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TVALID),
+    .ack_in(seeds_out_TREADY_int_regslice),
+    .data_out(seeds_out_TDATA),
+    .vld_out(regslice_both_seeds_out_U_vld_out),
+    .ack_out(seeds_out_TREADY),
+    .apdone_blk(regslice_both_seeds_out_U_apdone_blk)
+);
+
+jetFinder_regslice_both #(
+    .DataWidth( 376 ))
+regslice_both_jets_out_U(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .data_in(grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TDATA),
+    .vld_in(grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TVALID),
+    .ack_in(jets_out_TREADY_int_regslice),
+    .data_out(jets_out_TDATA),
+    .vld_out(regslice_both_jets_out_U_vld_out),
+    .ack_out(jets_out_TREADY),
+    .apdone_blk(regslice_both_jets_out_U_apdone_blk)
 );
 
 always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
+    if (ap_rst_n_inv == 1'b1) begin
         ap_CS_fsm <= ap_ST_fsm_state1;
     end else begin
         ap_CS_fsm <= ap_NS_fsm;
@@ -638,453 +2568,35 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
-        grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start_reg <= 1'b0;
+    if (ap_rst_n_inv == 1'b1) begin
+        grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start_reg <= 1'b0;
     end else begin
-        if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start_reg <= 1'b1;
-        end else if ((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_ready == 1'b1)) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start_reg <= 1'b0;
+        if ((1'b1 == ap_CS_fsm_state4)) begin
+            grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start_reg <= 1'b1;
+        end else if ((grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_ready == 1'b1)) begin
+            grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
-        grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start_reg <= 1'b0;
+    if (ap_rst_n_inv == 1'b1) begin
+        grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start_reg <= 1'b0;
     end else begin
-        if ((1'b1 == ap_CS_fsm_state3)) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start_reg <= 1'b1;
-        end else if ((grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_ready == 1'b1)) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start_reg <= 1'b0;
+        if ((1'b1 == ap_CS_fsm_state2)) begin
+            grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start_reg <= 1'b1;
+        end else if ((grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_ready == 1'b1)) begin
+            grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
-        grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start_reg <= 1'b0;
-    end else begin
-        if ((1'b1 == ap_CS_fsm_state6)) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start_reg <= 1'b1;
-        end else if ((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_ready == 1'b1)) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start_reg <= 1'b0;
-        end
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        numBeats_reg_498 <= grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_return_0;
+        numCands_reg_503 <= grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_return_1;
     end
 end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
-        grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start_reg <= 1'b0;
-    end else begin
-        if ((1'b1 == ap_CS_fsm_state10)) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start_reg <= 1'b1;
-        end else if ((grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_ready == 1'b1)) begin
-            grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start_reg <= 1'b0;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((icmp_ln77_fu_486_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state9))) begin
-        count_0_lcssa_i_reg_264 <= count_3_fu_186;
-    end else if (((icmp_ln69_fu_393_p2 == 1'd0) & (icmp_ln57_fu_372_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state5))) begin
-        count_0_lcssa_i_reg_264 <= 32'd0;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((icmp_ln69_fu_393_p2 == 1'd1) & (icmp_ln57_fu_372_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state5))) begin
-        count_3_fu_186 <= 32'd0;
-    end else if (((1'd1 == and_ln90_fu_1055_p2) & (1'b1 == ap_CS_fsm_state12))) begin
-        count_3_fu_186 <= count_5_fu_1074_p2;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state4_on_subcall_done) & (1'b1 == ap_CS_fsm_state4))) begin
-        count_fu_174 <= 32'd0;
-    end else if (((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_count_2_out_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
-        count_fu_174 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_count_2_out;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_state4_on_subcall_done) & (1'b1 == ap_CS_fsm_state4))) begin
-        eta_fu_178 <= 7'd0;
-    end else if (((icmp_ln57_fu_372_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state5))) begin
-        eta_fu_178 <= empty_27_fu_378_p2;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((icmp_ln69_fu_393_p2 == 1'd1) & (icmp_ln57_fu_372_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state5))) begin
-        s_fu_182 <= 31'd0;
-    end else if ((1'b1 == ap_CS_fsm_state13)) begin
-        s_fu_182 <= add_ln77_reg_1253;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        add_ln77_reg_1253 <= add_ln77_fu_491_p2;
-        count_4_reg_1244 <= count_3_fu_186;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state12)) begin
-        and_ln90_reg_1421 <= and_ln90_fu_1055_p2;
-        trunc_ln95_reg_1430 <= trunc_ln95_fu_1071_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        count_load_1_reg_1192 <= count_fu_174;
-        empty_27_reg_1186 <= empty_27_fu_378_p2;
-        eta_1_reg_1175 <= eta_fu_178;
-        seeds_addr_reg_1214 <= zext_ln70_fu_405_p1;
-        trunc_ln77_reg_1219 <= trunc_ln77_fu_410_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state6)) begin
-        empty_28_reg_1229 <= empty_28_fu_435_p2;
-        tmp_5_reg_1224[12 : 6] <= tmp_5_fu_424_p3[12 : 6];
-        tmp_6_reg_1234[12 : 6] <= tmp_6_fu_446_p3[12 : 6];
-        tmp_7_reg_1239[12 : 6] <= tmp_7_fu_455_p3[12 : 6];
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state2)) begin
-        empty_reg_1149 <= empty_fu_349_p1;
-        icmp_ln20_reg_1154 <= icmp_ln20_fu_353_p2;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state10)) begin
-        etaC_reg_1268 <= etaC_fu_502_p1;
-        phi_assign_13_reg_1298 <= phi_assign_13_fu_598_p3;
-        phi_assign_16_reg_1303 <= phi_assign_16_fu_607_p2;
-        phi_assign_19_reg_1318 <= phi_assign_19_fu_664_p2;
-        phi_assign_1_reg_1288 <= phi_assign_1_fu_550_p2;
-        phi_assign_22_reg_1333 <= phi_assign_22_fu_721_p2;
-        phi_assign_25_reg_1348 <= phi_assign_25_fu_768_p2;
-        phi_assign_28_reg_1363 <= phi_assign_28_fu_825_p2;
-        phi_assign_2_reg_1313 <= phi_assign_2_fu_655_p3;
-        phi_assign_31_reg_1378 <= phi_assign_31_fu_882_p2;
-        phi_assign_34_reg_1393 <= phi_assign_34_fu_939_p2;
-        phi_assign_37_reg_1408 <= phi_assign_37_fu_996_p2;
-        phi_assign_3_reg_1328 <= phi_assign_3_fu_712_p3;
-        phi_assign_4_reg_1343 <= phi_assign_4_fu_759_p3;
-        phi_assign_5_reg_1358 <= phi_assign_5_fu_816_p3;
-        phi_assign_6_reg_1373 <= phi_assign_6_fu_873_p3;
-        phi_assign_7_reg_1388 <= phi_assign_7_fu_930_p3;
-        phi_assign_8_reg_1403 <= phi_assign_8_fu_987_p3;
-        phi_assign_9_reg_1413 <= phi_assign_9_fu_1025_p3;
-        seeds_load_1_reg_1263 <= seeds_q0;
-        tmp_16_reg_1283 <= phi_assign_fu_531_p2[32'd31];
-        tmp_17_reg_1293 <= phi_assign_15_fu_557_p2[32'd31];
-        tmp_19_reg_1308 <= phi_assign_18_fu_614_p2[32'd31];
-        tmp_21_reg_1323 <= phi_assign_21_fu_671_p2[32'd31];
-        tmp_23_reg_1338 <= seeds_q0[32'd63];
-        tmp_25_reg_1353 <= phi_assign_27_fu_775_p2[32'd31];
-        tmp_27_reg_1368 <= phi_assign_30_fu_832_p2[32'd31];
-        tmp_29_reg_1383 <= phi_assign_33_fu_889_p2[32'd31];
-        tmp_31_reg_1398 <= phi_assign_36_fu_946_p2[32'd31];
-        trunc_ln79_1_reg_1273 <= trunc_ln79_1_fu_507_p1;
-        trunc_ln80_1_reg_1278 <= {{seeds_q0[44:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state14)) begin
-        icmp_ln100_reg_1435 <= icmp_ln100_fu_1109_p2;
-        jets_addr_reg_1439 <= zext_ln101_fu_1121_p1;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address0;
-    end else if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        A_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_address0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        A_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_address0;
-    end else begin
-        A_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address1 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address1;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address1 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address1;
-    end else begin
-        A_address1 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address2 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address2;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address2 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address2;
-    end else begin
-        A_address2 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address3 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address3;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address3 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address3;
-    end else begin
-        A_address3 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address4 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address4;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address4 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address4;
-    end else begin
-        A_address4 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address5 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address5;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address5 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address5;
-    end else begin
-        A_address5 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address6 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address6;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address6 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address6;
-    end else begin
-        A_address6 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address7 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address7;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address7 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address7;
-    end else begin
-        A_address7 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_address8 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_address8;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_address8 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_address8;
-    end else begin
-        A_address8 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce0;
-    end else if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        A_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        A_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_ce0;
-    end else begin
-        A_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce1 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce1;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce1 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce1;
-    end else begin
-        A_ce1 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce2 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce2;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce2 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce2;
-    end else begin
-        A_ce2 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce3 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce3;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce3 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce3;
-    end else begin
-        A_ce3 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce4 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce4;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce4 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce4;
-    end else begin
-        A_ce4 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce5 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce5;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce5 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce5;
-    end else begin
-        A_ce5 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce6 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce6;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce6 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce6;
-    end else begin
-        A_ce6 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce7 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce7;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce7 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce7;
-    end else begin
-        A_ce7 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        A_ce8 = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_A_ce8;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        A_ce8 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_A_ce8;
-    end else begin
-        A_ce8 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        A_d0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_d0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        A_d0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_d0;
-    end else begin
-        A_d0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        A_we0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_A_we0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        A_we0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_A_we0;
-    end else begin
-        A_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        F_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_F_address0;
-    end else if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        F_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_address0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        F_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_address0;
-    end else begin
-        F_address0 = zext_ln95_1_fu_1066_p1;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        F_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_F_ce0;
-    end else if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        F_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        F_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_ce0;
-    end else begin
-        F_ce0 = F_ce0_local;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state12)) begin
-        F_ce0_local = 1'b1;
-    end else begin
-        F_ce0_local = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        F_d0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_d0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        F_d0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_d0;
-    end else begin
-        F_d0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln20_reg_1154 == 1'd1) & (1'b1 == ap_CS_fsm_state4))) begin
-        F_we0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_F_we0;
-    end else if ((1'b1 == ap_CS_fsm_state2)) begin
-        F_we0 = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_F_we0;
-    end else begin
-        F_we0 = 1'b0;
-    end
-end
-
-assign ap_ST_fsm_state10_blk = 1'b0;
-
-always @ (*) begin
-    if ((grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_done == 1'b0)) begin
-        ap_ST_fsm_state11_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state11_blk = 1'b0;
-    end
-end
-
-assign ap_ST_fsm_state12_blk = 1'b0;
-
-assign ap_ST_fsm_state13_blk = 1'b0;
-
-assign ap_ST_fsm_state14_blk = 1'b0;
-
-assign ap_ST_fsm_state15_blk = 1'b0;
 
 always @ (*) begin
     if ((ap_start == 1'b0)) begin
@@ -1094,42 +2606,36 @@ always @ (*) begin
     end
 end
 
+assign ap_ST_fsm_state2_blk = 1'b0;
+
 always @ (*) begin
-    if ((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_done == 1'b0)) begin
-        ap_ST_fsm_state2_blk = 1'b1;
+    if ((grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_done == 1'b0)) begin
+        ap_ST_fsm_state3_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state2_blk = 1'b0;
+        ap_ST_fsm_state3_blk = 1'b0;
     end
 end
 
-assign ap_ST_fsm_state3_blk = 1'b0;
+assign ap_ST_fsm_state4_blk = 1'b0;
 
 always @ (*) begin
-    if ((1'b1 == ap_block_state4_on_subcall_done)) begin
-        ap_ST_fsm_state4_blk = 1'b1;
+    if ((grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_done == 1'b0)) begin
+        ap_ST_fsm_state5_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state4_blk = 1'b0;
+        ap_ST_fsm_state5_blk = 1'b0;
     end
 end
 
-assign ap_ST_fsm_state5_blk = 1'b0;
-
-assign ap_ST_fsm_state6_blk = 1'b0;
-
 always @ (*) begin
-    if ((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_done == 1'b0)) begin
-        ap_ST_fsm_state7_blk = 1'b1;
+    if ((1'b1 == ap_block_state6)) begin
+        ap_ST_fsm_state6_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state7_blk = 1'b0;
+        ap_ST_fsm_state6_blk = 1'b0;
     end
 end
 
-assign ap_ST_fsm_state8_blk = 1'b0;
-
-assign ap_ST_fsm_state9_blk = 1'b0;
-
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
+    if (((1'b1 == ap_CS_fsm_state6) & (1'b0 == ap_block_state6))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -1137,7 +2643,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((ap_start == 1'b0) & (1'b1 == ap_CS_fsm_state1))) begin
+    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0))) begin
         ap_idle = 1'b1;
     end else begin
         ap_idle = 1'b0;
@@ -1145,7 +2651,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
+    if (((1'b1 == ap_CS_fsm_state6) & (1'b0 == ap_block_state6))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -1153,197 +2659,1776 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
-        jets_address0_local = jets_addr_reg_1439;
-    end else if ((1'b1 == ap_CS_fsm_state14)) begin
-        jets_address0_local = zext_ln101_fu_1121_p1;
-    end else if ((1'b1 == ap_CS_fsm_state13)) begin
-        jets_address0_local = zext_ln92_fu_1084_p1;
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_1_ce0;
     end else begin
-        jets_address0_local = 'bx;
+        cand_bank_eta_1_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state13) | (1'b1 == ap_CS_fsm_state14))) begin
-        jets_ce0_local = 1'b1;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_ce1;
     end else begin
-        jets_ce0_local = 1'b0;
+        cand_bank_eta_1_ce1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
-        jets_d0_local = zext_ln101_1_fu_1138_p1;
-    end else if ((1'b1 == ap_CS_fsm_state13)) begin
-        jets_d0_local = zext_ln95_fu_1096_p1;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_1_we1;
     end else begin
-        jets_d0_local = 'bx;
+        cand_bank_eta_1_we1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((((1'b1 == ap_CS_fsm_state15) & (icmp_ln100_reg_1435 == 1'd1)) | ((1'd1 == and_ln90_reg_1421) & (1'b1 == ap_CS_fsm_state13)))) begin
-        jets_we0_local = 1'b1;
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_2_ce0;
     end else begin
-        jets_we0_local = 1'b0;
+        cand_bank_eta_2_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
-        numJets_ap_vld = 1'b1;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_ce1;
     end else begin
-        numJets_ap_vld = 1'b0;
+        cand_bank_eta_2_ce1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((((icmp_ln69_fu_393_p2 == 1'd1) & (icmp_ln57_fu_372_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state5)) | ((icmp_ln69_fu_393_p2 == 1'd0) & (icmp_ln57_fu_372_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state5)))) begin
-        numSeeds_ap_vld = 1'b1;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_2_we1;
     end else begin
-        numSeeds_ap_vld = 1'b0;
+        cand_bank_eta_2_we1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        seeds_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_address0;
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_3_ce0;
     end else begin
-        seeds_address0 = seeds_address0_local;
+        cand_bank_eta_3_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        seeds_address0_local = zext_ln77_fu_497_p1;
-    end else if ((1'b1 == ap_CS_fsm_state8)) begin
-        seeds_address0_local = seeds_addr_reg_1214;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        seeds_address0_local = zext_ln70_fu_405_p1;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_ce1;
     end else begin
-        seeds_address0_local = 'bx;
+        cand_bank_eta_3_ce1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        seeds_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_ce0;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_3_we1;
     end else begin
-        seeds_ce0 = seeds_ce0_local;
+        cand_bank_eta_3_we1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state5) | (1'b1 == ap_CS_fsm_state8) | (1'b1 == ap_CS_fsm_state9))) begin
-        seeds_ce0_local = 1'b1;
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_4_ce0;
     end else begin
-        seeds_ce0_local = 1'b0;
+        cand_bank_eta_4_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        seeds_d0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_d0;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_ce1;
     end else begin
-        seeds_d0 = zext_ln70_1_fu_475_p1;
+        cand_bank_eta_4_ce1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        seeds_we0 = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_seeds_we0;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_4_we1;
     end else begin
-        seeds_we0 = seeds_we0_local;
+        cand_bank_eta_4_we1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state8)) begin
-        seeds_we0_local = 1'b1;
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_5_ce0;
     end else begin
-        seeds_we0_local = 1'b0;
+        cand_bank_eta_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_ce1;
+    end else begin
+        cand_bank_eta_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_5_we1;
+    end else begin
+        cand_bank_eta_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_6_ce0;
+    end else begin
+        cand_bank_eta_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_ce1;
+    end else begin
+        cand_bank_eta_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_6_we1;
+    end else begin
+        cand_bank_eta_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_7_ce0;
+    end else begin
+        cand_bank_eta_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_ce1;
+    end else begin
+        cand_bank_eta_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_7_we1;
+    end else begin
+        cand_bank_eta_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_eta_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_eta_0_ce0;
+    end else begin
+        cand_bank_eta_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_ce1;
+    end else begin
+        cand_bank_eta_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_eta_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_eta_0_we1;
+    end else begin
+        cand_bank_eta_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_1_ce0;
+    end else begin
+        cand_bank_flags_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_ce1;
+    end else begin
+        cand_bank_flags_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_1_we1;
+    end else begin
+        cand_bank_flags_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_2_ce0;
+    end else begin
+        cand_bank_flags_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_ce1;
+    end else begin
+        cand_bank_flags_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_2_we1;
+    end else begin
+        cand_bank_flags_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_3_ce0;
+    end else begin
+        cand_bank_flags_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_ce1;
+    end else begin
+        cand_bank_flags_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_3_we1;
+    end else begin
+        cand_bank_flags_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_4_ce0;
+    end else begin
+        cand_bank_flags_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_ce1;
+    end else begin
+        cand_bank_flags_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_4_we1;
+    end else begin
+        cand_bank_flags_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_5_ce0;
+    end else begin
+        cand_bank_flags_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_ce1;
+    end else begin
+        cand_bank_flags_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_5_we1;
+    end else begin
+        cand_bank_flags_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_6_ce0;
+    end else begin
+        cand_bank_flags_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_ce1;
+    end else begin
+        cand_bank_flags_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_6_we1;
+    end else begin
+        cand_bank_flags_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_7_ce0;
+    end else begin
+        cand_bank_flags_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_ce1;
+    end else begin
+        cand_bank_flags_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_7_we1;
+    end else begin
+        cand_bank_flags_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_flags_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_flags_0_ce0;
+    end else begin
+        cand_bank_flags_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_ce1;
+    end else begin
+        cand_bank_flags_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_flags_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_flags_0_we1;
+    end else begin
+        cand_bank_flags_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_1_ce0;
+    end else begin
+        cand_bank_phi_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_ce1;
+    end else begin
+        cand_bank_phi_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_1_we1;
+    end else begin
+        cand_bank_phi_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_2_ce0;
+    end else begin
+        cand_bank_phi_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_ce1;
+    end else begin
+        cand_bank_phi_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_2_we1;
+    end else begin
+        cand_bank_phi_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_3_ce0;
+    end else begin
+        cand_bank_phi_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_ce1;
+    end else begin
+        cand_bank_phi_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_3_we1;
+    end else begin
+        cand_bank_phi_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_4_ce0;
+    end else begin
+        cand_bank_phi_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_ce1;
+    end else begin
+        cand_bank_phi_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_4_we1;
+    end else begin
+        cand_bank_phi_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_5_ce0;
+    end else begin
+        cand_bank_phi_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_ce1;
+    end else begin
+        cand_bank_phi_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_5_we1;
+    end else begin
+        cand_bank_phi_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_6_ce0;
+    end else begin
+        cand_bank_phi_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_ce1;
+    end else begin
+        cand_bank_phi_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_6_we1;
+    end else begin
+        cand_bank_phi_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_7_ce0;
+    end else begin
+        cand_bank_phi_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_ce1;
+    end else begin
+        cand_bank_phi_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_7_we1;
+    end else begin
+        cand_bank_phi_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_phi_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_phi_0_ce0;
+    end else begin
+        cand_bank_phi_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_ce1;
+    end else begin
+        cand_bank_phi_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_phi_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_phi_0_we1;
+    end else begin
+        cand_bank_phi_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_1_ce0;
+    end else begin
+        cand_bank_pt_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_ce1;
+    end else begin
+        cand_bank_pt_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_1_we1;
+    end else begin
+        cand_bank_pt_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_2_ce0;
+    end else begin
+        cand_bank_pt_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_ce1;
+    end else begin
+        cand_bank_pt_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_2_we1;
+    end else begin
+        cand_bank_pt_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_3_ce0;
+    end else begin
+        cand_bank_pt_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_ce1;
+    end else begin
+        cand_bank_pt_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_3_we1;
+    end else begin
+        cand_bank_pt_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_4_ce0;
+    end else begin
+        cand_bank_pt_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_ce1;
+    end else begin
+        cand_bank_pt_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_4_we1;
+    end else begin
+        cand_bank_pt_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_5_ce0;
+    end else begin
+        cand_bank_pt_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_ce1;
+    end else begin
+        cand_bank_pt_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_5_we1;
+    end else begin
+        cand_bank_pt_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_6_ce0;
+    end else begin
+        cand_bank_pt_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_ce1;
+    end else begin
+        cand_bank_pt_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_6_we1;
+    end else begin
+        cand_bank_pt_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_7_ce0;
+    end else begin
+        cand_bank_pt_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_ce1;
+    end else begin
+        cand_bank_pt_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_7_we1;
+    end else begin
+        cand_bank_pt_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_pt_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_pt_0_ce0;
+    end else begin
+        cand_bank_pt_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_ce1;
+    end else begin
+        cand_bank_pt_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_pt_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_pt_0_we1;
+    end else begin
+        cand_bank_pt_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_1_ce0;
+    end else begin
+        cand_bank_valid_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_ce1;
+    end else begin
+        cand_bank_valid_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_1_we1;
+    end else begin
+        cand_bank_valid_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_2_ce0;
+    end else begin
+        cand_bank_valid_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_ce1;
+    end else begin
+        cand_bank_valid_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_2_we1;
+    end else begin
+        cand_bank_valid_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_3_ce0;
+    end else begin
+        cand_bank_valid_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_ce1;
+    end else begin
+        cand_bank_valid_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_3_we1;
+    end else begin
+        cand_bank_valid_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_4_ce0;
+    end else begin
+        cand_bank_valid_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_ce1;
+    end else begin
+        cand_bank_valid_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_4_we1;
+    end else begin
+        cand_bank_valid_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_5_ce0;
+    end else begin
+        cand_bank_valid_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_ce1;
+    end else begin
+        cand_bank_valid_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_5_we1;
+    end else begin
+        cand_bank_valid_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_6_ce0;
+    end else begin
+        cand_bank_valid_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_ce1;
+    end else begin
+        cand_bank_valid_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_6_we1;
+    end else begin
+        cand_bank_valid_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_7_ce0;
+    end else begin
+        cand_bank_valid_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_ce1;
+    end else begin
+        cand_bank_valid_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_7_we1;
+    end else begin
+        cand_bank_valid_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        cand_bank_valid_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_cand_bank_valid_0_ce0;
+    end else begin
+        cand_bank_valid_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_ce1;
+    end else begin
+        cand_bank_valid_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cand_bank_valid_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_cand_bank_valid_0_we1;
+    end else begin
+        cand_bank_valid_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        cells_in_TREADY_int_regslice = grp_p_anonymous_namespace_ingest_8wide_fu_330_cells_in_TREADY;
+    end else begin
+        cells_in_TREADY_int_regslice = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_1_ce0;
+    end else begin
+        tower_buf_eta_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_ce1;
+    end else begin
+        tower_buf_eta_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_1_we1;
+    end else begin
+        tower_buf_eta_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_2_ce0;
+    end else begin
+        tower_buf_eta_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_ce1;
+    end else begin
+        tower_buf_eta_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_2_we1;
+    end else begin
+        tower_buf_eta_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_3_ce0;
+    end else begin
+        tower_buf_eta_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_ce1;
+    end else begin
+        tower_buf_eta_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_3_we1;
+    end else begin
+        tower_buf_eta_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_4_ce0;
+    end else begin
+        tower_buf_eta_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_ce1;
+    end else begin
+        tower_buf_eta_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_4_we1;
+    end else begin
+        tower_buf_eta_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_5_ce0;
+    end else begin
+        tower_buf_eta_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_ce1;
+    end else begin
+        tower_buf_eta_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_5_we1;
+    end else begin
+        tower_buf_eta_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_6_ce0;
+    end else begin
+        tower_buf_eta_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_ce1;
+    end else begin
+        tower_buf_eta_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_6_we1;
+    end else begin
+        tower_buf_eta_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_7_ce0;
+    end else begin
+        tower_buf_eta_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_ce1;
+    end else begin
+        tower_buf_eta_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_7_we1;
+    end else begin
+        tower_buf_eta_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_eta_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_eta_0_ce0;
+    end else begin
+        tower_buf_eta_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_ce1;
+    end else begin
+        tower_buf_eta_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_eta_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_eta_0_we1;
+    end else begin
+        tower_buf_eta_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_1_ce0;
+    end else begin
+        tower_buf_phi_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_ce1;
+    end else begin
+        tower_buf_phi_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_1_we1;
+    end else begin
+        tower_buf_phi_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_2_ce0;
+    end else begin
+        tower_buf_phi_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_ce1;
+    end else begin
+        tower_buf_phi_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_2_we1;
+    end else begin
+        tower_buf_phi_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_3_ce0;
+    end else begin
+        tower_buf_phi_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_ce1;
+    end else begin
+        tower_buf_phi_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_3_we1;
+    end else begin
+        tower_buf_phi_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_4_ce0;
+    end else begin
+        tower_buf_phi_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_ce1;
+    end else begin
+        tower_buf_phi_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_4_we1;
+    end else begin
+        tower_buf_phi_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_5_ce0;
+    end else begin
+        tower_buf_phi_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_ce1;
+    end else begin
+        tower_buf_phi_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_5_we1;
+    end else begin
+        tower_buf_phi_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_6_ce0;
+    end else begin
+        tower_buf_phi_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_ce1;
+    end else begin
+        tower_buf_phi_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_6_we1;
+    end else begin
+        tower_buf_phi_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_7_ce0;
+    end else begin
+        tower_buf_phi_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_ce1;
+    end else begin
+        tower_buf_phi_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_7_we1;
+    end else begin
+        tower_buf_phi_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_phi_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_phi_0_ce0;
+    end else begin
+        tower_buf_phi_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_ce1;
+    end else begin
+        tower_buf_phi_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_phi_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_phi_0_we1;
+    end else begin
+        tower_buf_phi_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_1_ce0;
+    end else begin
+        tower_buf_pt_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_ce1;
+    end else begin
+        tower_buf_pt_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_1_we1;
+    end else begin
+        tower_buf_pt_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_2_ce0;
+    end else begin
+        tower_buf_pt_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_ce1;
+    end else begin
+        tower_buf_pt_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_2_we1;
+    end else begin
+        tower_buf_pt_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_3_ce0;
+    end else begin
+        tower_buf_pt_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_ce1;
+    end else begin
+        tower_buf_pt_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_3_we1;
+    end else begin
+        tower_buf_pt_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_4_ce0;
+    end else begin
+        tower_buf_pt_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_ce1;
+    end else begin
+        tower_buf_pt_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_4_we1;
+    end else begin
+        tower_buf_pt_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_5_ce0;
+    end else begin
+        tower_buf_pt_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_ce1;
+    end else begin
+        tower_buf_pt_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_5_we1;
+    end else begin
+        tower_buf_pt_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_6_ce0;
+    end else begin
+        tower_buf_pt_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_ce1;
+    end else begin
+        tower_buf_pt_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_6_we1;
+    end else begin
+        tower_buf_pt_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_7_ce0;
+    end else begin
+        tower_buf_pt_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_ce1;
+    end else begin
+        tower_buf_pt_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_7_we1;
+    end else begin
+        tower_buf_pt_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_pt_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_pt_0_ce0;
+    end else begin
+        tower_buf_pt_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_ce1;
+    end else begin
+        tower_buf_pt_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_pt_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_pt_0_we1;
+    end else begin
+        tower_buf_pt_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_1_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_1_ce0;
+    end else begin
+        tower_buf_valid_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_1_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_ce1;
+    end else begin
+        tower_buf_valid_1_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_1_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_1_we1;
+    end else begin
+        tower_buf_valid_1_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_2_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_2_ce0;
+    end else begin
+        tower_buf_valid_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_2_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_ce1;
+    end else begin
+        tower_buf_valid_2_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_2_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_2_we1;
+    end else begin
+        tower_buf_valid_2_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_3_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_3_ce0;
+    end else begin
+        tower_buf_valid_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_3_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_ce1;
+    end else begin
+        tower_buf_valid_3_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_3_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_3_we1;
+    end else begin
+        tower_buf_valid_3_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_4_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_4_ce0;
+    end else begin
+        tower_buf_valid_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_4_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_ce1;
+    end else begin
+        tower_buf_valid_4_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_4_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_4_we1;
+    end else begin
+        tower_buf_valid_4_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_5_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_5_ce0;
+    end else begin
+        tower_buf_valid_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_5_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_ce1;
+    end else begin
+        tower_buf_valid_5_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_5_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_5_we1;
+    end else begin
+        tower_buf_valid_5_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_6_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_6_ce0;
+    end else begin
+        tower_buf_valid_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_6_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_ce1;
+    end else begin
+        tower_buf_valid_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_6_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_6_we1;
+    end else begin
+        tower_buf_valid_6_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_7_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_7_ce0;
+    end else begin
+        tower_buf_valid_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_7_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_ce1;
+    end else begin
+        tower_buf_valid_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_7_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_7_we1;
+    end else begin
+        tower_buf_valid_7_we1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        tower_buf_valid_ce0 = grp_p_anonymous_namespace_eval_and_emit_fu_408_tower_buf_valid_0_ce0;
+    end else begin
+        tower_buf_valid_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_ce1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_ce1;
+    end else begin
+        tower_buf_valid_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        tower_buf_valid_we1 = grp_p_anonymous_namespace_ingest_8wide_fu_330_tower_buf_valid_0_we1;
+    end else begin
+        tower_buf_valid_we1 = 1'b0;
     end
 end
 
 always @ (*) begin
     case (ap_CS_fsm)
         ap_ST_fsm_state1 : begin
-            if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+            if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state1;
             end
         end
         ap_ST_fsm_state2 : begin
-            if (((icmp_ln20_fu_353_p2 == 1'd0) & (grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-                ap_NS_fsm = ap_ST_fsm_state4;
-            end else if (((icmp_ln20_fu_353_p2 == 1'd1) & (grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-                ap_NS_fsm = ap_ST_fsm_state3;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state2;
-            end
+            ap_NS_fsm = ap_ST_fsm_state3;
         end
         ap_ST_fsm_state3 : begin
-            ap_NS_fsm = ap_ST_fsm_state4;
-        end
-        ap_ST_fsm_state4 : begin
-            if (((1'b0 == ap_block_state4_on_subcall_done) & (1'b1 == ap_CS_fsm_state4))) begin
-                ap_NS_fsm = ap_ST_fsm_state5;
-            end else begin
+            if (((grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
                 ap_NS_fsm = ap_ST_fsm_state4;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state3;
             end
         end
+        ap_ST_fsm_state4 : begin
+            ap_NS_fsm = ap_ST_fsm_state5;
+        end
         ap_ST_fsm_state5 : begin
-            if (((icmp_ln69_fu_393_p2 == 1'd0) & (icmp_ln57_fu_372_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state5))) begin
-                ap_NS_fsm = ap_ST_fsm_state14;
-            end else if (((icmp_ln69_fu_393_p2 == 1'd1) & (icmp_ln57_fu_372_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state5))) begin
-                ap_NS_fsm = ap_ST_fsm_state8;
-            end else begin
+            if (((1'b1 == ap_CS_fsm_state5) & (grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_done == 1'b1))) begin
                 ap_NS_fsm = ap_ST_fsm_state6;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state5;
             end
         end
         ap_ST_fsm_state6 : begin
-            ap_NS_fsm = ap_ST_fsm_state7;
-        end
-        ap_ST_fsm_state7 : begin
-            if (((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
-                ap_NS_fsm = ap_ST_fsm_state5;
+            if (((1'b1 == ap_CS_fsm_state6) & (1'b0 == ap_block_state6))) begin
+                ap_NS_fsm = ap_ST_fsm_state1;
             end else begin
-                ap_NS_fsm = ap_ST_fsm_state7;
+                ap_NS_fsm = ap_ST_fsm_state6;
             end
-        end
-        ap_ST_fsm_state8 : begin
-            ap_NS_fsm = ap_ST_fsm_state9;
-        end
-        ap_ST_fsm_state9 : begin
-            if (((icmp_ln77_fu_486_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state9))) begin
-                ap_NS_fsm = ap_ST_fsm_state14;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state10;
-            end
-        end
-        ap_ST_fsm_state10 : begin
-            ap_NS_fsm = ap_ST_fsm_state11;
-        end
-        ap_ST_fsm_state11 : begin
-            if (((grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
-                ap_NS_fsm = ap_ST_fsm_state12;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state11;
-            end
-        end
-        ap_ST_fsm_state12 : begin
-            ap_NS_fsm = ap_ST_fsm_state13;
-        end
-        ap_ST_fsm_state13 : begin
-            ap_NS_fsm = ap_ST_fsm_state9;
-        end
-        ap_ST_fsm_state14 : begin
-            ap_NS_fsm = ap_ST_fsm_state15;
-        end
-        ap_ST_fsm_state15 : begin
-            ap_NS_fsm = ap_ST_fsm_state1;
         end
         default : begin
             ap_NS_fsm = 'bx;
@@ -1351,29 +4436,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln101_fu_1115_p2 = ($signed(trunc_ln100_fu_1105_p1) + $signed(11'd2047));
-
-assign add_ln70_fu_399_p2 = ($signed(trunc_ln57_fu_389_p1) + $signed(11'd2047));
-
-assign add_ln77_fu_491_p2 = (s_fu_182 + 31'd1);
-
-assign add_ln95_fu_1061_p2 = (tmp_s_fu_1034_p3 + trunc_ln80_1_reg_1278);
-
-assign and_ln90_fu_1055_p2 = (icmp_ln90_fu_1044_p2 & icmp_ln90_1_fu_1050_p2);
-
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
-
-assign ap_CS_fsm_state10 = ap_CS_fsm[32'd9];
-
-assign ap_CS_fsm_state11 = ap_CS_fsm[32'd10];
-
-assign ap_CS_fsm_state12 = ap_CS_fsm[32'd11];
-
-assign ap_CS_fsm_state13 = ap_CS_fsm[32'd12];
-
-assign ap_CS_fsm_state14 = ap_CS_fsm[32'd13];
-
-assign ap_CS_fsm_state15 = ap_CS_fsm[32'd14];
 
 assign ap_CS_fsm_state2 = ap_CS_fsm[32'd1];
 
@@ -1385,242 +4448,26 @@ assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
 assign ap_CS_fsm_state6 = ap_CS_fsm[32'd5];
 
-assign ap_CS_fsm_state7 = ap_CS_fsm[32'd6];
-
-assign ap_CS_fsm_state8 = ap_CS_fsm[32'd7];
-
-assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
+always @ (*) begin
+    ap_block_state6 = ((regslice_both_jets_out_U_apdone_blk == 1'b1) | (regslice_both_seeds_out_U_apdone_blk == 1'b1));
+end
 
 always @ (*) begin
-    ap_block_state4_on_subcall_done = ((icmp_ln20_reg_1154 == 1'd1) & (grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_done == 1'b0));
+    ap_rst_n_inv = ~ap_rst_n;
 end
 
-assign cells_address0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_cells_address0;
+assign cells_in_TREADY = regslice_both_cells_in_U_ack_in;
 
-assign cells_ce0 = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_cells_ce0;
+assign grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start = grp_p_anonymous_namespace_eval_and_emit_fu_408_ap_start_reg;
 
-assign count_5_fu_1074_p2 = (count_3_fu_186 + 32'd1);
+assign grp_p_anonymous_namespace_eval_and_emit_fu_408_jets_out_TREADY = (jets_out_TREADY_int_regslice & ap_CS_fsm_state5);
 
-assign empty_27_fu_378_p2 = (eta_fu_178 + 7'd1);
+assign grp_p_anonymous_namespace_eval_and_emit_fu_408_seeds_out_TREADY = (seeds_out_TREADY_int_regslice & ap_CS_fsm_state5);
 
-assign empty_28_fu_435_p2 = ($signed(eta_1_cast_fu_432_p1) + $signed(8'd255));
+assign grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start = grp_p_anonymous_namespace_ingest_8wide_fu_330_ap_start_reg;
 
-assign empty_29_fu_537_p1 = phi_assign_fu_531_p2[12:0];
+assign jets_out_TVALID = regslice_both_jets_out_U_vld_out;
 
-assign empty_30_fu_563_p1 = phi_assign_15_fu_557_p2[12:0];
-
-assign empty_31_fu_620_p1 = phi_assign_18_fu_614_p2[12:0];
-
-assign empty_32_fu_677_p1 = phi_assign_21_fu_671_p2[12:0];
-
-assign empty_33_fu_781_p1 = phi_assign_27_fu_775_p2[12:0];
-
-assign empty_34_fu_838_p1 = phi_assign_30_fu_832_p2[12:0];
-
-assign empty_35_fu_895_p1 = phi_assign_33_fu_889_p2[12:0];
-
-assign empty_36_fu_952_p1 = phi_assign_36_fu_946_p2[12:0];
-
-assign empty_fu_349_p1 = numCells[30:0];
-
-assign etaC_fu_502_p1 = seeds_q0[31:0];
-
-assign eta_1_cast_fu_432_p1 = eta_1_reg_1175;
-
-assign grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start = grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_ap_start_reg;
-
-assign grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start = grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_ap_start_reg;
-
-assign grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start = grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_ap_start_reg;
-
-assign grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start = grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_ap_start_reg;
-
-assign icmp30_fu_586_p2 = (($signed(tmp_18_fu_576_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp35_fu_643_p2 = (($signed(tmp_20_fu_633_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp40_fu_700_p2 = (($signed(tmp_22_fu_690_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp45_fu_747_p2 = (($signed(tmp_24_fu_737_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp50_fu_804_p2 = (($signed(tmp_26_fu_794_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp55_fu_861_p2 = (($signed(tmp_28_fu_851_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp60_fu_918_p2 = (($signed(tmp_30_fu_908_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp65_fu_975_p2 = (($signed(tmp_32_fu_965_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp68_fu_1013_p2 = (($signed(tmp_33_fu_1003_p4) > $signed(26'd0)) ? 1'b1 : 1'b0);
-
-assign icmp_ln100_fu_1109_p2 = (($signed(count_0_lcssa_i_reg_264) > $signed(32'd0)) ? 1'b1 : 1'b0);
-
-assign icmp_ln20_fu_353_p2 = (($signed(numCells) > $signed(32'd0)) ? 1'b1 : 1'b0);
-
-assign icmp_ln57_fu_372_p2 = ((eta_fu_178 == 7'd98) ? 1'b1 : 1'b0);
-
-assign icmp_ln69_fu_393_p2 = (($signed(count_fu_174) > $signed(32'd0)) ? 1'b1 : 1'b0);
-
-assign icmp_ln77_fu_486_p2 = ((s_fu_182 == trunc_ln77_reg_1219) ? 1'b1 : 1'b0);
-
-assign icmp_ln90_1_fu_1050_p2 = (($signed(count_3_fu_186) < $signed(32'd1568)) ? 1'b1 : 1'b0);
-
-assign icmp_ln90_fu_1044_p2 = (($signed(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_sum_out) > $signed(32'd39)) ? 1'b1 : 1'b0);
-
-assign jets_address0 = jets_address0_local;
-
-assign jets_ce0 = jets_ce0_local;
-
-assign jets_d0 = jets_d0_local;
-
-assign jets_we0 = jets_we0_local;
-
-assign numJets = count_0_lcssa_i_reg_264;
-
-assign numSeeds = count_fu_174;
-
-assign phiC_fu_511_p4 = {{seeds_q0[63:32]}};
-
-assign phi_assign_13_fu_598_p3 = ((icmp30_fu_586_p2[0:0] == 1'b1) ? sub_i_i_fu_592_p2 : empty_29_fu_537_p1);
-
-assign phi_assign_15_fu_557_p2 = ($signed(phiC_fu_511_p4) + $signed(32'd4294967293));
-
-assign phi_assign_16_fu_607_p2 = (trunc_ln80_1_fu_521_p4 + 13'd61);
-
-assign phi_assign_18_fu_614_p2 = ($signed(phiC_fu_511_p4) + $signed(32'd4294967294));
-
-assign phi_assign_19_fu_664_p2 = (trunc_ln80_1_fu_521_p4 + 13'd62);
-
-assign phi_assign_1_fu_550_p2 = (trunc_ln80_1_fu_521_p4 + 13'd60);
-
-assign phi_assign_21_fu_671_p2 = ($signed(phiC_fu_511_p4) + $signed(32'd4294967295));
-
-assign phi_assign_22_fu_721_p2 = (trunc_ln80_1_fu_521_p4 + 13'd63);
-
-assign phi_assign_25_fu_768_p2 = (trunc_ln80_1_fu_521_p4 + 13'd64);
-
-assign phi_assign_27_fu_775_p2 = (phiC_fu_511_p4 + 32'd1);
-
-assign phi_assign_28_fu_825_p2 = (trunc_ln80_1_fu_521_p4 + 13'd65);
-
-assign phi_assign_2_fu_655_p3 = ((icmp35_fu_643_p2[0:0] == 1'b1) ? sub_i_i_1_fu_649_p2 : empty_30_fu_563_p1);
-
-assign phi_assign_30_fu_832_p2 = (phiC_fu_511_p4 + 32'd2);
-
-assign phi_assign_31_fu_882_p2 = (trunc_ln80_1_fu_521_p4 + 13'd66);
-
-assign phi_assign_33_fu_889_p2 = (phiC_fu_511_p4 + 32'd3);
-
-assign phi_assign_34_fu_939_p2 = (trunc_ln80_1_fu_521_p4 + 13'd67);
-
-assign phi_assign_36_fu_946_p2 = (phiC_fu_511_p4 + 32'd4);
-
-assign phi_assign_37_fu_996_p2 = (trunc_ln80_1_fu_521_p4 + 13'd68);
-
-assign phi_assign_3_fu_712_p3 = ((icmp40_fu_700_p2[0:0] == 1'b1) ? sub_i_i_2_fu_706_p2 : empty_31_fu_620_p1);
-
-assign phi_assign_4_fu_759_p3 = ((icmp45_fu_747_p2[0:0] == 1'b1) ? sub_i_i_3_fu_753_p2 : empty_32_fu_677_p1);
-
-assign phi_assign_5_fu_816_p3 = ((icmp50_fu_804_p2[0:0] == 1'b1) ? sub_i_i_4_fu_810_p2 : trunc_ln80_1_fu_521_p4);
-
-assign phi_assign_6_fu_873_p3 = ((icmp55_fu_861_p2[0:0] == 1'b1) ? sub_i_i_5_fu_867_p2 : empty_33_fu_781_p1);
-
-assign phi_assign_7_fu_930_p3 = ((icmp60_fu_918_p2[0:0] == 1'b1) ? sub_i_i_6_fu_924_p2 : empty_34_fu_838_p1);
-
-assign phi_assign_8_fu_987_p3 = ((icmp65_fu_975_p2[0:0] == 1'b1) ? sub_i_i_7_fu_981_p2 : empty_35_fu_895_p1);
-
-assign phi_assign_9_fu_1025_p3 = ((icmp68_fu_1013_p2[0:0] == 1'b1) ? sub_i_i_8_fu_1019_p2 : empty_36_fu_952_p1);
-
-assign phi_assign_fu_531_p2 = ($signed(phiC_fu_511_p4) + $signed(32'd4294967292));
-
-assign sub_i_i_1_fu_649_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8125));
-
-assign sub_i_i_2_fu_706_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8126));
-
-assign sub_i_i_3_fu_753_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8127));
-
-assign sub_i_i_4_fu_810_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8128));
-
-assign sub_i_i_5_fu_867_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8129));
-
-assign sub_i_i_6_fu_924_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8130));
-
-assign sub_i_i_7_fu_981_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8131));
-
-assign sub_i_i_8_fu_1019_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8132));
-
-assign sub_i_i_fu_592_p2 = ($signed(trunc_ln80_1_fu_521_p4) + $signed(13'd8124));
-
-assign tmp_18_fu_576_p4 = {{phi_assign_fu_531_p2[31:6]}};
-
-assign tmp_20_fu_633_p4 = {{phi_assign_15_fu_557_p2[31:6]}};
-
-assign tmp_22_fu_690_p4 = {{phi_assign_18_fu_614_p2[31:6]}};
-
-assign tmp_24_fu_737_p4 = {{phi_assign_21_fu_671_p2[31:6]}};
-
-assign tmp_26_fu_794_p4 = {{seeds_q0[63:38]}};
-
-assign tmp_28_fu_851_p4 = {{phi_assign_27_fu_775_p2[31:6]}};
-
-assign tmp_30_fu_908_p4 = {{phi_assign_30_fu_832_p2[31:6]}};
-
-assign tmp_32_fu_965_p4 = {{phi_assign_33_fu_889_p2[31:6]}};
-
-assign tmp_33_fu_1003_p4 = {{phi_assign_36_fu_946_p2[31:6]}};
-
-assign tmp_5_fu_424_p3 = {{eta_1_reg_1175}, {6'd0}};
-
-assign tmp_6_fu_446_p3 = {{trunc_ln47_fu_442_p1}, {6'd0}};
-
-assign tmp_7_fu_455_p3 = {{empty_27_reg_1186}, {6'd0}};
-
-assign tmp_fu_1088_p4 = {{{F_q0}, {grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_sum_out}}, {trunc_ln95_reg_1430}};
-
-assign tmp_s_fu_1034_p3 = {{trunc_ln79_1_reg_1273}, {6'd0}};
-
-assign trunc_ln100_fu_1105_p1 = count_0_lcssa_i_reg_264[10:0];
-
-assign trunc_ln101_fu_1126_p1 = jets_q0[127:0];
-
-assign trunc_ln47_fu_442_p1 = empty_28_fu_435_p2[6:0];
-
-assign trunc_ln57_fu_389_p1 = count_fu_174[10:0];
-
-assign trunc_ln70_fu_463_p1 = seeds_q0[127:0];
-
-assign trunc_ln77_fu_410_p1 = count_fu_174[30:0];
-
-assign trunc_ln79_1_fu_507_p1 = seeds_q0[6:0];
-
-assign trunc_ln80_1_fu_521_p4 = {{seeds_q0[44:32]}};
-
-assign trunc_ln95_fu_1071_p1 = seeds_load_1_reg_1263[63:0];
-
-assign zext_ln101_1_cast_fu_1130_p3 = {{1'd1}, {trunc_ln101_fu_1126_p1}};
-
-assign zext_ln101_1_fu_1138_p1 = zext_ln101_1_cast_fu_1130_p3;
-
-assign zext_ln101_fu_1121_p1 = add_ln101_fu_1115_p2;
-
-assign zext_ln70_1_cast_fu_467_p3 = {{1'd1}, {trunc_ln70_fu_463_p1}};
-
-assign zext_ln70_1_fu_475_p1 = zext_ln70_1_cast_fu_467_p3;
-
-assign zext_ln70_fu_405_p1 = add_ln70_fu_399_p2;
-
-assign zext_ln77_fu_497_p1 = s_fu_182;
-
-assign zext_ln92_fu_1084_p1 = count_4_reg_1244;
-
-assign zext_ln95_1_fu_1066_p1 = add_ln95_fu_1061_p2;
-
-assign zext_ln95_fu_1096_p1 = tmp_fu_1088_p4;
-
-always @ (posedge ap_clk) begin
-    tmp_5_reg_1224[5:0] <= 6'b000000;
-    tmp_6_reg_1234[5:0] <= 6'b000000;
-    tmp_7_reg_1239[5:0] <= 6'b000000;
-end
+assign seeds_out_TVALID = regslice_both_seeds_out_U_vld_out;
 
 endmodule //jetFinder

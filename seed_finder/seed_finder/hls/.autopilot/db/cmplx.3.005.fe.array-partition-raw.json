@@ -1,19 +1,47 @@
 {
   "0": {
-    "basicblocks": 45,
-    "calls": "",
+    "basicblocks": 1,
+    "calls": "2 1",
     "file": "seed_finder.cpp",
-    "fileloc": 106,
-    "instructions": 210,
+    "fileloc": 380,
+    "instructions": 232,
     "loads": {
-      "L": 6,
-      "T": 7
+      "L": 2
     },
     "name": "jetFinder",
     "stores": {
-      "L": 4,
-      "T": 15
+      "L": 2
     },
-    "total_instructions": 210
+    "total_instructions": 16557
+  },
+  "1": {
+    "basicblocks": 1054,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 155,
+    "instructions": 14124,
+    "loads": {
+      "L": 486
+    },
+    "name": "eval_and_emit",
+    "stores": {
+      "L": 348
+    },
+    "total_instructions": 14124
+  },
+  "2": {
+    "basicblocks": 111,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 76,
+    "instructions": 2201,
+    "loads": {
+      "L": 320
+    },
+    "name": "ingest_8wide",
+    "stores": {
+      "L": 114
+    },
+    "total_instructions": 2201
   }
 }

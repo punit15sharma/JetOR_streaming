@@ -9,11 +9,11 @@
 						"AP_CLK": { "actual": "ap_clk"},
 						"AP_DONE": { "actual": "ap_done"},
 						"AP_READY": { "actual": "ap_ready"},
-						"AP_RESET": { "actual": "ap_rst"},
+						"AP_RESET": { "actual": "ap_rst_n"},
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity": {
+				"grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -23,7 +23,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity": {
+				"grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -33,7 +33,7 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity": {
+				"grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},
@@ -43,7 +43,17 @@
 						"AP_START": { "actual": "ap_start"}
 					}
 				},
-				"grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity": {
+				"grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_fu_408_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_p_anonymous_namespace_ingest_8wide_fu_330/grp_p_anonymous_namespace_ingest_8wide_fu_330_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},

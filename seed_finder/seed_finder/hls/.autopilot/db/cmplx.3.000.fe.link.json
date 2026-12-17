@@ -1,77 +1,107 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "2 1 3",
+    "calls": "1 2",
     "file": "seed_finder.cpp",
-    "fileloc": 106,
-    "instructions": 20,
+    "fileloc": 380,
+    "instructions": 49,
+    "loads": {
+      "L": 2
+    },
     "name": "jetFinder",
-    "total_instructions": 375
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 8872
   },
   "1": {
-    "basicblocks": 18,
-    "calls": "4",
+    "basicblocks": 47,
+    "calls": "3",
     "file": "seed_finder.cpp",
-    "fileloc": 54,
-    "instructions": 67,
+    "fileloc": 76,
+    "instructions": 348,
     "loads": {
-      "L": 2
+      "L": 18
     },
-    "name": "findMaxima",
+    "name": "ingest_8wide",
     "stores": {
-      "L": 7
+      "L": 19
     },
-    "total_instructions": 146
+    "total_instructions": 1723
   },
   "2": {
-    "basicblocks": 29,
-    "calls": "",
+    "basicblocks": 127,
+    "calls": "4 4 5 5 4 4 4 4",
     "file": "seed_finder.cpp",
-    "fileloc": 11,
-    "instructions": 97,
+    "fileloc": 155,
+    "instructions": 1252,
     "loads": {
-      "L": 13
+      "L": 50
     },
-    "name": "collect",
+    "name": "eval_and_emit",
     "stores": {
-      "L": 5
+      "L": 45
     },
-    "total_instructions": 97
+    "total_instructions": 7066
   },
   "3": {
-    "basicblocks": 30,
-    "calls": "5",
+    "basicblocks": 25,
+    "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 74,
-    "instructions": 100,
+    "fileloc": 45,
+    "instructions": 92,
     "loads": {
-      "L": 5
+      "L": 6
     },
-    "name": "findJets",
+    "name": "compact8<(anonymous namespace)::CompactCand>",
     "stores": {
-      "L": 7
+      "L": 3
     },
-    "total_instructions": 112
+    "total_instructions": 165
   },
   "4": {
-    "basicblocks": 30,
-    "calls": "5",
+    "basicblocks": 7,
+    "calls": "6",
     "file": "seed_finder.cpp",
-    "fileloc": 35,
-    "instructions": 67,
+    "fileloc": 32,
+    "instructions": 24,
     "loads": {
       "L": 2
     },
-    "name": "isLocalMax",
-    "total_instructions": 79
+    "name": "make_empty_beat",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 181
   },
   "5": {
-    "basicblocks": 6,
+    "basicblocks": 25,
     "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 3,
-    "instructions": 12,
-    "name": "wrapPhi",
-    "total_instructions": 12
+    "fileloc": 45,
+    "instructions": 92,
+    "loads": {
+      "L": 6
+    },
+    "name": "compact8<Cell>",
+    "stores": {
+      "L": 3
+    },
+    "total_instructions": 165
+  },
+  "6": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 20,
+    "instructions": 55,
+    "loads": {
+      "L": 6
+    },
+    "name": "make_empty_cell",
+    "stores": {
+      "L": 6
+    },
+    "total_instructions": 157
   }
 }

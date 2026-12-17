@@ -1,0 +1,4 @@
+<VitisHLS:BurstInfo>
+    <burst group="BURST_VERBOSE_MISSED" fe_name="CouldNotAnalyzeBoundsPatternMissed" src_info="seed_finder.cpp:86:5" msg_id="214-252" msg_severity="INFO" msg_body="Could not analyze the loop bounds" resolution="214-252" LoopLoc="seed_finder.cpp:86:5" LoopName="ingest_loop" ParentFunc="(anonymous namespace)::ingest_8wide(hls::stream&lt;CellBeat, 0&gt;&amp;, (anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint&lt;7&gt;&amp;, ap_uint&lt;10&gt;&amp;)"/>
+</VitisHLS:BurstInfo>
+

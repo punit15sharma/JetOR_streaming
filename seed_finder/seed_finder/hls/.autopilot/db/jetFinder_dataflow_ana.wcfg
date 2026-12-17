@@ -37,69 +37,85 @@
          <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder//AESL_inst_jetFinder_activity.dataflowTxWaveData.Cycles</obj_property>
          <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder//AESL_inst_jetFinder_activity.dataflowTxWaveData.OutStanding</obj_property>
          <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder//AESL_inst_jetFinder_activity.dataflowTxTooltipData</obj_property>
-         <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity">
-            <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity</obj_property>
+         <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/grp_p_anonymous_namespace_ingest_8wide_fu_330_activity">
+            <obj_property name="label">grp_p_anonymous_namespace_ingest_8wide_fu_330_activity</obj_property>
             <obj_property name="DisplayName">label</obj_property>
             <obj_property name="UseFullPath">true</obj_property>
-            <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity</obj_property>
+            <obj_property name="ElementShortName">grp_p_anonymous_namespace_ingest_8wide_fu_330_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_p_anonymous_namespace_ingest_8wide_fu_330_activity</obj_property>
             <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
             <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
             <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
             <obj_property name="UseCustomSignalColor">true</obj_property>
             <obj_property name="CustomSignalColor">turquoise</obj_property>
             <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-            <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity.dataflowTxWaveData.Cycles</obj_property>
-            <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity.dataflowTxWaveData.OutStanding</obj_property>
-            <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity.dataflowTxTooltipData</obj_property>
+            <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/grp_p_anonymous_namespace_ingest_8wide_fu_330_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/grp_p_anonymous_namespace_ingest_8wide_fu_330_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/grp_p_anonymous_namespace_ingest_8wide_fu_330_activity.dataflowTxTooltipData</obj_property>
          </wvobject>
-         <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity">
-            <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity</obj_property>
+         <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_fu_408_activity">
+            <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_fu_408_activity</obj_property>
             <obj_property name="DisplayName">label</obj_property>
             <obj_property name="UseFullPath">true</obj_property>
-            <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity</obj_property>
+            <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_fu_408_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_fu_408_activity</obj_property>
             <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
             <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
             <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
             <obj_property name="UseCustomSignalColor">true</obj_property>
             <obj_property name="CustomSignalColor">turquoise</obj_property>
             <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-            <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity.dataflowTxWaveData.Cycles</obj_property>
-            <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity.dataflowTxWaveData.OutStanding</obj_property>
-            <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity.dataflowTxTooltipData</obj_property>
-         </wvobject>
-         <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity">
-            <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity</obj_property>
-            <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="UseFullPath">true</obj_property>
-            <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity</obj_property>
-            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
-            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
-            <obj_property name="UseCustomSignalColor">true</obj_property>
-            <obj_property name="CustomSignalColor">turquoise</obj_property>
-            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-            <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity.dataflowTxWaveData.Cycles</obj_property>
-            <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity.dataflowTxWaveData.OutStanding</obj_property>
-            <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity.dataflowTxTooltipData</obj_property>
-         </wvobject>
-         <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity">
-            <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity</obj_property>
-            <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="UseFullPath">true</obj_property>
-            <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity</obj_property>
-            <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity</obj_property>
-            <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
-            <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-            <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
-            <obj_property name="UseCustomSignalColor">true</obj_property>
-            <obj_property name="CustomSignalColor">turquoise</obj_property>
-            <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
-            <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity.dataflowTxWaveData.Cycles</obj_property>
-            <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity.dataflowTxWaveData.OutStanding</obj_property>
-            <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity.dataflowTxTooltipData</obj_property>
+            <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_fu_408_activity.dataflowTxWaveData.Cycles</obj_property>
+            <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_fu_408_activity.dataflowTxWaveData.OutStanding</obj_property>
+            <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_fu_408_activity.dataflowTxTooltipData</obj_property>
+            <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity">
+               <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity">
+               <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
+            <wvobject type="group" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity">
+               <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <obj_property name="UseFullPath">true</obj_property>
+               <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity</obj_property>
+               <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity</obj_property>
+               <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+               <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+               <obj_property name="EnumTransactionColorTable">0=blank ffff=blank 0bad=#FF0000</obj_property>
+               <obj_property name="UseCustomSignalColor">true</obj_property>
+               <obj_property name="CustomSignalColor">turquoise</obj_property>
+               <obj_property name="EnumTransactionValueTable">65535=blank</obj_property>
+               <obj_property name="Render_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity.dataflowTxWaveData.Cycles</obj_property>
+               <obj_property name="Value_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity.dataflowTxWaveData.OutStanding</obj_property>
+               <obj_property name="Detail_Data">/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity.dataflowTxTooltipData</obj_property>
+            </wvobject>
          </wvobject>
       </wvobject>
    </wvobject>
@@ -110,21 +126,13 @@
    <wvobject type="group" fp_name="AESL_inst_jetFinder_group">
       <obj_property name="label">AESL_inst_jetFinder</obj_property>
       <obj_property name="DisplayName">label</obj_property>
-      <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity">
-         <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity</obj_property>
-         <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_activity</obj_property>
+      <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/grp_p_anonymous_namespace_ingest_8wide_fu_330_activity">
+         <obj_property name="ElementShortName">grp_p_anonymous_namespace_ingest_8wide_fu_330_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_p_anonymous_namespace_ingest_8wide_fu_330_activity</obj_property>
       </wvobject>
-      <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity">
-         <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity</obj_property>
-         <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_activity</obj_property>
-      </wvobject>
-      <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity">
-         <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity</obj_property>
-         <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_activity</obj_property>
-      </wvobject>
-      <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity">
-         <obj_property name="ElementShortName">grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity</obj_property>
-         <obj_property name="ObjectShortName">grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_activity</obj_property>
+      <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_fu_408_activity">
+         <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_fu_408_activity</obj_property>
+         <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_fu_408_activity</obj_property>
       </wvobject>
       <wvobject type="group" fp_name="AESL_inst_jetFinder_Handshake_group">
          <obj_property name="label">Block-level handshake</obj_property>
@@ -142,83 +150,115 @@
             <obj_property name="ObjectShortName">ap_done</obj_property>
          </wvobject>
       </wvobject>
-      <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_group">
-         <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277</obj_property>
+      <wvobject type="group" fp_name="grp_p_anonymous_namespace_ingest_8wide_fu_330_group">
+         <obj_property name="label">grp_p_anonymous_namespace_ingest_8wide_fu_330</obj_property>
          <obj_property name="DisplayName">label</obj_property>
-         <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277_Handshake_group">
+         <wvobject type="group" fp_name="grp_p_anonymous_namespace_ingest_8wide_fu_330_Handshake_group">
             <obj_property name="label">Block-level handshake</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/ap_start">
+            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/ap_start">
                <obj_property name="ElementShortName">ap_start</obj_property>
                <obj_property name="ObjectShortName">ap_start</obj_property>
             </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/ap_ready">
+            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/ap_ready">
                <obj_property name="ElementShortName">ap_ready</obj_property>
                <obj_property name="ObjectShortName">ap_ready</obj_property>
             </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_277/ap_done">
+            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_ingest_8wide_fu_330/ap_done">
                <obj_property name="ElementShortName">ap_done</obj_property>
                <obj_property name="ObjectShortName">ap_done</obj_property>
             </wvobject>
          </wvobject>
       </wvobject>
-      <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_group">
-         <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285</obj_property>
+      <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_fu_408_group">
+         <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_fu_408</obj_property>
          <obj_property name="DisplayName">label</obj_property>
-         <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285_Handshake_group">
+         <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity">
+            <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity">
+            <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_activity</obj_property>
+         </wvobject>
+         <wvobject type="protoinst" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity">
+            <obj_property name="ElementShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity</obj_property>
+            <obj_property name="ObjectShortName">grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_activity</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_fu_408_Handshake_group">
             <obj_property name="label">Block-level handshake</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/ap_start">
+            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/ap_start">
                <obj_property name="ElementShortName">ap_start</obj_property>
                <obj_property name="ObjectShortName">ap_start</obj_property>
             </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/ap_ready">
+            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/ap_ready">
                <obj_property name="ElementShortName">ap_ready</obj_property>
                <obj_property name="ObjectShortName">ap_ready</obj_property>
             </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_285/ap_done">
+            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/ap_done">
                <obj_property name="ElementShortName">ap_done</obj_property>
                <obj_property name="ObjectShortName">ap_done</obj_property>
             </wvobject>
          </wvobject>
-      </wvobject>
-      <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_group">
-         <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294</obj_property>
-         <obj_property name="DisplayName">label</obj_property>
-         <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294_Handshake_group">
-            <obj_property name="label">Block-level handshake</obj_property>
+         <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_group">
+            <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/ap_start">
-               <obj_property name="ElementShortName">ap_start</obj_property>
-               <obj_property name="ObjectShortName">ap_start</obj_property>
-            </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/ap_ready">
-               <obj_property name="ElementShortName">ap_ready</obj_property>
-               <obj_property name="ObjectShortName">ap_ready</obj_property>
-            </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_294/ap_done">
-               <obj_property name="ElementShortName">ap_done</obj_property>
-               <obj_property name="ObjectShortName">ap_done</obj_property>
+            <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_load_cand_loop_fu_2942/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
             </wvobject>
          </wvobject>
-      </wvobject>
-      <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_group">
-         <obj_property name="label">grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311</obj_property>
-         <obj_property name="DisplayName">label</obj_property>
-         <wvobject type="group" fp_name="grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311_Handshake_group">
-            <obj_property name="label">Block-level handshake</obj_property>
+         <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_group">
+            <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476</obj_property>
             <obj_property name="DisplayName">label</obj_property>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/ap_start">
-               <obj_property name="ElementShortName">ap_start</obj_property>
-               <obj_property name="ObjectShortName">ap_start</obj_property>
+            <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_scan_beats_loop_fu_3476/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
             </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/ap_ready">
-               <obj_property name="ElementShortName">ap_ready</obj_property>
-               <obj_property name="ObjectShortName">ap_ready</obj_property>
-            </wvobject>
-            <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_311/ap_done">
-               <obj_property name="ElementShortName">ap_done</obj_property>
-               <obj_property name="ObjectShortName">ap_done</obj_property>
+         </wvobject>
+         <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_group">
+            <obj_property name="label">grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801</obj_property>
+            <obj_property name="DisplayName">label</obj_property>
+            <wvobject type="group" fp_name="grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801_Handshake_group">
+               <obj_property name="label">Block-level handshake</obj_property>
+               <obj_property name="DisplayName">label</obj_property>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/ap_start">
+                  <obj_property name="ElementShortName">ap_start</obj_property>
+                  <obj_property name="ObjectShortName">ap_start</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/ap_ready">
+                  <obj_property name="ElementShortName">ap_ready</obj_property>
+                  <obj_property name="ObjectShortName">ap_ready</obj_property>
+               </wvobject>
+               <wvobject type="logic" fp_name="/apatb_jetFinder_top/AESL_inst_jetFinder/grp_p_anonymous_namespace_eval_and_emit_fu_408/grp_p_anonymous_namespace_eval_and_emit_Pipeline_emit_batch_loop_fu_3801/ap_done">
+                  <obj_property name="ElementShortName">ap_done</obj_property>
+                  <obj_property name="ObjectShortName">ap_done</obj_property>
+               </wvobject>
             </wvobject>
          </wvobject>
       </wvobject>

@@ -4,19 +4,7 @@ set moduleIsExternC "1"
 set rawDecl ""
 set globalVariable ""
 set PortList ""
-set PortName "cells"
-set BitWidth "160"
-set ArrayOpt ""
-set Const "0"
-set Volatile "1"
-set Pointer "1"
-set Reference "0"
-set Dims [list 0]
-set Interface "wire"
-set DataType "void"
-set Port [list $PortName $Interface $DataType $Pointer $Dims $Const    $Volatile $ArrayOpt]
-lappend PortList $Port
-set PortName "numCells"
+set PortName "cells_in"
 set BitWidth "32"
 set ArrayOpt ""
 set Const "0"
@@ -24,56 +12,32 @@ set Volatile "0"
 set Pointer "0"
 set Reference "0"
 set Dims [list 0]
-set Interface "wire"
+set Interface "[list AP_STREAM 0]"
 set DataType "int"
 set Port [list $PortName $Interface $DataType $Pointer $Dims $Const    $Volatile $ArrayOpt]
 lappend PortList $Port
-set PortName "seeds"
-set BitWidth "160"
-set ArrayOpt ""
-set Const "0"
-set Volatile "1"
-set Pointer "1"
-set Reference "0"
-set Dims [list 0]
-set Interface "wire"
-set DataType "void"
-set Port [list $PortName $Interface $DataType $Pointer $Dims $Const    $Volatile $ArrayOpt]
-lappend PortList $Port
-set PortName "numSeeds"
+set PortName "seeds_out"
 set BitWidth "32"
 set ArrayOpt ""
 set Const "0"
-set Volatile "1"
-set Pointer "1"
+set Volatile "0"
+set Pointer "0"
 set Reference "0"
 set Dims [list 0]
-set Interface "wire"
-set DataType "void"
+set Interface "[list AP_STREAM 0]"
+set DataType "int"
 set Port [list $PortName $Interface $DataType $Pointer $Dims $Const    $Volatile $ArrayOpt]
 lappend PortList $Port
-set PortName "jets"
-set BitWidth "160"
-set ArrayOpt ""
-set Const "0"
-set Volatile "1"
-set Pointer "1"
-set Reference "0"
-set Dims [list 0]
-set Interface "wire"
-set DataType "void"
-set Port [list $PortName $Interface $DataType $Pointer $Dims $Const    $Volatile $ArrayOpt]
-lappend PortList $Port
-set PortName "numJets"
+set PortName "jets_out"
 set BitWidth "32"
 set ArrayOpt ""
 set Const "0"
-set Volatile "1"
-set Pointer "1"
+set Volatile "0"
+set Pointer "0"
 set Reference "0"
 set Dims [list 0]
-set Interface "wire"
-set DataType "void"
+set Interface "[list AP_STREAM 0]"
+set DataType "int"
 set Port [list $PortName $Interface $DataType $Pointer $Dims $Const    $Volatile $ArrayOpt]
 lappend PortList $Port
 set globalAPint "" 

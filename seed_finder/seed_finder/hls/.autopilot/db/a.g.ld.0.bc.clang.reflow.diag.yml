@@ -1,291 +1,2358 @@
 --- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
-Function:        _ZL10isLocalMaxPA64_iii
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 127, Column: 9 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'wrapPhi(int)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 3, Column: 0 }
+  - Callee:          'void (anonymous namespace)::compact8<(anonymous namespace)::CompactCand>((anonymous namespace)::CompactCand const*, bool const*, (anonymous namespace)::CompactCand*, ap_uint<4>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 48, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'isLocalMax(int (*) [64], int, int)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
+  - Caller:          '(anonymous namespace)::ingest_8wide(hls::stream<CellBeat, 0>&, (anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>&, ap_uint<10>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 55, Column: 0 }
-Function:        _ZL10findMaximaPA64_iS0_P4CellRi
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 37, Column: 14 }
+Function:        _ZN12_GLOBAL__N_115make_empty_beatE7ap_uintILi1EE
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'isLocalMax(int (*) [64], int, int)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 0 }
+  - Callee:          '(anonymous namespace)::make_empty_cell()'
+    DebugLoc:        { File: seed_finder.cpp, Line: 20, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'findMaxima(int (*) [64], int (*) [64], Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 55, Column: 0 }
+  - Caller:          '(anonymous namespace)::make_empty_beat(ap_uint<1>)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 75, Column: 0 }
-Function:        _ZL8findJetsPA64_iS0_P4CellRiS2_S3_
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 374, Column: 24 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'wrapPhi(int)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 3, Column: 0 }
+  - Callee:          '(anonymous namespace)::make_empty_beat(ap_uint<1>)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 75, Column: 0 }
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 360, Column: 25 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'collect(Cell*, int, int (*) [64], int (*) [64])'
-    DebugLoc:        { File: seed_finder.cpp, Line: 12, Column: 0 }
+  - Callee:          '(anonymous namespace)::make_empty_beat(ap_uint<1>)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 333, Column: 31 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'findMaxima(int (*) [64], int (*) [64], Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 55, Column: 0 }
+  - Callee:          '(anonymous namespace)::make_empty_beat(ap_uint<1>)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 315, Column: 31 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 75, Column: 0 }
+  - Callee:          '(anonymous namespace)::make_empty_beat(ap_uint<1>)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-aggr
-Name:            AggrSucc
-Function:        apatb_jetFinder_ir
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 309, Column: 13 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
-  - String:          'Aggregating '
-  - HwTyName:        bram
-  - String:          ' variable '''
-  - Name:            jets
-  - String:          ''' with '
-  - AggregateTypeName: 'compact=bit'
-  - String:          ' mode in '
-  - Bitwidth:        '160'
-  - String:          '-bits'
+  - String:          'Inlining function '''
+  - Callee:          'void (anonymous namespace)::compact8<Cell>(Cell const*, bool const*, Cell*, ap_uint<4>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 48, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+  - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-aggr
-Name:            AggrSucc
-Function:        apatb_jetFinder_ir
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 308, Column: 13 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
-  - String:          'Aggregating '
-  - HwTyName:        bram
-  - String:          ' variable '''
-  - Name:            seeds
-  - String:          ''' with '
-  - AggregateTypeName: 'compact=bit'
-  - String:          ' mode in '
-  - Bitwidth:        '160'
-  - String:          '-bits'
+  - String:          'Inlining function '''
+  - Callee:          'void (anonymous namespace)::compact8<Cell>(Cell const*, bool const*, Cell*, ap_uint<4>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 48, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+  - String:          ''''
 ...
 --- !Passed
-Pass:            reflow-aggr
-Name:            AggrSucc
-Function:        apatb_jetFinder_ir
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 181, Column: 28 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
-  - String:          'Aggregating '
-  - HwTyName:        bram
-  - String:          ' variable '''
-  - Name:            cells
-  - String:          ''' with '
-  - AggregateTypeName: 'compact=bit'
-  - String:          ' mode in '
-  - Bitwidth:        '160'
-  - String:          '-bits'
+  - String:          'Inlining function '''
+  - Callee:          '(anonymous namespace)::make_empty_beat(ap_uint<1>)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+  - String:          ''''
 ...
---- !HLSReportInfo
-Pass:            auto-loop-pipeline
-Name:            AutoLoopPipeline
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: seed_finder.cpp, Line: 177, Column: 26 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
-  - String:          'automatically set the pipeline for Loop< '
-  - LoopName:        VITIS_LOOP_58_2
-  - String:          '> at '
-  - LoopLoc:         'seed_finder.cpp:58:26'
-  - String:          ' '
-...
---- !HLSReportInfo
-Pass:            auto-loop-pipeline
-Name:            AutoLoopPipeline
-Args:            
-  - String:          'automatically set the pipeline for Loop< '
-  - LoopName:        VITIS_LOOP_82_2
-  - String:          '> at '
-  - LoopLoc:         'seed_finder.cpp:82:26'
-  - String:          ' '
+  - String:          'Inlining function '''
+  - Callee:          '(anonymous namespace)::make_empty_beat(ap_uint<1>)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 32, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          '(anonymous namespace)::eval_and_emit((anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>, ap_uint<10>, hls::stream<CellBeat, 0>&, hls::stream<CellBeat, 0>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+  - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 86, Column: 30 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 197, Column: 31 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_86_3
+  - LoopName:        VITIS_LOOP_197_1
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 39, Column: 22 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 219, Column: 20 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_39_1
+  - LoopName:        VITIS_LOOP_219_2
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 43, Column: 26 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 224, Column: 31 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_224_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 235, Column: 35 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 283, Column: 20 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_283_5
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 54, Column: 22 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_54_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 61, Column: 22 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_61_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 26 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 54, Column: 22 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_54_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 61, Column: 22 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_61_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 26 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 22 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 316, Column: 35 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_316_6
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 35, Column: 22 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 334, Column: 35 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_334_7
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 99, Column: 26 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_99_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 54, Column: 22 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_54_1
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 61, Column: 22 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_61_2
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 64, Column: 26 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' is marked as complete unroll implied by the pipeline pragma'
+...
+--- !Passed
+Pass:            reflow-infer-unroll
+Name:            ImplicitUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 130, Column: 27 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Loop '''
+  - LoopName:        VITIS_LOOP_130_2
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_86_3
+  - LoopName:        VITIS_LOOP_366_9
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:86:30'
+  - LoopLoc:         'seed_finder.cpp:366:27'
   - String:          ') '
   - String:          'in function '''
-  - String:          jetFinder
+  - String:          '(anonymous namespace)::eval_and_emit'
   - String:          ''' completely with a factor of '
-  - Factor:          '9'
+  - Factor:          '8'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_39_1
+  - LoopName:        VITIS_LOOP_352_8
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:39:22'
+  - LoopLoc:         'seed_finder.cpp:352:27'
   - String:          ') '
   - String:          'in function '''
-  - String:          jetFinder
+  - String:          '(anonymous namespace)::eval_and_emit'
   - String:          ''' completely with a factor of '
-  - Factor:          '3'
+  - Factor:          '8'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_197_1
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:43:26'
+  - LoopLoc:         'seed_finder.cpp:197:31'
   - String:          ') '
   - String:          'in function '''
-  - String:          jetFinder
+  - String:          '(anonymous namespace)::eval_and_emit'
   - String:          ''' completely with a factor of '
-  - Factor:          '3'
+  - Factor:          '8'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_219_2
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:43:26'
+  - LoopLoc:         'seed_finder.cpp:219:20'
   - String:          ') '
   - String:          'in function '''
-  - String:          jetFinder
+  - String:          '(anonymous namespace)::eval_and_emit'
   - String:          ''' completely with a factor of '
-  - Factor:          '3'
+  - Factor:          '8'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: seed_finder.cpp, Line: 107, Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_224_3
   - String:          ''' ('
-  - LoopLoc:         'seed_finder.cpp:43:26'
+  - LoopLoc:         'seed_finder.cpp:224:31'
   - String:          ') '
   - String:          'in function '''
-  - String:          jetFinder
+  - String:          '(anonymous namespace)::eval_and_emit'
   - String:          ''' completely with a factor of '
-  - Factor:          '3'
+  - Factor:          '32'
 ...
 --- !Passed
-Pass:            reflow-loop-flatten-cost-model
-Name:            FlattenOffInference
-DebugLoc:        { File: seed_finder.cpp, Line: 57, Column: 22 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
-  - String:          'Automatically disabling loop flattening for loop '''
-  - LoopName:        VITIS_LOOP_57_1
-  - String:          '''.'
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
 ...
 --- !Passed
-Pass:            reflow-loop-flatten-cost-model
-Name:            AutoParallelPerformanceDrivenVerbosePassed
-DebugLoc:        { File: seed_finder.cpp, Line: 57, Column: 22 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
 Args:            
-  - PragmaType:      loop_flatten
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_235_4
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:235:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_283_5
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:283:20'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_54_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:54:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_61_2
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:61:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_54_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:54:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_61_2
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:61:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:35:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_316_6
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:316:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:35:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_334_7
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:334:35'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:35:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 160, Column: 0 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:35:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::eval_and_emit'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_99_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:99:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_54_1
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:54:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_61_2
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:61:22'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_64_3
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:64:26'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-pragma-loop-unroll
+Name:            PragmaFullyUnroll
+DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Unrolling loop '''
+  - LoopName:        VITIS_LOOP_130_2
+  - String:          ''' ('
+  - LoopLoc:         'seed_finder.cpp:130:27'
+  - String:          ') '
+  - String:          'in function '''
+  - String:          '(anonymous namespace)::ingest_8wide'
+  - String:          ''' completely with a factor of '
+  - Factor:          '8'
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 92, Column: 21 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed_cand.eta
+  - String:          ''':'
   - String:          ' '
-  - PragmaOptions:   off
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 92, Column: 21 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed_cand.phi
+  - String:          ''':'
   - String:          ' '
-  - PragmaIsAuto:    '1'
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 92, Column: 21 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed_cand.pt
+  - String:          ''':'
   - String:          ' '
-  - PragmaFunction:  jetFinder
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 92, Column: 21 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed_cand.flags
+  - String:          ''':'
   - String:          ' '
-  - PragmaSrcLoc:    'seed_finder.cpp:57:22'
-    DebugLoc:        { File: seed_finder.cpp, Line: 57, Column: 22 }
-  - LoopName:        VITIS_LOOP_57_1
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 92, Column: 21 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          packed_cand.valid
+  - String:          ''':'
   - String:          ' '
-  - LoopLoc:         'seed_finder.cpp:57:22'
-    DebugLoc:        { File: seed_finder.cpp, Line: 57, Column: 22 }
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Failure
+Pass:            reflow-array-partition
+Name:            WarnArrayXFORMOnIndexCast
+DebugLoc:        { File: seed_finder.cpp, Line: 135, Column: 45 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Array transformation on index using bit extension logic may lead to poor performance. Please use int or long for array index computation to benefit from optimizations.
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 162, Column: 13 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_eta
+  - String:          ''':'
   - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 163, Column: 16 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_phi
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 164, Column: 17 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_pt
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 165, Column: 16 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_flags
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 166, Column: 10 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 167, Column: 10 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_killed
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 168, Column: 17 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          c_sum
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 391, Column: 15 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          tower_buf.eta
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 391, Column: 15 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          tower_buf.phi
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 391, Column: 15 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          tower_buf.pt
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 391, Column: 15 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          tower_buf.valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '2'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 392, Column: 17 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          cand_bank.eta
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 392, Column: 17 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          cand_bank.phi
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 392, Column: 17 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          cand_bank.pt
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 392, Column: 17 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          cand_bank.flags
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: seed_finder.cpp, Line: 392, Column: 17 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          cand_bank.valid
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+DebugLoc:        { File: seed_finder.cpp, Line: 382, Column: 0 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        'axis (hls::stream)'
+  - String:          ' variable '''
+  - Name:            cells_in
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=bit'
+  - String:          ' mode in '
+  - Bitwidth:        '376'
+  - String:          '-bits'
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+DebugLoc:        { File: seed_finder.cpp, Line: 382, Column: 0 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        'axis (hls::stream)'
+  - String:          ' variable '''
+  - Name:            seeds_out
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=bit'
+  - String:          ' mode in '
+  - Bitwidth:        '376'
+  - String:          '-bits'
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+DebugLoc:        { File: seed_finder.cpp, Line: 382, Column: 0 }
+Function:        _Z9jetFinderRN3hls6streamI8CellBeatLi0EEES3_S3_
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        'axis (hls::stream)'
+  - String:          ' variable '''
+  - Name:            jets_out
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=bit'
+  - String:          ' mode in '
+  - Bitwidth:        '376'
+  - String:          '-bits'
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            CouldNotAnalyzeBoundsPattern
+DebugLoc:        { File: seed_finder.cpp, Line: 86, Column: 5 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          Could not analyze the loop bounds
+  - String:          ' _XLX_SEP_ '
+  - LoopName:        ingest_loop
+  - String:          ' '
+  - LoopLoc:         'seed_finder.cpp:86:5'
+  - String:          ' '
+  - Function:        '(anonymous namespace)::ingest_8wide(hls::stream<CellBeat, 0>&, (anonymous namespace)::CompactTower (*) [8], (anonymous namespace)::CompactCand (*) [64], ap_uint<7>&, ap_uint<10>&)'
+    DebugLoc:        { File: seed_finder.cpp, Line: 80, Column: 0 }
+  - String:          ' '
+...
+--- !Failure
+Pass:            reflow-occurrence-inference
+Name:            NonComputableLoopForm
+DebugLoc:        { File: seed_finder.cpp, Line: 86, Column: 5 }
+Function:        _ZN12_GLOBAL__N_112ingest_8wideERN3hls6streamI8CellBeatLi0EEEPA8_NS_12CompactTowerEPA64_NS_11CompactCandER7ap_uintILi7EERSB_ILi10EE
+Args:            
+  - String:          'Could not analyze occurrence information within '''
+  - LoopName:        ingest_loop
+  - String:          '''('
+  - LoopLoc:         'seed_finder.cpp:86:5'
+  - String:          ') . Requires loop in simplify form and with single exit.'
+...
+--- !Failure
+Pass:            reflow-occurrence-analysis
+Name:            CouldNotAnalyzeBBInfo
+DebugLoc:        { File: seed_finder.cpp, Line: 313, Column: 31 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Could not analyze occurrence information for '''
+  - BBName:          if.then257
+  - String:          ''' living in '''
+  - LoopName:        emit_batch_loop
+  - String:          '''('
+  - LoopLoc:         'seed_finder.cpp:268:9'
+  - String:          ') .'
+...
+--- !Failure
+Pass:            reflow-occurrence-analysis
+Name:            CouldNotAnalyzeBBInfo
+DebugLoc:        { File: seed_finder.cpp, Line: 331, Column: 30 }
+Function:        _ZN12_GLOBAL__N_113eval_and_emitEPA8_NS_12CompactTowerEPA64_NS_11CompactCandE7ap_uintILi7EES6_ILi10EERN3hls6streamI8CellBeatLi0EEESD_
+Args:            
+  - String:          'Could not analyze occurrence information for '''
+  - BBName:          if.then288
+  - String:          ''' living in '''
+  - LoopName:        emit_batch_loop
+  - String:          '''('
+  - LoopLoc:         'seed_finder.cpp:268:9'
+  - String:          ') .'
 ...
