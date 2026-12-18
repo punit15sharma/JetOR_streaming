@@ -1,0 +1,162 @@
+
+
+================================================================
+== Vitis HLS Report for 'jetFinder_Pipeline_VITIS_LOOP_138_1'
+================================================================
+* Date:           Thu Dec 17 19:46:25 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        stream_csim
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  2.342 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                   |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                     |
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |        ?|        ?|         ?|         ?|    0|    0|  loop auto-rewind stp(delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_138_1  |        ?|        ?|         2|          1|          1|     ?|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|       81|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|        -|        -|     -|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        0|       45|     -|
+|Register             |        -|      -|       34|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |        0|      0|       34|      126|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     1344|   3072|   864000|   432000|   320|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     5376|  12288|  3456000|  1728000|  1280|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        0|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------+----------+----+---+----+------------+------------+
+    |       Variable Name       | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |add_ln138_fu_144_p2        |         +|   0|  0|  38|          31|           1|
+    |ap_block_pp0_stage0_01001  |       and|   0|  0|   2|           1|           1|
+    |icmp_ln138_fu_138_p2       |      icmp|   0|  0|  39|          32|          32|
+    |ap_enable_pp0              |       xor|   0|  0|   2|           1|           2|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |Total                      |          |   0|  0|  81|          65|          36|
+    +---------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_n       |   9|          2|   31|         62|
+    |jets_blk_n               |   9|          2|    1|          2|
+    |n_5_fu_44                |   9|          2|   31|         62|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  45|         10|   65|        130|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |n_5_fu_44                |  31|   0|   31|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    |  34|   0|   34|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+-------------------------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |            Source Object            |    C Type    |
++-----------------------+-----+-----+------------+-------------------------------------+--------------+
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_138_1|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_138_1|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_138_1|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_138_1|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_138_1|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|  jetFinder_Pipeline_VITIS_LOOP_138_1|  return value|
+|jets_din               |  out|  160|     ap_fifo|                                 jets|       pointer|
+|jets_num_data_valid    |   in|    5|     ap_fifo|                                 jets|       pointer|
+|jets_fifo_cap          |   in|    5|     ap_fifo|                                 jets|       pointer|
+|jets_full_n            |   in|    1|     ap_fifo|                                 jets|       pointer|
+|jets_write             |  out|    1|     ap_fifo|                                 jets|       pointer|
+|count_10               |   in|   32|     ap_none|                             count_10|        scalar|
+|jets_eta_1_address0    |  out|   11|   ap_memory|                           jets_eta_1|         array|
+|jets_eta_1_ce0         |  out|    1|   ap_memory|                           jets_eta_1|         array|
+|jets_eta_1_q0          |   in|    7|   ap_memory|                           jets_eta_1|         array|
+|jets_phi_1_address0    |  out|   11|   ap_memory|                           jets_phi_1|         array|
+|jets_phi_1_ce0         |  out|    1|   ap_memory|                           jets_phi_1|         array|
+|jets_phi_1_q0          |   in|    6|   ap_memory|                           jets_phi_1|         array|
+|jets_pt_1_address0     |  out|   11|   ap_memory|                            jets_pt_1|         array|
+|jets_pt_1_ce0          |  out|    1|   ap_memory|                            jets_pt_1|         array|
+|jets_pt_1_q0           |   in|   32|   ap_memory|                            jets_pt_1|         array|
+|jets_flags_1_address0  |  out|   11|   ap_memory|                         jets_flags_1|         array|
+|jets_flags_1_ce0       |  out|    1|   ap_memory|                         jets_flags_1|         array|
+|jets_flags_1_q0        |   in|    4|   ap_memory|                         jets_flags_1|         array|
+|jets_last_address0     |  out|   11|   ap_memory|                            jets_last|         array|
+|jets_last_ce0          |  out|    1|   ap_memory|                            jets_last|         array|
+|jets_last_q0           |   in|    1|   ap_memory|                            jets_last|         array|
++-----------------------+-----+-----+------------+-------------------------------------+--------------+
+

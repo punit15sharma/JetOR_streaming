@@ -6,17 +6,9 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="Kernel_Connector_4x_Kernel_Connector_4x,hls_ip_2024_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=5.317000,HLS_SYN_LAT=-1,HLS_SYN_TPT=none,HLS_SYN_MEM=168,HLS_SYN_DSP=0,HLS_SYN_FF=4153,HLS_SYN_LUT=12677,HLS_VERSION=2024_1}" *)
+(* CORE_GENERATION_INFO="Kernel_Connector_4x_Kernel_Connector_4x,hls_ip_2024_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.317000,HLS_SYN_LAT=-1,HLS_SYN_TPT=-1,HLS_SYN_MEM=156,HLS_SYN_DSP=0,HLS_SYN_FF=4605,HLS_SYN_LUT=12543,HLS_VERSION=2024_1}" *)
 
 module Kernel_Connector_4x (
-        ap_clk,
-        ap_rst_n,
-        in_r_TDATA,
-        in_r_TVALID,
-        in_r_TREADY,
-        out_r_TDATA,
-        out_r_TVALID,
-        out_r_TREADY,
         s_axi_control_AWVALID,
         s_axi_control_AWREADY,
         s_axi_control_AWADDR,
@@ -34,21 +26,17 @@ module Kernel_Connector_4x (
         s_axi_control_BVALID,
         s_axi_control_BREADY,
         s_axi_control_BRESP,
-        interrupt
+        ap_clk,
+        ap_rst_n,
+        interrupt,
+        in_r_TDATA,
+        out_r_TDATA,
+        in_r_TVALID,
+        in_r_TREADY,
+        out_r_TVALID,
+        out_r_TREADY
 );
 
-parameter    ap_ST_fsm_state1 = 12'd1;
-parameter    ap_ST_fsm_state2 = 12'd2;
-parameter    ap_ST_fsm_state3 = 12'd4;
-parameter    ap_ST_fsm_state4 = 12'd8;
-parameter    ap_ST_fsm_state5 = 12'd16;
-parameter    ap_ST_fsm_state6 = 12'd32;
-parameter    ap_ST_fsm_state7 = 12'd64;
-parameter    ap_ST_fsm_state8 = 12'd128;
-parameter    ap_ST_fsm_state9 = 12'd256;
-parameter    ap_ST_fsm_state10 = 12'd512;
-parameter    ap_ST_fsm_state11 = 12'd1024;
-parameter    ap_ST_fsm_state12 = 12'd2048;
 parameter    C_S_AXI_CONTROL_DATA_WIDTH = 32;
 parameter    C_S_AXI_CONTROL_ADDR_WIDTH = 4;
 parameter    C_S_AXI_DATA_WIDTH = 32;
@@ -56,14 +44,6 @@ parameter    C_S_AXI_DATA_WIDTH = 32;
 parameter C_S_AXI_CONTROL_WSTRB_WIDTH = (32 / 8);
 parameter C_S_AXI_WSTRB_WIDTH = (32 / 8);
 
-input   ap_clk;
-input   ap_rst_n;
-input  [127:0] in_r_TDATA;
-input   in_r_TVALID;
-output   in_r_TREADY;
-output  [159:0] out_r_TDATA;
-output   out_r_TVALID;
-input   out_r_TREADY;
 input   s_axi_control_AWVALID;
 output   s_axi_control_AWREADY;
 input  [C_S_AXI_CONTROL_ADDR_WIDTH - 1:0] s_axi_control_AWADDR;
@@ -81,608 +61,77 @@ output  [1:0] s_axi_control_RRESP;
 output   s_axi_control_BVALID;
 input   s_axi_control_BREADY;
 output  [1:0] s_axi_control_BRESP;
+input   ap_clk;
+input   ap_rst_n;
 output   interrupt;
+input  [127:0] in_r_TDATA;
+output  [159:0] out_r_TDATA;
+input   in_r_TVALID;
+output   in_r_TREADY;
+output   out_r_TVALID;
+input   out_r_TREADY;
 
 (* shreg_extract = "no" *) reg    ap_rst_reg_2;
 (* shreg_extract = "no" *) reg    ap_rst_reg_1;
 (* shreg_extract = "no" *) reg    ap_rst_n_inv;
 wire    ap_start;
-reg    ap_done;
+wire    ap_ready;
+wire    ap_done;
 wire    ap_continue;
-reg    ap_done_reg;
-reg    ap_idle;
-(* fsm_encoding = "none" *) reg   [11:0] ap_CS_fsm;
-wire    ap_CS_fsm_state1;
-reg    ap_ready;
-reg   [12:0] cells_pt_address0;
-reg    cells_pt_ce0;
-reg    cells_pt_we0;
-wire   [12:0] cells_pt_q0;
-reg   [12:0] cells_eta_address0;
-reg    cells_eta_ce0;
-reg    cells_eta_we0;
-wire   [9:0] cells_eta_q0;
-reg   [12:0] cells_phi_address0;
-reg    cells_phi_ce0;
-reg    cells_phi_we0;
-wire   [8:0] cells_phi_q0;
-reg   [12:0] cells_flags_address0;
-reg    cells_flags_ce0;
-reg    cells_flags_we0;
-wire   [3:0] cells_flags_q0;
-reg   [12:0] cells_last_address0;
-reg    cells_last_ce0;
-reg    cells_last_we0;
-wire   [0:0] cells_last_q0;
-reg   [10:0] jets_pt_address0;
-reg    jets_pt_ce0;
-reg    jets_pt_we0;
-wire   [31:0] jets_pt_q0;
-reg   [10:0] jets_eta_address0;
-reg    jets_eta_ce0;
-reg    jets_eta_we0;
-wire   [6:0] jets_eta_q0;
-reg   [10:0] jets_phi_address0;
-reg    jets_phi_ce0;
-reg    jets_phi_we0;
-wire   [5:0] jets_phi_q0;
-reg   [10:0] jets_flags_address0;
-reg    jets_flags_ce0;
-reg    jets_flags_we0;
-wire   [3:0] jets_flags_q0;
-reg   [3:0] cleanJets_eta_address0;
-reg    cleanJets_eta_ce0;
-reg    cleanJets_eta_we0;
-wire   [31:0] cleanJets_eta_q0;
-reg   [3:0] cleanJets_phi_address0;
-reg    cleanJets_phi_ce0;
-reg    cleanJets_phi_we0;
-wire   [31:0] cleanJets_phi_q0;
-reg   [3:0] cleanJets_pt_address0;
-reg    cleanJets_pt_ce0;
-reg    cleanJets_pt_we0;
-wire   [31:0] cleanJets_pt_q0;
-reg   [3:0] cleanJets_flags_address0;
-reg    cleanJets_flags_ce0;
-reg    cleanJets_flags_we0;
-wire   [31:0] cleanJets_flags_q0;
-reg   [3:0] cleanJets_last_address0;
-reg    cleanJets_last_ce0;
-reg    cleanJets_last_we0;
-wire   [0:0] cleanJets_last_q0;
-wire   [31:0] grp_jetFinder_fu_117_ap_return;
-reg   [31:0] numJets_reg_203;
-wire    ap_CS_fsm_state7;
-wire    grp_jetFinder_fu_117_ap_done;
-wire   [31:0] grp_overlapRemover_fu_144_ap_return;
-reg   [31:0] numClean_reg_208;
-wire    ap_CS_fsm_state9;
-wire    grp_overlapRemover_fu_144_ap_done;
-wire    grp_tower_unpack_fu_94_ap_start;
-wire    grp_tower_unpack_fu_94_ap_done;
-wire    grp_tower_unpack_fu_94_ap_idle;
-wire    grp_tower_unpack_fu_94_ap_ready;
-wire   [36:0] grp_tower_unpack_fu_94_towers_din;
-wire    grp_tower_unpack_fu_94_towers_write;
-wire    grp_tower_unpack_fu_94_in_r_TREADY;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_done;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_idle;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_ready;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_towers_read;
-wire   [31:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_count_11_out;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_count_11_out_ap_vld;
-wire   [12:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_ce0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_we0;
-wire   [12:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_d0;
-wire   [12:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_ce0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_we0;
-wire   [9:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_d0;
-wire   [12:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_ce0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_we0;
-wire   [8:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_d0;
-wire   [12:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_ce0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_we0;
-wire   [3:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_d0;
-wire   [12:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_ce0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_we0;
-wire   [0:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_d0;
-wire    grp_jetFinder_fu_117_ap_start;
-wire    grp_jetFinder_fu_117_ap_idle;
-wire    grp_jetFinder_fu_117_ap_ready;
-wire   [12:0] grp_jetFinder_fu_117_cells_eta_address0;
-wire    grp_jetFinder_fu_117_cells_eta_ce0;
-wire   [12:0] grp_jetFinder_fu_117_cells_phi_address0;
-wire    grp_jetFinder_fu_117_cells_phi_ce0;
-wire   [12:0] grp_jetFinder_fu_117_cells_pt_address0;
-wire    grp_jetFinder_fu_117_cells_pt_ce0;
-wire   [12:0] grp_jetFinder_fu_117_cells_flags_address0;
-wire    grp_jetFinder_fu_117_cells_flags_ce0;
-wire   [12:0] grp_jetFinder_fu_117_cells_last_address0;
-wire    grp_jetFinder_fu_117_cells_last_ce0;
-wire   [10:0] grp_jetFinder_fu_117_jets_pt_address0;
-wire    grp_jetFinder_fu_117_jets_pt_ce0;
-wire    grp_jetFinder_fu_117_jets_pt_we0;
-wire   [31:0] grp_jetFinder_fu_117_jets_pt_d0;
-wire   [10:0] grp_jetFinder_fu_117_jets_eta_address0;
-wire    grp_jetFinder_fu_117_jets_eta_ce0;
-wire    grp_jetFinder_fu_117_jets_eta_we0;
-wire   [6:0] grp_jetFinder_fu_117_jets_eta_d0;
-wire   [10:0] grp_jetFinder_fu_117_jets_phi_address0;
-wire    grp_jetFinder_fu_117_jets_phi_ce0;
-wire    grp_jetFinder_fu_117_jets_phi_we0;
-wire   [5:0] grp_jetFinder_fu_117_jets_phi_d0;
-wire   [10:0] grp_jetFinder_fu_117_jets_flags_address0;
-wire    grp_jetFinder_fu_117_jets_flags_ce0;
-wire    grp_jetFinder_fu_117_jets_flags_we0;
-wire   [3:0] grp_jetFinder_fu_117_jets_flags_d0;
-wire    grp_overlapRemover_fu_144_ap_start;
-wire    grp_overlapRemover_fu_144_ap_idle;
-wire    grp_overlapRemover_fu_144_ap_ready;
-wire   [10:0] grp_overlapRemover_fu_144_jets_eta_address0;
-wire    grp_overlapRemover_fu_144_jets_eta_ce0;
-wire   [10:0] grp_overlapRemover_fu_144_jets_phi_address0;
-wire    grp_overlapRemover_fu_144_jets_phi_ce0;
-wire   [10:0] grp_overlapRemover_fu_144_jets_pt_address0;
-wire    grp_overlapRemover_fu_144_jets_pt_ce0;
-wire   [10:0] grp_overlapRemover_fu_144_jets_flags_address0;
-wire    grp_overlapRemover_fu_144_jets_flags_ce0;
-wire   [3:0] grp_overlapRemover_fu_144_cleanJets_eta_address0;
-wire    grp_overlapRemover_fu_144_cleanJets_eta_ce0;
-wire    grp_overlapRemover_fu_144_cleanJets_eta_we0;
-wire   [31:0] grp_overlapRemover_fu_144_cleanJets_eta_d0;
-wire   [3:0] grp_overlapRemover_fu_144_cleanJets_phi_address0;
-wire    grp_overlapRemover_fu_144_cleanJets_phi_ce0;
-wire    grp_overlapRemover_fu_144_cleanJets_phi_we0;
-wire   [31:0] grp_overlapRemover_fu_144_cleanJets_phi_d0;
-wire   [3:0] grp_overlapRemover_fu_144_cleanJets_pt_address0;
-wire    grp_overlapRemover_fu_144_cleanJets_pt_ce0;
-wire    grp_overlapRemover_fu_144_cleanJets_pt_we0;
-wire   [31:0] grp_overlapRemover_fu_144_cleanJets_pt_d0;
-wire   [3:0] grp_overlapRemover_fu_144_cleanJets_flags_address0;
-wire    grp_overlapRemover_fu_144_cleanJets_flags_ce0;
-wire    grp_overlapRemover_fu_144_cleanJets_flags_we0;
-wire   [31:0] grp_overlapRemover_fu_144_cleanJets_flags_d0;
-wire   [3:0] grp_overlapRemover_fu_144_cleanJets_last_address0;
-wire    grp_overlapRemover_fu_144_cleanJets_last_ce0;
-wire    grp_overlapRemover_fu_144_cleanJets_last_we0;
-wire   [0:0] grp_overlapRemover_fu_144_cleanJets_last_d0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_done;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_idle;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_ready;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TREADY;
-wire   [159:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TDATA;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TVALID;
-wire   [3:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_eta_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_eta_ce0;
-wire   [3:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_phi_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_phi_ce0;
-wire   [3:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_pt_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_pt_ce0;
-wire   [3:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_flags_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_flags_ce0;
-wire   [3:0] grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_last_address0;
-wire    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_last_ce0;
-reg    grp_tower_unpack_fu_94_ap_start_reg;
-wire    ap_CS_fsm_state2;
-wire    ap_CS_fsm_state3;
+wire    ap_idle;
+wire    tower_unpack_U0_ap_start;
+wire    tower_unpack_U0_ap_done;
+wire    tower_unpack_U0_ap_continue;
+wire    tower_unpack_U0_ap_idle;
+wire    tower_unpack_U0_ap_ready;
+wire   [36:0] tower_unpack_U0_towers_din;
+wire    tower_unpack_U0_towers_write;
+wire    tower_unpack_U0_start_out;
+wire    tower_unpack_U0_start_write;
+wire    tower_unpack_U0_in_r_TREADY;
+wire    jetFinder_U0_ap_start;
+wire    jetFinder_U0_ap_done;
+wire    jetFinder_U0_ap_continue;
+wire    jetFinder_U0_ap_idle;
+wire    jetFinder_U0_ap_ready;
+wire    jetFinder_U0_start_out;
+wire    jetFinder_U0_start_write;
+wire    jetFinder_U0_towers_read;
+wire   [159:0] jetFinder_U0_jets_din;
+wire    jetFinder_U0_jets_write;
+wire    overlapRemover_U0_ap_start;
+wire    overlapRemover_U0_ap_done;
+wire    overlapRemover_U0_ap_continue;
+wire    overlapRemover_U0_ap_idle;
+wire    overlapRemover_U0_ap_ready;
+wire    overlapRemover_U0_jets_read;
+wire   [159:0] overlapRemover_U0_out_r_TDATA;
+wire    overlapRemover_U0_out_r_TVALID;
 wire    towers_full_n;
-reg    towers_write;
-reg    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start_reg;
-reg   [11:0] ap_NS_fsm;
-wire    ap_NS_fsm_state4;
 wire   [36:0] towers_dout;
+wire   [4:0] towers_num_data_valid;
+wire   [4:0] towers_fifo_cap;
 wire    towers_empty_n;
-reg    towers_read;
-wire    ap_CS_fsm_state5;
-reg    grp_jetFinder_fu_117_ap_start_reg;
-wire    ap_CS_fsm_state6;
-reg    grp_overlapRemover_fu_144_ap_start_reg;
-wire    ap_CS_fsm_state8;
-reg    grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start_reg;
-wire    ap_CS_fsm_state10;
-wire    ap_CS_fsm_state11;
-wire    ap_CS_fsm_state12;
-wire    regslice_both_out_r_U_apdone_blk;
-reg    ap_block_state1;
-reg    ap_ST_fsm_state1_blk;
-wire    ap_ST_fsm_state2_blk;
-reg    ap_ST_fsm_state3_blk;
-wire    ap_ST_fsm_state4_blk;
-reg    ap_ST_fsm_state5_blk;
-wire    ap_ST_fsm_state6_blk;
-reg    ap_ST_fsm_state7_blk;
-wire    ap_ST_fsm_state8_blk;
-reg    ap_ST_fsm_state9_blk;
-wire    ap_ST_fsm_state10_blk;
-reg    ap_ST_fsm_state11_blk;
-reg    ap_ST_fsm_state12_blk;
-wire    regslice_both_in_r_U_apdone_blk;
-wire   [127:0] in_r_TDATA_int_regslice;
-wire    in_r_TVALID_int_regslice;
-reg    in_r_TREADY_int_regslice;
-wire    regslice_both_in_r_U_ack_in;
-wire    out_r_TREADY_int_regslice;
-wire    regslice_both_out_r_U_vld_out;
-wire    ap_ce_reg;
+wire    jets_full_n;
+wire   [159:0] jets_dout;
+wire   [4:0] jets_num_data_valid;
+wire   [4:0] jets_fifo_cap;
+wire    jets_empty_n;
+wire   [0:0] start_for_jetFinder_U0_din;
+wire    start_for_jetFinder_U0_full_n;
+wire   [0:0] start_for_jetFinder_U0_dout;
+wire    start_for_jetFinder_U0_empty_n;
+wire   [0:0] start_for_overlapRemover_U0_din;
+wire    start_for_overlapRemover_U0_full_n;
+wire   [0:0] start_for_overlapRemover_U0_dout;
+wire    start_for_overlapRemover_U0_empty_n;
 
 // power-on initialization
 initial begin
 #0 ap_rst_reg_2 = 1'b1;
 #0 ap_rst_reg_1 = 1'b1;
 #0 ap_rst_n_inv = 1'b1;
-#0 ap_done_reg = 1'b0;
-#0 ap_CS_fsm = 12'd1;
-#0 grp_tower_unpack_fu_94_ap_start_reg = 1'b0;
-#0 grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start_reg = 1'b0;
-#0 grp_jetFinder_fu_117_ap_start_reg = 1'b0;
-#0 grp_overlapRemover_fu_144_ap_start_reg = 1'b0;
-#0 grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start_reg = 1'b0;
 end
-
-Kernel_Connector_4x_cells_pt_RAM_AUTO_1R1W #(
-    .DataWidth( 13 ),
-    .AddressRange( 6272 ),
-    .AddressWidth( 13 ))
-cells_pt_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cells_pt_address0),
-    .ce0(cells_pt_ce0),
-    .we0(cells_pt_we0),
-    .d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_d0),
-    .q0(cells_pt_q0)
-);
-
-Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W #(
-    .DataWidth( 10 ),
-    .AddressRange( 6272 ),
-    .AddressWidth( 13 ))
-cells_eta_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cells_eta_address0),
-    .ce0(cells_eta_ce0),
-    .we0(cells_eta_we0),
-    .d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_d0),
-    .q0(cells_eta_q0)
-);
-
-Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W #(
-    .DataWidth( 9 ),
-    .AddressRange( 6272 ),
-    .AddressWidth( 13 ))
-cells_phi_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cells_phi_address0),
-    .ce0(cells_phi_ce0),
-    .we0(cells_phi_we0),
-    .d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_d0),
-    .q0(cells_phi_q0)
-);
-
-Kernel_Connector_4x_cells_flags_RAM_AUTO_1R1W #(
-    .DataWidth( 4 ),
-    .AddressRange( 6272 ),
-    .AddressWidth( 13 ))
-cells_flags_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cells_flags_address0),
-    .ce0(cells_flags_ce0),
-    .we0(cells_flags_we0),
-    .d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_d0),
-    .q0(cells_flags_q0)
-);
-
-Kernel_Connector_4x_cells_last_RAM_AUTO_1R1W #(
-    .DataWidth( 1 ),
-    .AddressRange( 6272 ),
-    .AddressWidth( 13 ))
-cells_last_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cells_last_address0),
-    .ce0(cells_last_ce0),
-    .we0(cells_last_we0),
-    .d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_d0),
-    .q0(cells_last_q0)
-);
-
-Kernel_Connector_4x_jets_pt_RAM_AUTO_1R1W #(
-    .DataWidth( 32 ),
-    .AddressRange( 1568 ),
-    .AddressWidth( 11 ))
-jets_pt_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(jets_pt_address0),
-    .ce0(jets_pt_ce0),
-    .we0(jets_pt_we0),
-    .d0(grp_jetFinder_fu_117_jets_pt_d0),
-    .q0(jets_pt_q0)
-);
-
-Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W #(
-    .DataWidth( 7 ),
-    .AddressRange( 1568 ),
-    .AddressWidth( 11 ))
-jets_eta_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(jets_eta_address0),
-    .ce0(jets_eta_ce0),
-    .we0(jets_eta_we0),
-    .d0(grp_jetFinder_fu_117_jets_eta_d0),
-    .q0(jets_eta_q0)
-);
-
-Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W #(
-    .DataWidth( 6 ),
-    .AddressRange( 1568 ),
-    .AddressWidth( 11 ))
-jets_phi_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(jets_phi_address0),
-    .ce0(jets_phi_ce0),
-    .we0(jets_phi_we0),
-    .d0(grp_jetFinder_fu_117_jets_phi_d0),
-    .q0(jets_phi_q0)
-);
-
-Kernel_Connector_4x_jets_flags_RAM_AUTO_1R1W #(
-    .DataWidth( 4 ),
-    .AddressRange( 1568 ),
-    .AddressWidth( 11 ))
-jets_flags_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(jets_flags_address0),
-    .ce0(jets_flags_ce0),
-    .we0(jets_flags_we0),
-    .d0(grp_jetFinder_fu_117_jets_flags_d0),
-    .q0(jets_flags_q0)
-);
-
-Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W #(
-    .DataWidth( 32 ),
-    .AddressRange( 10 ),
-    .AddressWidth( 4 ))
-cleanJets_eta_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cleanJets_eta_address0),
-    .ce0(cleanJets_eta_ce0),
-    .we0(cleanJets_eta_we0),
-    .d0(grp_overlapRemover_fu_144_cleanJets_eta_d0),
-    .q0(cleanJets_eta_q0)
-);
-
-Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W #(
-    .DataWidth( 32 ),
-    .AddressRange( 10 ),
-    .AddressWidth( 4 ))
-cleanJets_phi_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cleanJets_phi_address0),
-    .ce0(cleanJets_phi_ce0),
-    .we0(cleanJets_phi_we0),
-    .d0(grp_overlapRemover_fu_144_cleanJets_phi_d0),
-    .q0(cleanJets_phi_q0)
-);
-
-Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W #(
-    .DataWidth( 32 ),
-    .AddressRange( 10 ),
-    .AddressWidth( 4 ))
-cleanJets_pt_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cleanJets_pt_address0),
-    .ce0(cleanJets_pt_ce0),
-    .we0(cleanJets_pt_we0),
-    .d0(grp_overlapRemover_fu_144_cleanJets_pt_d0),
-    .q0(cleanJets_pt_q0)
-);
-
-Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W #(
-    .DataWidth( 32 ),
-    .AddressRange( 10 ),
-    .AddressWidth( 4 ))
-cleanJets_flags_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cleanJets_flags_address0),
-    .ce0(cleanJets_flags_ce0),
-    .we0(cleanJets_flags_we0),
-    .d0(grp_overlapRemover_fu_144_cleanJets_flags_d0),
-    .q0(cleanJets_flags_q0)
-);
-
-Kernel_Connector_4x_cleanJets_last_RAM_AUTO_1R1W #(
-    .DataWidth( 1 ),
-    .AddressRange( 10 ),
-    .AddressWidth( 4 ))
-cleanJets_last_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(cleanJets_last_address0),
-    .ce0(cleanJets_last_ce0),
-    .we0(cleanJets_last_we0),
-    .d0(grp_overlapRemover_fu_144_cleanJets_last_d0),
-    .q0(cleanJets_last_q0)
-);
-
-Kernel_Connector_4x_tower_unpack grp_tower_unpack_fu_94(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_tower_unpack_fu_94_ap_start),
-    .ap_done(grp_tower_unpack_fu_94_ap_done),
-    .ap_idle(grp_tower_unpack_fu_94_ap_idle),
-    .ap_ready(grp_tower_unpack_fu_94_ap_ready),
-    .in_r_TVALID(in_r_TVALID_int_regslice),
-    .towers_din(grp_tower_unpack_fu_94_towers_din),
-    .towers_full_n(towers_full_n),
-    .towers_write(grp_tower_unpack_fu_94_towers_write),
-    .in_r_TDATA(in_r_TDATA_int_regslice),
-    .in_r_TREADY(grp_tower_unpack_fu_94_in_r_TREADY)
-);
-
-Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1 grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start),
-    .ap_done(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_done),
-    .ap_idle(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_idle),
-    .ap_ready(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_ready),
-    .towers_dout(towers_dout),
-    .towers_empty_n(towers_empty_n),
-    .towers_read(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_towers_read),
-    .count_11_out(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_count_11_out),
-    .count_11_out_ap_vld(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_count_11_out_ap_vld),
-    .cells_pt_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_address0),
-    .cells_pt_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_ce0),
-    .cells_pt_we0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_we0),
-    .cells_pt_d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_d0),
-    .cells_eta_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_address0),
-    .cells_eta_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_ce0),
-    .cells_eta_we0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_we0),
-    .cells_eta_d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_d0),
-    .cells_phi_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_address0),
-    .cells_phi_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_ce0),
-    .cells_phi_we0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_we0),
-    .cells_phi_d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_d0),
-    .cells_flags_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_address0),
-    .cells_flags_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_ce0),
-    .cells_flags_we0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_we0),
-    .cells_flags_d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_d0),
-    .cells_last_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_address0),
-    .cells_last_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_ce0),
-    .cells_last_we0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_we0),
-    .cells_last_d0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_d0)
-);
-
-Kernel_Connector_4x_jetFinder grp_jetFinder_fu_117(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_jetFinder_fu_117_ap_start),
-    .ap_done(grp_jetFinder_fu_117_ap_done),
-    .ap_idle(grp_jetFinder_fu_117_ap_idle),
-    .ap_ready(grp_jetFinder_fu_117_ap_ready),
-    .numCells(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_count_11_out),
-    .cells_eta_address0(grp_jetFinder_fu_117_cells_eta_address0),
-    .cells_eta_ce0(grp_jetFinder_fu_117_cells_eta_ce0),
-    .cells_eta_q0(cells_eta_q0),
-    .cells_phi_address0(grp_jetFinder_fu_117_cells_phi_address0),
-    .cells_phi_ce0(grp_jetFinder_fu_117_cells_phi_ce0),
-    .cells_phi_q0(cells_phi_q0),
-    .cells_pt_address0(grp_jetFinder_fu_117_cells_pt_address0),
-    .cells_pt_ce0(grp_jetFinder_fu_117_cells_pt_ce0),
-    .cells_pt_q0(cells_pt_q0),
-    .cells_flags_address0(grp_jetFinder_fu_117_cells_flags_address0),
-    .cells_flags_ce0(grp_jetFinder_fu_117_cells_flags_ce0),
-    .cells_flags_q0(cells_flags_q0),
-    .cells_last_address0(grp_jetFinder_fu_117_cells_last_address0),
-    .cells_last_ce0(grp_jetFinder_fu_117_cells_last_ce0),
-    .cells_last_q0(cells_last_q0),
-    .jets_pt_address0(grp_jetFinder_fu_117_jets_pt_address0),
-    .jets_pt_ce0(grp_jetFinder_fu_117_jets_pt_ce0),
-    .jets_pt_we0(grp_jetFinder_fu_117_jets_pt_we0),
-    .jets_pt_d0(grp_jetFinder_fu_117_jets_pt_d0),
-    .jets_eta_address0(grp_jetFinder_fu_117_jets_eta_address0),
-    .jets_eta_ce0(grp_jetFinder_fu_117_jets_eta_ce0),
-    .jets_eta_we0(grp_jetFinder_fu_117_jets_eta_we0),
-    .jets_eta_d0(grp_jetFinder_fu_117_jets_eta_d0),
-    .jets_phi_address0(grp_jetFinder_fu_117_jets_phi_address0),
-    .jets_phi_ce0(grp_jetFinder_fu_117_jets_phi_ce0),
-    .jets_phi_we0(grp_jetFinder_fu_117_jets_phi_we0),
-    .jets_phi_d0(grp_jetFinder_fu_117_jets_phi_d0),
-    .jets_flags_address0(grp_jetFinder_fu_117_jets_flags_address0),
-    .jets_flags_ce0(grp_jetFinder_fu_117_jets_flags_ce0),
-    .jets_flags_we0(grp_jetFinder_fu_117_jets_flags_we0),
-    .jets_flags_d0(grp_jetFinder_fu_117_jets_flags_d0),
-    .ap_return(grp_jetFinder_fu_117_ap_return)
-);
-
-Kernel_Connector_4x_overlapRemover grp_overlapRemover_fu_144(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_overlapRemover_fu_144_ap_start),
-    .ap_done(grp_overlapRemover_fu_144_ap_done),
-    .ap_idle(grp_overlapRemover_fu_144_ap_idle),
-    .ap_ready(grp_overlapRemover_fu_144_ap_ready),
-    .numJets(numJets_reg_203),
-    .jets_eta_address0(grp_overlapRemover_fu_144_jets_eta_address0),
-    .jets_eta_ce0(grp_overlapRemover_fu_144_jets_eta_ce0),
-    .jets_eta_q0(jets_eta_q0),
-    .jets_phi_address0(grp_overlapRemover_fu_144_jets_phi_address0),
-    .jets_phi_ce0(grp_overlapRemover_fu_144_jets_phi_ce0),
-    .jets_phi_q0(jets_phi_q0),
-    .jets_pt_address0(grp_overlapRemover_fu_144_jets_pt_address0),
-    .jets_pt_ce0(grp_overlapRemover_fu_144_jets_pt_ce0),
-    .jets_pt_q0(jets_pt_q0),
-    .jets_flags_address0(grp_overlapRemover_fu_144_jets_flags_address0),
-    .jets_flags_ce0(grp_overlapRemover_fu_144_jets_flags_ce0),
-    .jets_flags_q0(jets_flags_q0),
-    .cleanJets_eta_address0(grp_overlapRemover_fu_144_cleanJets_eta_address0),
-    .cleanJets_eta_ce0(grp_overlapRemover_fu_144_cleanJets_eta_ce0),
-    .cleanJets_eta_we0(grp_overlapRemover_fu_144_cleanJets_eta_we0),
-    .cleanJets_eta_d0(grp_overlapRemover_fu_144_cleanJets_eta_d0),
-    .cleanJets_phi_address0(grp_overlapRemover_fu_144_cleanJets_phi_address0),
-    .cleanJets_phi_ce0(grp_overlapRemover_fu_144_cleanJets_phi_ce0),
-    .cleanJets_phi_we0(grp_overlapRemover_fu_144_cleanJets_phi_we0),
-    .cleanJets_phi_d0(grp_overlapRemover_fu_144_cleanJets_phi_d0),
-    .cleanJets_pt_address0(grp_overlapRemover_fu_144_cleanJets_pt_address0),
-    .cleanJets_pt_ce0(grp_overlapRemover_fu_144_cleanJets_pt_ce0),
-    .cleanJets_pt_we0(grp_overlapRemover_fu_144_cleanJets_pt_we0),
-    .cleanJets_pt_d0(grp_overlapRemover_fu_144_cleanJets_pt_d0),
-    .cleanJets_flags_address0(grp_overlapRemover_fu_144_cleanJets_flags_address0),
-    .cleanJets_flags_ce0(grp_overlapRemover_fu_144_cleanJets_flags_ce0),
-    .cleanJets_flags_we0(grp_overlapRemover_fu_144_cleanJets_flags_we0),
-    .cleanJets_flags_d0(grp_overlapRemover_fu_144_cleanJets_flags_d0),
-    .cleanJets_last_address0(grp_overlapRemover_fu_144_cleanJets_last_address0),
-    .cleanJets_last_ce0(grp_overlapRemover_fu_144_cleanJets_last_ce0),
-    .cleanJets_last_we0(grp_overlapRemover_fu_144_cleanJets_last_we0),
-    .cleanJets_last_d0(grp_overlapRemover_fu_144_cleanJets_last_d0),
-    .ap_return(grp_overlapRemover_fu_144_ap_return)
-);
-
-Kernel_Connector_4x_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1 grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start),
-    .ap_done(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_done),
-    .ap_idle(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_idle),
-    .ap_ready(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_ready),
-    .out_r_TREADY(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TREADY),
-    .numClean(numClean_reg_208),
-    .out_r_TDATA(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TDATA),
-    .out_r_TVALID(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TVALID),
-    .cleanJets_eta_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_eta_address0),
-    .cleanJets_eta_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_eta_ce0),
-    .cleanJets_eta_q0(cleanJets_eta_q0),
-    .cleanJets_phi_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_phi_address0),
-    .cleanJets_phi_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_phi_ce0),
-    .cleanJets_phi_q0(cleanJets_phi_q0),
-    .cleanJets_pt_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_pt_address0),
-    .cleanJets_pt_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_pt_ce0),
-    .cleanJets_pt_q0(cleanJets_pt_q0),
-    .cleanJets_flags_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_flags_address0),
-    .cleanJets_flags_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_flags_ce0),
-    .cleanJets_flags_q0(cleanJets_flags_q0),
-    .cleanJets_last_address0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_last_address0),
-    .cleanJets_last_ce0(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_last_ce0),
-    .cleanJets_last_q0(cleanJets_last_q0)
-);
 
 Kernel_Connector_4x_control_s_axi #(
     .C_S_AXI_ADDR_WIDTH( C_S_AXI_CONTROL_ADDR_WIDTH ),
@@ -716,126 +165,123 @@ control_s_axi_U(
     .ap_idle(ap_idle)
 );
 
-Kernel_Connector_4x_fifo_w37_d8192_A towers_fifo_U(
+Kernel_Connector_4x_tower_unpack tower_unpack_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(tower_unpack_U0_ap_start),
+    .start_full_n(start_for_jetFinder_U0_full_n),
+    .ap_done(tower_unpack_U0_ap_done),
+    .ap_continue(tower_unpack_U0_ap_continue),
+    .ap_idle(tower_unpack_U0_ap_idle),
+    .ap_ready(tower_unpack_U0_ap_ready),
+    .in_r_TVALID(in_r_TVALID),
+    .towers_din(tower_unpack_U0_towers_din),
+    .towers_num_data_valid(towers_num_data_valid),
+    .towers_fifo_cap(towers_fifo_cap),
+    .towers_full_n(towers_full_n),
+    .towers_write(tower_unpack_U0_towers_write),
+    .start_out(tower_unpack_U0_start_out),
+    .start_write(tower_unpack_U0_start_write),
+    .in_r_TDATA(in_r_TDATA),
+    .in_r_TREADY(tower_unpack_U0_in_r_TREADY)
+);
+
+Kernel_Connector_4x_jetFinder jetFinder_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(jetFinder_U0_ap_start),
+    .start_full_n(start_for_overlapRemover_U0_full_n),
+    .ap_done(jetFinder_U0_ap_done),
+    .ap_continue(jetFinder_U0_ap_continue),
+    .ap_idle(jetFinder_U0_ap_idle),
+    .ap_ready(jetFinder_U0_ap_ready),
+    .start_out(jetFinder_U0_start_out),
+    .start_write(jetFinder_U0_start_write),
+    .towers_dout(towers_dout),
+    .towers_num_data_valid(towers_num_data_valid),
+    .towers_fifo_cap(towers_fifo_cap),
+    .towers_empty_n(towers_empty_n),
+    .towers_read(jetFinder_U0_towers_read),
+    .jets_din(jetFinder_U0_jets_din),
+    .jets_num_data_valid(jets_num_data_valid),
+    .jets_fifo_cap(jets_fifo_cap),
+    .jets_full_n(jets_full_n),
+    .jets_write(jetFinder_U0_jets_write)
+);
+
+Kernel_Connector_4x_overlapRemover overlapRemover_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(overlapRemover_U0_ap_start),
+    .ap_done(overlapRemover_U0_ap_done),
+    .ap_continue(overlapRemover_U0_ap_continue),
+    .ap_idle(overlapRemover_U0_ap_idle),
+    .ap_ready(overlapRemover_U0_ap_ready),
+    .jets_dout(jets_dout),
+    .jets_num_data_valid(jets_num_data_valid),
+    .jets_fifo_cap(jets_fifo_cap),
+    .jets_empty_n(jets_empty_n),
+    .jets_read(overlapRemover_U0_jets_read),
+    .out_r_TDATA(overlapRemover_U0_out_r_TDATA),
+    .out_r_TVALID(overlapRemover_U0_out_r_TVALID),
+    .out_r_TREADY(out_r_TREADY)
+);
+
+Kernel_Connector_4x_fifo_w37_d16_S towers_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(grp_tower_unpack_fu_94_towers_din),
+    .if_din(tower_unpack_U0_towers_din),
     .if_full_n(towers_full_n),
-    .if_write(towers_write),
+    .if_write(tower_unpack_U0_towers_write),
     .if_dout(towers_dout),
+    .if_num_data_valid(towers_num_data_valid),
+    .if_fifo_cap(towers_fifo_cap),
     .if_empty_n(towers_empty_n),
-    .if_read(towers_read)
+    .if_read(jetFinder_U0_towers_read)
 );
 
-Kernel_Connector_4x_regslice_both #(
-    .DataWidth( 128 ))
-regslice_both_in_r_U(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .data_in(in_r_TDATA),
-    .vld_in(in_r_TVALID),
-    .ack_in(regslice_both_in_r_U_ack_in),
-    .data_out(in_r_TDATA_int_regslice),
-    .vld_out(in_r_TVALID_int_regslice),
-    .ack_out(in_r_TREADY_int_regslice),
-    .apdone_blk(regslice_both_in_r_U_apdone_blk)
+Kernel_Connector_4x_fifo_w160_d16_A jets_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(jetFinder_U0_jets_din),
+    .if_full_n(jets_full_n),
+    .if_write(jetFinder_U0_jets_write),
+    .if_dout(jets_dout),
+    .if_num_data_valid(jets_num_data_valid),
+    .if_fifo_cap(jets_fifo_cap),
+    .if_empty_n(jets_empty_n),
+    .if_read(overlapRemover_U0_jets_read)
 );
 
-Kernel_Connector_4x_regslice_both #(
-    .DataWidth( 160 ))
-regslice_both_out_r_U(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .data_in(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TDATA),
-    .vld_in(grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TVALID),
-    .ack_in(out_r_TREADY_int_regslice),
-    .data_out(out_r_TDATA),
-    .vld_out(regslice_both_out_r_U_vld_out),
-    .ack_out(out_r_TREADY),
-    .apdone_blk(regslice_both_out_r_U_apdone_blk)
+Kernel_Connector_4x_start_for_jetFinder_U0 start_for_jetFinder_U0_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_jetFinder_U0_din),
+    .if_full_n(start_for_jetFinder_U0_full_n),
+    .if_write(tower_unpack_U0_start_write),
+    .if_dout(start_for_jetFinder_U0_dout),
+    .if_empty_n(start_for_jetFinder_U0_empty_n),
+    .if_read(jetFinder_U0_ap_ready)
 );
 
-always @ (posedge ap_clk) begin
-    if (ap_rst_n_inv == 1'b1) begin
-        ap_CS_fsm <= ap_ST_fsm_state1;
-    end else begin
-        ap_CS_fsm <= ap_NS_fsm;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst_n_inv == 1'b1) begin
-        ap_done_reg <= 1'b0;
-    end else begin
-        if ((ap_continue == 1'b1)) begin
-            ap_done_reg <= 1'b0;
-        end else if (((regslice_both_out_r_U_apdone_blk == 1'b0) & (1'b1 == ap_CS_fsm_state12))) begin
-            ap_done_reg <= 1'b1;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst_n_inv == 1'b1) begin
-        grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start_reg <= 1'b0;
-    end else begin
-        if ((1'b1 == ap_CS_fsm_state10)) begin
-            grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start_reg <= 1'b1;
-        end else if ((grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_ready == 1'b1)) begin
-            grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start_reg <= 1'b0;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst_n_inv == 1'b1) begin
-        grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start_reg <= 1'b0;
-    end else begin
-        if (((1'b1 == ap_NS_fsm_state4) & (1'b1 == ap_CS_fsm_state3))) begin
-            grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start_reg <= 1'b1;
-        end else if ((grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_ready == 1'b1)) begin
-            grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start_reg <= 1'b0;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst_n_inv == 1'b1) begin
-        grp_jetFinder_fu_117_ap_start_reg <= 1'b0;
-    end else begin
-        if ((1'b1 == ap_CS_fsm_state6)) begin
-            grp_jetFinder_fu_117_ap_start_reg <= 1'b1;
-        end else if ((grp_jetFinder_fu_117_ap_ready == 1'b1)) begin
-            grp_jetFinder_fu_117_ap_start_reg <= 1'b0;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst_n_inv == 1'b1) begin
-        grp_overlapRemover_fu_144_ap_start_reg <= 1'b0;
-    end else begin
-        if ((1'b1 == ap_CS_fsm_state8)) begin
-            grp_overlapRemover_fu_144_ap_start_reg <= 1'b1;
-        end else if ((grp_overlapRemover_fu_144_ap_ready == 1'b1)) begin
-            grp_overlapRemover_fu_144_ap_start_reg <= 1'b0;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst_n_inv == 1'b1) begin
-        grp_tower_unpack_fu_94_ap_start_reg <= 1'b0;
-    end else begin
-        if ((1'b1 == ap_CS_fsm_state2)) begin
-            grp_tower_unpack_fu_94_ap_start_reg <= 1'b1;
-        end else if ((grp_tower_unpack_fu_94_ap_ready == 1'b1)) begin
-            grp_tower_unpack_fu_94_ap_start_reg <= 1'b0;
-        end
-    end
-end
+Kernel_Connector_4x_start_for_overlapRemover_U0 start_for_overlapRemover_U0_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_overlapRemover_U0_din),
+    .if_full_n(start_for_overlapRemover_U0_full_n),
+    .if_write(jetFinder_U0_start_write),
+    .if_dout(start_for_overlapRemover_U0_dout),
+    .if_empty_n(start_for_overlapRemover_U0_empty_n),
+    .if_read(overlapRemover_U0_ap_ready)
+);
 
 always @ (posedge ap_clk) begin
     ap_rst_n_inv <= ap_rst_reg_1;
@@ -849,645 +295,32 @@ always @ (posedge ap_clk) begin
     ap_rst_reg_2 <= ~ap_rst_n;
 end
 
-always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state9) & (grp_overlapRemover_fu_144_ap_done == 1'b1))) begin
-        numClean_reg_208 <= grp_overlapRemover_fu_144_ap_return;
-    end
-end
+assign ap_done = overlapRemover_U0_ap_done;
 
-always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state7) & (grp_jetFinder_fu_117_ap_done == 1'b1))) begin
-        numJets_reg_203 <= grp_jetFinder_fu_117_ap_return;
-    end
-end
+assign ap_idle = (tower_unpack_U0_ap_idle & overlapRemover_U0_ap_idle & jetFinder_U0_ap_idle);
 
-assign ap_ST_fsm_state10_blk = 1'b0;
+assign ap_ready = tower_unpack_U0_ap_ready;
 
-always @ (*) begin
-    if ((grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_done == 1'b0)) begin
-        ap_ST_fsm_state11_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state11_blk = 1'b0;
-    end
-end
+assign in_r_TREADY = tower_unpack_U0_in_r_TREADY;
 
-always @ (*) begin
-    if ((regslice_both_out_r_U_apdone_blk == 1'b1)) begin
-        ap_ST_fsm_state12_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state12_blk = 1'b0;
-    end
-end
+assign jetFinder_U0_ap_continue = 1'b1;
 
-always @ (*) begin
-    if ((1'b1 == ap_block_state1)) begin
-        ap_ST_fsm_state1_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state1_blk = 1'b0;
-    end
-end
+assign jetFinder_U0_ap_start = start_for_jetFinder_U0_empty_n;
 
-assign ap_ST_fsm_state2_blk = 1'b0;
+assign out_r_TDATA = overlapRemover_U0_out_r_TDATA;
 
-always @ (*) begin
-    if ((grp_tower_unpack_fu_94_ap_done == 1'b0)) begin
-        ap_ST_fsm_state3_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state3_blk = 1'b0;
-    end
-end
+assign out_r_TVALID = overlapRemover_U0_out_r_TVALID;
 
-assign ap_ST_fsm_state4_blk = 1'b0;
+assign overlapRemover_U0_ap_continue = ap_continue;
 
-always @ (*) begin
-    if ((grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_done == 1'b0)) begin
-        ap_ST_fsm_state5_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state5_blk = 1'b0;
-    end
-end
+assign overlapRemover_U0_ap_start = start_for_overlapRemover_U0_empty_n;
 
-assign ap_ST_fsm_state6_blk = 1'b0;
+assign start_for_jetFinder_U0_din = 1'b1;
 
-always @ (*) begin
-    if ((grp_jetFinder_fu_117_ap_done == 1'b0)) begin
-        ap_ST_fsm_state7_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state7_blk = 1'b0;
-    end
-end
+assign start_for_overlapRemover_U0_din = 1'b1;
 
-assign ap_ST_fsm_state8_blk = 1'b0;
+assign tower_unpack_U0_ap_continue = 1'b1;
 
-always @ (*) begin
-    if ((grp_overlapRemover_fu_144_ap_done == 1'b0)) begin
-        ap_ST_fsm_state9_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state9_blk = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((regslice_both_out_r_U_apdone_blk == 1'b0) & (1'b1 == ap_CS_fsm_state12))) begin
-        ap_done = 1'b1;
-    end else begin
-        ap_done = ap_done_reg;
-    end
-end
-
-always @ (*) begin
-    if (((ap_start == 1'b0) & (1'b1 == ap_CS_fsm_state1))) begin
-        ap_idle = 1'b1;
-    end else begin
-        ap_idle = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((regslice_both_out_r_U_apdone_blk == 1'b0) & (1'b1 == ap_CS_fsm_state12))) begin
-        ap_ready = 1'b1;
-    end else begin
-        ap_ready = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_eta_address0 = grp_jetFinder_fu_117_cells_eta_address0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_eta_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_address0;
-    end else begin
-        cells_eta_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_eta_ce0 = grp_jetFinder_fu_117_cells_eta_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_eta_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_ce0;
-    end else begin
-        cells_eta_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_eta_we0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_eta_we0;
-    end else begin
-        cells_eta_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_flags_address0 = grp_jetFinder_fu_117_cells_flags_address0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_flags_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_address0;
-    end else begin
-        cells_flags_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_flags_ce0 = grp_jetFinder_fu_117_cells_flags_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_flags_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_ce0;
-    end else begin
-        cells_flags_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_flags_we0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_flags_we0;
-    end else begin
-        cells_flags_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_last_address0 = grp_jetFinder_fu_117_cells_last_address0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_last_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_address0;
-    end else begin
-        cells_last_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_last_ce0 = grp_jetFinder_fu_117_cells_last_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_last_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_ce0;
-    end else begin
-        cells_last_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_last_we0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_last_we0;
-    end else begin
-        cells_last_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_phi_address0 = grp_jetFinder_fu_117_cells_phi_address0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_phi_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_address0;
-    end else begin
-        cells_phi_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_phi_ce0 = grp_jetFinder_fu_117_cells_phi_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_phi_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_ce0;
-    end else begin
-        cells_phi_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_phi_we0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_phi_we0;
-    end else begin
-        cells_phi_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_pt_address0 = grp_jetFinder_fu_117_cells_pt_address0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_pt_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_address0;
-    end else begin
-        cells_pt_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        cells_pt_ce0 = grp_jetFinder_fu_117_cells_pt_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_pt_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_ce0;
-    end else begin
-        cells_pt_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        cells_pt_we0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_cells_pt_we0;
-    end else begin
-        cells_pt_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_eta_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_eta_address0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_eta_address0 = grp_overlapRemover_fu_144_cleanJets_eta_address0;
-    end else begin
-        cleanJets_eta_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_eta_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_eta_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_eta_ce0 = grp_overlapRemover_fu_144_cleanJets_eta_ce0;
-    end else begin
-        cleanJets_eta_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_eta_we0 = grp_overlapRemover_fu_144_cleanJets_eta_we0;
-    end else begin
-        cleanJets_eta_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_flags_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_flags_address0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_flags_address0 = grp_overlapRemover_fu_144_cleanJets_flags_address0;
-    end else begin
-        cleanJets_flags_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_flags_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_flags_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_flags_ce0 = grp_overlapRemover_fu_144_cleanJets_flags_ce0;
-    end else begin
-        cleanJets_flags_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_flags_we0 = grp_overlapRemover_fu_144_cleanJets_flags_we0;
-    end else begin
-        cleanJets_flags_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_last_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_last_address0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_last_address0 = grp_overlapRemover_fu_144_cleanJets_last_address0;
-    end else begin
-        cleanJets_last_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_last_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_last_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_last_ce0 = grp_overlapRemover_fu_144_cleanJets_last_ce0;
-    end else begin
-        cleanJets_last_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_last_we0 = grp_overlapRemover_fu_144_cleanJets_last_we0;
-    end else begin
-        cleanJets_last_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_phi_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_phi_address0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_phi_address0 = grp_overlapRemover_fu_144_cleanJets_phi_address0;
-    end else begin
-        cleanJets_phi_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_phi_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_phi_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_phi_ce0 = grp_overlapRemover_fu_144_cleanJets_phi_ce0;
-    end else begin
-        cleanJets_phi_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_phi_we0 = grp_overlapRemover_fu_144_cleanJets_phi_we0;
-    end else begin
-        cleanJets_phi_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_pt_address0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_pt_address0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_pt_address0 = grp_overlapRemover_fu_144_cleanJets_pt_address0;
-    end else begin
-        cleanJets_pt_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        cleanJets_pt_ce0 = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_cleanJets_pt_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_pt_ce0 = grp_overlapRemover_fu_144_cleanJets_pt_ce0;
-    end else begin
-        cleanJets_pt_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        cleanJets_pt_we0 = grp_overlapRemover_fu_144_cleanJets_pt_we0;
-    end else begin
-        cleanJets_pt_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state3)) begin
-        in_r_TREADY_int_regslice = grp_tower_unpack_fu_94_in_r_TREADY;
-    end else begin
-        in_r_TREADY_int_regslice = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_eta_address0 = grp_overlapRemover_fu_144_jets_eta_address0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_eta_address0 = grp_jetFinder_fu_117_jets_eta_address0;
-    end else begin
-        jets_eta_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_eta_ce0 = grp_overlapRemover_fu_144_jets_eta_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_eta_ce0 = grp_jetFinder_fu_117_jets_eta_ce0;
-    end else begin
-        jets_eta_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_eta_we0 = grp_jetFinder_fu_117_jets_eta_we0;
-    end else begin
-        jets_eta_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_flags_address0 = grp_overlapRemover_fu_144_jets_flags_address0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_flags_address0 = grp_jetFinder_fu_117_jets_flags_address0;
-    end else begin
-        jets_flags_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_flags_ce0 = grp_overlapRemover_fu_144_jets_flags_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_flags_ce0 = grp_jetFinder_fu_117_jets_flags_ce0;
-    end else begin
-        jets_flags_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_flags_we0 = grp_jetFinder_fu_117_jets_flags_we0;
-    end else begin
-        jets_flags_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_phi_address0 = grp_overlapRemover_fu_144_jets_phi_address0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_phi_address0 = grp_jetFinder_fu_117_jets_phi_address0;
-    end else begin
-        jets_phi_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_phi_ce0 = grp_overlapRemover_fu_144_jets_phi_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_phi_ce0 = grp_jetFinder_fu_117_jets_phi_ce0;
-    end else begin
-        jets_phi_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_phi_we0 = grp_jetFinder_fu_117_jets_phi_we0;
-    end else begin
-        jets_phi_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_pt_address0 = grp_overlapRemover_fu_144_jets_pt_address0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_pt_address0 = grp_jetFinder_fu_117_jets_pt_address0;
-    end else begin
-        jets_pt_address0 = 'bx;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        jets_pt_ce0 = grp_overlapRemover_fu_144_jets_pt_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_pt_ce0 = grp_jetFinder_fu_117_jets_pt_ce0;
-    end else begin
-        jets_pt_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        jets_pt_we0 = grp_jetFinder_fu_117_jets_pt_we0;
-    end else begin
-        jets_pt_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        towers_read = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_towers_read;
-    end else begin
-        towers_read = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state3)) begin
-        towers_write = grp_tower_unpack_fu_94_towers_write;
-    end else begin
-        towers_write = 1'b0;
-    end
-end
-
-always @ (*) begin
-    case (ap_CS_fsm)
-        ap_ST_fsm_state1 : begin
-            if (((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1))) begin
-                ap_NS_fsm = ap_ST_fsm_state2;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state1;
-            end
-        end
-        ap_ST_fsm_state2 : begin
-            ap_NS_fsm = ap_ST_fsm_state3;
-        end
-        ap_ST_fsm_state3 : begin
-            if (((grp_tower_unpack_fu_94_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-                ap_NS_fsm = ap_ST_fsm_state4;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state3;
-            end
-        end
-        ap_ST_fsm_state4 : begin
-            ap_NS_fsm = ap_ST_fsm_state5;
-        end
-        ap_ST_fsm_state5 : begin
-            if (((grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-                ap_NS_fsm = ap_ST_fsm_state6;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state5;
-            end
-        end
-        ap_ST_fsm_state6 : begin
-            ap_NS_fsm = ap_ST_fsm_state7;
-        end
-        ap_ST_fsm_state7 : begin
-            if (((1'b1 == ap_CS_fsm_state7) & (grp_jetFinder_fu_117_ap_done == 1'b1))) begin
-                ap_NS_fsm = ap_ST_fsm_state8;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state7;
-            end
-        end
-        ap_ST_fsm_state8 : begin
-            ap_NS_fsm = ap_ST_fsm_state9;
-        end
-        ap_ST_fsm_state9 : begin
-            if (((1'b1 == ap_CS_fsm_state9) & (grp_overlapRemover_fu_144_ap_done == 1'b1))) begin
-                ap_NS_fsm = ap_ST_fsm_state10;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state9;
-            end
-        end
-        ap_ST_fsm_state10 : begin
-            ap_NS_fsm = ap_ST_fsm_state11;
-        end
-        ap_ST_fsm_state11 : begin
-            if (((grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
-                ap_NS_fsm = ap_ST_fsm_state12;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state11;
-            end
-        end
-        ap_ST_fsm_state12 : begin
-            if (((regslice_both_out_r_U_apdone_blk == 1'b0) & (1'b1 == ap_CS_fsm_state12))) begin
-                ap_NS_fsm = ap_ST_fsm_state1;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state12;
-            end
-        end
-        default : begin
-            ap_NS_fsm = 'bx;
-        end
-    endcase
-end
-
-assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
-
-assign ap_CS_fsm_state10 = ap_CS_fsm[32'd9];
-
-assign ap_CS_fsm_state11 = ap_CS_fsm[32'd10];
-
-assign ap_CS_fsm_state12 = ap_CS_fsm[32'd11];
-
-assign ap_CS_fsm_state2 = ap_CS_fsm[32'd1];
-
-assign ap_CS_fsm_state3 = ap_CS_fsm[32'd2];
-
-assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
-
-assign ap_CS_fsm_state6 = ap_CS_fsm[32'd5];
-
-assign ap_CS_fsm_state7 = ap_CS_fsm[32'd6];
-
-assign ap_CS_fsm_state8 = ap_CS_fsm[32'd7];
-
-assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
-
-assign ap_NS_fsm_state4 = ap_NS_fsm[32'd3];
-
-always @ (*) begin
-    ap_block_state1 = ((ap_done_reg == 1'b1) | (ap_start == 1'b0));
-end
-
-assign grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start_reg;
-
-assign grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TREADY = (out_r_TREADY_int_regslice & ap_CS_fsm_state11);
-
-assign grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start = grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start_reg;
-
-assign grp_jetFinder_fu_117_ap_start = grp_jetFinder_fu_117_ap_start_reg;
-
-assign grp_overlapRemover_fu_144_ap_start = grp_overlapRemover_fu_144_ap_start_reg;
-
-assign grp_tower_unpack_fu_94_ap_start = grp_tower_unpack_fu_94_ap_start_reg;
-
-assign in_r_TREADY = regslice_both_in_r_U_ack_in;
-
-assign out_r_TVALID = regslice_both_out_r_U_vld_out;
-
-
-reg find_kernel_block = 0;
-// synthesis translate_off
-`include "Kernel_Connector_4x_hls_deadlock_kernel_monitor_top.vh"
-// synthesis translate_on
+assign tower_unpack_U0_ap_start = ap_start;
 
 endmodule //Kernel_Connector_4x
-

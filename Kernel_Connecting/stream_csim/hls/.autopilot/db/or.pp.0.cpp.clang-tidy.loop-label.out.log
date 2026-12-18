@@ -1,0 +1,50 @@
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:47893:7: warning: Added loop label VITIS_LOOP_1223_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1223_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:47893:7: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:48867:5: warning: Added loop label VITIS_LOOP_676_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_676_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:48867:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:48881:5: warning: Added loop label VITIS_LOOP_690_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_690_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:48881:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:48895:5: warning: Added loop label VITIS_LOOP_704_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_704_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:48895:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:50524:7: warning: Added loop label VITIS_LOOP_1247_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1247_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:50524:7: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52384:5: warning: Added loop label VITIS_LOOP_25_1:   [xilinx-label-all-loops]
+    for (int k = 0; k < MAX_SEEDS; k++) {
+    ^~~
+    VITIS_LOOP_25_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52384:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52397:5: warning: Added loop label VITIS_LOOP_38_2:   [xilinx-label-all-loops]
+    for (int n = 0; n < MAX_CLEAN; n++)
+    ^~~
+    VITIS_LOOP_38_2: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52397:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52407:9: warning: Added loop label VITIS_LOOP_48_3:   [xilinx-label-all-loops]
+        for (int k = 0; k < numJets; k++)
+        ^~~
+        VITIS_LOOP_48_3: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52407:9: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52413:13: warning: Added loop label VITIS_LOOP_54_4:   [xilinx-label-all-loops]
+            for (int c = 0; c < MAX_CLEAN; c++)
+            ^~~
+            VITIS_LOOP_54_4: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52413:13: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52442:5: warning: Added loop label VITIS_LOOP_83_5:   [xilinx-label-all-loops]
+    for (int n = 0; n < count; n++)
+    ^~~
+    VITIS_LOOP_83_5: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/or.pp.0.cpp:52442:5: note: FIX-IT applied suggested code changes

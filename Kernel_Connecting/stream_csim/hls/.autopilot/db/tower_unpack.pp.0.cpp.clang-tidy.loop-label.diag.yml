@@ -1,0 +1,58 @@
+---
+MainSourceFile:  /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/tower_unpack.pp.0.cpp
+Diagnostics:     
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_1223_1:  '
+    FileOffset:      1223
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_base.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/tower_unpack.pp.0.cpp
+        Offset:          65136
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_1223_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_676_1:  '
+    FileOffset:      676
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/tower_unpack.pp.0.cpp
+        Offset:          292754
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_676_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_690_1:  '
+    FileOffset:      690
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/tower_unpack.pp.0.cpp
+        Offset:          293218
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_690_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_704_1:  '
+    FileOffset:      704
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/tower_unpack.pp.0.cpp
+        Offset:          293683
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_704_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_1247_1:  '
+    FileOffset:      1247
+    FilePath:        /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/common/technology/autopilot/etc/ap_fixed_base.h
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/tower_unpack.pp.0.cpp
+        Offset:          577318
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_1247_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_7_1:  '
+    FileOffset:      7
+    FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp
+    Replacements:    
+      - FilePath:        /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/tower_unpack.pp.0.cpp
+        Offset:          945894
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_7_1: '
+...

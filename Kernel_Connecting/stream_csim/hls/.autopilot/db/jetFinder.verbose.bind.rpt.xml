@@ -1,0 +1,52 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'jetFinder'" level="0">
+<item name = "Date">Thu Dec 17 19:46:24 2026
+</item>
+<item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
+<item name = "Project">stream_csim</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">virtexuplus</item>
+<item name = "Target device">xcu250-figd2104-2L-e</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">10.00 ns, 4.896 ns, 2.70 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">?, ?, ?, ?, ?, ?, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270">jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2, 6274, 6274, 62.740 us, 62.740 us, 6273, 6273, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278">jetFinder_Pipeline_VITIS_LOOP_22_3, 2, 16386, 20.000 ns, 0.164 ms, 1, 16385, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286">jetFinder_Pipeline_VITIS_LOOP_64_2, 67, 67, 0.670 us, 0.670 us, 65, 65, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303">jetFinder_Pipeline_VITIS_LOOP_88_2, 11, 11, 0.110 us, 0.110 us, 10, 10, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329">jetFinder_Pipeline_VITIS_LOOP_138_1, ?, ?, ?, ?, 0, 0, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- VITIS_LOOP_63_1">6860, 6860, 70, -, -, 98, no</column>
+<column name="- VITIS_LOOP_83_1">?, ?, 16, -, -, ?, no</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+</profile>

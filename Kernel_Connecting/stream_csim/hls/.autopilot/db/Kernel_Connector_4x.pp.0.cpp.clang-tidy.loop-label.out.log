@@ -1,0 +1,25 @@
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:1682:7: warning: Added loop label VITIS_LOOP_1223_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1223_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:1682:7: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:2656:5: warning: Added loop label VITIS_LOOP_676_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_676_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:2656:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:2670:5: warning: Added loop label VITIS_LOOP_690_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_690_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:2670:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:2684:5: warning: Added loop label VITIS_LOOP_704_1:   [xilinx-label-all-loops]
+    for (unsigned i = low; i != high; ++i) {
+    ^~~
+    VITIS_LOOP_704_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:2684:5: note: FIX-IT applied suggested code changes
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:4313:7: warning: Added loop label VITIS_LOOP_1247_1:   [xilinx-label-all-loops]
+      for (i = 0; i < __N - 1; ++i) {
+      ^~~
+      VITIS_LOOP_1247_1: 
+/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/.autopilot/db/Kernel_Connector_4x.pp.0.cpp:4313:7: note: FIX-IT applied suggested code changes

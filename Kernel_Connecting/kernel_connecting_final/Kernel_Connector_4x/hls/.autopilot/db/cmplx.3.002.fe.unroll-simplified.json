@@ -1,42 +1,59 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "2 5 1 8 7",
+    "calls": "1 9 2",
     "file": "Kernel_Connector_4x.cpp",
-    "fileloc": 31,
+    "fileloc": 3,
     "instructions": 22,
-    "loads": {
-      "L": 3
-    },
     "name": "Kernel_Connector_4x",
+    "total_instructions": 806
+  },
+  "1": {
+    "basicblocks": 6,
+    "calls": "",
+    "file": "tower_unpack.cpp",
+    "fileloc": 3,
+    "instructions": 37,
+    "name": "tower_unpack",
+    "total_instructions": 37
+  },
+  "2": {
+    "basicblocks": 37,
+    "calls": "6 6 6 6 6 6 6 6 6 6",
+    "file": "or.cpp",
+    "fileloc": 15,
+    "instructions": 309,
+    "loads": {
+      "G": 5,
+      "L": 54
+    },
+    "name": "overlapRemover",
+    "stores": {
+      "G": 5,
+      "L": 5
+    },
+    "total_instructions": 459
+  },
+  "3": {
+    "basicblocks": 10,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 11,
+    "instructions": 48,
+    "loads": {
+      "L": 1
+    },
+    "name": "collect",
     "stores": {
       "L": 4
     },
-    "total_instructions": 784
+    "total_instructions": 48
   },
-  "1": {
-    "basicblocks": 1,
-    "calls": "9 11 4",
-    "file": "seed_finder.cpp",
-    "fileloc": 106,
-    "instructions": 8,
-    "name": "jetFinder",
-    "total_instructions": 248
-  },
-  "10": {
-    "basicblocks": 4,
-    "calls": "",
-    "file": "seed_finder.cpp",
-    "fileloc": 3,
-    "instructions": 10,
-    "name": "wrapPhi",
-    "total_instructions": 10
-  },
-  "11": {
+  "4": {
     "basicblocks": 9,
-    "calls": "6",
+    "calls": "5",
     "file": "seed_finder.cpp",
-    "fileloc": 54,
+    "fileloc": 60,
     "instructions": 46,
     "loads": {
       "L": 2
@@ -48,16 +65,19 @@
     },
     "total_instructions": 103
   },
-  "2": {
-    "basicblocks": 6,
-    "calls": "",
-    "file": "tower_unpack.cpp",
-    "fileloc": 3,
-    "instructions": 37,
-    "name": "tower_unpack",
-    "total_instructions": 37
+  "5": {
+    "basicblocks": 12,
+    "calls": "7",
+    "file": "seed_finder.cpp",
+    "fileloc": 41,
+    "instructions": 47,
+    "loads": {
+      "L": 2
+    },
+    "name": "isLocalMax",
+    "total_instructions": 57
   },
-  "3": {
+  "6": {
     "basicblocks": 1,
     "calls": "",
     "file": "or.cpp",
@@ -66,11 +86,20 @@
     "name": "overlaps",
     "total_instructions": 15
   },
-  "4": {
-    "basicblocks": 13,
-    "calls": "10",
+  "7": {
+    "basicblocks": 4,
+    "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 74,
+    "fileloc": 3,
+    "instructions": 10,
+    "name": "wrapPhi",
+    "total_instructions": 10
+  },
+  "8": {
+    "basicblocks": 13,
+    "calls": "7",
+    "file": "seed_finder.cpp",
+    "fileloc": 80,
     "instructions": 71,
     "loads": {
       "G": 2,
@@ -83,74 +112,20 @@
     },
     "total_instructions": 81
   },
-  "5": {
-    "basicblocks": 5,
-    "calls": "",
-    "file": "Kernel_Connector_4x.cpp",
-    "fileloc": 4,
-    "instructions": 38,
-    "name": "towers_to_cells",
-    "stores": {
-      "G": 5,
-      "L": 1
-    },
-    "total_instructions": 38
-  },
-  "6": {
-    "basicblocks": 12,
-    "calls": "10",
-    "file": "seed_finder.cpp",
-    "fileloc": 35,
-    "instructions": 47,
-    "loads": {
-      "L": 2
-    },
-    "name": "isLocalMax",
-    "total_instructions": 57
-  },
-  "7": {
-    "basicblocks": 4,
-    "calls": "",
-    "file": "Kernel_Connector_4x.cpp",
-    "fileloc": 24,
-    "instructions": 26,
-    "loads": {
-      "G": 5
-    },
-    "name": "write_clean_jets",
-    "total_instructions": 26
-  },
-  "8": {
-    "basicblocks": 31,
-    "calls": "3 3 3 3 3 3 3 3 3 3",
-    "file": "or.cpp",
-    "fileloc": 15,
-    "instructions": 263,
-    "loads": {
-      "G": 5,
-      "L": 54
-    },
-    "name": "overlapRemover",
-    "stores": {
-      "G": 5,
-      "L": 6
-    },
-    "total_instructions": 413
-  },
   "9": {
-    "basicblocks": 12,
-    "calls": "",
+    "basicblocks": 7,
+    "calls": "3 4 8",
     "file": "seed_finder.cpp",
-    "fileloc": 11,
+    "fileloc": 112,
     "instructions": 56,
     "loads": {
       "G": 5,
       "L": 1
     },
-    "name": "collect",
+    "name": "jetFinder",
     "stores": {
-      "L": 4
+      "L": 2
     },
-    "total_instructions": 56
+    "total_instructions": 288
   }
 }

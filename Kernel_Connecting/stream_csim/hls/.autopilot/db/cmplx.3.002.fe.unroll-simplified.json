@@ -1,0 +1,131 @@
+{
+  "0": {
+    "basicblocks": 1,
+    "calls": "2 6 4",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 3,
+    "instructions": 22,
+    "name": "Kernel_Connector_4x",
+    "total_instructions": 806
+  },
+  "1": {
+    "basicblocks": 4,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 3,
+    "instructions": 10,
+    "name": "wrapPhi",
+    "total_instructions": 10
+  },
+  "2": {
+    "basicblocks": 6,
+    "calls": "",
+    "file": "tower_unpack.cpp",
+    "fileloc": 3,
+    "instructions": 37,
+    "name": "tower_unpack",
+    "total_instructions": 37
+  },
+  "3": {
+    "basicblocks": 12,
+    "calls": "1",
+    "file": "seed_finder.cpp",
+    "fileloc": 41,
+    "instructions": 47,
+    "loads": {
+      "L": 2
+    },
+    "name": "isLocalMax",
+    "total_instructions": 57
+  },
+  "4": {
+    "basicblocks": 37,
+    "calls": "5 5 5 5 5 5 5 5 5 5",
+    "file": "or.cpp",
+    "fileloc": 15,
+    "instructions": 309,
+    "loads": {
+      "G": 5,
+      "L": 54
+    },
+    "name": "overlapRemover",
+    "stores": {
+      "G": 5,
+      "L": 5
+    },
+    "total_instructions": 459
+  },
+  "5": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "or.cpp",
+    "fileloc": 3,
+    "instructions": 15,
+    "name": "overlaps",
+    "total_instructions": 15
+  },
+  "6": {
+    "basicblocks": 7,
+    "calls": "7 9 8",
+    "file": "seed_finder.cpp",
+    "fileloc": 112,
+    "instructions": 56,
+    "loads": {
+      "G": 5,
+      "L": 1
+    },
+    "name": "jetFinder",
+    "stores": {
+      "L": 2
+    },
+    "total_instructions": 288
+  },
+  "7": {
+    "basicblocks": 10,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 11,
+    "instructions": 48,
+    "loads": {
+      "L": 1
+    },
+    "name": "collect",
+    "stores": {
+      "L": 4
+    },
+    "total_instructions": 48
+  },
+  "8": {
+    "basicblocks": 13,
+    "calls": "1",
+    "file": "seed_finder.cpp",
+    "fileloc": 80,
+    "instructions": 71,
+    "loads": {
+      "G": 2,
+      "L": 3
+    },
+    "name": "findJets",
+    "stores": {
+      "G": 6,
+      "L": 1
+    },
+    "total_instructions": 81
+  },
+  "9": {
+    "basicblocks": 9,
+    "calls": "3",
+    "file": "seed_finder.cpp",
+    "fileloc": 60,
+    "instructions": 46,
+    "loads": {
+      "L": 2
+    },
+    "name": "findMaxima",
+    "stores": {
+      "G": 6,
+      "L": 1
+    },
+    "total_instructions": 103
+  }
+}

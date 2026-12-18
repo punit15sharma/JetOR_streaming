@@ -15,7 +15,7 @@
 </UserAssignments>
 
 <PerformanceEstimates>
-<PipelineType>no</PipelineType>
+<PipelineType>dataflow</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
 <EstimatedClockPeriod>5.317</EstimatedClockPeriod>
@@ -28,21 +28,22 @@
 <Best-caseRealTimeLatency>undef</Best-caseRealTimeLatency>
 <Average-caseRealTimeLatency>undef</Average-caseRealTimeLatency>
 <Worst-caseRealTimeLatency>undef</Worst-caseRealTimeLatency>
+<DataflowPipelineThroughput>undef</DataflowPipelineThroughput>
 <Interval-min>undef</Interval-min>
 <Interval-max>undef</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>../Kernel_Connector_4x.cpp:31</SourceLocation>
+<SourceLocation>../Kernel_Connector_4x.cpp:6</SourceLocation>
 </SummaryOfViolations>
 </PerformanceEstimates>
 
 <AreaEstimates>
 <Resources>
-<BRAM_18K>168</BRAM_18K>
-<FF>4153</FF>
-<LUT>12677</LUT>
+<BRAM_18K>156</BRAM_18K>
+<FF>4605</FF>
+<LUT>12543</LUT>
 <URAM>0</URAM>
 <DSP>0</DSP>
 </Resources>

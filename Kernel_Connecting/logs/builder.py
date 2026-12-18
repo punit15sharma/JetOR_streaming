@@ -29,3 +29,7 @@ proj = proj.add_component(name="kernel_connecting_final", container_name="binary
 
 proj.build(target="hw_emu")
 
+comp.run(operation="C_SIMULATION")
+
+comp.run(operation="SYNTHESIS")
+

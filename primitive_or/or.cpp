@@ -12,11 +12,25 @@ static bool overlaps(Cell a, Cell b)
     return dEta <= OR_DIST && dPhi <= OR_DIST;
 }
 
-void overlapRemover(Cell jets[MAX_SEEDS], int numJets,
-                    Cell cleanJets[MAX_CLEAN], int &numClean)
+void overlapRemover(hls::stream<Cell> &in, hls::stream<Cell> &out)
 {
+#pragma HLS INLINE off
+
+    static Cell jets[MAX_SEEDS];
     Cell kept[MAX_CLEAN];
     #pragma HLS ARRAY_PARTITION variable=kept complete
+
+    int numJets = 0;
+    bool done = false;
+    for (int k = 0; k < MAX_SEEDS; k++) {
+#pragma HLS PIPELINE II=1
+        if (done)
+            break;
+        Cell cur = in.read();
+        jets[numJets] = cur;
+        numJets++;
+        done = cur.last;
+    }
 
     int count = 0;
 
@@ -55,13 +69,22 @@ void overlapRemover(Cell jets[MAX_SEEDS], int numJets,
         count++;
     }
 
-    for (int n = 0; n < count; n++)
-    {
-        #pragma HLS PIPELINE
-        Cell out = kept[n];
-        out.last = (n == count - 1) ? 1 : 0;
-        cleanJets[n] = out;
+    if (count == 0) {
+        Cell empty;
+        empty.eta = 0;
+        empty.phi = 0;
+        empty.pt = 0;
+        empty.flags = 0;
+        empty.last = 1;
+        out.write(empty);
+        return;
     }
 
-    numClean = count;
+    for (int n = 0; n < count; n++)
+    {
+        #pragma HLS PIPELINE II=1
+        Cell item = kept[n];
+        item.last = (n == count - 1) ? 1 : 0;
+        out.write(item);
+    }
 }

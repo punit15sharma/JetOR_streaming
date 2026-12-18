@@ -8,7 +8,7 @@ INFO: [SIM 4] CSIM will launch CLANG as the compiler.
    Generating csim.exe
 Reading myfile_1.hex.txt
 Event 0
-Reference: 110 towers, 13 seeds, 6 jets, 4 clean
+Reference: 110 towers, 6 jets, 4 clean
   jet 3489 54 6 0 0
   jet 3261 59 38 0 0
   jet 159 60 32 0 0

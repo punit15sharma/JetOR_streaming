@@ -7,6 +7,7 @@
 #include <functional>
 #include <queue>
 #include <vector>
+#include "../tower_unpack/jet_types.h"
 
 // Eta does not wrap. Phi runs 0..63 and wraps.
 // Shared with tower_unpack/jet_types.h so both headers can be included together.
@@ -31,8 +32,9 @@ struct Cell
     int last;
 };
 
-void jetFinder(Cell cells[MAX_CELLS], int numCells,
-                Cell seeds[MAX_SEEDS], int &numSeeds,
-                Cell jets[MAX_SEEDS], int &numJets);
+// Reads one event of unpacked towers, through the sample with last=1.
+// Writes the jets of that event. The last jet has last=1.
+// An event with no jets produces one sample: pt=0, last=1.
+void jetFinder(hls::stream<tower_t> &in, hls::stream<Cell> &out);
 
 #endif

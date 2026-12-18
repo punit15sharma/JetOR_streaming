@@ -71,42 +71,45 @@ bool write_jets(const std::vector<std::string> &events) {
 
 int main()
 {
-    static Cell jets[MAX_SEEDS];
-    static Cell cleanJets[MAX_CLEAN];
-    int numJets = 0, numClean = 0, event = 0;
+    int numJets = 0, event = 0;
     std::vector<std::string> dumped;
     std::ifstream file;
     if (!open_input(file)) {
         return 1;
     }
 
+    hls::stream<Cell> jets;
     int eta, phi, flags, last, pt;
     while (skip_comments(file) >> pt >> eta >> phi >> flags >> last) {
-        if (numJets < MAX_SEEDS)
-        {
-            jets[numJets].pt = pt;
-            jets[numJets].eta = eta;
-            jets[numJets].phi = phi;
-            jets[numJets].flags = flags;
-            jets[numJets].last = last;
-            numJets++;
-        }
+        Cell jet;
+        jet.pt = pt;
+        jet.eta = eta;
+        jet.phi = phi;
+        jet.flags = flags;
+        jet.last = last;
+        jets.write(jet);
+        numJets++;
         if (last == 1)
         {
-            overlapRemover(jets, numJets, cleanJets, numClean);
+            hls::stream<Cell> clean;
+            overlapRemover(jets, clean);
 
+            std::ostringstream line;
+            int numClean = 0;
+            while (!clean.empty()) {
+                Cell kept = clean.read();
+                if (kept.pt == 0 && kept.last == 1) {
+                    continue;
+                }
+                if (numClean > 0)
+                    line << " ";
+                line << kept.pt * 0.25 << " " << kept.eta << " "
+                    << kept.phi << " " << kept.flags << " "
+                    << kept.last;
+                numClean++;
+            }
             std::cout << "Event " << event << ": " << numJets << " jets in, "
                       << numClean << " out\n";
-            
-            std::ostringstream line;
-            for (int k = 0; k < numClean; k++)
-            {
-                if (k > 0)
-                    line << " ";
-                line << cleanJets[k].pt * 0.25 << " " << cleanJets[k].eta << " "
-                    << cleanJets[k].phi << " " << cleanJets[k].flags << " "
-                    << cleanJets[k].last;
-            }
             std::cout << "  " << line.str() << "\n";
             dumped.push_back(line.str());
             event++;

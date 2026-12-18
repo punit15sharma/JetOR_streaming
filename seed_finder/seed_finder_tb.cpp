@@ -77,11 +77,6 @@ bool write_jets(const std::vector<std::string> &events) {
 }  // namespace
 
 int main() {
-    static Cell cells[MAX_CELLS];
-    static Cell seeds[MAX_SEEDS];
-    static Cell jets[MAX_SEEDS];
-    int numCells = 0, numSeeds = 0, numJets = 0;
-
     std::ifstream file;
     if (!open_input(file)) {
         return 1;
@@ -89,39 +84,54 @@ int main() {
 
     int eta, phi, last, flags, pt;
     int event = 0;
+    int numCells = 0;
+    tower_t first;
+    first.eta = 0;
+    first.phi = 0;
+    first.ptt = 0;
+    first.flags = 0;
+    first.last = 0;
     std::vector<std::string> dumped;
+    hls::stream<tower_t> towers;
+
     while (skip_comments(file) >> pt >> eta >> phi >> flags >> last) {
-        if (numCells < MAX_CELLS) {
-            cells[numCells].eta = eta;
-            cells[numCells].phi = phi;
-            cells[numCells].pt = pt;
-            cells[numCells].last = last;
-            cells[numCells].flags = flags;
-            numCells++;
+        tower_t tower;
+        tower.ptt = pt;
+        tower.eta = eta;
+        tower.phi = phi;
+        tower.flags = flags;
+        tower.last = last;
+        if (numCells == 0) {
+            first = tower;
         }
+        towers.write(tower);
+        numCells++;
         if (last == 1) {
             std::cout << "numCells = " << numCells
-                      << ", first: " << cells[0].eta << " " << cells[0].phi << " "
-                      << cells[0].pt << " " << cells[0].last << " "
-                      << cells[0].flags << std::endl;
-            jetFinder(cells, numCells, seeds, numSeeds, jets, numJets);
+                      << ", first: " << (int)first.eta << " " << (int)first.phi << " "
+                      << (int)first.ptt << " " << (int)first.last << " "
+                      << (int)first.flags << std::endl;
 
-            std::cout << "Event " << event << ": " << numSeeds << " seeds, "
-                      << numJets << " jets\n";
+            hls::stream<Cell> jets;
+            jetFinder(towers, jets);
 
             std::ostringstream line;
-            for (int k = 0; k < numSeeds; k++)
-                std::cout << "  seed " << seeds[k].eta << " " << seeds[k].phi << " "
-                          << seeds[k].pt << " " << seeds[k].flags << "\n";
-            for (int k = 0; k < numJets; k++) {
-                std::cout << "  jet  " << jets[k].eta << " " << jets[k].phi << " "
-                          << jets[k].pt << " " << jets[k].flags << "\n";
-                if (k > 0) {
+            int numJets = 0;
+            while (!jets.empty()) {
+                Cell jet = jets.read();
+                if (jet.pt == 0 && jet.last == 1) {
+                    continue;
+                }
+                std::cout << "  jet  " << jet.eta << " " << jet.phi << " "
+                          << jet.pt << " " << jet.flags << "\n";
+                if (numJets > 0) {
                     line << " ";
                 }
-                line << jets[k].pt << " " << jets[k].eta << " " << jets[k].phi << " "
-                     << jets[k].flags << " " << jets[k].last;
+                line << jet.pt << " " << jet.eta << " " << jet.phi << " "
+                     << jet.flags << " " << jet.last;
+                numJets++;
             }
+            std::cout << "Event " << event << ": " << numJets << " jets\n";
             dumped.push_back(line.str());
             event++;
             numCells = 0;

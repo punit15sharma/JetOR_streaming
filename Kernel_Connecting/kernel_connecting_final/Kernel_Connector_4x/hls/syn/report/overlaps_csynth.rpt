@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'overlaps'
 ================================================================
-* Date:           Thu Dec 17 11:33:44 2026
+* Date:           Thu Dec 17 20:20:47 2026
 
 * Version:        2024.1 (Build 5069499 on May 21 2024)
 * Project:        Kernel_Connector_4x
@@ -84,18 +84,18 @@
     +-----------------------+----------+----+---+----+------------+------------+
     |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
     +-----------------------+----------+----+---+----+------------+------------+
-    |dEta_fu_58_p2          |         -|   0|  0|  39|          32|          32|
-    |dPhi_1_fu_100_p2       |         -|   0|  0|  39|           1|          32|
-    |dPhi_fu_86_p2          |         -|   0|  0|  39|          32|          32|
-    |sub_ln10_fu_120_p2     |         -|   0|  0|  39|           7|          32|
-    |sub_ln6_fu_72_p2       |         -|   0|  0|  39|           1|          32|
+    |dEta_fu_46_p2          |         -|   0|  0|  39|          32|          32|
+    |dPhi_1_fu_88_p2        |         -|   0|  0|  39|           1|          32|
+    |dPhi_fu_74_p2          |         -|   0|  0|  39|          32|          32|
+    |sub_ln10_fu_108_p2     |         -|   0|  0|  39|           7|          32|
+    |sub_ln6_fu_60_p2       |         -|   0|  0|  39|           1|          32|
     |ap_return              |       and|   0|  0|   2|           1|           1|
-    |icmp_ln10_fu_114_p2    |      icmp|   0|  0|  39|          32|           6|
-    |icmp_ln12_1_fu_140_p2  |      icmp|   0|  0|  39|          32|           3|
-    |icmp_ln12_fu_134_p2    |      icmp|   0|  0|  39|          32|           3|
-    |dEta_1_fu_78_p3        |    select|   0|  0|  32|           1|          32|
-    |dPhi_2_fu_106_p3       |    select|   0|  0|  32|           1|          32|
-    |dPhi_3_fu_126_p3       |    select|   0|  0|  32|           1|          32|
+    |icmp_ln10_fu_102_p2    |      icmp|   0|  0|  39|          32|           6|
+    |icmp_ln12_1_fu_128_p2  |      icmp|   0|  0|  39|          32|           3|
+    |icmp_ln12_fu_122_p2    |      icmp|   0|  0|  39|          32|           3|
+    |dEta_1_fu_66_p3        |    select|   0|  0|  32|           1|          32|
+    |dPhi_2_fu_94_p3        |    select|   0|  0|  32|           1|          32|
+    |dPhi_3_fu_114_p3       |    select|   0|  0|  32|           1|          32|
     +-----------------------+----------+----+---+----+------------+------------+
     |Total                  |          |   0|  0| 410|         173|         269|
     +-----------------------+----------+----+---+----+------------+------------+
@@ -118,8 +118,8 @@
 |ap_ready   |  out|    1|  ap_ctrl_hs|      overlaps|  return value|
 |ap_return  |  out|    1|  ap_ctrl_hs|      overlaps|  return value|
 |ap_rst     |   in|    1|  ap_ctrl_hs|      overlaps|  return value|
-|a_eta      |   in|    7|     ap_none|         a_eta|        scalar|
-|a_phi      |   in|    6|     ap_none|         a_phi|        scalar|
+|a_eta      |   in|   32|     ap_none|         a_eta|        scalar|
+|a_phi      |   in|   32|     ap_none|         a_phi|        scalar|
 |b_eta      |   in|   32|     ap_none|         b_eta|        scalar|
 |b_phi      |   in|   32|     ap_none|         b_phi|        scalar|
 +-----------+-----+-----+------------+--------------+--------------+

@@ -3,26 +3,26 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Thu Dec 17 11:52:10 2026
-# Process ID: 47969
+# Start of session at: Thu Dec 17 20:13:59 2026
+# Process ID: 747206
 # Current directory: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
-# Command line: vivado ./kernel_connecting_final/Kernel_Connector_4x/hls/impl/verilog/project.xpr
+# Command line: vivado stream_csim/hls/impl/verilog/project.xpr
 # Log file: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/vivado.log
 # Journal file: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/vivado.jou
 # Running On        :atlas-fpga
 # Platform          :unknown
 # Operating System  :unknown
 # Processor Detail  :AMD EPYC 7502P 32-Core Processor
-# CPU Frequency     :3343.960 MHz
+# CPU Frequency     :2500.000 MHz
 # CPU Physical cores:32
 # CPU Logical cores :64
 # Host memory       :134911 MB
 # Swap memory       :6442 MB
 # Total Virtual     :141354 MB
-# Available Virtual :64636 MB
+# Available Virtual :62941 MB
 #-----------------------------------------------------------
 start_gui
-open_project ./kernel_connecting_final/Kernel_Connector_4x/hls/impl/verilog/project.xpr
+open_project stream_csim/hls/impl/verilog/project.xpr
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es:part0:1.0 available at /ssd/tools/AMD_FPGA/Vivado/2024.1/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/rev_a/1.0/board.xml as part xcve2802-vsvh1760-2lp-e-s-es1 specified in board_part file is either invalid or not available
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es:part0:1.1 available at /ssd/tools/AMD_FPGA/Vivado/2024.1/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/rev_a/1.1/board.xml as part xcve2802-vsvh1760-2lp-e-s-es1 specified in board_part file is either invalid or not available
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es_revb:part0:1.0 available at /ssd/tools/AMD_FPGA/Vivado/2024.1/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/rev_b/1.0/board.xml as part xcve2802-vsvh1760-2mp-e-s-es1 specified in board_part file is either invalid or not available
@@ -35,37 +35,41 @@ WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 avail
 Scanning sources...
 Finished scanning sources
 INFO: [IP_Flow 19-234] Refreshing IP repositories
-INFO: [IP_Flow 19-1700] Loaded user IP repository '/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/impl/ip'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/impl/ip'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/ssd/tools/AMD_FPGA/Vivado/2024.1/data/ip'.
-open_project: Time (s): cpu = 00:00:24 ; elapsed = 00:00:11 . Memory (MB): peak = 8189.246 ; gain = 508.215 ; free physical = 26062 ; free virtual = 60460
+open_project: Time (s): cpu = 00:00:24 ; elapsed = 00:00:11 . Memory (MB): peak = 8197.492 ; gain = 505.410 ; free physical = 31222 ; free virtual = 58994
 update_compile_order -fileset sources_1
+open_hw_manager
+close_hw_manager
 open_run impl_1
 INFO: [Device 21-403] Loading part xcu250-figd2104-2L-e
-Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.05 . Memory (MB): peak = 9363.660 ; gain = 0.000 ; free physical = 24155 ; free virtual = 58567
-INFO: [Netlist 29-17] Analyzing 531 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.07 . Memory (MB): peak = 9385.938 ; gain = 0.000 ; free physical = 29677 ; free virtual = 57454
+INFO: [Netlist 29-17] Analyzing 389 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-479] Netlist was created with Vivado 2024.1
 INFO: [Project 1-570] Preparing netlist for logic optimization
-Read ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 9469.168 ; gain = 1.000 ; free physical = 24183 ; free virtual = 58599
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 9494.688 ; gain = 3.000 ; free physical = 29599 ; free virtual = 57376
 INFO: [Timing 38-478] Restoring timing data from binary archive.
 INFO: [Timing 38-479] Binary timing data restore complete.
 INFO: [Project 1-856] Restoring constraints from binary archive.
 INFO: [Project 1-853] Binary constraint restore complete.
 INFO: [Designutils 20-5722] Start Reading Physical Databases.
 Reading placement.
-Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 9877.508 ; gain = 0.000 ; free physical = 23652 ; free virtual = 58104
+Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29247 ; free virtual = 57025
 Reading placer database...
-Read Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 9877.508 ; gain = 0.000 ; free physical = 23650 ; free virtual = 58104
-Read PlaceDB: Time (s): cpu = 00:00:00.34 ; elapsed = 00:00:00.35 . Memory (MB): peak = 9877.508 ; gain = 0.000 ; free physical = 23595 ; free virtual = 58049
-Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9877.508 ; gain = 0.000 ; free physical = 23591 ; free virtual = 58045
+Read Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29245 ; free virtual = 57023
+Read PlaceDB: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.38 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29312 ; free virtual = 57090
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29312 ; free virtual = 57090
 Reading routing.
-Read RouteStorage: Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.08 . Memory (MB): peak = 9877.508 ; gain = 0.000 ; free physical = 23634 ; free virtual = 58088
-Read Physdb Files: Time (s): cpu = 00:00:00.59 ; elapsed = 00:00:00.47 . Memory (MB): peak = 9877.508 ; gain = 0.000 ; free physical = 23633 ; free virtual = 58088
-Restored from archive | CPU: 0.610000 secs | Memory: 10.859222 MB |
-Finished XDEF File Restore: Time (s): cpu = 00:00:00.59 ; elapsed = 00:00:00.47 . Memory (MB): peak = 9877.508 ; gain = 0.000 ; free physical = 23633 ; free virtual = 58087
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 10179.797 ; gain = 0.000 ; free physical = 22431 ; free virtual = 56900
+Read RouteStorage: Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.09 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29313 ; free virtual = 57091
+Read Physdb Files: Time (s): cpu = 00:00:00.69 ; elapsed = 00:00:00.52 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29313 ; free virtual = 57091
+Restored from archive | CPU: 0.720000 secs | Memory: 11.931664 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.7 ; elapsed = 00:00:00.53 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29313 ; free virtual = 57091
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 10196.891 ; gain = 0.000 ; free physical = 29014 ; free virtual = 56792
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 129 instances were transformed.
-  RAM16X1S => RAM32X1S (RAMS32): 129 instances
+  A total of 8 instances were transformed.
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 4 instances
+  RAM32X1S => RAM32X1S (RAMS32): 1 instance 
+  RAM512X1S => RAM512X1S (MUXF7(x4), MUXF8(x2), MUXF9, RAMS64E1(x8)): 3 instances
 
-open_run: Time (s): cpu = 00:00:44 ; elapsed = 00:00:33 . Memory (MB): peak = 10530.828 ; gain = 2224.754 ; free physical = 21627 ; free virtual = 56150
+open_run: Time (s): cpu = 00:00:44 ; elapsed = 00:00:34 . Memory (MB): peak = 10562.070 ; gain = 2240.375 ; free physical = 28303 ; free virtual = 56112

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'overlaps'" level="0">
-<item name = "Date">Thu Dec 17 11:33:44 2026
+<item name = "Date">Thu Dec 17 20:20:47 2026
 </item>
 <item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
 <item name = "Project">Kernel_Connector_4x</item>
@@ -79,18 +79,18 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="dEta_fu_58_p2">-, 0, 0, 39, 32, 32</column>
-<column name="dPhi_1_fu_100_p2">-, 0, 0, 39, 1, 32</column>
-<column name="dPhi_fu_86_p2">-, 0, 0, 39, 32, 32</column>
-<column name="sub_ln10_fu_120_p2">-, 0, 0, 39, 7, 32</column>
-<column name="sub_ln6_fu_72_p2">-, 0, 0, 39, 1, 32</column>
+<column name="dEta_fu_46_p2">-, 0, 0, 39, 32, 32</column>
+<column name="dPhi_1_fu_88_p2">-, 0, 0, 39, 1, 32</column>
+<column name="dPhi_fu_74_p2">-, 0, 0, 39, 32, 32</column>
+<column name="sub_ln10_fu_108_p2">-, 0, 0, 39, 7, 32</column>
+<column name="sub_ln6_fu_60_p2">-, 0, 0, 39, 1, 32</column>
 <column name="ap_return">and, 0, 0, 2, 1, 1</column>
-<column name="icmp_ln10_fu_114_p2">icmp, 0, 0, 39, 32, 6</column>
-<column name="icmp_ln12_1_fu_140_p2">icmp, 0, 0, 39, 32, 3</column>
-<column name="icmp_ln12_fu_134_p2">icmp, 0, 0, 39, 32, 3</column>
-<column name="dEta_1_fu_78_p3">select, 0, 0, 32, 1, 32</column>
-<column name="dPhi_2_fu_106_p3">select, 0, 0, 32, 1, 32</column>
-<column name="dPhi_3_fu_126_p3">select, 0, 0, 32, 1, 32</column>
+<column name="icmp_ln10_fu_102_p2">icmp, 0, 0, 39, 32, 6</column>
+<column name="icmp_ln12_1_fu_128_p2">icmp, 0, 0, 39, 32, 3</column>
+<column name="icmp_ln12_fu_122_p2">icmp, 0, 0, 39, 32, 3</column>
+<column name="dEta_1_fu_66_p3">select, 0, 0, 32, 1, 32</column>
+<column name="dPhi_2_fu_94_p3">select, 0, 0, 32, 1, 32</column>
+<column name="dPhi_3_fu_114_p3">select, 0, 0, 32, 1, 32</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
@@ -111,8 +111,8 @@
 <column name="ap_ready">out, 1, ap_ctrl_hs, overlaps, return value</column>
 <column name="ap_return">out, 1, ap_ctrl_hs, overlaps, return value</column>
 <column name="ap_rst">in, 1, ap_ctrl_hs, overlaps, return value</column>
-<column name="a_eta">in, 7, ap_none, a_eta, scalar</column>
-<column name="a_phi">in, 6, ap_none, a_phi, scalar</column>
+<column name="a_eta">in, 32, ap_none, a_eta, scalar</column>
+<column name="a_phi">in, 32, ap_none, a_phi, scalar</column>
 <column name="b_eta">in, 32, ap_none, b_eta, scalar</column>
 <column name="b_phi">in, 32, ap_none, b_phi, scalar</column>
 </table>

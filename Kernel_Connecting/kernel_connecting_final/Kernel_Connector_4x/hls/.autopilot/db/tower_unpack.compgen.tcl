@@ -37,7 +37,7 @@ eval "cg_default_interface_gen_dc { \
     sync_rst true \
     corename dc_towers \
     op interface \
-    ports { towers_din { O 37 vector } towers_full_n { I 1 bit } towers_write { O 1 bit } } \
+    ports { towers_din { O 37 vector } towers_num_data_valid { I 5 vector } towers_fifo_cap { I 5 vector } towers_full_n { I 1 bit } towers_write { O 1 bit } } \
 } "
 }
 
@@ -51,7 +51,7 @@ eval "cg_default_interface_gen_dc { \
     sync_rst true \
     corename ap_ctrl \
     op interface \
-    ports { ap_start { I 1 bit } ap_ready { O 1 bit } ap_done { O 1 bit } ap_idle { O 1 bit } } \
+    ports { ap_start { I 1 bit } ap_ready { O 1 bit } ap_done { O 1 bit } ap_idle { O 1 bit } ap_continue { I 1 bit } } \
 } "
 }
 
@@ -105,10 +105,15 @@ if {${::AESL::PGuard_autoexp_gen}} {
 }
 
 
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler Kernel_Connector_4x_regslice_both BINDTYPE {interface} TYPE {adapter} IMPL {reg_slice}
+}
+
+
 # flow_control definition:
-set InstName Kernel_Connector_4x_flow_control_loop_pipe_sequential_init_U
-set CompName Kernel_Connector_4x_flow_control_loop_pipe_sequential_init
-set name flow_control_loop_pipe_sequential_init
+set InstName Kernel_Connector_4x_flow_control_loop_pipe_U
+set CompName Kernel_Connector_4x_flow_control_loop_pipe
+set name flow_control_loop_pipe
 if {${::AESL::PGuard_autocg_gen} && ${::AESL::PGuard_autocg_ipmgen}} {
 if {[info proc ::AESL_LIB_VIRTEX::xil_gen_UPC_flow_control] == "::AESL_LIB_VIRTEX::xil_gen_UPC_flow_control"} {
 eval "::AESL_LIB_VIRTEX::xil_gen_UPC_flow_control { \

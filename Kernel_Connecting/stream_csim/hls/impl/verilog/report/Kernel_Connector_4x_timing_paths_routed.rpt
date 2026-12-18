@@ -1,0 +1,653 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date              : Thu Dec 17 20:08:02 2026
+| Host              : atlas-fpga running 64-bit unknown
+| Command           : report_timing -max_paths 10 -file ./report/Kernel_Connector_4x_timing_paths_routed.rpt
+| Design            : bd_0_wrapper
+| Device            : xcu250-figd2104
+| Speed File        : -2L  PRODUCTION 1.28 03-30-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             3.392ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/DINADIN[13]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.292ns  (logic 1.826ns (29.021%)  route 4.466ns (70.979%))
+  Logic Levels:           5  (CARRY8=1 LUT2=1 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[10])
+                                                      1.043     1.119 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.154    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_32
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.364 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.399    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_32
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.609 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.644    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_32
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_DOUTADOUT[10])
+                                                      0.117     1.761 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[10]
+                         net (fo=6, routed)           0.988     2.749    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[10]
+    SLICE_X55Y40         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_O[5])
+                                                      0.180     2.929 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_65/O[5]
+                         net (fo=1, routed)           0.232     3.161    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[13]
+    SLICE_X56Y40         LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.066     3.227 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_27/O
+                         net (fo=32, routed)          3.141     6.368    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[13]
+    RAMB36_X0Y9          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/DINADIN[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y9          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y9          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[13])
+                                                     -0.244     9.760    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3
+  -------------------------------------------------------------------
+                         required time                          9.760    
+                         arrival time                          -6.368    
+  -------------------------------------------------------------------
+                         slack                                  3.392    
+
+Slack (MET) :             3.445ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2/DINADIN[13]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.239ns  (logic 1.826ns (29.268%)  route 4.413ns (70.732%))
+  Logic Levels:           5  (CARRY8=1 LUT2=1 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[10])
+                                                      1.043     1.119 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.154    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_32
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.364 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.399    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_32
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.609 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.644    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_32
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_DOUTADOUT[10])
+                                                      0.117     1.761 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[10]
+                         net (fo=6, routed)           0.988     2.749    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[10]
+    SLICE_X55Y40         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_O[5])
+                                                      0.180     2.929 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_65/O[5]
+                         net (fo=1, routed)           0.232     3.161    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[13]
+    SLICE_X56Y40         LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.066     3.227 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_27/O
+                         net (fo=32, routed)          3.088     6.315    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[13]
+    RAMB36_X0Y8          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2/DINADIN[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y8          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y8          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[13])
+                                                     -0.244     9.760    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2
+  -------------------------------------------------------------------
+                         required time                          9.760    
+                         arrival time                          -6.315    
+  -------------------------------------------------------------------
+                         slack                                  3.445    
+
+Slack (MET) :             3.652ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_1/DINADIN[13]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        6.032ns  (logic 1.826ns (30.272%)  route 4.206ns (69.728%))
+  Logic Levels:           5  (CARRY8=1 LUT2=1 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[10])
+                                                      1.043     1.119 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.154    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_32
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.364 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.399    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_32
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.609 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.644    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_32
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_DOUTADOUT[10])
+                                                      0.117     1.761 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[10]
+                         net (fo=6, routed)           0.988     2.749    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[10]
+    SLICE_X55Y40         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_O[5])
+                                                      0.180     2.929 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_65/O[5]
+                         net (fo=1, routed)           0.232     3.161    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[13]
+    SLICE_X56Y40         LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.066     3.227 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_27/O
+                         net (fo=32, routed)          2.881     6.108    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[13]
+    RAMB36_X0Y7          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_1/DINADIN[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y7          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_1/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y7          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[13])
+                                                     -0.244     9.760    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_1
+  -------------------------------------------------------------------
+                         required time                          9.760    
+                         arrival time                          -6.108    
+  -------------------------------------------------------------------
+                         slack                                  3.652    
+
+Slack (MET) :             3.705ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0/DINADIN[13]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        5.979ns  (logic 1.826ns (30.541%)  route 4.153ns (69.459%))
+  Logic Levels:           5  (CARRY8=1 LUT2=1 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[10])
+                                                      1.043     1.119 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.154    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_32
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.364 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.399    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_32
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.609 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.644    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_32
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_DOUTADOUT[10])
+                                                      0.117     1.761 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[10]
+                         net (fo=6, routed)           0.988     2.749    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[10]
+    SLICE_X55Y40         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_O[5])
+                                                      0.180     2.929 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_65/O[5]
+                         net (fo=1, routed)           0.232     3.161    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[13]
+    SLICE_X56Y40         LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.066     3.227 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_27/O
+                         net (fo=32, routed)          2.828     6.055    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[13]
+    RAMB36_X0Y6          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0/DINADIN[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y6          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y6          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[13])
+                                                     -0.244     9.760    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          9.760    
+                         arrival time                          -6.055    
+  -------------------------------------------------------------------
+                         slack                                  3.705    
+
+Slack (MET) :             3.730ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram2_reg_bram_0/DINPADINP[1]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        5.970ns  (logic 1.898ns (31.791%)  route 4.072ns (68.209%))
+  Logic Levels:           6  (CARRY8=2 LUT2=1 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[10])
+                                                      1.043     1.119 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.154    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_32
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.364 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.399    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_32
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.609 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.644    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_32
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_DOUTADOUT[10])
+                                                      0.117     1.761 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[10]
+                         net (fo=6, routed)           0.988     2.749    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[10]
+    SLICE_X55Y40         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.105     2.854 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_65/CO[7]
+                         net (fo=1, routed)           0.026     2.880    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_65_n_7
+    SLICE_X55Y41         CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.076     2.956 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_67/O[1]
+                         net (fo=1, routed)           0.197     3.153    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[17]
+    SLICE_X57Y41         LUT2 (Prop_C5LUT_SLICEM_I1_O)
+                                                      0.137     3.290 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_41/O
+                         net (fo=32, routed)          2.756     6.046    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[17]
+    RAMB36_X2Y14         RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram2_reg_bram_0/DINPADINP[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X2Y14         RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram2_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X2Y14         RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINPADINP[1])
+                                                     -0.227     9.777    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram2_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          9.777    
+                         arrival time                          -6.046    
+  -------------------------------------------------------------------
+                         slack                                  3.730    
+
+Slack (MET) :             3.831ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/DINADIN[2]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        5.821ns  (logic 1.973ns (33.895%)  route 3.848ns (66.105%))
+  Logic Levels:           6  (CARRY8=1 LUT2=2 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[0])
+                                                      1.148     1.224 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.256    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_42
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.466 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.498    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_42
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.708 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.740    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_42
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_DOUTADOUT[0])
+                                                      0.117     1.857 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[0]
+                         net (fo=6, routed)           0.528     2.385    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[0]
+    SLICE_X55Y39         LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.475 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102/O
+                         net (fo=1, routed)           0.009     2.484    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102_n_7
+    SLICE_X55Y39         CARRY8 (Prop_CARRY8_SLICEL_S[0]_O[2])
+                                                      0.132     2.616 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_66/O[2]
+                         net (fo=1, routed)           0.128     2.744    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[2]
+    SLICE_X56Y39         LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.066     2.810 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_38/O
+                         net (fo=32, routed)          3.087     5.897    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[2]
+    RAMB36_X0Y9          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/DINADIN[2]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y9          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y9          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[2])
+                                                     -0.276     9.728    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3
+  -------------------------------------------------------------------
+                         required time                          9.728    
+                         arrival time                          -5.897    
+  -------------------------------------------------------------------
+                         slack                                  3.831    
+
+Slack (MET) :             3.871ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram7_reg_bram_3/DINADIN[13]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        5.813ns  (logic 1.826ns (31.413%)  route 3.987ns (68.587%))
+  Logic Levels:           5  (CARRY8=1 LUT2=1 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[10])
+                                                      1.043     1.119 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.154    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_32
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.364 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.399    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_32
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_CASDOUTA[10])
+                                                      0.210     1.609 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[10]
+                         net (fo=1, routed)           0.035     1.644    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_32
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[10]_DOUTADOUT[10])
+                                                      0.117     1.761 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[10]
+                         net (fo=6, routed)           0.988     2.749    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[10]
+    SLICE_X55Y40         CARRY8 (Prop_CARRY8_SLICEL_DI[2]_O[5])
+                                                      0.180     2.929 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_65/O[5]
+                         net (fo=1, routed)           0.232     3.161    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[13]
+    SLICE_X56Y40         LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.066     3.227 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_27/O
+                         net (fo=32, routed)          2.662     5.889    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[13]
+    RAMB36_X1Y8          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram7_reg_bram_3/DINADIN[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X1Y8          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram7_reg_bram_3/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X1Y8          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[13])
+                                                     -0.244     9.760    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram7_reg_bram_3
+  -------------------------------------------------------------------
+                         required time                          9.760    
+                         arrival time                          -5.889    
+  -------------------------------------------------------------------
+                         slack                                  3.871    
+
+Slack (MET) :             3.905ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/DINADIN[1]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        5.729ns  (logic 1.920ns (33.516%)  route 3.809ns (66.484%))
+  Logic Levels:           6  (CARRY8=1 LUT2=2 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[0])
+                                                      1.148     1.224 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.256    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_42
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.466 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.498    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_42
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.708 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.740    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_42
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_DOUTADOUT[0])
+                                                      0.117     1.857 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[0]
+                         net (fo=6, routed)           0.528     2.385    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[0]
+    SLICE_X55Y39         LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.475 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102/O
+                         net (fo=1, routed)           0.009     2.484    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102_n_7
+    SLICE_X55Y39         CARRY8 (Prop_CARRY8_SLICEL_S[0]_O[1])
+                                                      0.094     2.578 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_66/O[1]
+                         net (fo=1, routed)           0.122     2.700    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[1]
+    SLICE_X56Y39         LUT2 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.051     2.751 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_39/O
+                         net (fo=32, routed)          3.054     5.805    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[1]
+    RAMB36_X0Y9          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/DINADIN[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y9          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y9          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[1])
+                                                     -0.294     9.710    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_3
+  -------------------------------------------------------------------
+                         required time                          9.710    
+                         arrival time                          -5.805    
+  -------------------------------------------------------------------
+                         slack                                  3.905    
+
+Slack (MET) :             3.939ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2/DINADIN[2]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        5.713ns  (logic 1.973ns (34.536%)  route 3.740ns (65.464%))
+  Logic Levels:           6  (CARRY8=1 LUT2=2 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[0])
+                                                      1.148     1.224 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.256    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_42
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.466 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.498    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_42
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.708 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.740    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_42
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_DOUTADOUT[0])
+                                                      0.117     1.857 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[0]
+                         net (fo=6, routed)           0.528     2.385    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[0]
+    SLICE_X55Y39         LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.475 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102/O
+                         net (fo=1, routed)           0.009     2.484    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102_n_7
+    SLICE_X55Y39         CARRY8 (Prop_CARRY8_SLICEL_S[0]_O[2])
+                                                      0.132     2.616 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_66/O[2]
+                         net (fo=1, routed)           0.128     2.744    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[2]
+    SLICE_X56Y39         LUT2 (Prop_H5LUT_SLICEM_I1_O)
+                                                      0.066     2.810 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_38/O
+                         net (fo=32, routed)          2.979     5.789    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[2]
+    RAMB36_X0Y8          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2/DINADIN[2]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y8          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y8          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[2])
+                                                     -0.276     9.728    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_2
+  -------------------------------------------------------------------
+                         required time                          9.728    
+                         arrival time                          -5.789    
+  -------------------------------------------------------------------
+                         slack                                  3.939    
+
+Slack (MET) :             3.966ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0/DINADIN[1]
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        5.668ns  (logic 1.920ns (33.875%)  route 3.748ns (66.125%))
+  Logic Levels:           6  (CARRY8=1 LUT2=2 RAMB36E2=3)
+  Clock Path Skew:        -0.037ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.039ns = ( 10.039 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.076     0.076    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X3Y2          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X3Y2          RAMB36E2 (Prop_RAMB36E2_RAMB36_CLKARDCLK_CASDOUTA[0])
+                                                      1.148     1.224 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.256    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_0_n_42
+    RAMB36_X3Y3          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.466 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.498    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_1_n_42
+    RAMB36_X3Y4          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_CASDOUTA[0])
+                                                      0.210     1.708 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2/CASDOUTA[0]
+                         net (fo=1, routed)           0.032     1.740    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_2_n_42
+    RAMB36_X3Y5          RAMB36E2 (Prop_RAMB36E2_RAMB36_CASDINA[0]_DOUTADOUT[0])
+                                                      0.117     1.857 r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_3/DOUTADOUT[0]
+                         net (fo=6, routed)           0.528     2.385    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/A_q0[0]
+    SLICE_X55Y39         LUT2 (Prop_A6LUT_SLICEL_I0_O)
+                                                      0.090     2.475 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102/O
+                         net (fo=1, routed)           0.009     2.484    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_102_n_7
+    SLICE_X55Y39         CARRY8 (Prop_CARRY8_SLICEL_S[0]_O[1])
+                                                      0.094     2.578 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_66/O[1]
+                         net (fo=1, routed)           0.122     2.700    bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0[1]
+    SLICE_X56Y39         LUT2 (Prop_C6LUT_SLICEM_I1_O)
+                                                      0.051     2.751 r  bd_0_i/hls_inst/inst/jetFinder_U0/grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278/ram0_reg_bram_0_i_39/O
+                         net (fo=32, routed)          2.993     5.744    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram0_reg_bram_5_0[1]
+    RAMB36_X0Y6          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0/DINADIN[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=3100, unset)         0.039    10.039    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ap_clk
+    RAMB36_X0Y6          RAMB36E2                                     r  bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0/CLKARDCLK
+                         clock pessimism              0.000    10.039    
+                         clock uncertainty           -0.035    10.004    
+    RAMB36_X0Y6          RAMB36E2 (Setup_RAMB36E2_RAMB36_CLKARDCLK_DINADIN[1])
+                                                     -0.294     9.710    bd_0_i/hls_inst/inst/jetFinder_U0/A_U/ram5_reg_bram_0
+  -------------------------------------------------------------------
+                         required time                          9.710    
+                         arrival time                          -5.744    
+  -------------------------------------------------------------------
+                         slack                                  3.966    
+
+
+
+

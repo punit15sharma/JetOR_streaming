@@ -23,5 +23,6 @@ obj/Kernel_Connector_4x_test.o: \
   /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include/etc/ap_fixed_ref.h \
   /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/include/etc/ap_fixed_special.h \
   ../../../../../../seed_finder/seed_finder.h \
+  ../../../../../../seed_finder/../tower_unpack/jet_types.h \
   ../../../../../../primitive_or/or.h \
   ../../../../../../primitive_or/../seed_finder/seed_finder.h

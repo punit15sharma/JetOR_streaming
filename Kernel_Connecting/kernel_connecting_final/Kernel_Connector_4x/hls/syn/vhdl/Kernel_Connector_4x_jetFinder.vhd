@@ -13,84 +13,71 @@ port (
     ap_clk : IN STD_LOGIC;
     ap_rst : IN STD_LOGIC;
     ap_start : IN STD_LOGIC;
+    start_full_n : IN STD_LOGIC;
     ap_done : OUT STD_LOGIC;
+    ap_continue : IN STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    numCells : IN STD_LOGIC_VECTOR (31 downto 0);
-    cells_eta_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-    cells_eta_ce0 : OUT STD_LOGIC;
-    cells_eta_q0 : IN STD_LOGIC_VECTOR (9 downto 0);
-    cells_phi_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-    cells_phi_ce0 : OUT STD_LOGIC;
-    cells_phi_q0 : IN STD_LOGIC_VECTOR (8 downto 0);
-    cells_pt_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-    cells_pt_ce0 : OUT STD_LOGIC;
-    cells_pt_q0 : IN STD_LOGIC_VECTOR (12 downto 0);
-    cells_flags_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-    cells_flags_ce0 : OUT STD_LOGIC;
-    cells_flags_q0 : IN STD_LOGIC_VECTOR (3 downto 0);
-    cells_last_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-    cells_last_ce0 : OUT STD_LOGIC;
-    cells_last_q0 : IN STD_LOGIC_VECTOR (0 downto 0);
-    jets_pt_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
-    jets_pt_ce0 : OUT STD_LOGIC;
-    jets_pt_we0 : OUT STD_LOGIC;
-    jets_pt_d0 : OUT STD_LOGIC_VECTOR (31 downto 0);
-    jets_eta_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
-    jets_eta_ce0 : OUT STD_LOGIC;
-    jets_eta_we0 : OUT STD_LOGIC;
-    jets_eta_d0 : OUT STD_LOGIC_VECTOR (6 downto 0);
-    jets_phi_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
-    jets_phi_ce0 : OUT STD_LOGIC;
-    jets_phi_we0 : OUT STD_LOGIC;
-    jets_phi_d0 : OUT STD_LOGIC_VECTOR (5 downto 0);
-    jets_flags_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
-    jets_flags_ce0 : OUT STD_LOGIC;
-    jets_flags_we0 : OUT STD_LOGIC;
-    jets_flags_d0 : OUT STD_LOGIC_VECTOR (3 downto 0);
-    ap_return : OUT STD_LOGIC_VECTOR (31 downto 0) );
+    start_out : OUT STD_LOGIC;
+    start_write : OUT STD_LOGIC;
+    towers_dout : IN STD_LOGIC_VECTOR (36 downto 0);
+    towers_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
+    towers_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
+    towers_empty_n : IN STD_LOGIC;
+    towers_read : OUT STD_LOGIC;
+    jets_din : OUT STD_LOGIC_VECTOR (159 downto 0);
+    jets_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
+    jets_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
+    jets_full_n : IN STD_LOGIC;
+    jets_write : OUT STD_LOGIC );
 end;
 
 
 architecture behav of Kernel_Connector_4x_jetFinder is 
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000001";
-    constant ap_ST_fsm_state2 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000010";
-    constant ap_ST_fsm_state3 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000100";
-    constant ap_ST_fsm_state4 : STD_LOGIC_VECTOR (12 downto 0) := "0000000001000";
-    constant ap_ST_fsm_state5 : STD_LOGIC_VECTOR (12 downto 0) := "0000000010000";
-    constant ap_ST_fsm_state6 : STD_LOGIC_VECTOR (12 downto 0) := "0000000100000";
-    constant ap_ST_fsm_state7 : STD_LOGIC_VECTOR (12 downto 0) := "0000001000000";
-    constant ap_ST_fsm_state8 : STD_LOGIC_VECTOR (12 downto 0) := "0000010000000";
-    constant ap_ST_fsm_state9 : STD_LOGIC_VECTOR (12 downto 0) := "0000100000000";
-    constant ap_ST_fsm_state10 : STD_LOGIC_VECTOR (12 downto 0) := "0001000000000";
-    constant ap_ST_fsm_state11 : STD_LOGIC_VECTOR (12 downto 0) := "0010000000000";
-    constant ap_ST_fsm_state12 : STD_LOGIC_VECTOR (12 downto 0) := "0100000000000";
-    constant ap_ST_fsm_state13 : STD_LOGIC_VECTOR (12 downto 0) := "1000000000000";
+    constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000001";
+    constant ap_ST_fsm_state2 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000010";
+    constant ap_ST_fsm_state3 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000100";
+    constant ap_ST_fsm_state4 : STD_LOGIC_VECTOR (14 downto 0) := "000000000001000";
+    constant ap_ST_fsm_state5 : STD_LOGIC_VECTOR (14 downto 0) := "000000000010000";
+    constant ap_ST_fsm_state6 : STD_LOGIC_VECTOR (14 downto 0) := "000000000100000";
+    constant ap_ST_fsm_state7 : STD_LOGIC_VECTOR (14 downto 0) := "000000001000000";
+    constant ap_ST_fsm_state8 : STD_LOGIC_VECTOR (14 downto 0) := "000000010000000";
+    constant ap_ST_fsm_state9 : STD_LOGIC_VECTOR (14 downto 0) := "000000100000000";
+    constant ap_ST_fsm_state10 : STD_LOGIC_VECTOR (14 downto 0) := "000001000000000";
+    constant ap_ST_fsm_state11 : STD_LOGIC_VECTOR (14 downto 0) := "000010000000000";
+    constant ap_ST_fsm_state12 : STD_LOGIC_VECTOR (14 downto 0) := "000100000000000";
+    constant ap_ST_fsm_state13 : STD_LOGIC_VECTOR (14 downto 0) := "001000000000000";
+    constant ap_ST_fsm_state14 : STD_LOGIC_VECTOR (14 downto 0) := "010000000000000";
+    constant ap_ST_fsm_state15 : STD_LOGIC_VECTOR (14 downto 0) := "100000000000000";
     constant ap_const_boolean_1 : BOOLEAN := true;
     constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    constant ap_const_lv32_1 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000001";
-    constant ap_const_lv32_4 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000100";
-    constant ap_const_lv32_5 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000101";
-    constant ap_const_lv32_7 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000111";
     constant ap_const_lv32_8 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001000";
-    constant ap_const_lv32_A : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001010";
-    constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
     constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
-    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
-    constant ap_const_lv32_3 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000011";
+    constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
+    constant ap_const_lv32_5 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000101";
     constant ap_const_lv32_6 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000110";
+    constant ap_const_boolean_0 : BOOLEAN := false;
     constant ap_const_lv32_9 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001001";
     constant ap_const_lv32_B : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001011";
-    constant ap_const_boolean_0 : BOOLEAN := false;
+    constant ap_const_lv32_1 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000001";
+    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
+    constant ap_const_lv32_3 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000011";
+    constant ap_const_lv32_7 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000111";
+    constant ap_const_lv32_A : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001010";
+    constant ap_const_lv32_D : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001101";
+    constant ap_const_lv32_E : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001110";
+    constant ap_const_lv32_C : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001100";
     constant ap_const_lv7_0 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
     constant ap_const_lv31_0 : STD_LOGIC_VECTOR (30 downto 0) := "0000000000000000000000000000000";
+    constant ap_const_lv160_lc_2 : STD_LOGIC_VECTOR (159 downto 0) := "0000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
     constant ap_const_lv7_62 : STD_LOGIC_VECTOR (6 downto 0) := "1100010";
     constant ap_const_lv7_1 : STD_LOGIC_VECTOR (6 downto 0) := "0000001";
     constant ap_const_lv6_0 : STD_LOGIC_VECTOR (5 downto 0) := "000000";
     constant ap_const_lv8_FF : STD_LOGIC_VECTOR (7 downto 0) := "11111111";
     constant ap_const_lv31_1 : STD_LOGIC_VECTOR (30 downto 0) := "0000000000000000000000000000001";
+    constant ap_const_lv11_7FF : STD_LOGIC_VECTOR (10 downto 0) := "11111111111";
     constant ap_const_lv7_7C : STD_LOGIC_VECTOR (6 downto 0) := "1111100";
     constant ap_const_lv7_3C : STD_LOGIC_VECTOR (6 downto 0) := "0111100";
     constant ap_const_lv7_7D : STD_LOGIC_VECTOR (6 downto 0) := "1111101";
@@ -108,14 +95,18 @@ architecture behav of Kernel_Connector_4x_jetFinder is
     constant ap_const_lv7_44 : STD_LOGIC_VECTOR (6 downto 0) := "1000100";
     constant ap_const_lv32_27 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000100111";
     constant ap_const_lv32_620 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000011000100000";
-    constant ap_const_lv32_C : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001100";
+    constant ap_const_lv5_0 : STD_LOGIC_VECTOR (4 downto 0) := "00000";
 
 attribute shreg_extract : string;
-    signal ap_CS_fsm : STD_LOGIC_VECTOR (12 downto 0) := "0000000000001";
+    signal real_start : STD_LOGIC;
+    signal start_once_reg : STD_LOGIC := '0';
+    signal ap_done_reg : STD_LOGIC := '0';
+    signal ap_CS_fsm : STD_LOGIC_VECTOR (14 downto 0) := "000000000000001";
     attribute fsm_encoding : string;
     attribute fsm_encoding of ap_CS_fsm : signal is "none";
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
+    signal internal_ap_ready : STD_LOGIC;
     signal seeds_eta_address0 : STD_LOGIC_VECTOR (10 downto 0);
     signal seeds_eta_ce0 : STD_LOGIC;
     signal seeds_eta_we0 : STD_LOGIC;
@@ -124,72 +115,86 @@ attribute shreg_extract : string;
     signal seeds_phi_ce0 : STD_LOGIC;
     signal seeds_phi_we0 : STD_LOGIC;
     signal seeds_phi_q0 : STD_LOGIC_VECTOR (5 downto 0);
-    signal empty_fu_315_p1 : STD_LOGIC_VECTOR (30 downto 0);
-    signal empty_reg_707 : STD_LOGIC_VECTOR (30 downto 0);
-    signal ap_CS_fsm_state2 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
-    signal icmp_ln20_fu_319_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal icmp_ln20_reg_712 : STD_LOGIC_VECTOR (0 downto 0);
-    signal eta_1_reg_733 : STD_LOGIC_VECTOR (6 downto 0);
-    signal ap_CS_fsm_state5 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state5 : signal is "none";
-    signal empty_36_fu_344_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal empty_36_reg_743 : STD_LOGIC_VECTOR (6 downto 0);
-    signal count_load_1_reg_749 : STD_LOGIC_VECTOR (31 downto 0);
-    signal trunc_ln77_fu_361_p1 : STD_LOGIC_VECTOR (30 downto 0);
-    signal trunc_ln77_reg_771 : STD_LOGIC_VECTOR (30 downto 0);
-    signal tmp_4_fu_375_p3 : STD_LOGIC_VECTOR (12 downto 0);
-    signal tmp_4_reg_776 : STD_LOGIC_VECTOR (12 downto 0);
-    signal ap_CS_fsm_state6 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state6 : signal is "none";
-    signal empty_37_fu_386_p2 : STD_LOGIC_VECTOR (7 downto 0);
-    signal empty_37_reg_781 : STD_LOGIC_VECTOR (7 downto 0);
-    signal tmp_5_fu_397_p3 : STD_LOGIC_VECTOR (12 downto 0);
-    signal tmp_5_reg_786 : STD_LOGIC_VECTOR (12 downto 0);
-    signal tmp_6_fu_406_p3 : STD_LOGIC_VECTOR (12 downto 0);
-    signal tmp_6_reg_791 : STD_LOGIC_VECTOR (12 downto 0);
-    signal ap_CS_fsm_state8 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state8 : signal is "none";
-    signal add_ln77_fu_425_p2 : STD_LOGIC_VECTOR (30 downto 0);
-    signal add_ln77_reg_804 : STD_LOGIC_VECTOR (30 downto 0);
-    signal etaC_reg_819 : STD_LOGIC_VECTOR (6 downto 0);
+    signal jets_pt_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal jets_pt_1_ce0 : STD_LOGIC;
+    signal jets_pt_1_q0 : STD_LOGIC_VECTOR (31 downto 0);
+    signal jets_eta_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal jets_eta_1_ce0 : STD_LOGIC;
+    signal jets_eta_1_q0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal jets_phi_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal jets_phi_1_ce0 : STD_LOGIC;
+    signal jets_phi_1_q0 : STD_LOGIC_VECTOR (5 downto 0);
+    signal jets_flags_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal jets_flags_1_ce0 : STD_LOGIC;
+    signal jets_flags_1_q0 : STD_LOGIC_VECTOR (3 downto 0);
+    signal jets_last_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal jets_last_ce0 : STD_LOGIC;
+    signal jets_last_q0 : STD_LOGIC_VECTOR (0 downto 0);
+    signal jets_blk_n : STD_LOGIC;
     signal ap_CS_fsm_state9 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state9 : signal is "none";
-    signal phiC_reg_826 : STD_LOGIC_VECTOR (5 downto 0);
-    signal phi_assign_fu_441_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_reg_833 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_reg_838 : STD_LOGIC_VECTOR (0 downto 0);
-    signal phi_assign_1_fu_457_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_1_reg_843 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_12_fu_464_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_12_reg_848 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_19_reg_853 : STD_LOGIC_VECTOR (0 downto 0);
-    signal phi_assign_16_fu_480_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_16_reg_858 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_13_fu_487_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_13_reg_863 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_20_reg_868 : STD_LOGIC_VECTOR (0 downto 0);
-    signal phi_assign_19_fu_503_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_19_reg_873 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_14_fu_510_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_14_reg_878 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_21_reg_883 : STD_LOGIC_VECTOR (0 downto 0);
-    signal phi_assign_21_fu_526_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_21_reg_888 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_6_fu_559_p3 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_6_reg_893 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_7_fu_588_p3 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_7_reg_898 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_8_fu_617_p3 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_8_reg_903 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_9_fu_640_p3 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_9_reg_908 : STD_LOGIC_VECTOR (6 downto 0);
-    signal and_ln90_fu_664_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal and_ln90_reg_913 : STD_LOGIC_VECTOR (0 downto 0);
-    signal ap_CS_fsm_state11 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state11 : signal is "none";
-    signal zext_ln92_fu_670_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal zext_ln92_reg_917 : STD_LOGIC_VECTOR (63 downto 0);
+    signal icmp_ln83_fu_438_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal icmp_ln127_fu_480_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal eta_1_reg_774 : STD_LOGIC_VECTOR (6 downto 0);
+    signal ap_CS_fsm_state6 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state6 : signal is "none";
+    signal empty_40_fu_371_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal empty_40_reg_784 : STD_LOGIC_VECTOR (6 downto 0);
+    signal count_load_reg_790 : STD_LOGIC_VECTOR (31 downto 0);
+    signal tmp_3_fu_392_p3 : STD_LOGIC_VECTOR (12 downto 0);
+    signal tmp_3_reg_810 : STD_LOGIC_VECTOR (12 downto 0);
+    signal ap_CS_fsm_state7 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state7 : signal is "none";
+    signal empty_41_fu_403_p2 : STD_LOGIC_VECTOR (7 downto 0);
+    signal empty_41_reg_815 : STD_LOGIC_VECTOR (7 downto 0);
+    signal tmp_4_fu_414_p3 : STD_LOGIC_VECTOR (12 downto 0);
+    signal tmp_4_reg_820 : STD_LOGIC_VECTOR (12 downto 0);
+    signal tmp_5_fu_423_p3 : STD_LOGIC_VECTOR (12 downto 0);
+    signal tmp_5_reg_825 : STD_LOGIC_VECTOR (12 downto 0);
+    signal add_ln83_fu_444_p2 : STD_LOGIC_VECTOR (30 downto 0);
+    signal add_ln83_reg_833 : STD_LOGIC_VECTOR (30 downto 0);
+    signal ap_predicate_op78_write_state9 : BOOLEAN;
+    signal ap_block_state9 : BOOLEAN;
+    signal numJets_load_2_reg_851 : STD_LOGIC_VECTOR (31 downto 0);
+    signal icmp_ln127_reg_856 : STD_LOGIC_VECTOR (0 downto 0);
+    signal etaC_reg_860 : STD_LOGIC_VECTOR (6 downto 0);
+    signal ap_CS_fsm_state10 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state10 : signal is "none";
+    signal phiC_reg_867 : STD_LOGIC_VECTOR (5 downto 0);
+    signal phi_assign_11_fu_490_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_11_reg_874 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_reg_879 : STD_LOGIC_VECTOR (0 downto 0);
+    signal phi_assign_fu_506_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_reg_884 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_1_fu_513_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_1_reg_889 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_19_reg_894 : STD_LOGIC_VECTOR (0 downto 0);
+    signal phi_assign_15_fu_529_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_15_reg_899 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_2_fu_536_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_2_reg_904 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_20_reg_909 : STD_LOGIC_VECTOR (0 downto 0);
+    signal phi_assign_17_fu_552_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_17_reg_914 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_3_fu_559_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_3_reg_919 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_21_reg_924 : STD_LOGIC_VECTOR (0 downto 0);
+    signal phi_assign_19_fu_575_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_19_reg_929 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_5_fu_608_p3 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_5_reg_934 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_6_fu_637_p3 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_6_reg_939 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_7_fu_666_p3 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_7_reg_944 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_8_fu_689_p3 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_8_reg_949 : STD_LOGIC_VECTOR (6 downto 0);
+    signal ap_CS_fsm_state12 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state12 : signal is "none";
+    signal and_ln96_fu_725_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal and_ln96_reg_959 : STD_LOGIC_VECTOR (0 downto 0);
+    signal zext_ln98_fu_731_p1 : STD_LOGIC_VECTOR (63 downto 0);
+    signal zext_ln98_reg_963 : STD_LOGIC_VECTOR (63 downto 0);
     signal A_address0 : STD_LOGIC_VECTOR (12 downto 0);
     signal A_ce0 : STD_LOGIC;
     signal A_we0 : STD_LOGIC;
@@ -224,156 +229,175 @@ attribute shreg_extract : string;
     signal F_we0 : STD_LOGIC;
     signal F_d0 : STD_LOGIC_VECTOR (3 downto 0);
     signal F_q0 : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_done : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_idle : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_ready : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_we0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_d0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_we0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_d0 : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_done : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_idle : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_ready : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_we0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_d0 : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_we0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_d0 : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_eta_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_eta_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_phi_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_phi_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_pt_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_pt_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_flags_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_flags_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_last_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_last_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_return : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_done : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_idle : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_ready : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address1 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce1 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address2 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce2 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address3 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce3 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address4 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce4 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address5 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce5 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address6 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce6 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address7 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce7 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address8 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce8 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_count_4_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_count_4_out_ap_vld : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_address0 : STD_LOGIC_VECTOR (10 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_we0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_d0 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_address0 : STD_LOGIC_VECTOR (10 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_we0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_d0 : STD_LOGIC_VECTOR (5 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_done : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_idle : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_ready : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce0 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address1 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce1 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address2 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce2 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address3 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce3 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address4 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce4 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address5 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce5 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address6 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce6 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address7 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce7 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address8 : STD_LOGIC_VECTOR (12 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce8 : STD_LOGIC;
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_sum_out : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_sum_out_ap_vld : STD_LOGIC;
-    signal numJets_0_reg_233 : STD_LOGIC_VECTOR (31 downto 0);
-    signal icmp_ln57_fu_338_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal icmp_ln69_fu_355_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal icmp_ln77_fu_420_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start_reg : STD_LOGIC := '0';
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start_reg : STD_LOGIC := '0';
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_done : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_idle : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_ready : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_we0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_d0 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_address0 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_we0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_d0 : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_done : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_idle : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_ready : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_towers_read : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_we0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0 : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_address0 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_we0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_d0 : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_done : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_idle : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_ready : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address1 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce1 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address2 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce2 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address3 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce3 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address4 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce4 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address5 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce5 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address6 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce6 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address7 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce7 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address8 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce8 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_count_5_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_count_5_out_ap_vld : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_we0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_d0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_we0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_d0 : STD_LOGIC_VECTOR (5 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_done : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_idle : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_ready : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address0 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address1 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce1 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address2 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce2 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address3 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce3 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address4 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce4 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address5 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce5 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address6 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce6 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address7 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce7 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address8 : STD_LOGIC_VECTOR (12 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce8 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_sum_out : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_sum_out_ap_vld : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_done : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_idle : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_ready : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_din : STD_LOGIC_VECTOR (159 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_write : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_address0 : STD_LOGIC_VECTOR (10 downto 0);
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_ce0 : STD_LOGIC;
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg : STD_LOGIC := '0';
+    signal ap_block_state1_ignore_call7 : BOOLEAN;
+    signal ap_CS_fsm_state2 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
     signal ap_CS_fsm_state4 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state4 : signal is "none";
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start_reg : STD_LOGIC := '0';
-    signal ap_CS_fsm_state7 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state7 : signal is "none";
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg : STD_LOGIC := '0';
+    signal ap_CS_fsm_state8 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state8 : signal is "none";
     signal count_fu_120 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start_reg : STD_LOGIC := '0';
-    signal ap_CS_fsm_state10 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state10 : signal is "none";
-    signal zext_ln77_fu_431_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal zext_ln95_fu_682_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal ap_CS_fsm_state12 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state12 : signal is "none";
-    signal ap_block_state4_on_subcall_done : BOOLEAN;
-    signal eta_fu_124 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
-    signal s_fu_128 : STD_LOGIC_VECTOR (30 downto 0) := "0000000000000000000000000000000";
-    signal count_5_fu_132 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    signal count_8_fu_687_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal seeds_eta_ce0_local : STD_LOGIC;
-    signal seeds_phi_ce0_local : STD_LOGIC;
-    signal jets_pt_we0_local : STD_LOGIC;
-    signal jets_pt_ce0_local : STD_LOGIC;
-    signal jets_eta_we0_local : STD_LOGIC;
-    signal jets_eta_ce0_local : STD_LOGIC;
-    signal jets_phi_we0_local : STD_LOGIC;
-    signal jets_phi_ce0_local : STD_LOGIC;
-    signal F_ce0_local : STD_LOGIC;
-    signal jets_flags_we0_local : STD_LOGIC;
-    signal jets_flags_ce0_local : STD_LOGIC;
-    signal eta_1_cast_fu_383_p1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal trunc_ln47_fu_393_p1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal zext_ln80_fu_437_p1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_23_fu_533_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_22_fu_545_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal sub_i_i_5_fu_553_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_24_fu_539_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_23_fu_574_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal sub_i_i_6_fu_582_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_25_fu_568_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_24_fu_603_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal sub_i_i_7_fu_611_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal phi_assign_26_fu_597_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal tmp_25_fu_626_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal sub_i_i_8_fu_634_p2 : STD_LOGIC_VECTOR (6 downto 0);
-    signal icmp_ln90_fu_653_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal icmp_ln90_1_fu_659_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal tmp_s_fu_676_p3 : STD_LOGIC_VECTOR (12 downto 0);
-    signal ap_return_preg : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg : STD_LOGIC := '0';
+    signal ap_CS_fsm_state11 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state11 : signal is "none";
+    signal grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg : STD_LOGIC := '0';
+    signal ap_CS_fsm_state14 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state14 : signal is "none";
+    signal ap_CS_fsm_state15 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state15 : signal is "none";
+    signal zext_ln83_fu_450_p1 : STD_LOGIC_VECTOR (63 downto 0);
+    signal zext_ln107_fu_472_p1 : STD_LOGIC_VECTOR (63 downto 0);
+    signal icmp_ln106_fu_460_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal zext_ln101_fu_704_p1 : STD_LOGIC_VECTOR (63 downto 0);
     signal ap_CS_fsm_state13 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state13 : signal is "none";
-    signal ap_NS_fsm : STD_LOGIC_VECTOR (12 downto 0);
+    signal ap_block_state1 : BOOLEAN;
+    signal icmp_ln63_fu_365_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal eta_fu_124 : STD_LOGIC_VECTOR (6 downto 0) := "0000000";
+    signal s_fu_140 : STD_LOGIC_VECTOR (30 downto 0) := "0000000000000000000000000000000";
+    signal numJets_fu_144 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    signal count_9_fu_739_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal jets_write_local : STD_LOGIC;
+    signal seeds_eta_ce0_local : STD_LOGIC;
+    signal seeds_phi_ce0_local : STD_LOGIC;
+    signal jets_last_we0_local : STD_LOGIC;
+    signal jets_last_d0_local : STD_LOGIC_VECTOR (0 downto 0);
+    signal jets_last_ce0_local : STD_LOGIC;
+    signal jets_last_address0_local : STD_LOGIC_VECTOR (10 downto 0);
+    signal jets_pt_1_we0_local : STD_LOGIC;
+    signal jets_pt_1_ce0_local : STD_LOGIC;
+    signal jets_eta_1_we0_local : STD_LOGIC;
+    signal jets_eta_1_ce0_local : STD_LOGIC;
+    signal jets_phi_1_we0_local : STD_LOGIC;
+    signal jets_phi_1_ce0_local : STD_LOGIC;
+    signal F_ce0_local : STD_LOGIC;
+    signal jets_flags_1_we0_local : STD_LOGIC;
+    signal jets_flags_1_ce0_local : STD_LOGIC;
+    signal eta_1_cast_fu_400_p1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal trunc_ln53_fu_410_p1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal zext_ln83_1_fu_434_p1 : STD_LOGIC_VECTOR (31 downto 0);
+    signal trunc_ln83_fu_456_p1 : STD_LOGIC_VECTOR (10 downto 0);
+    signal add_ln107_fu_466_p2 : STD_LOGIC_VECTOR (10 downto 0);
+    signal phiC_cast3_fu_486_p1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_21_fu_582_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_22_fu_594_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal sub_i_i_5_fu_602_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_22_fu_588_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_23_fu_623_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal sub_i_i_6_fu_631_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_23_fu_617_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_24_fu_652_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal sub_i_i_7_fu_660_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal phi_assign_24_fu_646_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_25_fu_675_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal sub_i_i_8_fu_683_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_6_fu_698_p3 : STD_LOGIC_VECTOR (12 downto 0);
+    signal icmp_ln96_fu_713_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal icmp_ln96_1_fu_719_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_block_state15_on_subcall_done : BOOLEAN;
+    signal ap_NS_fsm : STD_LOGIC_VECTOR (14 downto 0);
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
     signal ap_ST_fsm_state2_blk : STD_LOGIC;
     signal ap_ST_fsm_state3_blk : STD_LOGIC;
@@ -387,6 +411,8 @@ attribute shreg_extract : string;
     signal ap_ST_fsm_state11_blk : STD_LOGIC;
     signal ap_ST_fsm_state12_blk : STD_LOGIC;
     signal ap_ST_fsm_state13_blk : STD_LOGIC;
+    signal ap_ST_fsm_state14_blk : STD_LOGIC;
+    signal ap_ST_fsm_state15_blk : STD_LOGIC;
     signal ap_ce_reg : STD_LOGIC;
 
     component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 IS
@@ -408,7 +434,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3 IS
+    component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_22_3 IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -416,7 +442,11 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        numCells : IN STD_LOGIC_VECTOR (30 downto 0);
+        towers_dout : IN STD_LOGIC_VECTOR (36 downto 0);
+        towers_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
+        towers_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
+        towers_empty_n : IN STD_LOGIC;
+        towers_read : OUT STD_LOGIC;
         A_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
         A_ce0 : OUT STD_LOGIC;
         A_we0 : OUT STD_LOGIC;
@@ -425,27 +455,11 @@ attribute shreg_extract : string;
         F_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
         F_ce0 : OUT STD_LOGIC;
         F_we0 : OUT STD_LOGIC;
-        F_d0 : OUT STD_LOGIC_VECTOR (3 downto 0);
-        cells_eta_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-        cells_eta_ce0 : OUT STD_LOGIC;
-        cells_eta_q0 : IN STD_LOGIC_VECTOR (9 downto 0);
-        cells_phi_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-        cells_phi_ce0 : OUT STD_LOGIC;
-        cells_phi_q0 : IN STD_LOGIC_VECTOR (8 downto 0);
-        cells_pt_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-        cells_pt_ce0 : OUT STD_LOGIC;
-        cells_pt_q0 : IN STD_LOGIC_VECTOR (12 downto 0);
-        cells_flags_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-        cells_flags_ce0 : OUT STD_LOGIC;
-        cells_flags_q0 : IN STD_LOGIC_VECTOR (3 downto 0);
-        cells_last_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
-        cells_last_ce0 : OUT STD_LOGIC;
-        cells_last_q0 : IN STD_LOGIC_VECTOR (0 downto 0);
-        ap_return : OUT STD_LOGIC_VECTOR (0 downto 0) );
+        F_d0 : OUT STD_LOGIC_VECTOR (3 downto 0) );
     end component;
 
 
-    component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_58_2 IS
+    component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_64_2 IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -484,11 +498,11 @@ attribute shreg_extract : string;
         A_q8 : IN STD_LOGIC_VECTOR (31 downto 0);
         empty_32 : IN STD_LOGIC_VECTOR (7 downto 0);
         empty : IN STD_LOGIC_VECTOR (6 downto 0);
-        zext_ln47_1 : IN STD_LOGIC_VECTOR (12 downto 0);
-        zext_ln36 : IN STD_LOGIC_VECTOR (12 downto 0);
-        zext_ln47_2 : IN STD_LOGIC_VECTOR (12 downto 0);
-        count_4_out : OUT STD_LOGIC_VECTOR (31 downto 0);
-        count_4_out_ap_vld : OUT STD_LOGIC;
+        zext_ln53_1 : IN STD_LOGIC_VECTOR (12 downto 0);
+        zext_ln42 : IN STD_LOGIC_VECTOR (12 downto 0);
+        zext_ln53_2 : IN STD_LOGIC_VECTOR (12 downto 0);
+        count_5_out : OUT STD_LOGIC_VECTOR (31 downto 0);
+        count_5_out_ap_vld : OUT STD_LOGIC;
         seeds_eta_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
         seeds_eta_ce0 : OUT STD_LOGIC;
         seeds_eta_we0 : OUT STD_LOGIC;
@@ -500,7 +514,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_82_2 IS
+    component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_88_2 IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -508,7 +522,7 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        sext_ln82_cast : IN STD_LOGIC_VECTOR (6 downto 0);
+        sext_ln88_cast : IN STD_LOGIC_VECTOR (6 downto 0);
         phiC : IN STD_LOGIC_VECTOR (5 downto 0);
         A_address0 : OUT STD_LOGIC_VECTOR (12 downto 0);
         A_ce0 : OUT STD_LOGIC;
@@ -537,24 +551,56 @@ attribute shreg_extract : string;
         A_address8 : OUT STD_LOGIC_VECTOR (12 downto 0);
         A_ce8 : OUT STD_LOGIC;
         A_q8 : IN STD_LOGIC_VECTOR (31 downto 0);
-        sext_ln87_4 : IN STD_LOGIC_VECTOR (6 downto 0);
-        sext_ln87_5 : IN STD_LOGIC_VECTOR (6 downto 0);
-        sext_ln87_6 : IN STD_LOGIC_VECTOR (6 downto 0);
-        sext_ln87_7 : IN STD_LOGIC_VECTOR (6 downto 0);
+        sext_ln93_4 : IN STD_LOGIC_VECTOR (6 downto 0);
+        sext_ln93_5 : IN STD_LOGIC_VECTOR (6 downto 0);
+        sext_ln93_6 : IN STD_LOGIC_VECTOR (6 downto 0);
+        sext_ln93_7 : IN STD_LOGIC_VECTOR (6 downto 0);
         empty_29 : IN STD_LOGIC_VECTOR (0 downto 0);
         zext_ln3 : IN STD_LOGIC_VECTOR (6 downto 0);
-        phi_assign_13_cast : IN STD_LOGIC_VECTOR (6 downto 0);
+        phi_assign_12_cast : IN STD_LOGIC_VECTOR (6 downto 0);
         empty_30 : IN STD_LOGIC_VECTOR (0 downto 0);
-        phi_assign_16_cast45 : IN STD_LOGIC_VECTOR (6 downto 0);
+        phi_assign_15_cast21 : IN STD_LOGIC_VECTOR (6 downto 0);
         sext_ln3 : IN STD_LOGIC_VECTOR (6 downto 0);
         empty_31 : IN STD_LOGIC_VECTOR (0 downto 0);
-        phi_assign_19_cast46 : IN STD_LOGIC_VECTOR (6 downto 0);
+        phi_assign_18_cast22 : IN STD_LOGIC_VECTOR (6 downto 0);
         sext_ln3_1 : IN STD_LOGIC_VECTOR (6 downto 0);
         empty : IN STD_LOGIC_VECTOR (0 downto 0);
-        phi_assign_22_cast47 : IN STD_LOGIC_VECTOR (6 downto 0);
+        phi_assign_21_cast23 : IN STD_LOGIC_VECTOR (6 downto 0);
         sext_ln3_2 : IN STD_LOGIC_VECTOR (6 downto 0);
         sum_out : OUT STD_LOGIC_VECTOR (31 downto 0);
         sum_out_ap_vld : OUT STD_LOGIC );
+    end component;
+
+
+    component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_138_1 IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        jets_din : OUT STD_LOGIC_VECTOR (159 downto 0);
+        jets_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
+        jets_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
+        jets_full_n : IN STD_LOGIC;
+        jets_write : OUT STD_LOGIC;
+        count_10 : IN STD_LOGIC_VECTOR (31 downto 0);
+        jets_eta_1_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
+        jets_eta_1_ce0 : OUT STD_LOGIC;
+        jets_eta_1_q0 : IN STD_LOGIC_VECTOR (6 downto 0);
+        jets_phi_1_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
+        jets_phi_1_ce0 : OUT STD_LOGIC;
+        jets_phi_1_q0 : IN STD_LOGIC_VECTOR (5 downto 0);
+        jets_pt_1_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
+        jets_pt_1_ce0 : OUT STD_LOGIC;
+        jets_pt_1_q0 : IN STD_LOGIC_VECTOR (31 downto 0);
+        jets_flags_1_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
+        jets_flags_1_ce0 : OUT STD_LOGIC;
+        jets_flags_1_q0 : IN STD_LOGIC_VECTOR (3 downto 0);
+        jets_last_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
+        jets_last_ce0 : OUT STD_LOGIC;
+        jets_last_q0 : IN STD_LOGIC_VECTOR (0 downto 0) );
     end component;
 
 
@@ -587,6 +633,54 @@ attribute shreg_extract : string;
         we0 : IN STD_LOGIC;
         d0 : IN STD_LOGIC_VECTOR (5 downto 0);
         q0 : OUT STD_LOGIC_VECTOR (5 downto 0) );
+    end component;
+
+
+    component Kernel_Connector_4x_jetFinder_jets_pt_1_RAM_AUTO_1R1W IS
+    generic (
+        DataWidth : INTEGER;
+        AddressRange : INTEGER;
+        AddressWidth : INTEGER );
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        address0 : IN STD_LOGIC_VECTOR (10 downto 0);
+        ce0 : IN STD_LOGIC;
+        we0 : IN STD_LOGIC;
+        d0 : IN STD_LOGIC_VECTOR (31 downto 0);
+        q0 : OUT STD_LOGIC_VECTOR (31 downto 0) );
+    end component;
+
+
+    component Kernel_Connector_4x_jetFinder_jets_flags_1_RAM_AUTO_1R1W IS
+    generic (
+        DataWidth : INTEGER;
+        AddressRange : INTEGER;
+        AddressWidth : INTEGER );
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        address0 : IN STD_LOGIC_VECTOR (10 downto 0);
+        ce0 : IN STD_LOGIC;
+        we0 : IN STD_LOGIC;
+        d0 : IN STD_LOGIC_VECTOR (3 downto 0);
+        q0 : OUT STD_LOGIC_VECTOR (3 downto 0) );
+    end component;
+
+
+    component Kernel_Connector_4x_jetFinder_jets_last_RAM_AUTO_1R1W IS
+    generic (
+        DataWidth : INTEGER;
+        AddressRange : INTEGER;
+        AddressWidth : INTEGER );
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        address0 : IN STD_LOGIC_VECTOR (10 downto 0);
+        ce0 : IN STD_LOGIC;
+        we0 : IN STD_LOGIC;
+        d0 : IN STD_LOGIC_VECTOR (0 downto 0);
+        q0 : OUT STD_LOGIC_VECTOR (0 downto 0) );
     end component;
 
 
@@ -659,7 +753,7 @@ begin
         address0 => seeds_eta_address0,
         ce0 => seeds_eta_ce0,
         we0 => seeds_eta_we0,
-        d0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_d0,
+        d0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_d0,
         q0 => seeds_eta_q0);
 
     seeds_phi_U : component Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W
@@ -673,8 +767,78 @@ begin
         address0 => seeds_phi_address0,
         ce0 => seeds_phi_ce0,
         we0 => seeds_phi_we0,
-        d0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_d0,
+        d0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_d0,
         q0 => seeds_phi_q0);
+
+    jets_pt_1_U : component Kernel_Connector_4x_jetFinder_jets_pt_1_RAM_AUTO_1R1W
+    generic map (
+        DataWidth => 32,
+        AddressRange => 1568,
+        AddressWidth => 11)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        address0 => jets_pt_1_address0,
+        ce0 => jets_pt_1_ce0,
+        we0 => jets_pt_1_we0_local,
+        d0 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_sum_out,
+        q0 => jets_pt_1_q0);
+
+    jets_eta_1_U : component Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W
+    generic map (
+        DataWidth => 7,
+        AddressRange => 1568,
+        AddressWidth => 11)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        address0 => jets_eta_1_address0,
+        ce0 => jets_eta_1_ce0,
+        we0 => jets_eta_1_we0_local,
+        d0 => etaC_reg_860,
+        q0 => jets_eta_1_q0);
+
+    jets_phi_1_U : component Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W
+    generic map (
+        DataWidth => 6,
+        AddressRange => 1568,
+        AddressWidth => 11)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        address0 => jets_phi_1_address0,
+        ce0 => jets_phi_1_ce0,
+        we0 => jets_phi_1_we0_local,
+        d0 => phiC_reg_867,
+        q0 => jets_phi_1_q0);
+
+    jets_flags_1_U : component Kernel_Connector_4x_jetFinder_jets_flags_1_RAM_AUTO_1R1W
+    generic map (
+        DataWidth => 4,
+        AddressRange => 1568,
+        AddressWidth => 11)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        address0 => jets_flags_1_address0,
+        ce0 => jets_flags_1_ce0,
+        we0 => jets_flags_1_we0_local,
+        d0 => F_q0,
+        q0 => jets_flags_1_q0);
+
+    jets_last_U : component Kernel_Connector_4x_jetFinder_jets_last_RAM_AUTO_1R1W
+    generic map (
+        DataWidth => 1,
+        AddressRange => 1568,
+        AddressWidth => 11)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        address0 => jets_last_address0,
+        ce0 => jets_last_ce0,
+        we0 => jets_last_we0_local,
+        d0 => jets_last_d0_local,
+        q0 => jets_last_q0);
 
     A_U : component Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W
     generic map (
@@ -728,166 +892,184 @@ begin
         d0 => F_d0,
         q0 => F_q0);
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2
+    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start,
-        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_done,
-        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_idle,
-        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_ready,
-        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_address0,
-        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_ce0,
-        A_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_we0,
-        A_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_d0,
-        F_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_address0,
-        F_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_ce0,
-        F_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_we0,
-        F_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_d0);
+        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start,
+        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_done,
+        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_idle,
+        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_ready,
+        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_address0,
+        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_ce0,
+        A_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_we0,
+        A_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_d0,
+        F_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_address0,
+        F_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_ce0,
+        F_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_we0,
+        F_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_d0);
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_20_3
+    grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_22_3
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start,
-        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_done,
-        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_idle,
-        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_ready,
-        numCells => empty_reg_707,
-        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_address0,
-        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_ce0,
-        A_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_we0,
-        A_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_d0,
+        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start,
+        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_done,
+        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_idle,
+        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_ready,
+        towers_dout => towers_dout,
+        towers_num_data_valid => ap_const_lv5_0,
+        towers_fifo_cap => ap_const_lv5_0,
+        towers_empty_n => towers_empty_n,
+        towers_read => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_towers_read,
+        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_address0,
+        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_ce0,
+        A_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_we0,
+        A_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0,
         A_q0 => A_q0,
-        F_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_address0,
-        F_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_ce0,
-        F_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_we0,
-        F_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_d0,
-        cells_eta_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_eta_address0,
-        cells_eta_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_eta_ce0,
-        cells_eta_q0 => cells_eta_q0,
-        cells_phi_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_phi_address0,
-        cells_phi_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_phi_ce0,
-        cells_phi_q0 => cells_phi_q0,
-        cells_pt_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_pt_address0,
-        cells_pt_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_pt_ce0,
-        cells_pt_q0 => cells_pt_q0,
-        cells_flags_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_flags_address0,
-        cells_flags_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_flags_ce0,
-        cells_flags_q0 => cells_flags_q0,
-        cells_last_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_last_address0,
-        cells_last_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_last_ce0,
-        cells_last_q0 => cells_last_q0,
-        ap_return => grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_return);
+        F_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_address0,
+        F_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_ce0,
+        F_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_we0,
+        F_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_d0);
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_58_2
+    grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_64_2
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start,
-        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_done,
-        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_idle,
-        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_ready,
-        count => count_load_1_reg_749,
-        eta_1 => eta_1_reg_733,
-        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address0,
-        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce0,
+        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start,
+        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_done,
+        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_idle,
+        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_ready,
+        count => count_load_reg_790,
+        eta_1 => eta_1_reg_774,
+        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address0,
+        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce0,
         A_q0 => A_q0,
-        A_address1 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address1,
-        A_ce1 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce1,
+        A_address1 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address1,
+        A_ce1 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce1,
         A_q1 => A_q1,
-        A_address2 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address2,
-        A_ce2 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce2,
+        A_address2 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address2,
+        A_ce2 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce2,
         A_q2 => A_q2,
-        A_address3 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address3,
-        A_ce3 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce3,
+        A_address3 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address3,
+        A_ce3 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce3,
         A_q3 => A_q3,
-        A_address4 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address4,
-        A_ce4 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce4,
+        A_address4 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address4,
+        A_ce4 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce4,
         A_q4 => A_q4,
-        A_address5 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address5,
-        A_ce5 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce5,
+        A_address5 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address5,
+        A_ce5 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce5,
         A_q5 => A_q5,
-        A_address6 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address6,
-        A_ce6 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce6,
+        A_address6 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address6,
+        A_ce6 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce6,
         A_q6 => A_q6,
-        A_address7 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address7,
-        A_ce7 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce7,
+        A_address7 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address7,
+        A_ce7 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce7,
         A_q7 => A_q7,
-        A_address8 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address8,
-        A_ce8 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce8,
+        A_address8 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address8,
+        A_ce8 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce8,
         A_q8 => A_q8,
-        empty_32 => empty_37_reg_781,
-        empty => empty_36_reg_743,
-        zext_ln47_1 => tmp_5_reg_786,
-        zext_ln36 => tmp_4_reg_776,
-        zext_ln47_2 => tmp_6_reg_791,
-        count_4_out => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_count_4_out,
-        count_4_out_ap_vld => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_count_4_out_ap_vld,
-        seeds_eta_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_address0,
-        seeds_eta_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_ce0,
-        seeds_eta_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_we0,
-        seeds_eta_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_d0,
-        seeds_phi_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_address0,
-        seeds_phi_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_ce0,
-        seeds_phi_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_we0,
-        seeds_phi_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_d0);
+        empty_32 => empty_41_reg_815,
+        empty => empty_40_reg_784,
+        zext_ln53_1 => tmp_4_reg_820,
+        zext_ln42 => tmp_3_reg_810,
+        zext_ln53_2 => tmp_5_reg_825,
+        count_5_out => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_count_5_out,
+        count_5_out_ap_vld => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_count_5_out_ap_vld,
+        seeds_eta_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_address0,
+        seeds_eta_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_ce0,
+        seeds_eta_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_we0,
+        seeds_eta_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_d0,
+        seeds_phi_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_address0,
+        seeds_phi_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_ce0,
+        seeds_phi_we0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_we0,
+        seeds_phi_d0 => grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_d0);
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_82_2
+    grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_88_2
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start,
-        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_done,
-        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_idle,
-        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_ready,
-        sext_ln82_cast => etaC_reg_819,
-        phiC => phiC_reg_826,
-        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address0,
-        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce0,
+        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start,
+        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_done,
+        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_idle,
+        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_ready,
+        sext_ln88_cast => etaC_reg_860,
+        phiC => phiC_reg_867,
+        A_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address0,
+        A_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce0,
         A_q0 => A_q0,
-        A_address1 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address1,
-        A_ce1 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce1,
+        A_address1 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address1,
+        A_ce1 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce1,
         A_q1 => A_q1,
-        A_address2 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address2,
-        A_ce2 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce2,
+        A_address2 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address2,
+        A_ce2 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce2,
         A_q2 => A_q2,
-        A_address3 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address3,
-        A_ce3 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce3,
+        A_address3 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address3,
+        A_ce3 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce3,
         A_q3 => A_q3,
-        A_address4 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address4,
-        A_ce4 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce4,
+        A_address4 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address4,
+        A_ce4 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce4,
         A_q4 => A_q4,
-        A_address5 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address5,
-        A_ce5 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce5,
+        A_address5 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address5,
+        A_ce5 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce5,
         A_q5 => A_q5,
-        A_address6 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address6,
-        A_ce6 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce6,
+        A_address6 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address6,
+        A_ce6 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce6,
         A_q6 => A_q6,
-        A_address7 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address7,
-        A_ce7 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce7,
+        A_address7 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address7,
+        A_ce7 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce7,
         A_q7 => A_q7,
-        A_address8 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address8,
-        A_ce8 => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce8,
+        A_address8 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address8,
+        A_ce8 => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce8,
         A_q8 => A_q8,
-        sext_ln87_4 => phi_assign_6_reg_893,
-        sext_ln87_5 => phi_assign_7_reg_898,
-        sext_ln87_6 => phi_assign_8_reg_903,
-        sext_ln87_7 => phi_assign_9_reg_908,
-        empty_29 => tmp_reg_838,
-        zext_ln3 => phi_assign_1_reg_843,
-        phi_assign_13_cast => phi_assign_reg_833,
-        empty_30 => tmp_19_reg_853,
-        phi_assign_16_cast45 => phi_assign_16_reg_858,
-        sext_ln3 => phi_assign_12_reg_848,
-        empty_31 => tmp_20_reg_868,
-        phi_assign_19_cast46 => phi_assign_19_reg_873,
-        sext_ln3_1 => phi_assign_13_reg_863,
-        empty => tmp_21_reg_883,
-        phi_assign_22_cast47 => phi_assign_21_reg_888,
-        sext_ln3_2 => phi_assign_14_reg_878,
-        sum_out => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_sum_out,
-        sum_out_ap_vld => grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_sum_out_ap_vld);
+        sext_ln93_4 => phi_assign_5_reg_934,
+        sext_ln93_5 => phi_assign_6_reg_939,
+        sext_ln93_6 => phi_assign_7_reg_944,
+        sext_ln93_7 => phi_assign_8_reg_949,
+        empty_29 => tmp_reg_879,
+        zext_ln3 => phi_assign_reg_884,
+        phi_assign_12_cast => phi_assign_11_reg_874,
+        empty_30 => tmp_19_reg_894,
+        phi_assign_15_cast21 => phi_assign_15_reg_899,
+        sext_ln3 => phi_assign_1_reg_889,
+        empty_31 => tmp_20_reg_909,
+        phi_assign_18_cast22 => phi_assign_17_reg_914,
+        sext_ln3_1 => phi_assign_2_reg_904,
+        empty => tmp_21_reg_924,
+        phi_assign_21_cast23 => phi_assign_19_reg_929,
+        sext_ln3_2 => phi_assign_3_reg_919,
+        sum_out => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_sum_out,
+        sum_out_ap_vld => grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_sum_out_ap_vld);
+
+    grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329 : component Kernel_Connector_4x_jetFinder_Pipeline_VITIS_LOOP_138_1
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst,
+        ap_start => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start,
+        ap_done => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_done,
+        ap_idle => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_idle,
+        ap_ready => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_ready,
+        jets_din => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_din,
+        jets_num_data_valid => ap_const_lv5_0,
+        jets_fifo_cap => ap_const_lv5_0,
+        jets_full_n => jets_full_n,
+        jets_write => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_write,
+        count_10 => numJets_load_2_reg_851,
+        jets_eta_1_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_address0,
+        jets_eta_1_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_ce0,
+        jets_eta_1_q0 => jets_eta_1_q0,
+        jets_phi_1_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_address0,
+        jets_phi_1_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_ce0,
+        jets_phi_1_q0 => jets_phi_1_q0,
+        jets_pt_1_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_address0,
+        jets_pt_1_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_ce0,
+        jets_pt_1_q0 => jets_pt_1_q0,
+        jets_flags_1_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_address0,
+        jets_flags_1_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_ce0,
+        jets_flags_1_q0 => jets_flags_1_q0,
+        jets_last_address0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_address0,
+        jets_last_ce0 => grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_ce0,
+        jets_last_q0 => jets_last_q0);
 
 
 
@@ -905,102 +1087,125 @@ begin
     end process;
 
 
-    ap_return_preg_assign_proc : process(ap_clk)
+    ap_done_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                ap_return_preg <= ap_const_lv32_0;
+                ap_done_reg <= ap_const_logic_0;
             else
-                if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-                    ap_return_preg <= numJets_0_reg_233;
+                if ((ap_continue = ap_const_logic_1)) then 
+                    ap_done_reg <= ap_const_logic_0;
+                elsif (((ap_const_logic_1 = ap_CS_fsm_state15) and (ap_const_boolean_0 = ap_block_state15_on_subcall_done))) then 
+                    ap_done_reg <= ap_const_logic_1;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start_reg_assign_proc : process(ap_clk)
+    grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start_reg <= ap_const_logic_0;
+                grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg <= ap_const_logic_0;
             else
-                if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_start = ap_const_logic_1))) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_ready = ap_const_logic_1)) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start_reg <= ap_const_logic_0;
+                if ((ap_const_logic_1 = ap_CS_fsm_state14)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_ready = ap_const_logic_1)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start_reg_assign_proc : process(ap_clk)
+    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start_reg <= ap_const_logic_0;
+                grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg <= ap_const_logic_0;
+            else
+                if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_const_boolean_0 = ap_block_state1_ignore_call7))) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_ready = ap_const_logic_1)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg <= ap_const_logic_0;
+                end if; 
+            end if;
+        end if;
+    end process;
+
+
+    grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg_assign_proc : process(ap_clk)
+    begin
+        if (ap_clk'event and ap_clk =  '1') then
+            if (ap_rst = '1') then
+                grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg <= ap_const_logic_0;
             else
                 if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_ready = ap_const_logic_1)) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start_reg <= ap_const_logic_0;
+                    grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_ready = ap_const_logic_1)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start_reg_assign_proc : process(ap_clk)
+    grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start_reg <= ap_const_logic_0;
+                grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg <= ap_const_logic_0;
             else
-                if ((ap_const_logic_1 = ap_CS_fsm_state6)) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_ready = ap_const_logic_1)) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start_reg <= ap_const_logic_0;
+                if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_ready = ap_const_logic_1)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start_reg_assign_proc : process(ap_clk)
+    grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start_reg <= ap_const_logic_0;
+                grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg <= ap_const_logic_0;
             else
-                if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_ready = ap_const_logic_1)) then 
-                    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start_reg <= ap_const_logic_0;
+                if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_ready = ap_const_logic_1)) then 
+                    grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    count_5_fu_132_assign_proc : process (ap_clk)
+    start_once_reg_assign_proc : process(ap_clk)
     begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((icmp_ln69_fu_355_p2 = ap_const_lv1_1) and (icmp_ln57_fu_338_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state5))) then 
-                count_5_fu_132 <= ap_const_lv32_0;
-            elsif (((ap_const_lv1_1 = and_ln90_fu_664_p2) and (ap_const_logic_1 = ap_CS_fsm_state11))) then 
-                count_5_fu_132 <= count_8_fu_687_p2;
-            end if; 
+        if (ap_clk'event and ap_clk =  '1') then
+            if (ap_rst = '1') then
+                start_once_reg <= ap_const_logic_0;
+            else
+                if (((internal_ap_ready = ap_const_logic_0) and (real_start = ap_const_logic_1))) then 
+                    start_once_reg <= ap_const_logic_1;
+                elsif ((internal_ap_ready = ap_const_logic_1)) then 
+                    start_once_reg <= ap_const_logic_0;
+                end if; 
+            end if;
         end if;
     end process;
+
 
     count_fu_120_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_state4_on_subcall_done) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
+            if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_const_boolean_0 = ap_block_state1))) then 
                 count_fu_120 <= ap_const_lv32_0;
-            elsif (((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_count_4_out_ap_vld = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then 
-                count_fu_120 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_count_4_out;
+            elsif (((grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_count_5_out_ap_vld = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state8))) then 
+                count_fu_120 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_count_5_out;
             end if; 
         end if;
     end process;
@@ -1008,60 +1213,51 @@ begin
     eta_fu_124_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_state4_on_subcall_done) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
+            if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_const_boolean_0 = ap_block_state1))) then 
                 eta_fu_124 <= ap_const_lv7_0;
-            elsif (((icmp_ln57_fu_338_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state5))) then 
-                eta_fu_124 <= empty_36_fu_344_p2;
+            elsif (((icmp_ln63_fu_365_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state6))) then 
+                eta_fu_124 <= empty_40_fu_371_p2;
             end if; 
         end if;
     end process;
 
-    numJets_0_reg_233_assign_proc : process (ap_clk)
+    numJets_fu_144_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((icmp_ln77_fu_420_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state8))) then 
-                numJets_0_reg_233 <= count_5_fu_132;
-            elsif (((icmp_ln69_fu_355_p2 = ap_const_lv1_0) and (icmp_ln57_fu_338_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state5))) then 
-                numJets_0_reg_233 <= ap_const_lv32_0;
+            if (((icmp_ln63_fu_365_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state6))) then 
+                numJets_fu_144 <= ap_const_lv32_0;
+            elsif (((ap_const_logic_1 = ap_CS_fsm_state12) and (ap_const_lv1_1 = and_ln96_fu_725_p2))) then 
+                numJets_fu_144 <= count_9_fu_739_p2;
             end if; 
         end if;
     end process;
 
-    s_fu_128_assign_proc : process (ap_clk)
+    s_fu_140_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((icmp_ln69_fu_355_p2 = ap_const_lv1_1) and (icmp_ln57_fu_338_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state5))) then 
-                s_fu_128 <= ap_const_lv31_0;
-            elsif ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
-                s_fu_128 <= add_ln77_reg_804;
+            if (((icmp_ln63_fu_365_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state6))) then 
+                s_fu_140 <= ap_const_lv31_0;
+            elsif ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
+                s_fu_140 <= add_ln83_reg_833;
             end if; 
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_logic_1 = ap_CS_fsm_state8)) then
-                add_ln77_reg_804 <= add_ln77_fu_425_p2;
+            if (((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9))) then
+                add_ln83_reg_833 <= add_ln83_fu_444_p2;
+                icmp_ln127_reg_856 <= icmp_ln127_fu_480_p2;
+                numJets_load_2_reg_851 <= numJets_fu_144;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_logic_1 = ap_CS_fsm_state11)) then
-                and_ln90_reg_913 <= and_ln90_fu_664_p2;
-                    zext_ln92_reg_917(31 downto 0) <= zext_ln92_fu_670_p1(31 downto 0);
-            end if;
-        end if;
-    end process;
-    process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_logic_1 = ap_CS_fsm_state5)) then
-                count_load_1_reg_749 <= count_fu_120;
-                empty_36_reg_743 <= empty_36_fu_344_p2;
-                eta_1_reg_733 <= eta_fu_124;
-                trunc_ln77_reg_771 <= trunc_ln77_fu_361_p1;
+            if ((ap_const_logic_1 = ap_CS_fsm_state12)) then
+                and_ln96_reg_959 <= and_ln96_fu_725_p2;
+                    zext_ln98_reg_963(31 downto 0) <= zext_ln98_fu_731_p1(31 downto 0);
             end if;
         end if;
     end process;
@@ -1069,65 +1265,64 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state6)) then
-                empty_37_reg_781 <= empty_37_fu_386_p2;
-                    tmp_4_reg_776(12 downto 6) <= tmp_4_fu_375_p3(12 downto 6);
-                    tmp_5_reg_786(12 downto 6) <= tmp_5_fu_397_p3(12 downto 6);
-                    tmp_6_reg_791(12 downto 6) <= tmp_6_fu_406_p3(12 downto 6);
+                count_load_reg_790 <= count_fu_120;
+                empty_40_reg_784 <= empty_40_fu_371_p2;
+                eta_1_reg_774 <= eta_fu_124;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-                empty_reg_707 <= empty_fu_315_p1;
-                icmp_ln20_reg_712 <= icmp_ln20_fu_319_p2;
+            if ((ap_const_logic_1 = ap_CS_fsm_state7)) then
+                empty_41_reg_815 <= empty_41_fu_403_p2;
+                    tmp_3_reg_810(12 downto 6) <= tmp_3_fu_392_p3(12 downto 6);
+                    tmp_4_reg_820(12 downto 6) <= tmp_4_fu_414_p3(12 downto 6);
+                    tmp_5_reg_825(12 downto 6) <= tmp_5_fu_423_p3(12 downto 6);
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_logic_1 = ap_CS_fsm_state9)) then
-                etaC_reg_819 <= seeds_eta_q0;
-                phiC_reg_826 <= seeds_phi_q0;
-                phi_assign_12_reg_848 <= phi_assign_12_fu_464_p2;
-                phi_assign_13_reg_863 <= phi_assign_13_fu_487_p2;
-                phi_assign_14_reg_878 <= phi_assign_14_fu_510_p2;
-                phi_assign_16_reg_858 <= phi_assign_16_fu_480_p2;
-                phi_assign_19_reg_873 <= phi_assign_19_fu_503_p2;
-                phi_assign_1_reg_843 <= phi_assign_1_fu_457_p2;
-                phi_assign_21_reg_888 <= phi_assign_21_fu_526_p2;
-                phi_assign_6_reg_893 <= phi_assign_6_fu_559_p3;
-                phi_assign_7_reg_898 <= phi_assign_7_fu_588_p3;
-                phi_assign_8_reg_903 <= phi_assign_8_fu_617_p3;
-                phi_assign_9_reg_908 <= phi_assign_9_fu_640_p3;
-                phi_assign_reg_833 <= phi_assign_fu_441_p2;
-                tmp_19_reg_853 <= phi_assign_12_fu_464_p2(6 downto 6);
-                tmp_20_reg_868 <= phi_assign_13_fu_487_p2(6 downto 6);
-                tmp_21_reg_883 <= phi_assign_14_fu_510_p2(6 downto 6);
-                tmp_reg_838 <= phi_assign_fu_441_p2(6 downto 6);
+            if ((ap_const_logic_1 = ap_CS_fsm_state10)) then
+                etaC_reg_860 <= seeds_eta_q0;
+                phiC_reg_867 <= seeds_phi_q0;
+                phi_assign_11_reg_874 <= phi_assign_11_fu_490_p2;
+                phi_assign_15_reg_899 <= phi_assign_15_fu_529_p2;
+                phi_assign_17_reg_914 <= phi_assign_17_fu_552_p2;
+                phi_assign_19_reg_929 <= phi_assign_19_fu_575_p2;
+                phi_assign_1_reg_889 <= phi_assign_1_fu_513_p2;
+                phi_assign_2_reg_904 <= phi_assign_2_fu_536_p2;
+                phi_assign_3_reg_919 <= phi_assign_3_fu_559_p2;
+                phi_assign_5_reg_934 <= phi_assign_5_fu_608_p3;
+                phi_assign_6_reg_939 <= phi_assign_6_fu_637_p3;
+                phi_assign_7_reg_944 <= phi_assign_7_fu_666_p3;
+                phi_assign_8_reg_949 <= phi_assign_8_fu_689_p3;
+                phi_assign_reg_884 <= phi_assign_fu_506_p2;
+                tmp_19_reg_894 <= phi_assign_1_fu_513_p2(6 downto 6);
+                tmp_20_reg_909 <= phi_assign_2_fu_536_p2(6 downto 6);
+                tmp_21_reg_924 <= phi_assign_3_fu_559_p2(6 downto 6);
+                tmp_reg_879 <= phi_assign_11_fu_490_p2(6 downto 6);
             end if;
         end if;
     end process;
-    tmp_4_reg_776(5 downto 0) <= "000000";
-    tmp_5_reg_786(5 downto 0) <= "000000";
-    tmp_6_reg_791(5 downto 0) <= "000000";
-    zext_ln92_reg_917(63 downto 32) <= "00000000000000000000000000000000";
+    tmp_3_reg_810(5 downto 0) <= "000000";
+    tmp_4_reg_820(5 downto 0) <= "000000";
+    tmp_5_reg_825(5 downto 0) <= "000000";
+    zext_ln98_reg_963(63 downto 32) <= "00000000000000000000000000000000";
 
-    ap_NS_fsm_assign_proc : process (ap_start, ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state2, icmp_ln20_fu_319_p2, ap_CS_fsm_state5, ap_CS_fsm_state8, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_done, grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_done, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_done, icmp_ln57_fu_338_p2, icmp_ln69_fu_355_p2, icmp_ln77_fu_420_p2, ap_CS_fsm_state4, ap_CS_fsm_state7, ap_CS_fsm_state10, ap_block_state4_on_subcall_done)
+    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state9, icmp_ln83_fu_438_p2, icmp_ln127_fu_480_p2, ap_CS_fsm_state6, ap_block_state9, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_done, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_done, grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_done, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_done, ap_CS_fsm_state2, ap_CS_fsm_state4, ap_CS_fsm_state8, ap_CS_fsm_state11, ap_CS_fsm_state15, ap_block_state1, icmp_ln63_fu_365_p2, ap_block_state15_on_subcall_done)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
-                if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_start = ap_const_logic_1))) then
+                if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_const_boolean_0 = ap_block_state1))) then
                     ap_NS_fsm <= ap_ST_fsm_state2;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 end if;
             when ap_ST_fsm_state2 => 
-                if (((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln20_fu_319_p2 = ap_const_lv1_0))) then
-                    ap_NS_fsm <= ap_ST_fsm_state4;
-                elsif (((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln20_fu_319_p2 = ap_const_lv1_1))) then
+                if (((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
                     ap_NS_fsm <= ap_ST_fsm_state3;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state2;
@@ -1135,327 +1330,337 @@ begin
             when ap_ST_fsm_state3 => 
                 ap_NS_fsm <= ap_ST_fsm_state4;
             when ap_ST_fsm_state4 => 
-                if (((ap_const_boolean_0 = ap_block_state4_on_subcall_done) and (ap_const_logic_1 = ap_CS_fsm_state4))) then
+                if (((grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state4))) then
                     ap_NS_fsm <= ap_ST_fsm_state5;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state4;
                 end if;
             when ap_ST_fsm_state5 => 
-                if (((icmp_ln69_fu_355_p2 = ap_const_lv1_1) and (icmp_ln57_fu_338_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state5))) then
-                    ap_NS_fsm <= ap_ST_fsm_state8;
-                elsif (((icmp_ln69_fu_355_p2 = ap_const_lv1_0) and (icmp_ln57_fu_338_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state5))) then
-                    ap_NS_fsm <= ap_ST_fsm_state13;
-                else
-                    ap_NS_fsm <= ap_ST_fsm_state6;
-                end if;
+                ap_NS_fsm <= ap_ST_fsm_state6;
             when ap_ST_fsm_state6 => 
-                ap_NS_fsm <= ap_ST_fsm_state7;
-            when ap_ST_fsm_state7 => 
-                if (((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state7))) then
-                    ap_NS_fsm <= ap_ST_fsm_state5;
+                if (((icmp_ln63_fu_365_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state6))) then
+                    ap_NS_fsm <= ap_ST_fsm_state9;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state7;
                 end if;
+            when ap_ST_fsm_state7 => 
+                ap_NS_fsm <= ap_ST_fsm_state8;
             when ap_ST_fsm_state8 => 
-                if (((icmp_ln77_fu_420_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state8))) then
-                    ap_NS_fsm <= ap_ST_fsm_state13;
+                if (((grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state8))) then
+                    ap_NS_fsm <= ap_ST_fsm_state6;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_state8;
+                end if;
+            when ap_ST_fsm_state9 => 
+                if (((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9) and (icmp_ln127_fu_480_p2 = ap_const_lv1_1) and (icmp_ln83_fu_438_p2 = ap_const_lv1_0))) then
+                    ap_NS_fsm <= ap_ST_fsm_state15;
+                elsif (((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9) and (icmp_ln127_fu_480_p2 = ap_const_lv1_0) and (icmp_ln83_fu_438_p2 = ap_const_lv1_0))) then
+                    ap_NS_fsm <= ap_ST_fsm_state14;
+                elsif (((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9) and (icmp_ln83_fu_438_p2 = ap_const_lv1_1))) then
+                    ap_NS_fsm <= ap_ST_fsm_state10;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state9;
                 end if;
-            when ap_ST_fsm_state9 => 
-                ap_NS_fsm <= ap_ST_fsm_state10;
             when ap_ST_fsm_state10 => 
-                if (((grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state10))) then
-                    ap_NS_fsm <= ap_ST_fsm_state11;
-                else
-                    ap_NS_fsm <= ap_ST_fsm_state10;
-                end if;
+                ap_NS_fsm <= ap_ST_fsm_state11;
             when ap_ST_fsm_state11 => 
-                ap_NS_fsm <= ap_ST_fsm_state12;
+                if (((grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state11))) then
+                    ap_NS_fsm <= ap_ST_fsm_state12;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_state11;
+                end if;
             when ap_ST_fsm_state12 => 
-                ap_NS_fsm <= ap_ST_fsm_state8;
+                ap_NS_fsm <= ap_ST_fsm_state13;
             when ap_ST_fsm_state13 => 
-                ap_NS_fsm <= ap_ST_fsm_state1;
+                ap_NS_fsm <= ap_ST_fsm_state9;
+            when ap_ST_fsm_state14 => 
+                ap_NS_fsm <= ap_ST_fsm_state15;
+            when ap_ST_fsm_state15 => 
+                if (((ap_const_logic_1 = ap_CS_fsm_state15) and (ap_const_boolean_0 = ap_block_state15_on_subcall_done))) then
+                    ap_NS_fsm <= ap_ST_fsm_state1;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_state15;
+                end if;
             when others =>  
-                ap_NS_fsm <= "XXXXXXXXXXXXX";
+                ap_NS_fsm <= "XXXXXXXXXXXXXXX";
         end case;
     end process;
 
-    A_address0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_address0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_address0, grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address0, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address0, ap_CS_fsm_state4, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_address0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_address0, grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address0, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address0, ap_CS_fsm_state2, ap_CS_fsm_state4, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address0;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address0;
-        elsif (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_address0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address0;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address0;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_address0;
+            A_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_address0;
         else 
             A_address0 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address1_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address1, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address1, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address1_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address1, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address1, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address1 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address1;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address1 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address1;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address1 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address1;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address1 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address1;
         else 
             A_address1 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address2_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address2, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address2, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address2_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address2, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address2, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address2 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address2;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address2 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address2;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address2 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address2;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address2 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address2;
         else 
             A_address2 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address3_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address3, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address3, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address3_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address3, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address3, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address3 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address3;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address3 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address3;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address3 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address3;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address3 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address3;
         else 
             A_address3 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address4_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address4, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address4, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address4_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address4, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address4, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address4 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address4;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address4 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address4;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address4 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address4;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address4 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address4;
         else 
             A_address4 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address5_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address5, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address5, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address5_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address5, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address5, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address5 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address5;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address5 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address5;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address5 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address5;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address5 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address5;
         else 
             A_address5 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address6_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address6, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address6, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address6_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address6, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address6, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address6 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address6;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address6 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address6;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address6 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address6;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address6 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address6;
         else 
             A_address6 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address7_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address7, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address7, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address7_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address7, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address7, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address7 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address7;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address7 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address7;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address7 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address7;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address7 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address7;
         else 
             A_address7 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_address8_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address8, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address8, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_address8_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address8, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address8, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_address8 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_address8;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_address8 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_address8;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_address8 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_address8;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_address8 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_address8;
         else 
             A_address8 <= "XXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_ce0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce0, ap_CS_fsm_state4, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce0, ap_CS_fsm_state2, ap_CS_fsm_state4, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce0;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce0;
-        elsif (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_ce0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce0;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce0;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_ce0;
+            A_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_ce0;
         else 
             A_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce1_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce1, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce1, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce1_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce1, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce1, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce1 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce1;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce1 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce1;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce1 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce1;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce1 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce1;
         else 
             A_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce2_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce2, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce2, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce2_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce2, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce2, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce2 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce2;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce2 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce2;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce2 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce2;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce2 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce2;
         else 
             A_ce2 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce3_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce3, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce3, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce3_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce3, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce3, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce3 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce3;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce3 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce3;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce3 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce3;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce3 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce3;
         else 
             A_ce3 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce4_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce4, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce4, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce4_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce4, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce4, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce4 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce4;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce4 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce4;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce4 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce4;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce4 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce4;
         else 
             A_ce4 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce5_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce5, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce5, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce5_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce5, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce5, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce5 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce5;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce5 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce5;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce5 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce5;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce5 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce5;
         else 
             A_ce5 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce6_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce6, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce6, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce6_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce6, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce6, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce6 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce6;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce6 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce6;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce6 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce6;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce6 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce6;
         else 
             A_ce6 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce7_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce7, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce7, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce7_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce7, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce7, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce7 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce7;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce7 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce7;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce7 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce7;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce7 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce7;
         else 
             A_ce7 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_ce8_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce8, grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce8, ap_CS_fsm_state7, ap_CS_fsm_state10)
+    A_ce8_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce8, grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce8, ap_CS_fsm_state8, ap_CS_fsm_state11)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-            A_ce8 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_A_ce8;
-        elsif ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            A_ce8 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_A_ce8;
+        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+            A_ce8 <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_A_ce8;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            A_ce8 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_A_ce8;
         else 
             A_ce8 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    A_d0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_d0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_d0, ap_CS_fsm_state4)
+    A_d0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_d0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0, ap_CS_fsm_state2, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            A_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_d0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            A_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_d0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            A_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_d0;
+            A_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_d0;
         else 
             A_d0 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    A_we0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_we0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_we0, ap_CS_fsm_state4)
+    A_we0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_we0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_we0, ap_CS_fsm_state2, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            A_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_A_we0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            A_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_A_we0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            A_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_A_we0;
+            A_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_A_we0;
         else 
             A_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    F_address0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_address0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_address0, ap_CS_fsm_state4, zext_ln95_fu_682_p1)
+    F_address0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_address0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_address0, ap_CS_fsm_state2, ap_CS_fsm_state4, zext_ln101_fu_704_p1)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            F_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_address0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            F_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            F_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_address0;
+            F_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_address0;
         else 
-            F_address0 <= zext_ln95_fu_682_p1(13 - 1 downto 0);
+            F_address0 <= zext_ln101_fu_704_p1(13 - 1 downto 0);
         end if; 
     end process;
 
 
-    F_ce0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_ce0, ap_CS_fsm_state4, F_ce0_local)
+    F_ce0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_ce0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_ce0, ap_CS_fsm_state2, ap_CS_fsm_state4, F_ce0_local)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            F_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_ce0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            F_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            F_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_ce0;
+            F_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_ce0;
         else 
             F_ce0 <= F_ce0_local;
         end if; 
     end process;
 
 
-    F_ce0_local_assign_proc : process(ap_CS_fsm_state11)
+    F_ce0_local_assign_proc : process(ap_CS_fsm_state12)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
+        if ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
             F_ce0_local <= ap_const_logic_1;
         else 
             F_ce0_local <= ap_const_logic_0;
@@ -1463,61 +1668,74 @@ begin
     end process;
 
 
-    F_d0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_d0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_d0, ap_CS_fsm_state4)
+    F_d0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_d0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_d0, ap_CS_fsm_state2, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            F_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_d0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            F_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_d0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            F_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_d0;
+            F_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_d0;
         else 
             F_d0 <= "XXXX";
         end if; 
     end process;
 
 
-    F_we0_assign_proc : process(ap_CS_fsm_state2, icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_we0, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_we0, ap_CS_fsm_state4)
+    F_we0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_we0, grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_we0, ap_CS_fsm_state2, ap_CS_fsm_state4)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state4) and (icmp_ln20_reg_712 = ap_const_lv1_1))) then 
-            F_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_F_we0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            F_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_F_we0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            F_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_F_we0;
+            F_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_F_we0;
         else 
             F_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
-    add_ln77_fu_425_p2 <= std_logic_vector(unsigned(s_fu_128) + unsigned(ap_const_lv31_1));
-    and_ln90_fu_664_p2 <= (icmp_ln90_fu_653_p2 and icmp_ln90_1_fu_659_p2);
+    add_ln107_fu_466_p2 <= std_logic_vector(unsigned(trunc_ln83_fu_456_p1) + unsigned(ap_const_lv11_7FF));
+    add_ln83_fu_444_p2 <= std_logic_vector(unsigned(s_fu_140) + unsigned(ap_const_lv31_1));
+    and_ln96_fu_725_p2 <= (icmp_ln96_fu_713_p2 and icmp_ln96_1_fu_719_p2);
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
     ap_CS_fsm_state10 <= ap_CS_fsm(9);
     ap_CS_fsm_state11 <= ap_CS_fsm(10);
     ap_CS_fsm_state12 <= ap_CS_fsm(11);
     ap_CS_fsm_state13 <= ap_CS_fsm(12);
+    ap_CS_fsm_state14 <= ap_CS_fsm(13);
+    ap_CS_fsm_state15 <= ap_CS_fsm(14);
     ap_CS_fsm_state2 <= ap_CS_fsm(1);
     ap_CS_fsm_state3 <= ap_CS_fsm(2);
     ap_CS_fsm_state4 <= ap_CS_fsm(3);
-    ap_CS_fsm_state5 <= ap_CS_fsm(4);
     ap_CS_fsm_state6 <= ap_CS_fsm(5);
     ap_CS_fsm_state7 <= ap_CS_fsm(6);
     ap_CS_fsm_state8 <= ap_CS_fsm(7);
     ap_CS_fsm_state9 <= ap_CS_fsm(8);
+    ap_ST_fsm_state10_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state10_blk_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_done)
+    ap_ST_fsm_state11_blk_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_done)
     begin
-        if ((grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_done = ap_const_logic_0)) then 
-            ap_ST_fsm_state10_blk <= ap_const_logic_1;
+        if ((grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_done = ap_const_logic_0)) then 
+            ap_ST_fsm_state11_blk <= ap_const_logic_1;
         else 
-            ap_ST_fsm_state10_blk <= ap_const_logic_0;
+            ap_ST_fsm_state11_blk <= ap_const_logic_0;
         end if; 
     end process;
 
-    ap_ST_fsm_state11_blk <= ap_const_logic_0;
     ap_ST_fsm_state12_blk <= ap_const_logic_0;
     ap_ST_fsm_state13_blk <= ap_const_logic_0;
+    ap_ST_fsm_state14_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state1_blk_assign_proc : process(ap_start)
+    ap_ST_fsm_state15_blk_assign_proc : process(ap_block_state15_on_subcall_done)
     begin
-        if ((ap_start = ap_const_logic_0)) then 
+        if ((ap_const_boolean_1 = ap_block_state15_on_subcall_done)) then 
+            ap_ST_fsm_state15_blk <= ap_const_logic_1;
+        else 
+            ap_ST_fsm_state15_blk <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    ap_ST_fsm_state1_blk_assign_proc : process(ap_block_state1)
+    begin
+        if ((ap_const_boolean_1 = ap_block_state1)) then 
             ap_ST_fsm_state1_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state1_blk <= ap_const_logic_0;
@@ -1525,9 +1743,9 @@ begin
     end process;
 
 
-    ap_ST_fsm_state2_blk_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_done)
+    ap_ST_fsm_state2_blk_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_done)
     begin
-        if ((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_done = ap_const_logic_0)) then 
+        if ((grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state2_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state2_blk <= ap_const_logic_0;
@@ -1536,9 +1754,9 @@ begin
 
     ap_ST_fsm_state3_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state4_blk_assign_proc : process(ap_block_state4_on_subcall_done)
+    ap_ST_fsm_state4_blk_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_done)
     begin
-        if ((ap_const_boolean_1 = ap_block_state4_on_subcall_done)) then 
+        if ((grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state4_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state4_blk <= ap_const_logic_0;
@@ -1547,38 +1765,65 @@ begin
 
     ap_ST_fsm_state5_blk <= ap_const_logic_0;
     ap_ST_fsm_state6_blk <= ap_const_logic_0;
+    ap_ST_fsm_state7_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state7_blk_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_done)
+    ap_ST_fsm_state8_blk_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_done)
     begin
-        if ((grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_done = ap_const_logic_0)) then 
-            ap_ST_fsm_state7_blk <= ap_const_logic_1;
+        if ((grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_done = ap_const_logic_0)) then 
+            ap_ST_fsm_state8_blk <= ap_const_logic_1;
         else 
-            ap_ST_fsm_state7_blk <= ap_const_logic_0;
+            ap_ST_fsm_state8_blk <= ap_const_logic_0;
         end if; 
     end process;
 
-    ap_ST_fsm_state8_blk <= ap_const_logic_0;
-    ap_ST_fsm_state9_blk <= ap_const_logic_0;
 
-    ap_block_state4_on_subcall_done_assign_proc : process(icmp_ln20_reg_712, grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_done)
+    ap_ST_fsm_state9_blk_assign_proc : process(ap_block_state9)
     begin
-                ap_block_state4_on_subcall_done <= ((grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_done = ap_const_logic_0) and (icmp_ln20_reg_712 = ap_const_lv1_1));
+        if ((ap_const_boolean_1 = ap_block_state9)) then 
+            ap_ST_fsm_state9_blk <= ap_const_logic_1;
+        else 
+            ap_ST_fsm_state9_blk <= ap_const_logic_0;
+        end if; 
     end process;
 
 
-    ap_done_assign_proc : process(ap_start, ap_CS_fsm_state1, ap_CS_fsm_state13)
+    ap_block_state1_assign_proc : process(real_start, ap_done_reg)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state13) or ((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_start = ap_const_logic_0)))) then 
+                ap_block_state1 <= ((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0));
+    end process;
+
+
+    ap_block_state15_on_subcall_done_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_done)
+    begin
+                ap_block_state15_on_subcall_done <= ((grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_done = ap_const_logic_0) and (icmp_ln127_reg_856 = ap_const_lv1_0));
+    end process;
+
+
+    ap_block_state1_ignore_call7_assign_proc : process(real_start, ap_done_reg)
+    begin
+                ap_block_state1_ignore_call7 <= ((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0));
+    end process;
+
+
+    ap_block_state9_assign_proc : process(jets_full_n, ap_predicate_op78_write_state9)
+    begin
+                ap_block_state9 <= ((jets_full_n = ap_const_logic_0) and (ap_predicate_op78_write_state9 = ap_const_boolean_1));
+    end process;
+
+
+    ap_done_assign_proc : process(ap_done_reg, ap_CS_fsm_state15, ap_block_state15_on_subcall_done)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (ap_const_boolean_0 = ap_block_state15_on_subcall_done))) then 
             ap_done <= ap_const_logic_1;
         else 
-            ap_done <= ap_const_logic_0;
+            ap_done <= ap_done_reg;
         end if; 
     end process;
 
 
-    ap_idle_assign_proc : process(ap_start, ap_CS_fsm_state1)
+    ap_idle_assign_proc : process(real_start, ap_CS_fsm_state1)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_start = ap_const_logic_0))) then 
+        if (((real_start = ap_const_logic_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_idle <= ap_const_logic_1;
         else 
             ap_idle <= ap_const_logic_0;
@@ -1586,194 +1831,360 @@ begin
     end process;
 
 
-    ap_ready_assign_proc : process(ap_CS_fsm_state13)
+    ap_predicate_op78_write_state9_assign_proc : process(icmp_ln83_fu_438_p2, icmp_ln127_fu_480_p2)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            ap_ready <= ap_const_logic_1;
+                ap_predicate_op78_write_state9 <= ((icmp_ln127_fu_480_p2 = ap_const_lv1_1) and (icmp_ln83_fu_438_p2 = ap_const_lv1_0));
+    end process;
+
+    ap_ready <= internal_ap_ready;
+    count_9_fu_739_p2 <= std_logic_vector(unsigned(numJets_fu_144) + unsigned(ap_const_lv32_1));
+    empty_40_fu_371_p2 <= std_logic_vector(unsigned(eta_fu_124) + unsigned(ap_const_lv7_1));
+    empty_41_fu_403_p2 <= std_logic_vector(unsigned(eta_1_cast_fu_400_p1) + unsigned(ap_const_lv8_FF));
+    eta_1_cast_fu_400_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(eta_1_reg_774),8));
+    grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg;
+    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg;
+    grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg;
+    grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg;
+    grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg;
+    icmp_ln106_fu_460_p2 <= "1" when (signed(numJets_fu_144) > signed(ap_const_lv32_0)) else "0";
+    icmp_ln127_fu_480_p2 <= "1" when (numJets_fu_144 = ap_const_lv32_0) else "0";
+    icmp_ln63_fu_365_p2 <= "1" when (eta_fu_124 = ap_const_lv7_62) else "0";
+    icmp_ln83_fu_438_p2 <= "1" when (signed(zext_ln83_1_fu_434_p1) < signed(count_fu_120)) else "0";
+    icmp_ln96_1_fu_719_p2 <= "1" when (signed(numJets_fu_144) < signed(ap_const_lv32_620)) else "0";
+    icmp_ln96_fu_713_p2 <= "1" when (signed(grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_sum_out) > signed(ap_const_lv32_27)) else "0";
+
+    internal_ap_ready_assign_proc : process(ap_CS_fsm_state15, ap_block_state15_on_subcall_done)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (ap_const_boolean_0 = ap_block_state15_on_subcall_done))) then 
+            internal_ap_ready <= ap_const_logic_1;
         else 
-            ap_ready <= ap_const_logic_0;
+            internal_ap_ready <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    ap_return_assign_proc : process(numJets_0_reg_233, ap_return_preg, ap_CS_fsm_state13)
+    jets_blk_n_assign_proc : process(jets_full_n, ap_CS_fsm_state9, icmp_ln83_fu_438_p2, icmp_ln127_fu_480_p2)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            ap_return <= numJets_0_reg_233;
+        if (((ap_const_logic_1 = ap_CS_fsm_state9) and (icmp_ln127_fu_480_p2 = ap_const_lv1_1) and (icmp_ln83_fu_438_p2 = ap_const_lv1_0))) then 
+            jets_blk_n <= jets_full_n;
         else 
-            ap_return <= ap_return_preg;
+            jets_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
-    cells_eta_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_eta_address0;
-    cells_eta_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_eta_ce0;
-    cells_flags_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_flags_address0;
-    cells_flags_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_flags_ce0;
-    cells_last_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_last_address0;
-    cells_last_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_last_ce0;
-    cells_phi_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_phi_address0;
-    cells_phi_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_phi_ce0;
-    cells_pt_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_pt_address0;
-    cells_pt_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_cells_pt_ce0;
-    count_8_fu_687_p2 <= std_logic_vector(unsigned(count_5_fu_132) + unsigned(ap_const_lv32_1));
-    empty_36_fu_344_p2 <= std_logic_vector(unsigned(eta_fu_124) + unsigned(ap_const_lv7_1));
-    empty_37_fu_386_p2 <= std_logic_vector(unsigned(eta_1_cast_fu_383_p1) + unsigned(ap_const_lv8_FF));
-    empty_fu_315_p1 <= numCells(31 - 1 downto 0);
-    eta_1_cast_fu_383_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(eta_1_reg_733),8));
-    grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start_reg;
-    grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start_reg;
-    grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start_reg;
-    grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start_reg;
-    icmp_ln20_fu_319_p2 <= "1" when (signed(numCells) > signed(ap_const_lv32_0)) else "0";
-    icmp_ln57_fu_338_p2 <= "1" when (eta_fu_124 = ap_const_lv7_62) else "0";
-    icmp_ln69_fu_355_p2 <= "1" when (signed(count_fu_120) > signed(ap_const_lv32_0)) else "0";
-    icmp_ln77_fu_420_p2 <= "1" when (s_fu_128 = trunc_ln77_reg_771) else "0";
-    icmp_ln90_1_fu_659_p2 <= "1" when (signed(count_5_fu_132) < signed(ap_const_lv32_620)) else "0";
-    icmp_ln90_fu_653_p2 <= "1" when (signed(grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_sum_out) > signed(ap_const_lv32_27)) else "0";
-    jets_eta_address0 <= zext_ln92_fu_670_p1(11 - 1 downto 0);
-    jets_eta_ce0 <= jets_eta_ce0_local;
 
-    jets_eta_ce0_local_assign_proc : process(ap_CS_fsm_state11)
+    jets_din_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_din, ap_CS_fsm_state15)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            jets_eta_ce0_local <= ap_const_logic_1;
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_din <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_din;
         else 
-            jets_eta_ce0_local <= ap_const_logic_0;
+            jets_din <= ap_const_lv160_lc_2;
         end if; 
     end process;
 
-    jets_eta_d0 <= etaC_reg_819;
-    jets_eta_we0 <= jets_eta_we0_local;
 
-    jets_eta_we0_local_assign_proc : process(and_ln90_fu_664_p2, ap_CS_fsm_state11)
+    jets_eta_1_address0_assign_proc : process(icmp_ln127_reg_856, zext_ln98_fu_731_p1, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_address0, ap_CS_fsm_state15)
     begin
-        if (((ap_const_lv1_1 = and_ln90_fu_664_p2) and (ap_const_logic_1 = ap_CS_fsm_state11))) then 
-            jets_eta_we0_local <= ap_const_logic_1;
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_eta_1_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_address0;
         else 
-            jets_eta_we0_local <= ap_const_logic_0;
+            jets_eta_1_address0 <= zext_ln98_fu_731_p1(11 - 1 downto 0);
         end if; 
     end process;
 
-    jets_flags_address0 <= zext_ln92_reg_917(11 - 1 downto 0);
-    jets_flags_ce0 <= jets_flags_ce0_local;
 
-    jets_flags_ce0_local_assign_proc : process(ap_CS_fsm_state12)
+    jets_eta_1_ce0_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_ce0, ap_CS_fsm_state15, jets_eta_1_ce0_local)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_eta_1_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_eta_1_ce0;
+        else 
+            jets_eta_1_ce0 <= jets_eta_1_ce0_local;
+        end if; 
+    end process;
+
+
+    jets_eta_1_ce0_local_assign_proc : process(ap_CS_fsm_state12)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
-            jets_flags_ce0_local <= ap_const_logic_1;
+            jets_eta_1_ce0_local <= ap_const_logic_1;
         else 
-            jets_flags_ce0_local <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    jets_flags_d0 <= F_q0;
-    jets_flags_we0 <= jets_flags_we0_local;
-
-    jets_flags_we0_local_assign_proc : process(and_ln90_reg_913, ap_CS_fsm_state12)
-    begin
-        if (((ap_const_lv1_1 = and_ln90_reg_913) and (ap_const_logic_1 = ap_CS_fsm_state12))) then 
-            jets_flags_we0_local <= ap_const_logic_1;
-        else 
-            jets_flags_we0_local <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    jets_phi_address0 <= zext_ln92_fu_670_p1(11 - 1 downto 0);
-    jets_phi_ce0 <= jets_phi_ce0_local;
-
-    jets_phi_ce0_local_assign_proc : process(ap_CS_fsm_state11)
-    begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            jets_phi_ce0_local <= ap_const_logic_1;
-        else 
-            jets_phi_ce0_local <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    jets_phi_d0 <= phiC_reg_826;
-    jets_phi_we0 <= jets_phi_we0_local;
-
-    jets_phi_we0_local_assign_proc : process(and_ln90_fu_664_p2, ap_CS_fsm_state11)
-    begin
-        if (((ap_const_lv1_1 = and_ln90_fu_664_p2) and (ap_const_logic_1 = ap_CS_fsm_state11))) then 
-            jets_phi_we0_local <= ap_const_logic_1;
-        else 
-            jets_phi_we0_local <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    jets_pt_address0 <= zext_ln92_fu_670_p1(11 - 1 downto 0);
-    jets_pt_ce0 <= jets_pt_ce0_local;
-
-    jets_pt_ce0_local_assign_proc : process(ap_CS_fsm_state11)
-    begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            jets_pt_ce0_local <= ap_const_logic_1;
-        else 
-            jets_pt_ce0_local <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    jets_pt_d0 <= grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_sum_out;
-    jets_pt_we0 <= jets_pt_we0_local;
-
-    jets_pt_we0_local_assign_proc : process(and_ln90_fu_664_p2, ap_CS_fsm_state11)
-    begin
-        if (((ap_const_lv1_1 = and_ln90_fu_664_p2) and (ap_const_logic_1 = ap_CS_fsm_state11))) then 
-            jets_pt_we0_local <= ap_const_logic_1;
-        else 
-            jets_pt_we0_local <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    phi_assign_12_fu_464_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_7D));
-    phi_assign_13_fu_487_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_7E));
-    phi_assign_14_fu_510_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_7F));
-    phi_assign_16_fu_480_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_3D));
-    phi_assign_19_fu_503_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_3E));
-    phi_assign_1_fu_457_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_3C));
-    phi_assign_21_fu_526_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_3F));
-    phi_assign_23_fu_533_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_1));
-    phi_assign_24_fu_539_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_2));
-    phi_assign_25_fu_568_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_3));
-    phi_assign_26_fu_597_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_4));
-    phi_assign_6_fu_559_p3 <= 
-        sub_i_i_5_fu_553_p2 when (tmp_22_fu_545_p3(0) = '1') else 
-        phi_assign_23_fu_533_p2;
-    phi_assign_7_fu_588_p3 <= 
-        sub_i_i_6_fu_582_p2 when (tmp_23_fu_574_p3(0) = '1') else 
-        phi_assign_24_fu_539_p2;
-    phi_assign_8_fu_617_p3 <= 
-        sub_i_i_7_fu_611_p2 when (tmp_24_fu_603_p3(0) = '1') else 
-        phi_assign_25_fu_568_p2;
-    phi_assign_9_fu_640_p3 <= 
-        sub_i_i_8_fu_634_p2 when (tmp_25_fu_626_p3(0) = '1') else 
-        phi_assign_26_fu_597_p2;
-    phi_assign_fu_441_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_7C));
-
-    seeds_eta_address0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_address0, ap_CS_fsm_state7, zext_ln77_fu_431_p1)
-    begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            seeds_eta_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_address0;
-        else 
-            seeds_eta_address0 <= zext_ln77_fu_431_p1(11 - 1 downto 0);
+            jets_eta_1_ce0_local <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    seeds_eta_ce0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_ce0, ap_CS_fsm_state7, seeds_eta_ce0_local)
+    jets_eta_1_we0_local_assign_proc : process(ap_CS_fsm_state12, and_ln96_fu_725_p2)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            seeds_eta_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_ce0;
+        if (((ap_const_logic_1 = ap_CS_fsm_state12) and (ap_const_lv1_1 = and_ln96_fu_725_p2))) then 
+            jets_eta_1_we0_local <= ap_const_logic_1;
+        else 
+            jets_eta_1_we0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_flags_1_address0_assign_proc : process(icmp_ln127_reg_856, zext_ln98_reg_963, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_address0, ap_CS_fsm_state15)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_flags_1_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_address0;
+        else 
+            jets_flags_1_address0 <= zext_ln98_reg_963(11 - 1 downto 0);
+        end if; 
+    end process;
+
+
+    jets_flags_1_ce0_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_ce0, ap_CS_fsm_state15, jets_flags_1_ce0_local)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_flags_1_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_flags_1_ce0;
+        else 
+            jets_flags_1_ce0 <= jets_flags_1_ce0_local;
+        end if; 
+    end process;
+
+
+    jets_flags_1_ce0_local_assign_proc : process(ap_CS_fsm_state13)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
+            jets_flags_1_ce0_local <= ap_const_logic_1;
+        else 
+            jets_flags_1_ce0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_flags_1_we0_local_assign_proc : process(and_ln96_reg_959, ap_CS_fsm_state13)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state13) and (ap_const_lv1_1 = and_ln96_reg_959))) then 
+            jets_flags_1_we0_local <= ap_const_logic_1;
+        else 
+            jets_flags_1_we0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_last_address0_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_address0, ap_CS_fsm_state15, jets_last_address0_local)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_last_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_address0;
+        else 
+            jets_last_address0 <= jets_last_address0_local;
+        end if; 
+    end process;
+
+
+    jets_last_address0_local_assign_proc : process(ap_CS_fsm_state9, ap_CS_fsm_state12, zext_ln98_fu_731_p1, zext_ln107_fu_472_p1)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
+            jets_last_address0_local <= zext_ln98_fu_731_p1(11 - 1 downto 0);
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
+            jets_last_address0_local <= zext_ln107_fu_472_p1(11 - 1 downto 0);
+        else 
+            jets_last_address0_local <= "XXXXXXXXXXX";
+        end if; 
+    end process;
+
+
+    jets_last_ce0_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_ce0, ap_CS_fsm_state15, jets_last_ce0_local)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_last_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_last_ce0;
+        else 
+            jets_last_ce0 <= jets_last_ce0_local;
+        end if; 
+    end process;
+
+
+    jets_last_ce0_local_assign_proc : process(ap_CS_fsm_state9, ap_block_state9, ap_CS_fsm_state12)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state12) or ((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9)))) then 
+            jets_last_ce0_local <= ap_const_logic_1;
+        else 
+            jets_last_ce0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_last_d0_local_assign_proc : process(ap_CS_fsm_state9, ap_CS_fsm_state12)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
+            jets_last_d0_local <= ap_const_lv1_0;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
+            jets_last_d0_local <= ap_const_lv1_1;
+        else 
+            jets_last_d0_local <= "X";
+        end if; 
+    end process;
+
+
+    jets_last_we0_local_assign_proc : process(ap_CS_fsm_state9, icmp_ln83_fu_438_p2, ap_block_state9, ap_CS_fsm_state12, and_ln96_fu_725_p2, icmp_ln106_fu_460_p2)
+    begin
+        if ((((icmp_ln106_fu_460_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9) and (icmp_ln83_fu_438_p2 = ap_const_lv1_0)) or ((ap_const_logic_1 = ap_CS_fsm_state12) and (ap_const_lv1_1 = and_ln96_fu_725_p2)))) then 
+            jets_last_we0_local <= ap_const_logic_1;
+        else 
+            jets_last_we0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_phi_1_address0_assign_proc : process(icmp_ln127_reg_856, zext_ln98_fu_731_p1, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_address0, ap_CS_fsm_state15)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_phi_1_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_address0;
+        else 
+            jets_phi_1_address0 <= zext_ln98_fu_731_p1(11 - 1 downto 0);
+        end if; 
+    end process;
+
+
+    jets_phi_1_ce0_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_ce0, ap_CS_fsm_state15, jets_phi_1_ce0_local)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_phi_1_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_phi_1_ce0;
+        else 
+            jets_phi_1_ce0 <= jets_phi_1_ce0_local;
+        end if; 
+    end process;
+
+
+    jets_phi_1_ce0_local_assign_proc : process(ap_CS_fsm_state12)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
+            jets_phi_1_ce0_local <= ap_const_logic_1;
+        else 
+            jets_phi_1_ce0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_phi_1_we0_local_assign_proc : process(ap_CS_fsm_state12, and_ln96_fu_725_p2)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state12) and (ap_const_lv1_1 = and_ln96_fu_725_p2))) then 
+            jets_phi_1_we0_local <= ap_const_logic_1;
+        else 
+            jets_phi_1_we0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_pt_1_address0_assign_proc : process(icmp_ln127_reg_856, zext_ln98_fu_731_p1, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_address0, ap_CS_fsm_state15)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_pt_1_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_address0;
+        else 
+            jets_pt_1_address0 <= zext_ln98_fu_731_p1(11 - 1 downto 0);
+        end if; 
+    end process;
+
+
+    jets_pt_1_ce0_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_ce0, ap_CS_fsm_state15, jets_pt_1_ce0_local)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_pt_1_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_pt_1_ce0;
+        else 
+            jets_pt_1_ce0 <= jets_pt_1_ce0_local;
+        end if; 
+    end process;
+
+
+    jets_pt_1_ce0_local_assign_proc : process(ap_CS_fsm_state12)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
+            jets_pt_1_ce0_local <= ap_const_logic_1;
+        else 
+            jets_pt_1_ce0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_pt_1_we0_local_assign_proc : process(ap_CS_fsm_state12, and_ln96_fu_725_p2)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state12) and (ap_const_lv1_1 = and_ln96_fu_725_p2))) then 
+            jets_pt_1_we0_local <= ap_const_logic_1;
+        else 
+            jets_pt_1_we0_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    jets_write_assign_proc : process(icmp_ln127_reg_856, grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_write, ap_CS_fsm_state15, jets_write_local)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state15) and (icmp_ln127_reg_856 = ap_const_lv1_0))) then 
+            jets_write <= grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_jets_write;
+        else 
+            jets_write <= jets_write_local;
+        end if; 
+    end process;
+
+
+    jets_write_local_assign_proc : process(ap_CS_fsm_state9, ap_predicate_op78_write_state9, ap_block_state9)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9) and (ap_predicate_op78_write_state9 = ap_const_boolean_1))) then 
+            jets_write_local <= ap_const_logic_1;
+        else 
+            jets_write_local <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    phiC_cast3_fu_486_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(seeds_phi_q0),7));
+    phi_assign_11_fu_490_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_7C));
+    phi_assign_15_fu_529_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_3D));
+    phi_assign_17_fu_552_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_3E));
+    phi_assign_19_fu_575_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_3F));
+    phi_assign_1_fu_513_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_7D));
+    phi_assign_21_fu_582_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_1));
+    phi_assign_22_fu_588_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_2));
+    phi_assign_23_fu_617_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_3));
+    phi_assign_24_fu_646_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_4));
+    phi_assign_2_fu_536_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_7E));
+    phi_assign_3_fu_559_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_7F));
+    phi_assign_5_fu_608_p3 <= 
+        sub_i_i_5_fu_602_p2 when (tmp_22_fu_594_p3(0) = '1') else 
+        phi_assign_21_fu_582_p2;
+    phi_assign_6_fu_637_p3 <= 
+        sub_i_i_6_fu_631_p2 when (tmp_23_fu_623_p3(0) = '1') else 
+        phi_assign_22_fu_588_p2;
+    phi_assign_7_fu_666_p3 <= 
+        sub_i_i_7_fu_660_p2 when (tmp_24_fu_652_p3(0) = '1') else 
+        phi_assign_23_fu_617_p2;
+    phi_assign_8_fu_689_p3 <= 
+        sub_i_i_8_fu_683_p2 when (tmp_25_fu_675_p3(0) = '1') else 
+        phi_assign_24_fu_646_p2;
+    phi_assign_fu_506_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_3C));
+
+    real_start_assign_proc : process(ap_start, start_full_n, start_once_reg)
+    begin
+        if (((start_once_reg = ap_const_logic_0) and (start_full_n = ap_const_logic_0))) then 
+            real_start <= ap_const_logic_0;
+        else 
+            real_start <= ap_start;
+        end if; 
+    end process;
+
+
+    seeds_eta_address0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_address0, ap_CS_fsm_state8, zext_ln83_fu_450_p1)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            seeds_eta_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_address0;
+        else 
+            seeds_eta_address0 <= zext_ln83_fu_450_p1(11 - 1 downto 0);
+        end if; 
+    end process;
+
+
+    seeds_eta_ce0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_ce0, ap_CS_fsm_state8, seeds_eta_ce0_local)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            seeds_eta_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_ce0;
         else 
             seeds_eta_ce0 <= seeds_eta_ce0_local;
         end if; 
     end process;
 
 
-    seeds_eta_ce0_local_assign_proc : process(ap_CS_fsm_state8)
+    seeds_eta_ce0_local_assign_proc : process(ap_CS_fsm_state9, ap_block_state9)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+        if (((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9))) then 
             seeds_eta_ce0_local <= ap_const_logic_1;
         else 
             seeds_eta_ce0_local <= ap_const_logic_0;
@@ -1781,39 +2192,39 @@ begin
     end process;
 
 
-    seeds_eta_we0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_we0, ap_CS_fsm_state7)
+    seeds_eta_we0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_we0, ap_CS_fsm_state8)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            seeds_eta_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_eta_we0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            seeds_eta_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_eta_we0;
         else 
             seeds_eta_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    seeds_phi_address0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_address0, ap_CS_fsm_state7, zext_ln77_fu_431_p1)
+    seeds_phi_address0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_address0, ap_CS_fsm_state8, zext_ln83_fu_450_p1)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            seeds_phi_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_address0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            seeds_phi_address0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_address0;
         else 
-            seeds_phi_address0 <= zext_ln77_fu_431_p1(11 - 1 downto 0);
+            seeds_phi_address0 <= zext_ln83_fu_450_p1(11 - 1 downto 0);
         end if; 
     end process;
 
 
-    seeds_phi_ce0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_ce0, ap_CS_fsm_state7, seeds_phi_ce0_local)
+    seeds_phi_ce0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_ce0, ap_CS_fsm_state8, seeds_phi_ce0_local)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            seeds_phi_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_ce0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            seeds_phi_ce0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_ce0;
         else 
             seeds_phi_ce0 <= seeds_phi_ce0_local;
         end if; 
     end process;
 
 
-    seeds_phi_ce0_local_assign_proc : process(ap_CS_fsm_state8)
+    seeds_phi_ce0_local_assign_proc : process(ap_CS_fsm_state9, ap_block_state9)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+        if (((ap_const_logic_1 = ap_CS_fsm_state9) and (ap_const_boolean_0 = ap_block_state9))) then 
             seeds_phi_ce0_local <= ap_const_logic_1;
         else 
             seeds_phi_ce0_local <= ap_const_logic_0;
@@ -1821,31 +2232,53 @@ begin
     end process;
 
 
-    seeds_phi_we0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_we0, ap_CS_fsm_state7)
+    seeds_phi_we0_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_we0, ap_CS_fsm_state8)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            seeds_phi_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_seeds_phi_we0;
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            seeds_phi_we0 <= grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_seeds_phi_we0;
         else 
             seeds_phi_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
-    sub_i_i_5_fu_553_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_41));
-    sub_i_i_6_fu_582_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_42));
-    sub_i_i_7_fu_611_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_43));
-    sub_i_i_8_fu_634_p2 <= std_logic_vector(unsigned(zext_ln80_fu_437_p1) + unsigned(ap_const_lv7_44));
-    tmp_22_fu_545_p3 <= phi_assign_23_fu_533_p2(6 downto 6);
-    tmp_23_fu_574_p3 <= phi_assign_24_fu_539_p2(6 downto 6);
-    tmp_24_fu_603_p3 <= phi_assign_25_fu_568_p2(6 downto 6);
-    tmp_25_fu_626_p3 <= phi_assign_26_fu_597_p2(6 downto 6);
-    tmp_4_fu_375_p3 <= (eta_1_reg_733 & ap_const_lv6_0);
-    tmp_5_fu_397_p3 <= (trunc_ln47_fu_393_p1 & ap_const_lv6_0);
-    tmp_6_fu_406_p3 <= (empty_36_reg_743 & ap_const_lv6_0);
-    tmp_s_fu_676_p3 <= (etaC_reg_819 & phiC_reg_826);
-    trunc_ln47_fu_393_p1 <= empty_37_fu_386_p2(7 - 1 downto 0);
-    trunc_ln77_fu_361_p1 <= count_fu_120(31 - 1 downto 0);
-    zext_ln77_fu_431_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(s_fu_128),64));
-    zext_ln80_fu_437_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(seeds_phi_q0),7));
-    zext_ln92_fu_670_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(count_5_fu_132),64));
-    zext_ln95_fu_682_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(tmp_s_fu_676_p3),64));
+    start_out <= real_start;
+
+    start_write_assign_proc : process(real_start, start_once_reg)
+    begin
+        if (((start_once_reg = ap_const_logic_0) and (real_start = ap_const_logic_1))) then 
+            start_write <= ap_const_logic_1;
+        else 
+            start_write <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    sub_i_i_5_fu_602_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_41));
+    sub_i_i_6_fu_631_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_42));
+    sub_i_i_7_fu_660_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_43));
+    sub_i_i_8_fu_683_p2 <= std_logic_vector(unsigned(phiC_cast3_fu_486_p1) + unsigned(ap_const_lv7_44));
+    tmp_22_fu_594_p3 <= phi_assign_21_fu_582_p2(6 downto 6);
+    tmp_23_fu_623_p3 <= phi_assign_22_fu_588_p2(6 downto 6);
+    tmp_24_fu_652_p3 <= phi_assign_23_fu_617_p2(6 downto 6);
+    tmp_25_fu_675_p3 <= phi_assign_24_fu_646_p2(6 downto 6);
+    tmp_3_fu_392_p3 <= (eta_1_reg_774 & ap_const_lv6_0);
+    tmp_4_fu_414_p3 <= (trunc_ln53_fu_410_p1 & ap_const_lv6_0);
+    tmp_5_fu_423_p3 <= (empty_40_reg_784 & ap_const_lv6_0);
+    tmp_6_fu_698_p3 <= (etaC_reg_860 & phiC_reg_867);
+
+    towers_read_assign_proc : process(grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_towers_read, ap_CS_fsm_state4)
+    begin
+        if ((ap_const_logic_1 = ap_CS_fsm_state4)) then 
+            towers_read <= grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_towers_read;
+        else 
+            towers_read <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    trunc_ln53_fu_410_p1 <= empty_41_fu_403_p2(7 - 1 downto 0);
+    trunc_ln83_fu_456_p1 <= numJets_fu_144(11 - 1 downto 0);
+    zext_ln101_fu_704_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(tmp_6_fu_698_p3),64));
+    zext_ln107_fu_472_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(add_ln107_fu_466_p2),64));
+    zext_ln83_1_fu_434_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(s_fu_140),32));
+    zext_ln83_fu_450_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(s_fu_140),64));
+    zext_ln98_fu_731_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(numJets_fu_144),64));
 end behav;

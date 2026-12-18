@@ -1,23 +1,23 @@
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 40, Column: 30 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 54, Column: 30 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_40_3
+  - LoopName:        VITIS_LOOP_54_4
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 17, Column: 0 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 16, Column: 0 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_40_3
+  - LoopName:        VITIS_LOOP_54_4
   - String:          ''' ('
-  - LoopLoc:         '../../primitive_or/or.cpp:40:30'
+  - LoopLoc:         '../../primitive_or/or.cpp:54:30'
   - String:          ') '
   - String:          'in function '''
   - String:          overlapRemover
@@ -27,7 +27,7 @@ Args:
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 35, Column: 0 }
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 41, Column: 0 }
 Function:        _ZL10isLocalMaxPA64_iii
 Args:            
   - String:          'Inlining function '''
@@ -36,30 +36,30 @@ Args:
                        Column: 0 }
   - String:          ''' into '''
   - Caller:          'isLocalMax(int (*) [64], int, int)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 35, 
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 41, 
                        Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 55, Column: 0 }
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 61, Column: 0 }
 Function:        _ZL10findMaximaPA64_iS0_P4CellRi
 Args:            
   - String:          'Inlining function '''
   - Callee:          'isLocalMax(int (*) [64], int, int)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 35, 
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 41, 
                        Column: 0 }
   - String:          ''' into '''
   - Caller:          'findMaxima(int (*) [64], int (*) [64], Cell*, int&)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 55, 
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 61, 
                        Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 75, Column: 0 }
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 81, Column: 0 }
 Function:        _ZL8findJetsPA64_iS0_P4CellRiS2_S3_
 Args:            
   - String:          'Inlining function '''
@@ -68,94 +68,66 @@ Args:
                        Column: 0 }
   - String:          ''' into '''
   - Caller:          'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 75, 
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 81, 
                        Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Inlining function '''
-  - Callee:          'collect(Cell*, int, int (*) [64], int (*) [64])'
+  - Callee:          'collect(hls::stream<tower_t, 0>&, int (*) [64], int (*) [64])'
     DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 12, 
                        Column: 0 }
   - String:          ''' into '''
-  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+  - Caller:          'jetFinder(hls::stream<tower_t, 0>&, hls::stream<Cell, 0>&)'
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                        Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Inlining function '''
   - Callee:          'findMaxima(int (*) [64], int (*) [64], Cell*, int&)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 55, 
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 61, 
                        Column: 0 }
   - String:          ''' into '''
-  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+  - Caller:          'jetFinder(hls::stream<tower_t, 0>&, hls::stream<Cell, 0>&)'
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                        Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-inliner
 Name:            Inline
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Inlining function '''
   - Callee:          'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 75, 
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 81, 
                        Column: 0 }
   - String:          ''' into '''
-  - Caller:          'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+  - Caller:          'jetFinder(hls::stream<tower_t, 0>&, hls::stream<Cell, 0>&)'
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                        Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 31, Column: 0 }
-Function:        _Z19Kernel_Connector_4xRN3hls6streamI12tower_word_tLi0EEERNS0_I4CellLi0EEE
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'towers_to_cells(hls::stream<tower_t, 0>&, Cell*, int&)'
-    DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 4, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'Kernel_Connector_4x(hls::stream<tower_word_t, 0>&, hls::stream<Cell, 0>&)'
-    DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 31, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            reflow-inliner
-Name:            Inline
-DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 31, Column: 0 }
-Function:        _Z19Kernel_Connector_4xRN3hls6streamI12tower_word_tLi0EEERNS0_I4CellLi0EEE
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'write_clean_jets(Cell*, int, hls::stream<Cell, 0>&)'
-    DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 24, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'Kernel_Connector_4x(hls::stream<tower_word_t, 0>&, hls::stream<Cell, 0>&)'
-    DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 31, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            reflow-array-partition
 Name:            ArrayXform
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 18, Column: 10 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 20, Column: 10 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Applying '
   - String:          array_partition
@@ -172,8 +144,8 @@ Args:
 --- !Passed
 Pass:            reflow-array-partition
 Name:            ArrayXform
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 18, Column: 10 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 20, Column: 10 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Applying '
   - String:          array_partition
@@ -190,8 +162,8 @@ Args:
 --- !Passed
 Pass:            reflow-array-partition
 Name:            ArrayXform
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 18, Column: 10 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 20, Column: 10 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Applying '
   - String:          array_partition
@@ -208,8 +180,8 @@ Args:
 --- !Passed
 Pass:            reflow-array-partition
 Name:            ArrayXform
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 18, Column: 10 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 20, Column: 10 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Applying '
   - String:          array_partition
@@ -226,8 +198,8 @@ Args:
 --- !Passed
 Pass:            reflow-array-partition
 Name:            ArrayXform
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 18, Column: 10 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 20, Column: 10 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Applying '
   - String:          array_partition
@@ -244,7 +216,23 @@ Args:
 --- !Passed
 Pass:            reflow-aggr
 Name:            AggrSucc
-DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 35, Column: 23 }
+DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 12, Column: 23 }
+Function:        _Z19Kernel_Connector_4xRN3hls6streamI12tower_word_tLi0EEERNS0_I4CellLi0EEE
+Args:            
+  - String:          'Aggregating '
+  - HwTyName:        'fifo (hls::stream)'
+  - String:          ' variable '''
+  - Name:            jets
+  - String:          ''' with '
+  - AggregateTypeName: 'compact=bit'
+  - String:          ' mode in '
+  - Bitwidth:        '160'
+  - String:          '-bits'
+...
+--- !Passed
+Pass:            reflow-aggr
+Name:            AggrSucc
+DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 11, Column: 23 }
 Function:        _Z19Kernel_Connector_4xRN3hls6streamI12tower_word_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Aggregating '
@@ -260,17 +248,34 @@ Args:
 --- !Missed
 Pass:            reflow-burst-inference
 Name:            CouldNotAnalyzeBoundsPattern
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 24, Column: 22 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 38, Column: 22 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          Could not analyze the loop bounds
   - String:          ' _XLX_SEP_ '
-  - LoopName:        VITIS_LOOP_24_1
+  - LoopName:        VITIS_LOOP_38_2
   - String:          ' '
-  - LoopLoc:         '../../primitive_or/or.cpp:24:22'
+  - LoopLoc:         '../../primitive_or/or.cpp:38:22'
   - String:          ' '
-  - Function:        'overlapRemover(Cell*, int, Cell*, int&)'
-    DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 17, Column: 0 }
+  - Function:        'overlapRemover(hls::stream<Cell, 0>&, hls::stream<Cell, 0>&)'
+    DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 16, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            CouldNotAnalyzeBoundsPattern
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 22, Column: 22 }
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
+Args:            
+  - String:          Could not analyze the loop bounds
+  - String:          ' _XLX_SEP_ '
+  - LoopName:        VITIS_LOOP_22_3
+  - String:          ' '
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:22:22'
+  - String:          ' '
+  - Function:        'jetFinder(hls::stream<tower_t, 0>&, hls::stream<Cell, 0>&)'
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
+                       Column: 0 }
   - String:          ' '
 ...
 --- !Missed
@@ -291,44 +296,16 @@ Args:
                        Column: 0 }
   - String:          ' '
 ...
---- !Missed
-Pass:            reflow-burst-inference
-Name:            CouldNotAnalyzeBoundsPattern
-DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 6, Column: 21 }
-Function:        _Z19Kernel_Connector_4xRN3hls6streamI12tower_word_tLi0EEERNS0_I4CellLi0EEE
-Args:            
-  - String:          Could not analyze the loop bounds
-  - String:          ' _XLX_SEP_ '
-  - LoopName:        VITIS_LOOP_6_1
-  - String:          ' '
-  - LoopLoc:         '../Kernel_Connector_4x.cpp:6:21'
-  - String:          ' '
-  - Function:        'Kernel_Connector_4x(hls::stream<tower_word_t, 0>&, hls::stream<Cell, 0>&)'
-    DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 31, Column: 0 }
-  - String:          ' '
-...
 --- !Failure
 Pass:            reflow-occurrence-inference
 Name:            NonComputableLoopForm
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 24, Column: 22 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 38, Column: 22 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Could not analyze occurrence information within '''
-  - LoopName:        VITIS_LOOP_24_1
+  - LoopName:        VITIS_LOOP_38_2
   - String:          '''('
-  - LoopLoc:         '../../primitive_or/or.cpp:24:22'
-  - String:          ') . Requires loop in simplify form and with single exit.'
-...
---- !Failure
-Pass:            reflow-occurrence-inference
-Name:            NonComputableLoopForm
-DebugLoc:        { File: ../Kernel_Connector_4x.cpp, Line: 6, Column: 21 }
-Function:        _Z19Kernel_Connector_4xRN3hls6streamI12tower_word_tLi0EEERNS0_I4CellLi0EEE
-Args:            
-  - String:          'Could not analyze occurrence information within '''
-  - LoopName:        VITIS_LOOP_6_1
-  - String:          '''('
-  - LoopLoc:         '../Kernel_Connector_4x.cpp:6:21'
+  - LoopLoc:         '../../primitive_or/or.cpp:38:22'
   - String:          ') . Requires loop in simplify form and with single exit.'
 ...
 --- !HLSReportInfo
@@ -336,9 +313,9 @@ Pass:            auto-loop-pipeline
 Name:            AutoLoopPipeline
 Args:            
   - String:          'automatically set the pipeline for Loop< '
-  - LoopName:        VITIS_LOOP_58_2
+  - LoopName:        VITIS_LOOP_64_2
   - String:          '> at '
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:58:26'
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:64:26'
   - String:          ' '
 ...
 --- !HLSReportInfo
@@ -346,52 +323,52 @@ Pass:            auto-loop-pipeline
 Name:            AutoLoopPipeline
 Args:            
   - String:          'automatically set the pipeline for Loop< '
-  - LoopName:        VITIS_LOOP_82_2
+  - LoopName:        VITIS_LOOP_88_2
   - String:          '> at '
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:82:26'
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:88:26'
   - String:          ' '
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 86, Column: 30 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 92, Column: 30 }
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_86_3
+  - LoopName:        VITIS_LOOP_92_3
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 39, Column: 22 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 45, Column: 22 }
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_39_1
+  - LoopName:        VITIS_LOOP_45_1
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-infer-unroll
 Name:            ImplicitUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 43, Column: 26 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 49, Column: 26 }
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_49_2
   - String:          ''' is marked as complete unroll implied by the pipeline pragma'
 ...
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_86_3
+  - LoopName:        VITIS_LOOP_92_3
   - String:          ''' ('
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:86:30'
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:92:30'
   - String:          ') '
   - String:          'in function '''
   - String:          jetFinder
@@ -401,14 +378,14 @@ Args:
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_39_1
+  - LoopName:        VITIS_LOOP_45_1
   - String:          ''' ('
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:39:22'
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:45:22'
   - String:          ') '
   - String:          'in function '''
   - String:          jetFinder
@@ -418,14 +395,14 @@ Args:
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_49_2
   - String:          ''' ('
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:43:26'
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:49:26'
   - String:          ') '
   - String:          'in function '''
   - String:          jetFinder
@@ -435,14 +412,14 @@ Args:
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_49_2
   - String:          ''' ('
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:43:26'
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:49:26'
   - String:          ') '
   - String:          'in function '''
   - String:          jetFinder
@@ -452,14 +429,14 @@ Args:
 --- !Passed
 Pass:            reflow-pragma-loop-unroll
 Name:            PragmaFullyUnroll
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 107, 
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 113, 
                    Column: 0 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Unrolling loop '''
-  - LoopName:        VITIS_LOOP_43_2
+  - LoopName:        VITIS_LOOP_49_2
   - String:          ''' ('
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:43:26'
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:49:26'
   - String:          ') '
   - String:          'in function '''
   - String:          jetFinder
@@ -469,18 +446,18 @@ Args:
 --- !Passed
 Pass:            reflow-loop-flatten-cost-model
 Name:            FlattenOffInference
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 24, Column: 22 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 38, Column: 22 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - String:          'Automatically disabling loop flattening for loop '''
-  - LoopName:        VITIS_LOOP_24_1
+  - LoopName:        VITIS_LOOP_38_2
   - String:          '''.'
 ...
 --- !Passed
 Pass:            reflow-loop-flatten-cost-model
 Name:            AutoParallelPerformanceDrivenVerbosePassed
-DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 24, Column: 22 }
-Function:        _Z14overlapRemoverP4CelliS0_Ri
+DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 38, Column: 22 }
+Function:        _Z14overlapRemoverRN3hls6streamI4CellLi0EEES3_
 Args:            
   - PragmaType:      loop_flatten
   - String:          ' '
@@ -490,29 +467,29 @@ Args:
   - String:          ' '
   - PragmaFunction:  overlapRemover
   - String:          ' '
-  - PragmaSrcLoc:    '../../primitive_or/or.cpp:24:22'
-    DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 24, Column: 22 }
-  - LoopName:        VITIS_LOOP_24_1
+  - PragmaSrcLoc:    '../../primitive_or/or.cpp:38:22'
+    DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 38, Column: 22 }
+  - LoopName:        VITIS_LOOP_38_2
   - String:          ' '
-  - LoopLoc:         '../../primitive_or/or.cpp:24:22'
-    DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 24, Column: 22 }
+  - LoopLoc:         '../../primitive_or/or.cpp:38:22'
+    DebugLoc:        { File: ../../primitive_or/or.cpp, Line: 38, Column: 22 }
   - String:          ' '
 ...
 --- !Passed
 Pass:            reflow-loop-flatten-cost-model
 Name:            FlattenOffInference
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 57, Column: 22 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 63, Column: 22 }
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - String:          'Automatically disabling loop flattening for loop '''
-  - LoopName:        VITIS_LOOP_57_1
+  - LoopName:        VITIS_LOOP_63_1
   - String:          '''.'
 ...
 --- !Passed
 Pass:            reflow-loop-flatten-cost-model
 Name:            AutoParallelPerformanceDrivenVerbosePassed
-DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 57, Column: 22 }
-Function:        _Z9jetFinderP4CelliS0_RiS0_S1_
+DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 63, Column: 22 }
+Function:        _Z9jetFinderRN3hls6streamI7tower_tLi0EEERNS0_I4CellLi0EEE
 Args:            
   - PragmaType:      loop_flatten
   - String:          ' '
@@ -522,13 +499,13 @@ Args:
   - String:          ' '
   - PragmaFunction:  jetFinder
   - String:          ' '
-  - PragmaSrcLoc:    '../../seed_finder/seed_finder.cpp:57:22'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 57, 
+  - PragmaSrcLoc:    '../../seed_finder/seed_finder.cpp:63:22'
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 63, 
                        Column: 22 }
-  - LoopName:        VITIS_LOOP_57_1
+  - LoopName:        VITIS_LOOP_63_1
   - String:          ' '
-  - LoopLoc:         '../../seed_finder/seed_finder.cpp:57:22'
-    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 57, 
+  - LoopLoc:         '../../seed_finder/seed_finder.cpp:63:22'
+    DebugLoc:        { File: ../../seed_finder/seed_finder.cpp, Line: 63, 
                        Column: 22 }
   - String:          ' '
 ...

@@ -17,7 +17,7 @@ target triple = "fpga64-xilinx-none"
 ; Function Attrs: inaccessiblememonly nounwind willreturn
 declare void @llvm.sideeffect() #0
 
-; Function Attrs: noinline willreturn
+; Function Attrs: noinline
 define void @apatb_Kernel_Connector_4x_ir(%"class.hls::stream<tower_word_t, 0>"* noalias nocapture nonnull dereferenceable(16) %in, %"class.hls::stream<Cell, 0>"* noalias nocapture nonnull dereferenceable(20) %out) local_unnamed_addr #1 {
 entry:
   %in_copy = alloca %"class.hls::stream<tower_word_t, 0>", align 512
@@ -161,7 +161,7 @@ declare void @fpga_fifo_push_16(i8*, i8*)
 declare void @fpga_fifo_push_20(i8*, i8*)
 
 attributes #0 = { inaccessiblememonly nounwind willreturn }
-attributes #1 = { noinline willreturn "fpga.wrapper.func"="wrapper" }
+attributes #1 = { noinline "fpga.wrapper.func"="wrapper" }
 attributes #2 = { argmemonly noinline willreturn "fpga.wrapper.func"="copyin" }
 attributes #3 = { argmemonly noinline willreturn "fpga.wrapper.func"="onebyonecpy_hls" }
 attributes #4 = { argmemonly noinline willreturn "fpga.wrapper.func"="streamcpy_hls" }

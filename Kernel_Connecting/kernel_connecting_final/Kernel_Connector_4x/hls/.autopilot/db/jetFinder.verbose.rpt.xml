@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'jetFinder'" level="0">
-<item name = "Date">Thu Dec 17 11:33:43 2026
+<item name = "Date">Thu Dec 17 20:20:47 2026
 </item>
 <item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
 <item name = "Project">Kernel_Connector_4x</item>
@@ -31,16 +31,17 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244">jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2, 6274, 6274, 62.740 us, 62.740 us, 6273, 6273, loop auto-rewind stp(delay=0 clock cycles(s))</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252">jetFinder_Pipeline_VITIS_LOOP_20_3, ?, ?, ?, ?, 0, 0, loop auto-rewind stp(delay=0 clock cycles(s))</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269">jetFinder_Pipeline_VITIS_LOOP_58_2, 67, 67, 0.670 us, 0.670 us, 65, 65, loop auto-rewind stp(delay=0 clock cycles(s))</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286">jetFinder_Pipeline_VITIS_LOOP_82_2, 11, 11, 0.110 us, 0.110 us, 10, 10, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270">jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2, 6274, 6274, 62.740 us, 62.740 us, 6273, 6273, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278">jetFinder_Pipeline_VITIS_LOOP_22_3, 2, 16386, 20.000 ns, 0.164 ms, 1, 16385, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286">jetFinder_Pipeline_VITIS_LOOP_64_2, 67, 67, 0.670 us, 0.670 us, 65, 65, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303">jetFinder_Pipeline_VITIS_LOOP_88_2, 11, 11, 0.110 us, 0.110 us, 10, 10, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329">jetFinder_Pipeline_VITIS_LOOP_138_1, ?, ?, ?, ?, 0, 0, loop auto-rewind stp(delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_57_1">6860, 6860, 70, -, -, 98, no</column>
-<column name="- VITIS_LOOP_77_1">16, ?, 16, -, -, 1 ~ ?, no</column>
+<column name="- VITIS_LOOP_63_1">6860, 6860, 70, -, -, 98, no</column>
+<column name="- VITIS_LOOP_83_1">?, ?, 16, -, -, ?, no</column>
 </table>
 </item>
 </section>
@@ -53,14 +54,14 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 570, -</column>
+<column name="Expression">-, -, 0, 595, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">-, -, 218, 1805, -</column>
-<column name="Memory">132, -, 0, 0, 0</column>
-<column name="Multiplexer">-, -, 0, 533, -</column>
-<column name="Register">-, -, 486, -, -</column>
+<column name="Instance">-, -, 204, 1947, -</column>
+<column name="Memory">140, -, 0, 0, 0</column>
+<column name="Multiplexer">-, -, 0, 687, -</column>
+<column name="Register">-, -, 397, -, -</column>
 <specialColumn name="Available SLR">1344, 3072, 864000, 432000, 320</specialColumn>
-<specialColumn name="Utilization SLR (%)">9, 0, ~0, ~0, 0</specialColumn>
+<specialColumn name="Utilization SLR (%)">10, 0, ~0, ~0, 0</specialColumn>
 <specialColumn name="Available">5376, 12288, 3456000, 1728000, 1280</specialColumn>
 <specialColumn name="Utilization (%)">2, 0, ~0, ~0, 0</specialColumn>
 </table>
@@ -69,10 +70,11 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244">jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2, 0, 0, 29, 180, 0</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252">jetFinder_Pipeline_VITIS_LOOP_20_3, 0, 0, 97, 243, 0</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269">jetFinder_Pipeline_VITIS_LOOP_58_2, 0, 0, 52, 760, 0</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286">jetFinder_Pipeline_VITIS_LOOP_82_2, 0, 0, 40, 622, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329">jetFinder_Pipeline_VITIS_LOOP_138_1, 0, 0, 34, 126, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270">jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2, 0, 0, 29, 180, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278">jetFinder_Pipeline_VITIS_LOOP_22_3, 0, 0, 49, 259, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286">jetFinder_Pipeline_VITIS_LOOP_64_2, 0, 0, 52, 760, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303">jetFinder_Pipeline_VITIS_LOOP_88_2, 0, 0, 40, 622, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -83,8 +85,13 @@
 <keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
 <column name="A_U">jetFinder_A_RAM_1WNR_AUTO_1R1W, 128, 0, 0, 0, 6272, 32, 1, 200704</column>
 <column name="F_U">jetFinder_F_RAM_AUTO_1R1W, 2, 0, 0, 0, 6272, 4, 1, 25088</column>
+<column name="jets_flags_1_U">jetFinder_jets_flags_1_RAM_AUTO_1R1W, 1, 0, 0, 0, 1568, 4, 1, 6272</column>
+<column name="jets_last_U">jetFinder_jets_last_RAM_AUTO_1R1W, 1, 0, 0, 0, 1568, 1, 1, 1568</column>
+<column name="jets_pt_1_U">jetFinder_jets_pt_1_RAM_AUTO_1R1W, 4, 0, 0, 0, 1568, 32, 1, 50176</column>
 <column name="seeds_eta_U">jetFinder_seeds_eta_RAM_AUTO_1R1W, 1, 0, 0, 0, 1568, 7, 1, 10976</column>
+<column name="jets_eta_1_U">jetFinder_seeds_eta_RAM_AUTO_1R1W, 1, 0, 0, 0, 1568, 7, 1, 10976</column>
 <column name="seeds_phi_U">jetFinder_seeds_phi_RAM_AUTO_1R1W, 1, 0, 0, 0, 1568, 6, 1, 9408</column>
+<column name="jets_phi_1_U">jetFinder_seeds_phi_RAM_AUTO_1R1W, 1, 0, 0, 0, 1568, 6, 1, 9408</column>
 </table>
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">
@@ -93,38 +100,42 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="add_ln77_fu_425_p2">+, 0, 0, 38, 31, 1</column>
-<column name="count_8_fu_687_p2">+, 0, 0, 39, 32, 1</column>
-<column name="empty_36_fu_344_p2">+, 0, 0, 14, 7, 1</column>
-<column name="empty_37_fu_386_p2">+, 0, 0, 15, 8, 2</column>
-<column name="phi_assign_12_fu_464_p2">+, 0, 0, 14, 7, 3</column>
-<column name="phi_assign_13_fu_487_p2">+, 0, 0, 14, 7, 3</column>
-<column name="phi_assign_14_fu_510_p2">+, 0, 0, 14, 7, 2</column>
-<column name="phi_assign_16_fu_480_p2">+, 0, 0, 14, 7, 6</column>
-<column name="phi_assign_19_fu_503_p2">+, 0, 0, 14, 7, 6</column>
-<column name="phi_assign_1_fu_457_p2">+, 0, 0, 14, 7, 6</column>
-<column name="phi_assign_21_fu_526_p2">+, 0, 0, 14, 7, 6</column>
-<column name="phi_assign_23_fu_533_p2">+, 0, 0, 14, 7, 1</column>
-<column name="phi_assign_24_fu_539_p2">+, 0, 0, 14, 7, 2</column>
-<column name="phi_assign_25_fu_568_p2">+, 0, 0, 14, 7, 2</column>
-<column name="phi_assign_26_fu_597_p2">+, 0, 0, 14, 7, 3</column>
-<column name="phi_assign_fu_441_p2">+, 0, 0, 14, 7, 4</column>
-<column name="sub_i_i_5_fu_553_p2">+, 0, 0, 14, 7, 7</column>
-<column name="sub_i_i_6_fu_582_p2">+, 0, 0, 14, 7, 7</column>
-<column name="sub_i_i_7_fu_611_p2">+, 0, 0, 14, 7, 7</column>
-<column name="sub_i_i_8_fu_634_p2">+, 0, 0, 14, 7, 7</column>
-<column name="and_ln90_fu_664_p2">and, 0, 0, 2, 1, 1</column>
-<column name="ap_block_state4_on_subcall_done">and, 0, 0, 2, 1, 1</column>
-<column name="icmp_ln20_fu_319_p2">icmp, 0, 0, 39, 32, 1</column>
-<column name="icmp_ln57_fu_338_p2">icmp, 0, 0, 14, 7, 6</column>
-<column name="icmp_ln69_fu_355_p2">icmp, 0, 0, 39, 32, 1</column>
-<column name="icmp_ln77_fu_420_p2">icmp, 0, 0, 38, 31, 31</column>
-<column name="icmp_ln90_1_fu_659_p2">icmp, 0, 0, 39, 32, 11</column>
-<column name="icmp_ln90_fu_653_p2">icmp, 0, 0, 39, 32, 6</column>
-<column name="phi_assign_6_fu_559_p3">select, 0, 0, 7, 1, 7</column>
-<column name="phi_assign_7_fu_588_p3">select, 0, 0, 7, 1, 7</column>
-<column name="phi_assign_8_fu_617_p3">select, 0, 0, 7, 1, 7</column>
-<column name="phi_assign_9_fu_640_p3">select, 0, 0, 7, 1, 7</column>
+<column name="add_ln107_fu_466_p2">+, 0, 0, 18, 11, 2</column>
+<column name="add_ln83_fu_444_p2">+, 0, 0, 38, 31, 1</column>
+<column name="count_9_fu_739_p2">+, 0, 0, 39, 32, 1</column>
+<column name="empty_40_fu_371_p2">+, 0, 0, 14, 7, 1</column>
+<column name="empty_41_fu_403_p2">+, 0, 0, 15, 8, 2</column>
+<column name="phi_assign_11_fu_490_p2">+, 0, 0, 14, 7, 4</column>
+<column name="phi_assign_15_fu_529_p2">+, 0, 0, 14, 7, 6</column>
+<column name="phi_assign_17_fu_552_p2">+, 0, 0, 14, 7, 6</column>
+<column name="phi_assign_19_fu_575_p2">+, 0, 0, 14, 7, 6</column>
+<column name="phi_assign_1_fu_513_p2">+, 0, 0, 14, 7, 3</column>
+<column name="phi_assign_21_fu_582_p2">+, 0, 0, 14, 7, 1</column>
+<column name="phi_assign_22_fu_588_p2">+, 0, 0, 14, 7, 2</column>
+<column name="phi_assign_23_fu_617_p2">+, 0, 0, 14, 7, 2</column>
+<column name="phi_assign_24_fu_646_p2">+, 0, 0, 14, 7, 3</column>
+<column name="phi_assign_2_fu_536_p2">+, 0, 0, 14, 7, 3</column>
+<column name="phi_assign_3_fu_559_p2">+, 0, 0, 14, 7, 2</column>
+<column name="phi_assign_fu_506_p2">+, 0, 0, 14, 7, 6</column>
+<column name="sub_i_i_5_fu_602_p2">+, 0, 0, 14, 7, 7</column>
+<column name="sub_i_i_6_fu_631_p2">+, 0, 0, 14, 7, 7</column>
+<column name="sub_i_i_7_fu_660_p2">+, 0, 0, 14, 7, 7</column>
+<column name="sub_i_i_8_fu_683_p2">+, 0, 0, 14, 7, 7</column>
+<column name="and_ln96_fu_725_p2">and, 0, 0, 2, 1, 1</column>
+<column name="ap_block_state15_on_subcall_done">and, 0, 0, 2, 1, 1</column>
+<column name="ap_block_state9">and, 0, 0, 2, 1, 1</column>
+<column name="ap_predicate_op78_write_state9">and, 0, 0, 2, 1, 1</column>
+<column name="icmp_ln106_fu_460_p2">icmp, 0, 0, 39, 32, 1</column>
+<column name="icmp_ln127_fu_480_p2">icmp, 0, 0, 39, 32, 1</column>
+<column name="icmp_ln63_fu_365_p2">icmp, 0, 0, 14, 7, 6</column>
+<column name="icmp_ln83_fu_438_p2">icmp, 0, 0, 39, 32, 32</column>
+<column name="icmp_ln96_1_fu_719_p2">icmp, 0, 0, 39, 32, 11</column>
+<column name="icmp_ln96_fu_713_p2">icmp, 0, 0, 39, 32, 6</column>
+<column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
+<column name="phi_assign_5_fu_608_p3">select, 0, 0, 7, 1, 7</column>
+<column name="phi_assign_6_fu_637_p3">select, 0, 0, 7, 1, 7</column>
+<column name="phi_assign_7_fu_666_p3">select, 0, 0, 7, 1, 7</column>
+<column name="phi_assign_8_fu_689_p3">select, 0, 0, 7, 1, 7</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
@@ -153,65 +164,81 @@
 <column name="F_ce0">14, 3, 1, 3</column>
 <column name="F_d0">14, 3, 4, 12</column>
 <column name="F_we0">14, 3, 1, 3</column>
-<column name="ap_NS_fsm">65, 14, 1, 14</column>
-<column name="ap_return">9, 2, 32, 64</column>
-<column name="count_5_fu_132">9, 2, 32, 64</column>
+<column name="ap_NS_fsm">65, 16, 1, 16</column>
+<column name="ap_done">9, 2, 1, 2</column>
 <column name="count_fu_120">9, 2, 32, 64</column>
 <column name="eta_fu_124">9, 2, 7, 14</column>
-<column name="numJets_0_reg_233">9, 2, 32, 64</column>
-<column name="s_fu_128">9, 2, 31, 62</column>
+<column name="jets_blk_n">9, 2, 1, 2</column>
+<column name="jets_din">9, 2, 160, 320</column>
+<column name="jets_eta_1_address0">9, 2, 11, 22</column>
+<column name="jets_eta_1_ce0">9, 2, 1, 2</column>
+<column name="jets_flags_1_address0">9, 2, 11, 22</column>
+<column name="jets_flags_1_ce0">9, 2, 1, 2</column>
+<column name="jets_last_address0">9, 2, 11, 22</column>
+<column name="jets_last_address0_local">14, 3, 11, 33</column>
+<column name="jets_last_ce0">9, 2, 1, 2</column>
+<column name="jets_last_d0_local">14, 3, 1, 3</column>
+<column name="jets_phi_1_address0">9, 2, 11, 22</column>
+<column name="jets_phi_1_ce0">9, 2, 1, 2</column>
+<column name="jets_pt_1_address0">9, 2, 11, 22</column>
+<column name="jets_pt_1_ce0">9, 2, 1, 2</column>
+<column name="jets_write">9, 2, 1, 2</column>
+<column name="numJets_fu_144">9, 2, 32, 64</column>
+<column name="real_start">9, 2, 1, 2</column>
+<column name="s_fu_140">9, 2, 31, 62</column>
 <column name="seeds_eta_address0">9, 2, 11, 22</column>
 <column name="seeds_eta_ce0">9, 2, 1, 2</column>
 <column name="seeds_eta_we0">9, 2, 1, 2</column>
 <column name="seeds_phi_address0">9, 2, 11, 22</column>
 <column name="seeds_phi_ce0">9, 2, 1, 2</column>
 <column name="seeds_phi_we0">9, 2, 1, 2</column>
+<column name="towers_read">9, 2, 1, 2</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
-<column name="add_ln77_reg_804">31, 0, 31, 0</column>
-<column name="and_ln90_reg_913">1, 0, 1, 0</column>
-<column name="ap_CS_fsm">13, 0, 13, 0</column>
-<column name="ap_return_preg">32, 0, 32, 0</column>
-<column name="count_5_fu_132">32, 0, 32, 0</column>
+<column name="add_ln83_reg_833">31, 0, 31, 0</column>
+<column name="and_ln96_reg_959">1, 0, 1, 0</column>
+<column name="ap_CS_fsm">15, 0, 15, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
 <column name="count_fu_120">32, 0, 32, 0</column>
-<column name="count_load_1_reg_749">32, 0, 32, 0</column>
-<column name="empty_36_reg_743">7, 0, 7, 0</column>
-<column name="empty_37_reg_781">8, 0, 8, 0</column>
-<column name="empty_reg_707">31, 0, 31, 0</column>
-<column name="etaC_reg_819">7, 0, 7, 0</column>
-<column name="eta_1_reg_733">7, 0, 7, 0</column>
+<column name="count_load_reg_790">32, 0, 32, 0</column>
+<column name="empty_40_reg_784">7, 0, 7, 0</column>
+<column name="empty_41_reg_815">8, 0, 8, 0</column>
+<column name="etaC_reg_860">7, 0, 7, 0</column>
+<column name="eta_1_reg_774">7, 0, 7, 0</column>
 <column name="eta_fu_124">7, 0, 7, 0</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286_ap_start_reg">1, 0, 1, 0</column>
-<column name="icmp_ln20_reg_712">1, 0, 1, 0</column>
-<column name="numJets_0_reg_233">32, 0, 32, 0</column>
-<column name="phiC_reg_826">6, 0, 6, 0</column>
-<column name="phi_assign_12_reg_848">7, 0, 7, 0</column>
-<column name="phi_assign_13_reg_863">7, 0, 7, 0</column>
-<column name="phi_assign_14_reg_878">7, 0, 7, 0</column>
-<column name="phi_assign_16_reg_858">7, 0, 7, 0</column>
-<column name="phi_assign_19_reg_873">7, 0, 7, 0</column>
-<column name="phi_assign_1_reg_843">7, 0, 7, 0</column>
-<column name="phi_assign_21_reg_888">7, 0, 7, 0</column>
-<column name="phi_assign_6_reg_893">7, 0, 7, 0</column>
-<column name="phi_assign_7_reg_898">7, 0, 7, 0</column>
-<column name="phi_assign_8_reg_903">7, 0, 7, 0</column>
-<column name="phi_assign_9_reg_908">7, 0, 7, 0</column>
-<column name="phi_assign_reg_833">7, 0, 7, 0</column>
-<column name="s_fu_128">31, 0, 31, 0</column>
-<column name="tmp_19_reg_853">1, 0, 1, 0</column>
-<column name="tmp_20_reg_868">1, 0, 1, 0</column>
-<column name="tmp_21_reg_883">1, 0, 1, 0</column>
-<column name="tmp_4_reg_776">7, 0, 13, 6</column>
-<column name="tmp_5_reg_786">7, 0, 13, 6</column>
-<column name="tmp_6_reg_791">7, 0, 13, 6</column>
-<column name="tmp_reg_838">1, 0, 1, 0</column>
-<column name="trunc_ln77_reg_771">31, 0, 31, 0</column>
-<column name="zext_ln92_reg_917">32, 0, 64, 32</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg">1, 0, 1, 0</column>
+<column name="icmp_ln127_reg_856">1, 0, 1, 0</column>
+<column name="numJets_fu_144">32, 0, 32, 0</column>
+<column name="numJets_load_2_reg_851">32, 0, 32, 0</column>
+<column name="phiC_reg_867">6, 0, 6, 0</column>
+<column name="phi_assign_11_reg_874">7, 0, 7, 0</column>
+<column name="phi_assign_15_reg_899">7, 0, 7, 0</column>
+<column name="phi_assign_17_reg_914">7, 0, 7, 0</column>
+<column name="phi_assign_19_reg_929">7, 0, 7, 0</column>
+<column name="phi_assign_1_reg_889">7, 0, 7, 0</column>
+<column name="phi_assign_2_reg_904">7, 0, 7, 0</column>
+<column name="phi_assign_3_reg_919">7, 0, 7, 0</column>
+<column name="phi_assign_5_reg_934">7, 0, 7, 0</column>
+<column name="phi_assign_6_reg_939">7, 0, 7, 0</column>
+<column name="phi_assign_7_reg_944">7, 0, 7, 0</column>
+<column name="phi_assign_8_reg_949">7, 0, 7, 0</column>
+<column name="phi_assign_reg_884">7, 0, 7, 0</column>
+<column name="s_fu_140">31, 0, 31, 0</column>
+<column name="start_once_reg">1, 0, 1, 0</column>
+<column name="tmp_19_reg_894">1, 0, 1, 0</column>
+<column name="tmp_20_reg_909">1, 0, 1, 0</column>
+<column name="tmp_21_reg_924">1, 0, 1, 0</column>
+<column name="tmp_3_reg_810">7, 0, 13, 6</column>
+<column name="tmp_4_reg_820">7, 0, 13, 6</column>
+<column name="tmp_5_reg_825">7, 0, 13, 6</column>
+<column name="tmp_reg_879">1, 0, 1, 0</column>
+<column name="zext_ln98_reg_963">32, 0, 64, 32</column>
 </table>
 </item>
 </section>
@@ -224,42 +251,23 @@
 <column name="ap_clk">in, 1, ap_ctrl_hs, jetFinder, return value</column>
 <column name="ap_rst">in, 1, ap_ctrl_hs, jetFinder, return value</column>
 <column name="ap_start">in, 1, ap_ctrl_hs, jetFinder, return value</column>
+<column name="start_full_n">in, 1, ap_ctrl_hs, jetFinder, return value</column>
 <column name="ap_done">out, 1, ap_ctrl_hs, jetFinder, return value</column>
+<column name="ap_continue">in, 1, ap_ctrl_hs, jetFinder, return value</column>
 <column name="ap_idle">out, 1, ap_ctrl_hs, jetFinder, return value</column>
 <column name="ap_ready">out, 1, ap_ctrl_hs, jetFinder, return value</column>
-<column name="ap_return">out, 32, ap_ctrl_hs, jetFinder, return value</column>
-<column name="numCells">in, 32, ap_none, numCells, scalar</column>
-<column name="cells_eta_address0">out, 13, ap_memory, cells_eta, array</column>
-<column name="cells_eta_ce0">out, 1, ap_memory, cells_eta, array</column>
-<column name="cells_eta_q0">in, 10, ap_memory, cells_eta, array</column>
-<column name="cells_phi_address0">out, 13, ap_memory, cells_phi, array</column>
-<column name="cells_phi_ce0">out, 1, ap_memory, cells_phi, array</column>
-<column name="cells_phi_q0">in, 9, ap_memory, cells_phi, array</column>
-<column name="cells_pt_address0">out, 13, ap_memory, cells_pt, array</column>
-<column name="cells_pt_ce0">out, 1, ap_memory, cells_pt, array</column>
-<column name="cells_pt_q0">in, 13, ap_memory, cells_pt, array</column>
-<column name="cells_flags_address0">out, 13, ap_memory, cells_flags, array</column>
-<column name="cells_flags_ce0">out, 1, ap_memory, cells_flags, array</column>
-<column name="cells_flags_q0">in, 4, ap_memory, cells_flags, array</column>
-<column name="cells_last_address0">out, 13, ap_memory, cells_last, array</column>
-<column name="cells_last_ce0">out, 1, ap_memory, cells_last, array</column>
-<column name="cells_last_q0">in, 1, ap_memory, cells_last, array</column>
-<column name="jets_pt_address0">out, 11, ap_memory, jets_pt, array</column>
-<column name="jets_pt_ce0">out, 1, ap_memory, jets_pt, array</column>
-<column name="jets_pt_we0">out, 1, ap_memory, jets_pt, array</column>
-<column name="jets_pt_d0">out, 32, ap_memory, jets_pt, array</column>
-<column name="jets_eta_address0">out, 11, ap_memory, jets_eta, array</column>
-<column name="jets_eta_ce0">out, 1, ap_memory, jets_eta, array</column>
-<column name="jets_eta_we0">out, 1, ap_memory, jets_eta, array</column>
-<column name="jets_eta_d0">out, 7, ap_memory, jets_eta, array</column>
-<column name="jets_phi_address0">out, 11, ap_memory, jets_phi, array</column>
-<column name="jets_phi_ce0">out, 1, ap_memory, jets_phi, array</column>
-<column name="jets_phi_we0">out, 1, ap_memory, jets_phi, array</column>
-<column name="jets_phi_d0">out, 6, ap_memory, jets_phi, array</column>
-<column name="jets_flags_address0">out, 11, ap_memory, jets_flags, array</column>
-<column name="jets_flags_ce0">out, 1, ap_memory, jets_flags, array</column>
-<column name="jets_flags_we0">out, 1, ap_memory, jets_flags, array</column>
-<column name="jets_flags_d0">out, 4, ap_memory, jets_flags, array</column>
+<column name="start_out">out, 1, ap_ctrl_hs, jetFinder, return value</column>
+<column name="start_write">out, 1, ap_ctrl_hs, jetFinder, return value</column>
+<column name="towers_dout">in, 37, ap_fifo, towers, pointer</column>
+<column name="towers_num_data_valid">in, 5, ap_fifo, towers, pointer</column>
+<column name="towers_fifo_cap">in, 5, ap_fifo, towers, pointer</column>
+<column name="towers_empty_n">in, 1, ap_fifo, towers, pointer</column>
+<column name="towers_read">out, 1, ap_fifo, towers, pointer</column>
+<column name="jets_din">out, 160, ap_fifo, jets, pointer</column>
+<column name="jets_num_data_valid">in, 5, ap_fifo, jets, pointer</column>
+<column name="jets_fifo_cap">in, 5, ap_fifo, jets, pointer</column>
+<column name="jets_full_n">in, 1, ap_fifo, jets, pointer</column>
+<column name="jets_write">out, 1, ap_fifo, jets, pointer</column>
 </table>
 </item>
 </section>

@@ -2,8 +2,8 @@ set moduleName Kernel_Connector_4x
 set isTopModule 1
 set isCombinational 0
 set isDatapathOnly 0
-set isPipelined 0
-set pipeline_type none
+set isPipelined 1
+set pipeline_type dataflow
 set FunctionProtocol ap_ctrl_chain
 set isOneStateSeq 0
 set ProfileFlag 0
@@ -28,14 +28,6 @@ set C_modelArgMapList {[
 # RTL Port declarations: 
 set portNum 26
 set portList { 
-	{ ap_clk sc_in sc_logic 1 clock -1 } 
-	{ ap_rst_n sc_in sc_logic 1 reset -1 active_low_sync } 
-	{ in_r_TDATA sc_in sc_lv 128 signal 0 } 
-	{ in_r_TVALID sc_in sc_logic 1 invld 0 } 
-	{ in_r_TREADY sc_out sc_logic 1 inacc 0 } 
-	{ out_r_TDATA sc_out sc_lv 160 signal 1 } 
-	{ out_r_TVALID sc_out sc_logic 1 outvld 1 } 
-	{ out_r_TREADY sc_in sc_logic 1 outacc 1 } 
 	{ s_axi_control_AWVALID sc_in sc_logic 1 signal -1 } 
 	{ s_axi_control_AWREADY sc_out sc_logic 1 signal -1 } 
 	{ s_axi_control_AWADDR sc_in sc_lv 4 signal -1 } 
@@ -53,7 +45,15 @@ set portList {
 	{ s_axi_control_BVALID sc_out sc_logic 1 signal -1 } 
 	{ s_axi_control_BREADY sc_in sc_logic 1 signal -1 } 
 	{ s_axi_control_BRESP sc_out sc_lv 2 signal -1 } 
+	{ ap_clk sc_in sc_logic 1 clock -1 } 
+	{ ap_rst_n sc_in sc_logic 1 reset -1 active_low_sync } 
 	{ interrupt sc_out sc_logic 1 signal -1 } 
+	{ in_r_TDATA sc_in sc_lv 128 signal 0 } 
+	{ out_r_TDATA sc_out sc_lv 160 signal 1 } 
+	{ in_r_TVALID sc_in sc_logic 1 invld 0 } 
+	{ in_r_TREADY sc_out sc_logic 1 inacc 0 } 
+	{ out_r_TVALID sc_out sc_logic 1 outvld 1 } 
+	{ out_r_TREADY sc_in sc_logic 1 outacc 1 } 
 }
 set NewPortList {[ 
 	{ "name": "s_axi_control_AWADDR", "direction": "in", "datatype": "sc_lv", "bitwidth":4, "type": "signal", "bundle":{"name": "control", "role": "AWADDR" },"address":[{"name":"Kernel_Connector_4x","role":"start","value":"0","valid_bit":"0"},{"name":"Kernel_Connector_4x","role":"continue","value":"0","valid_bit":"4"},{"name":"Kernel_Connector_4x","role":"auto_start","value":"0","valid_bit":"7"}] },
@@ -77,167 +77,102 @@ set NewPortList {[
  	{ "name": "ap_clk", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "clock", "bundle":{"name": "ap_clk", "role": "default" }} , 
  	{ "name": "ap_rst_n", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "reset", "bundle":{"name": "ap_rst_n", "role": "default" }} , 
  	{ "name": "in_r_TDATA", "direction": "in", "datatype": "sc_lv", "bitwidth":128, "type": "signal", "bundle":{"name": "in_r", "role": "TDATA" }} , 
+ 	{ "name": "out_r_TDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":160, "type": "signal", "bundle":{"name": "out_r", "role": "TDATA" }} , 
  	{ "name": "in_r_TVALID", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "invld", "bundle":{"name": "in_r", "role": "TVALID" }} , 
  	{ "name": "in_r_TREADY", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "inacc", "bundle":{"name": "in_r", "role": "TREADY" }} , 
- 	{ "name": "out_r_TDATA", "direction": "out", "datatype": "sc_lv", "bitwidth":160, "type": "signal", "bundle":{"name": "out_r", "role": "TDATA" }} , 
  	{ "name": "out_r_TVALID", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "out_r", "role": "TVALID" }} , 
  	{ "name": "out_r_TREADY", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "outacc", "bundle":{"name": "out_r", "role": "TREADY" }}  ]}
 
 set RtlHierarchyInfo {[
-	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "17", "19", "32", "51", "53", "54", "55", "56"],
+	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "5", "25", "51", "52", "53", "54"],
 		"CDFG" : "Kernel_Connector_4x",
 		"Protocol" : "ap_ctrl_chain",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "1", "ap_idle" : "1", "real_start" : "0",
-		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
+		"Pipeline" : "Dataflow", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "1",
 		"II" : "0",
 		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "-1", "EstimateLatencyMax" : "-1",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
-		"HasSubDataflow" : "0",
+		"HasSubDataflow" : "1",
 		"InDataflowNetwork" : "0",
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
+		"InputProcess" : [
+			{"ID" : "2", "Name" : "tower_unpack_U0"}],
+		"OutputProcess" : [
+			{"ID" : "25", "Name" : "overlapRemover_U0"}],
 		"Port" : [
 			{"Name" : "in_r", "Type" : "Axis", "Direction" : "I",
 				"SubConnect" : [
-					{"ID" : "15", "SubInstance" : "grp_tower_unpack_fu_94", "Port" : "in_r", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
+					{"ID" : "2", "SubInstance" : "tower_unpack_U0", "Port" : "in_r"}]},
 			{"Name" : "out_r", "Type" : "Axis", "Direction" : "O",
 				"SubConnect" : [
-					{"ID" : "51", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167", "Port" : "out_r", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
-			{"Name" : "cells_pt", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "cells_pt", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "17", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101", "Port" : "cells_pt", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cells_eta", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "cells_eta", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "17", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101", "Port" : "cells_eta", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cells_phi", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "cells_phi", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "17", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101", "Port" : "cells_phi", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cells_flags", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "cells_flags", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "17", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101", "Port" : "cells_flags", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cells_last", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "cells_last", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "17", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101", "Port" : "cells_last", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
+					{"ID" : "25", "SubInstance" : "overlapRemover_U0", "Port" : "out_r"}]},
 			{"Name" : "seeds_eta", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "seeds_eta", "Inst_start_state" : "6", "Inst_end_state" : "7"}]},
+					{"ID" : "5", "SubInstance" : "jetFinder_U0", "Port" : "seeds_eta"}]},
 			{"Name" : "seeds_phi", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "seeds_phi", "Inst_start_state" : "6", "Inst_end_state" : "7"}]},
-			{"Name" : "jets_pt", "Type" : "Memory", "Direction" : "IO",
+					{"ID" : "5", "SubInstance" : "jetFinder_U0", "Port" : "seeds_phi"}]},
+			{"Name" : "jets_pt_1", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "jets_pt", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "jets_pt", "Inst_start_state" : "8", "Inst_end_state" : "9"}]},
+					{"ID" : "5", "SubInstance" : "jetFinder_U0", "Port" : "jets_pt_1"}]},
+			{"Name" : "jets_eta_1", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "5", "SubInstance" : "jetFinder_U0", "Port" : "jets_eta_1"}]},
+			{"Name" : "jets_phi_1", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "5", "SubInstance" : "jetFinder_U0", "Port" : "jets_phi_1"}]},
+			{"Name" : "jets_flags_1", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "5", "SubInstance" : "jetFinder_U0", "Port" : "jets_flags_1"}]},
+			{"Name" : "jets_last", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "5", "SubInstance" : "jetFinder_U0", "Port" : "jets_last"}]},
 			{"Name" : "jets_eta", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "jets_eta", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "jets_eta", "Inst_start_state" : "8", "Inst_end_state" : "9"}]},
+					{"ID" : "25", "SubInstance" : "overlapRemover_U0", "Port" : "jets_eta"}]},
 			{"Name" : "jets_phi", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "jets_phi", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "jets_phi", "Inst_start_state" : "8", "Inst_end_state" : "9"}]},
+					{"ID" : "25", "SubInstance" : "overlapRemover_U0", "Port" : "jets_phi"}]},
+			{"Name" : "jets_pt", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "25", "SubInstance" : "overlapRemover_U0", "Port" : "jets_pt"}]},
 			{"Name" : "jets_flags", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "19", "SubInstance" : "grp_jetFinder_fu_117", "Port" : "jets_flags", "Inst_start_state" : "6", "Inst_end_state" : "7"},
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "jets_flags", "Inst_start_state" : "8", "Inst_end_state" : "9"}]},
-			{"Name" : "cleanJets_eta", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "cleanJets_eta", "Inst_start_state" : "8", "Inst_end_state" : "9"},
-					{"ID" : "51", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167", "Port" : "cleanJets_eta", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
-			{"Name" : "cleanJets_phi", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "cleanJets_phi", "Inst_start_state" : "8", "Inst_end_state" : "9"},
-					{"ID" : "51", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167", "Port" : "cleanJets_phi", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
-			{"Name" : "cleanJets_pt", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "cleanJets_pt", "Inst_start_state" : "8", "Inst_end_state" : "9"},
-					{"ID" : "51", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167", "Port" : "cleanJets_pt", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
-			{"Name" : "cleanJets_flags", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "cleanJets_flags", "Inst_start_state" : "8", "Inst_end_state" : "9"},
-					{"ID" : "51", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167", "Port" : "cleanJets_flags", "Inst_start_state" : "10", "Inst_end_state" : "11"}]},
-			{"Name" : "cleanJets_last", "Type" : "Memory", "Direction" : "IO",
-				"SubConnect" : [
-					{"ID" : "32", "SubInstance" : "grp_overlapRemover_fu_144", "Port" : "cleanJets_last", "Inst_start_state" : "8", "Inst_end_state" : "9"},
-					{"ID" : "51", "SubInstance" : "grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167", "Port" : "cleanJets_last", "Inst_start_state" : "10", "Inst_end_state" : "11"}]}]},
-	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cells_pt_U", "Parent" : "0"},
-	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cells_eta_U", "Parent" : "0"},
-	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cells_phi_U", "Parent" : "0"},
-	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cells_flags_U", "Parent" : "0"},
-	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cells_last_U", "Parent" : "0"},
-	{"ID" : "6", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.jets_pt_U", "Parent" : "0"},
-	{"ID" : "7", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.jets_eta_U", "Parent" : "0"},
-	{"ID" : "8", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.jets_phi_U", "Parent" : "0"},
-	{"ID" : "9", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.jets_flags_U", "Parent" : "0"},
-	{"ID" : "10", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cleanJets_eta_U", "Parent" : "0"},
-	{"ID" : "11", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cleanJets_phi_U", "Parent" : "0"},
-	{"ID" : "12", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cleanJets_pt_U", "Parent" : "0"},
-	{"ID" : "13", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cleanJets_flags_U", "Parent" : "0"},
-	{"ID" : "14", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.cleanJets_last_U", "Parent" : "0"},
-	{"ID" : "15", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_tower_unpack_fu_94", "Parent" : "0", "Child" : ["16"],
+					{"ID" : "25", "SubInstance" : "overlapRemover_U0", "Port" : "jets_flags"}]}]},
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.control_s_axi_U", "Parent" : "0"},
+	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.tower_unpack_U0", "Parent" : "0", "Child" : ["3", "4"],
 		"CDFG" : "tower_unpack",
 		"Protocol" : "ap_ctrl_hs",
-		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
+		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "1", "ap_idle" : "1", "real_start" : "1",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "2", "EstimateLatencyMax" : "8194",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "3", "EstimateLatencyMax" : "8195",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
 		"HasSubDataflow" : "0",
-		"InDataflowNetwork" : "0",
+		"InDataflowNetwork" : "1",
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
 		"Port" : [
 			{"Name" : "in_r", "Type" : "Axis", "Direction" : "I",
 				"BlockSignal" : [
 					{"Name" : "in_r_TDATA_blk_n", "Type" : "RtlSignal"}]},
-			{"Name" : "towers", "Type" : "Fifo", "Direction" : "O",
+			{"Name" : "towers", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["5"], "DependentChan" : "51", "DependentChanDepth" : "16", "DependentChanType" : "0",
 				"BlockSignal" : [
 					{"Name" : "towers_blk_n", "Type" : "RtlSignal"}]}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_7_1", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "16", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_tower_unpack_fu_94.flow_control_loop_pipe_sequential_init_U", "Parent" : "15"},
-	{"ID" : "17", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101", "Parent" : "0", "Child" : ["18"],
-		"CDFG" : "Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1",
-		"Protocol" : "ap_ctrl_hs",
-		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
-		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
-		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "2", "EstimateLatencyMax" : "8193",
-		"Combinational" : "0",
-		"Datapath" : "0",
-		"ClockEnable" : "0",
-		"HasSubDataflow" : "0",
-		"InDataflowNetwork" : "0",
-		"HasNonBlockingOperation" : "0",
-		"IsBlackBox" : "0",
-		"Port" : [
-			{"Name" : "towers", "Type" : "Fifo", "Direction" : "I",
-				"BlockSignal" : [
-					{"Name" : "towers_blk_n", "Type" : "RtlSignal"}]},
-			{"Name" : "count_11_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "cells_pt", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cells_eta", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cells_phi", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cells_flags", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cells_last", "Type" : "Memory", "Direction" : "O"}],
-		"Loop" : [
-			{"Name" : "VITIS_LOOP_6_1", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "18", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101.flow_control_loop_pipe_sequential_init_U", "Parent" : "17"},
-	{"ID" : "19", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117", "Parent" : "0", "Child" : ["20", "21", "22", "23", "24", "26", "28", "30"],
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "1"}}]},
+	{"ID" : "3", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.tower_unpack_U0.flow_control_loop_pipe_U", "Parent" : "2"},
+	{"ID" : "4", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.tower_unpack_U0.regslice_both_in_r_U", "Parent" : "2"},
+	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0", "Parent" : "0", "Child" : ["6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "17", "19", "21", "23"],
 		"CDFG" : "jetFinder",
 		"Protocol" : "ap_ctrl_hs",
-		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
+		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "1", "ap_idle" : "1", "real_start" : "1",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
 		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "-1", "EstimateLatencyMax" : "-1",
@@ -245,46 +180,56 @@ set RtlHierarchyInfo {[
 		"Datapath" : "0",
 		"ClockEnable" : "0",
 		"HasSubDataflow" : "0",
-		"InDataflowNetwork" : "0",
+		"InDataflowNetwork" : "1",
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
+		"StartSource" : "2",
+		"StartFifo" : "start_for_jetFinder_U0_U",
 		"Port" : [
-			{"Name" : "numCells", "Type" : "None", "Direction" : "I"},
-			{"Name" : "cells_eta", "Type" : "Memory", "Direction" : "I",
+			{"Name" : "towers", "Type" : "Fifo", "Direction" : "I", "DependentProc" : ["2"], "DependentChan" : "51", "DependentChanDepth" : "16", "DependentChanType" : "0",
 				"SubConnect" : [
-					{"ID" : "26", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252", "Port" : "cells_eta", "Inst_start_state" : "3", "Inst_end_state" : "4"}]},
-			{"Name" : "cells_phi", "Type" : "Memory", "Direction" : "I",
+					{"ID" : "17", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278", "Port" : "towers", "Inst_start_state" : "3", "Inst_end_state" : "4"}]},
+			{"Name" : "jets", "Type" : "Fifo", "Direction" : "O", "DependentProc" : ["25"], "DependentChan" : "52", "DependentChanDepth" : "16", "DependentChanType" : "0",
+				"BlockSignal" : [
+					{"Name" : "jets_blk_n", "Type" : "RtlSignal"}],
 				"SubConnect" : [
-					{"ID" : "26", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252", "Port" : "cells_phi", "Inst_start_state" : "3", "Inst_end_state" : "4"}]},
-			{"Name" : "cells_pt", "Type" : "Memory", "Direction" : "I",
-				"SubConnect" : [
-					{"ID" : "26", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252", "Port" : "cells_pt", "Inst_start_state" : "3", "Inst_end_state" : "4"}]},
-			{"Name" : "cells_flags", "Type" : "Memory", "Direction" : "I",
-				"SubConnect" : [
-					{"ID" : "26", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252", "Port" : "cells_flags", "Inst_start_state" : "3", "Inst_end_state" : "4"}]},
-			{"Name" : "cells_last", "Type" : "Memory", "Direction" : "I",
-				"SubConnect" : [
-					{"ID" : "26", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252", "Port" : "cells_last", "Inst_start_state" : "3", "Inst_end_state" : "4"}]},
+					{"ID" : "23", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329", "Port" : "jets", "Inst_start_state" : "14", "Inst_end_state" : "15"}]},
 			{"Name" : "seeds_eta", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "28", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269", "Port" : "seeds_eta", "Inst_start_state" : "6", "Inst_end_state" : "7"}]},
+					{"ID" : "19", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286", "Port" : "seeds_eta", "Inst_start_state" : "7", "Inst_end_state" : "8"}]},
 			{"Name" : "seeds_phi", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "28", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269", "Port" : "seeds_phi", "Inst_start_state" : "6", "Inst_end_state" : "7"}]},
-			{"Name" : "jets_pt", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "jets_eta", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "jets_phi", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "jets_flags", "Type" : "Memory", "Direction" : "O"}],
+					{"ID" : "19", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286", "Port" : "seeds_phi", "Inst_start_state" : "7", "Inst_end_state" : "8"}]},
+			{"Name" : "jets_pt_1", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "23", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329", "Port" : "jets_pt_1", "Inst_start_state" : "14", "Inst_end_state" : "15"}]},
+			{"Name" : "jets_eta_1", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "23", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329", "Port" : "jets_eta_1", "Inst_start_state" : "14", "Inst_end_state" : "15"}]},
+			{"Name" : "jets_phi_1", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "23", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329", "Port" : "jets_phi_1", "Inst_start_state" : "14", "Inst_end_state" : "15"}]},
+			{"Name" : "jets_flags_1", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "23", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329", "Port" : "jets_flags_1", "Inst_start_state" : "14", "Inst_end_state" : "15"}]},
+			{"Name" : "jets_last", "Type" : "Memory", "Direction" : "IO",
+				"SubConnect" : [
+					{"ID" : "23", "SubInstance" : "grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329", "Port" : "jets_last", "Inst_start_state" : "14", "Inst_end_state" : "15"}]}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_57_1", "PipelineType" : "no",
-				"LoopDec" : {"FSMBitwidth" : "13", "FirstState" : "ap_ST_fsm_state5", "LastState" : ["ap_ST_fsm_state7"], "QuitState" : ["ap_ST_fsm_state5"], "PreState" : ["ap_ST_fsm_state4"], "PostState" : ["ap_ST_fsm_state13", "ap_ST_fsm_state8"], "OneDepthLoop" : "0", "OneStateBlock": ""}},
-			{"Name" : "VITIS_LOOP_77_1", "PipelineType" : "no",
-				"LoopDec" : {"FSMBitwidth" : "13", "FirstState" : "ap_ST_fsm_state8", "LastState" : ["ap_ST_fsm_state12"], "QuitState" : ["ap_ST_fsm_state8"], "PreState" : ["ap_ST_fsm_state5"], "PostState" : ["ap_ST_fsm_state13"], "OneDepthLoop" : "0", "OneStateBlock": ""}}]},
-	{"ID" : "20", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.seeds_eta_U", "Parent" : "19"},
-	{"ID" : "21", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.seeds_phi_U", "Parent" : "19"},
-	{"ID" : "22", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.A_U", "Parent" : "19"},
-	{"ID" : "23", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.F_U", "Parent" : "19"},
-	{"ID" : "24", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244", "Parent" : "19", "Child" : ["25"],
+			{"Name" : "VITIS_LOOP_63_1", "PipelineType" : "no",
+				"LoopDec" : {"FSMBitwidth" : "15", "FirstState" : "ap_ST_fsm_state6", "LastState" : ["ap_ST_fsm_state8"], "QuitState" : ["ap_ST_fsm_state6"], "PreState" : ["ap_ST_fsm_state5"], "PostState" : ["ap_ST_fsm_state9"], "OneDepthLoop" : "0", "OneStateBlock": ""}},
+			{"Name" : "VITIS_LOOP_83_1", "PipelineType" : "no",
+				"LoopDec" : {"FSMBitwidth" : "15", "FirstState" : "ap_ST_fsm_state9", "LastState" : ["ap_ST_fsm_state13"], "QuitState" : ["ap_ST_fsm_state9"], "PreState" : ["ap_ST_fsm_state6"], "PostState" : ["ap_ST_fsm_state14", "ap_ST_fsm_state15"], "OneDepthLoop" : "0", "OneStateBlock": ""}}]},
+	{"ID" : "6", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.seeds_eta_U", "Parent" : "5"},
+	{"ID" : "7", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.seeds_phi_U", "Parent" : "5"},
+	{"ID" : "8", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.jets_pt_1_U", "Parent" : "5"},
+	{"ID" : "9", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.jets_eta_1_U", "Parent" : "5"},
+	{"ID" : "10", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.jets_phi_1_U", "Parent" : "5"},
+	{"ID" : "11", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.jets_flags_1_U", "Parent" : "5"},
+	{"ID" : "12", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.jets_last_U", "Parent" : "5"},
+	{"ID" : "13", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.A_U", "Parent" : "5"},
+	{"ID" : "14", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.F_U", "Parent" : "5"},
+	{"ID" : "15", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270", "Parent" : "5", "Child" : ["16"],
 		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
@@ -304,14 +249,14 @@ set RtlHierarchyInfo {[
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_13_1_VITIS_LOOP_14_2", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_state1", "FirstStateIter" : "", "FirstStateBlock" : "ap_ST_fsm_state1_blk", "LastState" : "ap_ST_fsm_state1", "LastStateIter" : "", "LastStateBlock" : "ap_ST_fsm_state1_blk", "QuitState" : "ap_ST_fsm_state1", "QuitStateIter" : "", "QuitStateBlock" : "ap_ST_fsm_state1_blk", "OneDepthLoop" : "1", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "25", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_244.flow_control_loop_pipe_sequential_init_U", "Parent" : "24"},
-	{"ID" : "26", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252", "Parent" : "19", "Child" : ["27"],
-		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_20_3",
+	{"ID" : "16", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270.flow_control_loop_pipe_sequential_init_U", "Parent" : "15"},
+	{"ID" : "17", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278", "Parent" : "5", "Child" : ["18"],
+		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_22_3",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "-1", "EstimateLatencyMax" : "-1",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "2", "EstimateLatencyMax" : "16386",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -320,20 +265,17 @@ set RtlHierarchyInfo {[
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
 		"Port" : [
-			{"Name" : "numCells", "Type" : "None", "Direction" : "I"},
+			{"Name" : "towers", "Type" : "Fifo", "Direction" : "I",
+				"BlockSignal" : [
+					{"Name" : "towers_blk_n", "Type" : "RtlSignal"}]},
 			{"Name" : "A", "Type" : "Memory", "Direction" : "IO"},
-			{"Name" : "F", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cells_eta", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cells_phi", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cells_pt", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cells_flags", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cells_last", "Type" : "Memory", "Direction" : "I"}],
+			{"Name" : "F", "Type" : "Memory", "Direction" : "O"}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_20_3", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "3", "FirstState" : "ap_ST_fsm_state1", "FirstStateIter" : "", "FirstStateBlock" : "ap_ST_fsm_state1_blk", "LastState" : "ap_ST_fsm_state3", "LastStateIter" : "", "LastStateBlock" : "ap_ST_fsm_state3_blk", "QuitState" : "ap_ST_fsm_state3", "QuitStateIter" : "", "QuitStateBlock" : "ap_ST_fsm_state3_blk", "OneDepthLoop" : "1", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "27", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_20_3_fu_252.flow_control_loop_pipe_sequential_init_U", "Parent" : "26"},
-	{"ID" : "28", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269", "Parent" : "19", "Child" : ["29"],
-		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_58_2",
+			{"Name" : "VITIS_LOOP_22_3", "PipelineType" : "UPC",
+				"LoopDec" : {"FSMBitwidth" : "2", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "18", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278.flow_control_loop_pipe_sequential_init_U", "Parent" : "17"},
+	{"ID" : "19", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286", "Parent" : "5", "Child" : ["20"],
+		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_64_2",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
@@ -352,18 +294,18 @@ set RtlHierarchyInfo {[
 			{"Name" : "A", "Type" : "Memory", "Direction" : "I"},
 			{"Name" : "empty_32", "Type" : "None", "Direction" : "I"},
 			{"Name" : "empty", "Type" : "None", "Direction" : "I"},
-			{"Name" : "zext_ln47_1", "Type" : "None", "Direction" : "I"},
-			{"Name" : "zext_ln36", "Type" : "None", "Direction" : "I"},
-			{"Name" : "zext_ln47_2", "Type" : "None", "Direction" : "I"},
-			{"Name" : "count_4_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "zext_ln53_1", "Type" : "None", "Direction" : "I"},
+			{"Name" : "zext_ln42", "Type" : "None", "Direction" : "I"},
+			{"Name" : "zext_ln53_2", "Type" : "None", "Direction" : "I"},
+			{"Name" : "count_5_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "seeds_eta", "Type" : "Memory", "Direction" : "O"},
 			{"Name" : "seeds_phi", "Type" : "Memory", "Direction" : "O"}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_58_2", "PipelineType" : "UPC",
+			{"Name" : "VITIS_LOOP_64_2", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "29", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_58_2_fu_269.flow_control_loop_pipe_sequential_init_U", "Parent" : "28"},
-	{"ID" : "30", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286", "Parent" : "19", "Child" : ["31"],
-		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_82_2",
+	{"ID" : "20", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286.flow_control_loop_pipe_sequential_init_U", "Parent" : "19"},
+	{"ID" : "21", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303", "Parent" : "5", "Child" : ["22"],
+		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_88_2",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
@@ -377,34 +319,62 @@ set RtlHierarchyInfo {[
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
 		"Port" : [
-			{"Name" : "sext_ln82_cast", "Type" : "None", "Direction" : "I"},
+			{"Name" : "sext_ln88_cast", "Type" : "None", "Direction" : "I"},
 			{"Name" : "phiC", "Type" : "None", "Direction" : "I"},
 			{"Name" : "A", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "sext_ln87_4", "Type" : "None", "Direction" : "I"},
-			{"Name" : "sext_ln87_5", "Type" : "None", "Direction" : "I"},
-			{"Name" : "sext_ln87_6", "Type" : "None", "Direction" : "I"},
-			{"Name" : "sext_ln87_7", "Type" : "None", "Direction" : "I"},
+			{"Name" : "sext_ln93_4", "Type" : "None", "Direction" : "I"},
+			{"Name" : "sext_ln93_5", "Type" : "None", "Direction" : "I"},
+			{"Name" : "sext_ln93_6", "Type" : "None", "Direction" : "I"},
+			{"Name" : "sext_ln93_7", "Type" : "None", "Direction" : "I"},
 			{"Name" : "empty_29", "Type" : "None", "Direction" : "I"},
 			{"Name" : "zext_ln3", "Type" : "None", "Direction" : "I"},
-			{"Name" : "phi_assign_13_cast", "Type" : "None", "Direction" : "I"},
+			{"Name" : "phi_assign_12_cast", "Type" : "None", "Direction" : "I"},
 			{"Name" : "empty_30", "Type" : "None", "Direction" : "I"},
-			{"Name" : "phi_assign_16_cast45", "Type" : "None", "Direction" : "I"},
+			{"Name" : "phi_assign_15_cast21", "Type" : "None", "Direction" : "I"},
 			{"Name" : "sext_ln3", "Type" : "None", "Direction" : "I"},
 			{"Name" : "empty_31", "Type" : "None", "Direction" : "I"},
-			{"Name" : "phi_assign_19_cast46", "Type" : "None", "Direction" : "I"},
+			{"Name" : "phi_assign_18_cast22", "Type" : "None", "Direction" : "I"},
 			{"Name" : "sext_ln3_1", "Type" : "None", "Direction" : "I"},
 			{"Name" : "empty", "Type" : "None", "Direction" : "I"},
-			{"Name" : "phi_assign_22_cast47", "Type" : "None", "Direction" : "I"},
+			{"Name" : "phi_assign_21_cast23", "Type" : "None", "Direction" : "I"},
 			{"Name" : "sext_ln3_2", "Type" : "None", "Direction" : "I"},
 			{"Name" : "sum_out", "Type" : "Vld", "Direction" : "O"}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_82_2", "PipelineType" : "UPC",
+			{"Name" : "VITIS_LOOP_88_2", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "31", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_jetFinder_fu_117.grp_jetFinder_Pipeline_VITIS_LOOP_82_2_fu_286.flow_control_loop_pipe_sequential_init_U", "Parent" : "30"},
-	{"ID" : "32", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144", "Parent" : "0", "Child" : ["33", "45"],
+	{"ID" : "22", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303.flow_control_loop_pipe_sequential_init_U", "Parent" : "21"},
+	{"ID" : "23", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329", "Parent" : "5", "Child" : ["24"],
+		"CDFG" : "jetFinder_Pipeline_VITIS_LOOP_138_1",
+		"Protocol" : "ap_ctrl_hs",
+		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
+		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
+		"II" : "0",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "-1", "EstimateLatencyMax" : "-1",
+		"Combinational" : "0",
+		"Datapath" : "0",
+		"ClockEnable" : "0",
+		"HasSubDataflow" : "0",
+		"InDataflowNetwork" : "0",
+		"HasNonBlockingOperation" : "0",
+		"IsBlackBox" : "0",
+		"Port" : [
+			{"Name" : "count_10", "Type" : "None", "Direction" : "I"},
+			{"Name" : "jets", "Type" : "Fifo", "Direction" : "O",
+				"BlockSignal" : [
+					{"Name" : "jets_blk_n", "Type" : "RtlSignal"}]},
+			{"Name" : "jets_eta_1", "Type" : "Memory", "Direction" : "I"},
+			{"Name" : "jets_phi_1", "Type" : "Memory", "Direction" : "I"},
+			{"Name" : "jets_pt_1", "Type" : "Memory", "Direction" : "I"},
+			{"Name" : "jets_flags_1", "Type" : "Memory", "Direction" : "I"},
+			{"Name" : "jets_last", "Type" : "Memory", "Direction" : "I"}],
+		"Loop" : [
+			{"Name" : "VITIS_LOOP_138_1", "PipelineType" : "UPC",
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "24", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.jetFinder_U0.grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329.flow_control_loop_pipe_sequential_init_U", "Parent" : "23"},
+	{"ID" : "25", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0", "Parent" : "0", "Child" : ["26", "27", "28", "29", "30", "32", "44", "50"],
 		"CDFG" : "overlapRemover",
 		"Protocol" : "ap_ctrl_hs",
-		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
+		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "1", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
 		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "-1", "EstimateLatencyMax" : "-1",
@@ -412,48 +382,50 @@ set RtlHierarchyInfo {[
 		"Datapath" : "0",
 		"ClockEnable" : "0",
 		"HasSubDataflow" : "0",
-		"InDataflowNetwork" : "0",
+		"InDataflowNetwork" : "1",
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
+		"StartSource" : "5",
+		"StartFifo" : "start_for_overlapRemover_U0_U",
 		"Port" : [
-			{"Name" : "numJets", "Type" : "None", "Direction" : "I"},
-			{"Name" : "jets_eta", "Type" : "Memory", "Direction" : "I",
+			{"Name" : "jets", "Type" : "Fifo", "Direction" : "I", "DependentProc" : ["5"], "DependentChan" : "52", "DependentChanDepth" : "16", "DependentChanType" : "0",
 				"SubConnect" : [
-					{"ID" : "33", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260", "Port" : "jets_eta", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
-			{"Name" : "jets_phi", "Type" : "Memory", "Direction" : "I",
+					{"ID" : "30", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276", "Port" : "jets", "Inst_start_state" : "1", "Inst_end_state" : "2"}]},
+			{"Name" : "out_r", "Type" : "Axis", "Direction" : "O",
+				"BlockSignal" : [
+					{"Name" : "out_r_TDATA_blk_n", "Type" : "RtlSignal"}],
 				"SubConnect" : [
-					{"ID" : "33", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260", "Port" : "jets_phi", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
-			{"Name" : "jets_pt", "Type" : "Memory", "Direction" : "I",
+					{"ID" : "44", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330", "Port" : "out_r", "Inst_start_state" : "6", "Inst_end_state" : "7"}]},
+			{"Name" : "jets_eta", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "33", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260", "Port" : "jets_pt", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
-			{"Name" : "jets_flags", "Type" : "Memory", "Direction" : "I",
+					{"ID" : "32", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291", "Port" : "jets_eta", "Inst_start_state" : "4", "Inst_end_state" : "5"},
+					{"ID" : "30", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276", "Port" : "jets_eta", "Inst_start_state" : "1", "Inst_end_state" : "2"}]},
+			{"Name" : "jets_phi", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "33", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260", "Port" : "jets_flags", "Inst_start_state" : "2", "Inst_end_state" : "3"}]},
-			{"Name" : "cleanJets_eta", "Type" : "Memory", "Direction" : "O",
+					{"ID" : "32", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291", "Port" : "jets_phi", "Inst_start_state" : "4", "Inst_end_state" : "5"},
+					{"ID" : "30", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276", "Port" : "jets_phi", "Inst_start_state" : "1", "Inst_end_state" : "2"}]},
+			{"Name" : "jets_pt", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "45", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299", "Port" : "cleanJets_eta", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cleanJets_phi", "Type" : "Memory", "Direction" : "O",
+					{"ID" : "32", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291", "Port" : "jets_pt", "Inst_start_state" : "4", "Inst_end_state" : "5"},
+					{"ID" : "30", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276", "Port" : "jets_pt", "Inst_start_state" : "1", "Inst_end_state" : "2"}]},
+			{"Name" : "jets_flags", "Type" : "Memory", "Direction" : "IO",
 				"SubConnect" : [
-					{"ID" : "45", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299", "Port" : "cleanJets_phi", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cleanJets_pt", "Type" : "Memory", "Direction" : "O",
-				"SubConnect" : [
-					{"ID" : "45", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299", "Port" : "cleanJets_pt", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cleanJets_flags", "Type" : "Memory", "Direction" : "O",
-				"SubConnect" : [
-					{"ID" : "45", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299", "Port" : "cleanJets_flags", "Inst_start_state" : "4", "Inst_end_state" : "5"}]},
-			{"Name" : "cleanJets_last", "Type" : "Memory", "Direction" : "O",
-				"SubConnect" : [
-					{"ID" : "45", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299", "Port" : "cleanJets_last", "Inst_start_state" : "4", "Inst_end_state" : "5"}]}],
+					{"ID" : "32", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291", "Port" : "jets_flags", "Inst_start_state" : "4", "Inst_end_state" : "5"},
+					{"ID" : "30", "SubInstance" : "grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276", "Port" : "jets_flags", "Inst_start_state" : "1", "Inst_end_state" : "2"}]}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_24_1", "PipelineType" : "no",
-				"LoopDec" : {"FSMBitwidth" : "5", "FirstState" : "ap_ST_fsm_state2", "LastState" : ["ap_ST_fsm_state4"], "QuitState" : ["ap_ST_fsm_state4"], "PreState" : ["ap_ST_fsm_state1"], "PostState" : ["ap_ST_fsm_state5"], "OneDepthLoop" : "0", "OneStateBlock": ""}}]},
-	{"ID" : "33", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260", "Parent" : "32", "Child" : ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"],
-		"CDFG" : "overlapRemover_Pipeline_VITIS_LOOP_34_2",
+			{"Name" : "VITIS_LOOP_38_2", "PipelineType" : "no",
+				"LoopDec" : {"FSMBitwidth" : "9", "FirstState" : "ap_ST_fsm_state4", "LastState" : ["ap_ST_fsm_state6"], "QuitState" : ["ap_ST_fsm_state6"], "PreState" : ["ap_ST_fsm_state3"], "PostState" : ["ap_ST_fsm_state7", "ap_ST_fsm_state8"], "OneDepthLoop" : "0", "OneStateBlock": ""}}]},
+	{"ID" : "26", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.jets_eta_U", "Parent" : "25"},
+	{"ID" : "27", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.jets_phi_U", "Parent" : "25"},
+	{"ID" : "28", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.jets_pt_U", "Parent" : "25"},
+	{"ID" : "29", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.jets_flags_U", "Parent" : "25"},
+	{"ID" : "30", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276", "Parent" : "25", "Child" : ["31"],
+		"CDFG" : "overlapRemover_Pipeline_VITIS_LOOP_25_1",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "-1", "EstimateLatencyMax" : "-1",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "2", "EstimateLatencyMax" : "1570",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -462,7 +434,34 @@ set RtlHierarchyInfo {[
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
 		"Port" : [
-			{"Name" : "numJets", "Type" : "None", "Direction" : "I"},
+			{"Name" : "jets", "Type" : "Fifo", "Direction" : "I",
+				"BlockSignal" : [
+					{"Name" : "jets_blk_n", "Type" : "RtlSignal"}]},
+			{"Name" : "k_2_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "jets_eta", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "jets_phi", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "jets_pt", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "jets_flags", "Type" : "Memory", "Direction" : "O"}],
+		"Loop" : [
+			{"Name" : "VITIS_LOOP_25_1", "PipelineType" : "UPC",
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_state1", "FirstStateIter" : "", "FirstStateBlock" : "ap_ST_fsm_state1_blk", "LastState" : "ap_ST_fsm_state1", "LastStateIter" : "", "LastStateBlock" : "ap_ST_fsm_state1_blk", "QuitState" : "ap_ST_fsm_state1", "QuitStateIter" : "", "QuitStateBlock" : "ap_ST_fsm_state1_blk", "OneDepthLoop" : "1", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "31", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276.flow_control_loop_pipe_sequential_init_U", "Parent" : "30"},
+	{"ID" : "32", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291", "Parent" : "25", "Child" : ["33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43"],
+		"CDFG" : "overlapRemover_Pipeline_VITIS_LOOP_48_3",
+		"Protocol" : "ap_ctrl_hs",
+		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
+		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
+		"II" : "0",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "3", "EstimateLatencyMax" : "1571",
+		"Combinational" : "0",
+		"Datapath" : "0",
+		"ClockEnable" : "0",
+		"HasSubDataflow" : "0",
+		"InDataflowNetwork" : "0",
+		"HasNonBlockingOperation" : "0",
+		"IsBlackBox" : "0",
+		"Port" : [
+			{"Name" : "numJets_0120", "Type" : "None", "Direction" : "I"},
 			{"Name" : "count", "Type" : "None", "Direction" : "I"},
 			{"Name" : "kept_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "kept_phi", "Type" : "None", "Direction" : "I"},
@@ -485,18 +484,18 @@ set RtlHierarchyInfo {[
 			{"Name" : "kept_eta_9", "Type" : "None", "Direction" : "I"},
 			{"Name" : "kept_phi_9", "Type" : "None", "Direction" : "I"},
 			{"Name" : "found_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "best_eta_2_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "best_phi_2_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "best_pt_2_out", "Type" : "Vld", "Direction" : "O"},
-			{"Name" : "best_flags_2_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "best_flags_1_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "best_pt_1_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "best_phi_1_out", "Type" : "Vld", "Direction" : "O"},
+			{"Name" : "best_eta_1_out", "Type" : "Vld", "Direction" : "O"},
 			{"Name" : "jets_eta", "Type" : "Memory", "Direction" : "I"},
 			{"Name" : "jets_phi", "Type" : "Memory", "Direction" : "I"},
 			{"Name" : "jets_pt", "Type" : "Memory", "Direction" : "I"},
 			{"Name" : "jets_flags", "Type" : "Memory", "Direction" : "I"}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_34_2", "PipelineType" : "UPC",
+			{"Name" : "VITIS_LOOP_48_3", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter2", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter2", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "34", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_overlaps_fu_473", "Parent" : "33",
+	{"ID" : "33", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_overlaps_fu_481", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -515,7 +514,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "35", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_4_overlaps_fu_483", "Parent" : "33",
+	{"ID" : "34", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_7_overlaps_fu_491", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -534,7 +533,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "36", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_5_overlaps_fu_493", "Parent" : "33",
+	{"ID" : "35", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_8_overlaps_fu_501", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -553,7 +552,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "37", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_6_overlaps_fu_503", "Parent" : "33",
+	{"ID" : "36", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_9_overlaps_fu_511", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -572,7 +571,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "38", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_7_overlaps_fu_513", "Parent" : "33",
+	{"ID" : "37", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_s_overlaps_fu_521", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -591,7 +590,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "39", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_8_overlaps_fu_523", "Parent" : "33",
+	{"ID" : "38", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_1_overlaps_fu_531", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -610,7 +609,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "40", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_s_overlaps_fu_533", "Parent" : "33",
+	{"ID" : "39", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_2_overlaps_fu_541", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -629,7 +628,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "41", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_1_overlaps_fu_543", "Parent" : "33",
+	{"ID" : "40", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_3_overlaps_fu_551", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -648,7 +647,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "42", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_2_overlaps_fu_553", "Parent" : "33",
+	{"ID" : "41", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_4_overlaps_fu_561", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -667,7 +666,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "43", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.tmp_3_overlaps_fu_563", "Parent" : "33",
+	{"ID" : "42", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.tmp_5_overlaps_fu_571", "Parent" : "32",
 		"CDFG" : "overlaps",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "0", "ap_start" : "0", "ap_ready" : "1", "ap_done" : "0", "ap_continue" : "0", "ap_idle" : "0", "real_start" : "0",
@@ -686,9 +685,9 @@ set RtlHierarchyInfo {[
 			{"Name" : "a_phi", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_eta", "Type" : "None", "Direction" : "I"},
 			{"Name" : "b_phi", "Type" : "None", "Direction" : "I"}]},
-	{"ID" : "44", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260.flow_control_loop_pipe_sequential_init_U", "Parent" : "33"},
-	{"ID" : "45", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299", "Parent" : "32", "Child" : ["46", "47", "48", "49", "50"],
-		"CDFG" : "overlapRemover_Pipeline_VITIS_LOOP_58_4",
+	{"ID" : "43", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291.flow_control_loop_pipe_sequential_init_U", "Parent" : "32"},
+	{"ID" : "44", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330", "Parent" : "25", "Child" : ["45", "46", "47", "48", "49"],
+		"CDFG" : "overlapRemover_Pipeline_VITIS_LOOP_83_5",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
@@ -702,7 +701,7 @@ set RtlHierarchyInfo {[
 		"HasNonBlockingOperation" : "0",
 		"IsBlackBox" : "0",
 		"Port" : [
-			{"Name" : "count_2", "Type" : "None", "Direction" : "I"},
+			{"Name" : "count_1", "Type" : "None", "Direction" : "I"},
 			{"Name" : "kept_eta_21", "Type" : "None", "Direction" : "I"},
 			{"Name" : "kept_eta_22", "Type" : "None", "Direction" : "I"},
 			{"Name" : "kept_eta_23", "Type" : "None", "Direction" : "I"},
@@ -744,155 +743,116 @@ set RtlHierarchyInfo {[
 			{"Name" : "kept_flags_29", "Type" : "None", "Direction" : "I"},
 			{"Name" : "kept_flags_30", "Type" : "None", "Direction" : "I"},
 			{"Name" : "sub", "Type" : "None", "Direction" : "I"},
-			{"Name" : "cleanJets_eta", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cleanJets_phi", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cleanJets_pt", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cleanJets_flags", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "cleanJets_last", "Type" : "Memory", "Direction" : "O"}],
-		"Loop" : [
-			{"Name" : "VITIS_LOOP_58_4", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_state1", "FirstStateIter" : "", "FirstStateBlock" : "ap_ST_fsm_state1_blk", "LastState" : "ap_ST_fsm_state1", "LastStateIter" : "", "LastStateBlock" : "ap_ST_fsm_state1_blk", "QuitState" : "ap_ST_fsm_state1", "QuitStateIter" : "", "QuitStateBlock" : "ap_ST_fsm_state1_blk", "OneDepthLoop" : "1", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "46", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299.sparsemux_21_4_32_1_1_U100", "Parent" : "45"},
-	{"ID" : "47", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299.sparsemux_21_4_32_1_1_U101", "Parent" : "45"},
-	{"ID" : "48", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299.sparsemux_21_4_32_1_1_U102", "Parent" : "45"},
-	{"ID" : "49", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299.sparsemux_21_4_32_1_1_U103", "Parent" : "45"},
-	{"ID" : "50", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.grp_overlapRemover_fu_144.grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299.flow_control_loop_pipe_sequential_init_U", "Parent" : "45"},
-	{"ID" : "51", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167", "Parent" : "0", "Child" : ["52"],
-		"CDFG" : "Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1",
-		"Protocol" : "ap_ctrl_hs",
-		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
-		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
-		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "-1", "EstimateLatencyMax" : "-1",
-		"Combinational" : "0",
-		"Datapath" : "0",
-		"ClockEnable" : "0",
-		"HasSubDataflow" : "0",
-		"InDataflowNetwork" : "0",
-		"HasNonBlockingOperation" : "0",
-		"IsBlackBox" : "0",
-		"Port" : [
-			{"Name" : "numClean", "Type" : "None", "Direction" : "I"},
 			{"Name" : "out_r", "Type" : "Axis", "Direction" : "O",
 				"BlockSignal" : [
-					{"Name" : "out_r_TDATA_blk_n", "Type" : "RtlSignal"}]},
-			{"Name" : "cleanJets_eta", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cleanJets_phi", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cleanJets_pt", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cleanJets_flags", "Type" : "Memory", "Direction" : "I"},
-			{"Name" : "cleanJets_last", "Type" : "Memory", "Direction" : "I"}],
+					{"Name" : "out_r_TDATA_blk_n", "Type" : "RtlSignal"}]}],
 		"Loop" : [
-			{"Name" : "VITIS_LOOP_25_1", "PipelineType" : "UPC",
+			{"Name" : "VITIS_LOOP_83_5", "PipelineType" : "UPC",
 				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter1", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter1", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "52", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167.flow_control_loop_pipe_sequential_init_U", "Parent" : "51"},
-	{"ID" : "53", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.control_s_axi_U", "Parent" : "0"},
-	{"ID" : "54", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.towers_fifo_U", "Parent" : "0"},
-	{"ID" : "55", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.regslice_both_in_r_U", "Parent" : "0"},
-	{"ID" : "56", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.regslice_both_out_r_U", "Parent" : "0"}]}
+	{"ID" : "45", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330.sparsemux_21_4_32_1_1_U97", "Parent" : "44"},
+	{"ID" : "46", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330.sparsemux_21_4_32_1_1_U98", "Parent" : "44"},
+	{"ID" : "47", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330.sparsemux_21_4_32_1_1_U99", "Parent" : "44"},
+	{"ID" : "48", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330.sparsemux_21_4_32_1_1_U100", "Parent" : "44"},
+	{"ID" : "49", "Level" : "3", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330.flow_control_loop_pipe_sequential_init_U", "Parent" : "44"},
+	{"ID" : "50", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.overlapRemover_U0.regslice_both_out_r_U", "Parent" : "25"},
+	{"ID" : "51", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.towers_U", "Parent" : "0"},
+	{"ID" : "52", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.jets_U", "Parent" : "0"},
+	{"ID" : "53", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.start_for_jetFinder_U0_U", "Parent" : "0"},
+	{"ID" : "54", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.start_for_overlapRemover_U0_U", "Parent" : "0"}]}
 
 
 set ArgLastReadFirstWriteLatency {
 	Kernel_Connector_4x {
 		in_r {Type I LastRead 0 FirstWrite -1}
 		out_r {Type O LastRead -1 FirstWrite 1}
-		cells_pt {Type IO LastRead -1 FirstWrite -1}
-		cells_eta {Type IO LastRead -1 FirstWrite -1}
-		cells_phi {Type IO LastRead -1 FirstWrite -1}
-		cells_flags {Type IO LastRead -1 FirstWrite -1}
-		cells_last {Type IO LastRead -1 FirstWrite -1}
 		seeds_eta {Type IO LastRead -1 FirstWrite -1}
 		seeds_phi {Type IO LastRead -1 FirstWrite -1}
-		jets_pt {Type IO LastRead -1 FirstWrite -1}
+		jets_pt_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_eta_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_phi_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_flags_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_last {Type IO LastRead -1 FirstWrite -1}
 		jets_eta {Type IO LastRead -1 FirstWrite -1}
 		jets_phi {Type IO LastRead -1 FirstWrite -1}
-		jets_flags {Type IO LastRead -1 FirstWrite -1}
-		cleanJets_eta {Type IO LastRead -1 FirstWrite -1}
-		cleanJets_phi {Type IO LastRead -1 FirstWrite -1}
-		cleanJets_pt {Type IO LastRead -1 FirstWrite -1}
-		cleanJets_flags {Type IO LastRead -1 FirstWrite -1}
-		cleanJets_last {Type IO LastRead -1 FirstWrite -1}}
+		jets_pt {Type IO LastRead -1 FirstWrite -1}
+		jets_flags {Type IO LastRead -1 FirstWrite -1}}
 	tower_unpack {
 		in_r {Type I LastRead 0 FirstWrite -1}
 		towers {Type O LastRead -1 FirstWrite 1}}
-	Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1 {
-		towers {Type I LastRead 1 FirstWrite -1}
-		count_11_out {Type O LastRead -1 FirstWrite 1}
-		cells_pt {Type O LastRead -1 FirstWrite 1}
-		cells_eta {Type O LastRead -1 FirstWrite 1}
-		cells_phi {Type O LastRead -1 FirstWrite 1}
-		cells_flags {Type O LastRead -1 FirstWrite 1}
-		cells_last {Type O LastRead -1 FirstWrite 1}}
 	jetFinder {
-		numCells {Type I LastRead 1 FirstWrite -1}
-		cells_eta {Type I LastRead 0 FirstWrite -1}
-		cells_phi {Type I LastRead 0 FirstWrite -1}
-		cells_pt {Type I LastRead 0 FirstWrite -1}
-		cells_flags {Type I LastRead 0 FirstWrite -1}
-		cells_last {Type I LastRead 0 FirstWrite -1}
+		towers {Type I LastRead 1 FirstWrite -1}
+		jets {Type O LastRead -1 FirstWrite 1}
 		seeds_eta {Type IO LastRead -1 FirstWrite -1}
 		seeds_phi {Type IO LastRead -1 FirstWrite -1}
-		jets_pt {Type O LastRead -1 FirstWrite 8}
-		jets_eta {Type O LastRead -1 FirstWrite 8}
-		jets_phi {Type O LastRead -1 FirstWrite 8}
-		jets_flags {Type O LastRead -1 FirstWrite 9}}
+		jets_pt_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_eta_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_phi_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_flags_1 {Type IO LastRead -1 FirstWrite -1}
+		jets_last {Type IO LastRead -1 FirstWrite -1}}
 	jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2 {
 		A {Type O LastRead -1 FirstWrite 0}
 		F {Type O LastRead -1 FirstWrite 0}}
-	jetFinder_Pipeline_VITIS_LOOP_20_3 {
-		numCells {Type I LastRead 0 FirstWrite -1}
+	jetFinder_Pipeline_VITIS_LOOP_22_3 {
+		towers {Type I LastRead 1 FirstWrite -1}
 		A {Type IO LastRead 1 FirstWrite 2}
-		F {Type O LastRead -1 FirstWrite 1}
-		cells_eta {Type I LastRead 0 FirstWrite -1}
-		cells_phi {Type I LastRead 0 FirstWrite -1}
-		cells_pt {Type I LastRead 0 FirstWrite -1}
-		cells_flags {Type I LastRead 0 FirstWrite -1}
-		cells_last {Type I LastRead 0 FirstWrite -1}}
-	jetFinder_Pipeline_VITIS_LOOP_58_2 {
+		F {Type O LastRead -1 FirstWrite 1}}
+	jetFinder_Pipeline_VITIS_LOOP_64_2 {
 		count {Type I LastRead 0 FirstWrite -1}
 		eta_1 {Type I LastRead 0 FirstWrite -1}
 		A {Type I LastRead 1 FirstWrite -1}
 		empty_32 {Type I LastRead 0 FirstWrite -1}
 		empty {Type I LastRead 0 FirstWrite -1}
-		zext_ln47_1 {Type I LastRead 0 FirstWrite -1}
-		zext_ln36 {Type I LastRead 0 FirstWrite -1}
-		zext_ln47_2 {Type I LastRead 0 FirstWrite -1}
-		count_4_out {Type O LastRead -1 FirstWrite 1}
+		zext_ln53_1 {Type I LastRead 0 FirstWrite -1}
+		zext_ln42 {Type I LastRead 0 FirstWrite -1}
+		zext_ln53_2 {Type I LastRead 0 FirstWrite -1}
+		count_5_out {Type O LastRead -1 FirstWrite 1}
 		seeds_eta {Type O LastRead -1 FirstWrite 1}
 		seeds_phi {Type O LastRead -1 FirstWrite 1}}
-	jetFinder_Pipeline_VITIS_LOOP_82_2 {
-		sext_ln82_cast {Type I LastRead 0 FirstWrite -1}
+	jetFinder_Pipeline_VITIS_LOOP_88_2 {
+		sext_ln88_cast {Type I LastRead 0 FirstWrite -1}
 		phiC {Type I LastRead 0 FirstWrite -1}
 		A {Type I LastRead 1 FirstWrite -1}
-		sext_ln87_4 {Type I LastRead 0 FirstWrite -1}
-		sext_ln87_5 {Type I LastRead 0 FirstWrite -1}
-		sext_ln87_6 {Type I LastRead 0 FirstWrite -1}
-		sext_ln87_7 {Type I LastRead 0 FirstWrite -1}
+		sext_ln93_4 {Type I LastRead 0 FirstWrite -1}
+		sext_ln93_5 {Type I LastRead 0 FirstWrite -1}
+		sext_ln93_6 {Type I LastRead 0 FirstWrite -1}
+		sext_ln93_7 {Type I LastRead 0 FirstWrite -1}
 		empty_29 {Type I LastRead 0 FirstWrite -1}
 		zext_ln3 {Type I LastRead 0 FirstWrite -1}
-		phi_assign_13_cast {Type I LastRead 0 FirstWrite -1}
+		phi_assign_12_cast {Type I LastRead 0 FirstWrite -1}
 		empty_30 {Type I LastRead 0 FirstWrite -1}
-		phi_assign_16_cast45 {Type I LastRead 0 FirstWrite -1}
+		phi_assign_15_cast21 {Type I LastRead 0 FirstWrite -1}
 		sext_ln3 {Type I LastRead 0 FirstWrite -1}
 		empty_31 {Type I LastRead 0 FirstWrite -1}
-		phi_assign_19_cast46 {Type I LastRead 0 FirstWrite -1}
+		phi_assign_18_cast22 {Type I LastRead 0 FirstWrite -1}
 		sext_ln3_1 {Type I LastRead 0 FirstWrite -1}
 		empty {Type I LastRead 0 FirstWrite -1}
-		phi_assign_22_cast47 {Type I LastRead 0 FirstWrite -1}
+		phi_assign_21_cast23 {Type I LastRead 0 FirstWrite -1}
 		sext_ln3_2 {Type I LastRead 0 FirstWrite -1}
 		sum_out {Type O LastRead -1 FirstWrite 0}}
+	jetFinder_Pipeline_VITIS_LOOP_138_1 {
+		count_10 {Type I LastRead 0 FirstWrite -1}
+		jets {Type O LastRead -1 FirstWrite 1}
+		jets_eta_1 {Type I LastRead 0 FirstWrite -1}
+		jets_phi_1 {Type I LastRead 0 FirstWrite -1}
+		jets_pt_1 {Type I LastRead 0 FirstWrite -1}
+		jets_flags_1 {Type I LastRead 0 FirstWrite -1}
+		jets_last {Type I LastRead 0 FirstWrite -1}}
 	overlapRemover {
-		numJets {Type I LastRead 0 FirstWrite -1}
-		jets_eta {Type I LastRead 0 FirstWrite -1}
-		jets_phi {Type I LastRead 0 FirstWrite -1}
-		jets_pt {Type I LastRead 1 FirstWrite -1}
-		jets_flags {Type I LastRead 1 FirstWrite -1}
-		cleanJets_eta {Type O LastRead -1 FirstWrite 0}
-		cleanJets_phi {Type O LastRead -1 FirstWrite 0}
-		cleanJets_pt {Type O LastRead -1 FirstWrite 0}
-		cleanJets_flags {Type O LastRead -1 FirstWrite 0}
-		cleanJets_last {Type O LastRead -1 FirstWrite 0}}
-	overlapRemover_Pipeline_VITIS_LOOP_34_2 {
-		numJets {Type I LastRead 0 FirstWrite -1}
+		jets {Type I LastRead 0 FirstWrite -1}
+		out_r {Type O LastRead -1 FirstWrite 1}
+		jets_eta {Type IO LastRead -1 FirstWrite -1}
+		jets_phi {Type IO LastRead -1 FirstWrite -1}
+		jets_pt {Type IO LastRead -1 FirstWrite -1}
+		jets_flags {Type IO LastRead -1 FirstWrite -1}}
+	overlapRemover_Pipeline_VITIS_LOOP_25_1 {
+		jets {Type I LastRead 0 FirstWrite -1}
+		k_2_out {Type O LastRead -1 FirstWrite 0}
+		jets_eta {Type O LastRead -1 FirstWrite 0}
+		jets_phi {Type O LastRead -1 FirstWrite 0}
+		jets_pt {Type O LastRead -1 FirstWrite 0}
+		jets_flags {Type O LastRead -1 FirstWrite 0}}
+	overlapRemover_Pipeline_VITIS_LOOP_48_3 {
+		numJets_0120 {Type I LastRead 0 FirstWrite -1}
 		count {Type I LastRead 0 FirstWrite -1}
 		kept_eta {Type I LastRead 0 FirstWrite -1}
 		kept_phi {Type I LastRead 0 FirstWrite -1}
@@ -915,10 +875,10 @@ set ArgLastReadFirstWriteLatency {
 		kept_eta_9 {Type I LastRead 0 FirstWrite -1}
 		kept_phi_9 {Type I LastRead 0 FirstWrite -1}
 		found_out {Type O LastRead -1 FirstWrite 1}
-		best_eta_2_out {Type O LastRead -1 FirstWrite 1}
-		best_phi_2_out {Type O LastRead -1 FirstWrite 1}
-		best_pt_2_out {Type O LastRead -1 FirstWrite 1}
-		best_flags_2_out {Type O LastRead -1 FirstWrite 1}
+		best_flags_1_out {Type O LastRead -1 FirstWrite 1}
+		best_pt_1_out {Type O LastRead -1 FirstWrite 1}
+		best_phi_1_out {Type O LastRead -1 FirstWrite 1}
+		best_eta_1_out {Type O LastRead -1 FirstWrite 1}
 		jets_eta {Type I LastRead 0 FirstWrite -1}
 		jets_phi {Type I LastRead 0 FirstWrite -1}
 		jets_pt {Type I LastRead 1 FirstWrite -1}
@@ -973,8 +933,8 @@ set ArgLastReadFirstWriteLatency {
 		a_phi {Type I LastRead 0 FirstWrite -1}
 		b_eta {Type I LastRead 0 FirstWrite -1}
 		b_phi {Type I LastRead 0 FirstWrite -1}}
-	overlapRemover_Pipeline_VITIS_LOOP_58_4 {
-		count_2 {Type I LastRead 0 FirstWrite -1}
+	overlapRemover_Pipeline_VITIS_LOOP_83_5 {
+		count_1 {Type I LastRead 0 FirstWrite -1}
 		kept_eta_21 {Type I LastRead 0 FirstWrite -1}
 		kept_eta_22 {Type I LastRead 0 FirstWrite -1}
 		kept_eta_23 {Type I LastRead 0 FirstWrite -1}
@@ -1016,25 +976,13 @@ set ArgLastReadFirstWriteLatency {
 		kept_flags_29 {Type I LastRead 0 FirstWrite -1}
 		kept_flags_30 {Type I LastRead 0 FirstWrite -1}
 		sub {Type I LastRead 0 FirstWrite -1}
-		cleanJets_eta {Type O LastRead -1 FirstWrite 0}
-		cleanJets_phi {Type O LastRead -1 FirstWrite 0}
-		cleanJets_pt {Type O LastRead -1 FirstWrite 0}
-		cleanJets_flags {Type O LastRead -1 FirstWrite 0}
-		cleanJets_last {Type O LastRead -1 FirstWrite 0}}
-	Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1 {
-		numClean {Type I LastRead 0 FirstWrite -1}
-		out_r {Type O LastRead -1 FirstWrite 1}
-		cleanJets_eta {Type I LastRead 0 FirstWrite -1}
-		cleanJets_phi {Type I LastRead 0 FirstWrite -1}
-		cleanJets_pt {Type I LastRead 0 FirstWrite -1}
-		cleanJets_flags {Type I LastRead 0 FirstWrite -1}
-		cleanJets_last {Type I LastRead 0 FirstWrite -1}}}
+		out_r {Type O LastRead -1 FirstWrite 1}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
 	{"Name" : "Latency", "Min" : "-1", "Max" : "-1"}
-	, {"Name" : "Interval", "Min" : "0", "Max" : "0"}
+	, {"Name" : "Interval", "Min" : "-1", "Max" : "-1"}
 ]}
 
 set PipelineEnableSignalInfo {[

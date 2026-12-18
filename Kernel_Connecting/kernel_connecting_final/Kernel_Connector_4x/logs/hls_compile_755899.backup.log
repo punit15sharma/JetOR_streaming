@@ -1,0 +1,400 @@
+INFO: [v++ 60-1548] Creating build summary session with primary output /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/Kernel_Connector_4x.hlscompile_summary, at Thu Dec 17 11:33:12 2026
+INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x -config /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg -cmdlineconfig /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.1 (64-bit)
+  **** SW Build 5069499 on May 21 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Thu Dec 17 11:33:14 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'ahead_user16' on host 'atlas-fpga.gp.internal' (Linux_x86_64 version 5.14.0-687.66.2.el9_8.x86_64) on Thu Dec 17 11:33:16 PST 2026
+INFO: [HLS 200-10] In directory '/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final'
+INFO: [HLS 200-2005] Using work_dir /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector4x.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector4x.h' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(12)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.h' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/jet_types.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(13)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/jet_types.h' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(15)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(16)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.file=/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.h' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(17)
+INFO: [HLS 200-10] Adding design file '/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.h' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x_test.cpp' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(18)
+INFO: [HLS 200-10] Adding test bench file '/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x_test.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=/bnl_home/ahead_user16/JetOR_streaming/myfile_1.hex.txt' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(19)
+INFO: [HLS 200-10] Adding test bench file '/bnl_home/ahead_user16/JetOR_streaming/myfile_1.hex.txt' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.top=Kernel_Connector_4x' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xcu250-figd2104-2L-e' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xcu250-figd2104-2L-e'
+INFO: [HLS 200-1465] Applying ini 'clock=10ns' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1465] Applying ini 'package.output.format=ip_catalog' from /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg(5)
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 4.01 seconds. CPU system time: 0.42 seconds. Elapsed time: 4.25 seconds; current allocated memory: 357.391 MB.
+INFO: [HLS 200-10] Analyzing design file '../../primitive_or/or.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file '../../seed_finder/seed_finder.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file '../../tower_unpack/tower_unpack.cpp' ... 
+INFO: [HLS 200-10] Analyzing design file '../Kernel_Connector_4x.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 11.43 seconds. CPU system time: 3.41 seconds. Elapsed time: 14.95 seconds; current allocated memory: 359.543 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vitis' flow target.
+INFO: [HLS 200-1995] There were 919 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 984 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 784 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 768 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 758 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 842 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 743 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 745 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 807 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 874 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 874 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,038 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,032 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,032 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,024 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,078 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final/Kernel_Connector_4x/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_40_3' is marked as complete unroll implied by the pipeline pragma (../../primitive_or/or.cpp:40:30)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_40_3' (../../primitive_or/or.cpp:40:30) in function 'overlapRemover' completely with a factor of 10 (../../primitive_or/or.cpp:17:0)
+INFO: [HLS 214-178] Inlining function 'wrapPhi(int)' into 'isLocalMax(int (*) [64], int, int)' (../../seed_finder/seed_finder.cpp:35:0)
+INFO: [HLS 214-178] Inlining function 'isLocalMax(int (*) [64], int, int)' into 'findMaxima(int (*) [64], int (*) [64], Cell*, int&)' (../../seed_finder/seed_finder.cpp:55:0)
+INFO: [HLS 214-178] Inlining function 'wrapPhi(int)' into 'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)' (../../seed_finder/seed_finder.cpp:75:0)
+INFO: [HLS 214-178] Inlining function 'collect(Cell*, int, int (*) [64], int (*) [64])' into 'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)' (../../seed_finder/seed_finder.cpp:107:0)
+INFO: [HLS 214-178] Inlining function 'findMaxima(int (*) [64], int (*) [64], Cell*, int&)' into 'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)' (../../seed_finder/seed_finder.cpp:107:0)
+INFO: [HLS 214-178] Inlining function 'findJets(int (*) [64], int (*) [64], Cell*, int&, Cell*, int&)' into 'jetFinder(Cell*, int, Cell*, int&, Cell*, int&)' (../../seed_finder/seed_finder.cpp:107:0)
+INFO: [HLS 214-178] Inlining function 'towers_to_cells(hls::stream<tower_t, 0>&, Cell*, int&)' into 'Kernel_Connector_4x(hls::stream<tower_word_t, 0>&, hls::stream<Cell, 0>&)' (../Kernel_Connector_4x.cpp:31:0)
+INFO: [HLS 214-178] Inlining function 'write_clean_jets(Cell*, int, hls::stream<Cell, 0>&)' into 'Kernel_Connector_4x(hls::stream<tower_word_t, 0>&, hls::stream<Cell, 0>&)' (../Kernel_Connector_4x.cpp:31:0)
+INFO: [HLS 214-248] Applying array_partition to 'kept.eta': Complete partitioning on dimension 1. (../../primitive_or/or.cpp:18:10)
+INFO: [HLS 214-248] Applying array_partition to 'kept.phi': Complete partitioning on dimension 1. (../../primitive_or/or.cpp:18:10)
+INFO: [HLS 214-248] Applying array_partition to 'kept.pt': Complete partitioning on dimension 1. (../../primitive_or/or.cpp:18:10)
+INFO: [HLS 214-248] Applying array_partition to 'kept.flags': Complete partitioning on dimension 1. (../../primitive_or/or.cpp:18:10)
+INFO: [HLS 214-248] Applying array_partition to 'kept.last': Complete partitioning on dimension 1. (../../primitive_or/or.cpp:18:10)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'towers' with compact=bit mode in 37-bits (../Kernel_Connector_4x.cpp:35:23)
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_58_2> at ../../seed_finder/seed_finder.cpp:58:26 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_82_2> at ../../seed_finder/seed_finder.cpp:82:26 
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_86_3' is marked as complete unroll implied by the pipeline pragma (../../seed_finder/seed_finder.cpp:86:30)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_39_1' is marked as complete unroll implied by the pipeline pragma (../../seed_finder/seed_finder.cpp:39:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_43_2' is marked as complete unroll implied by the pipeline pragma (../../seed_finder/seed_finder.cpp:43:26)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_86_3' (../../seed_finder/seed_finder.cpp:86:30) in function 'jetFinder' completely with a factor of 9 (../../seed_finder/seed_finder.cpp:107:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_39_1' (../../seed_finder/seed_finder.cpp:39:22) in function 'jetFinder' completely with a factor of 3 (../../seed_finder/seed_finder.cpp:107:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_43_2' (../../seed_finder/seed_finder.cpp:43:26) in function 'jetFinder' completely with a factor of 3 (../../seed_finder/seed_finder.cpp:107:0)
+INFO: [HLS 214-437] Automatically disabling loop flattening for loop 'VITIS_LOOP_24_1'. (../../primitive_or/or.cpp:24:22)
+INFO: [HLS 214-437] Automatically disabling loop flattening for loop 'VITIS_LOOP_57_1'. (../../seed_finder/seed_finder.cpp:57:22)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.94 seconds. CPU system time: 0.69 seconds. Elapsed time: 7.66 seconds; current allocated memory: 361.473 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 361.473 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 363.145 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 365.598 MB.
+WARNING: [XFORM 203-561] Updating loop lower bound from 0 to 9 for loop 'VITIS_LOOP_82_2' (../../seed_finder/seed_finder.cpp:81:13) in function 'jetFinder'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../../primitive_or/or.cpp:51:13) in function 'overlapRemover'... converting 13 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../../seed_finder/seed_finder.cpp:56:9) to (../../seed_finder/seed_finder.cpp:59:42) in function 'jetFinder'... converting 17 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (../../seed_finder/seed_finder.cpp:81:13) to (../../seed_finder/seed_finder.cpp:82:26) in function 'jetFinder'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'overlapRemover' (../../primitive_or/or.cpp:18:26)...15 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'jetFinder' (../../seed_finder/seed_finder.cpp:4:22)...13 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.31 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.33 seconds; current allocated memory: 391.227 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_13_1'(../../seed_finder/seed_finder.cpp:13:22) and 'VITIS_LOOP_14_2'(../../seed_finder/seed_finder.cpp:14:26) in function 'jetFinder' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_13_1' (../../seed_finder/seed_finder.cpp:13:22) in function 'jetFinder'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_77_1' (../../seed_finder/seed_finder.cpp:77:22) in function 'jetFinder' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.1%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.24 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.27 seconds; current allocated memory: 500.734 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'Kernel_Connector_4x' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'tower_unpack' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_7_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_7_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.1 seconds; current allocated memory: 501.375 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 501.375 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_6_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_6_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 501.375 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 501.375 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_13_1_VITIS_LOOP_14_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_13_1_VITIS_LOOP_14_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 501.609 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 501.609 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_20_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_20_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 3, Final II = 3, Depth = 3, loop 'VITIS_LOOP_20_3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 501.961 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 501.961 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_58_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_58_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_58_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 502.879 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 502.879 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'jetFinder_Pipeline_VITIS_LOOP_82_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'A'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_82_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_82_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 503.734 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 503.734 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'jetFinder' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 505.004 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 505.004 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'overlaps' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'overlaps'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, function 'overlaps'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 505.004 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 505.004 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'overlapRemover_Pipeline_VITIS_LOOP_34_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_34_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'VITIS_LOOP_34_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 507.219 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 507.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'overlapRemover_Pipeline_VITIS_LOOP_58_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_58_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'VITIS_LOOP_58_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 507.219 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 507.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'overlapRemover' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 509.473 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 509.473 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_25_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_25_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 509.473 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 509.473 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Kernel_Connector_4x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 509.641 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 509.641 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'tower_unpack' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'tower_unpack' pipeline 'VITIS_LOOP_7_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'tower_unpack'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 509.641 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1' pipeline 'VITIS_LOOP_6_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 510.520 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 511.711 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_20_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_20_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 512.805 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_58_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'jetFinder_Pipeline_VITIS_LOOP_58_2' pipeline 'VITIS_LOOP_58_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_58_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 514.551 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder_Pipeline_VITIS_LOOP_82_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'jetFinder_Pipeline_VITIS_LOOP_82_2' pipeline 'VITIS_LOOP_82_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder_Pipeline_VITIS_LOOP_82_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 517.352 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'jetFinder' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'jetFinder'.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_jetFinder_F_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.14 seconds; current allocated memory: 520.707 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'overlaps' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'overlaps'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 523.199 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'overlapRemover_Pipeline_VITIS_LOOP_34_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'overlapRemover_Pipeline_VITIS_LOOP_34_2' pipeline 'VITIS_LOOP_34_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'overlapRemover_Pipeline_VITIS_LOOP_34_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 524.848 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'overlapRemover_Pipeline_VITIS_LOOP_58_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_21_4_32_1_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'overlapRemover_Pipeline_VITIS_LOOP_58_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.13 seconds; current allocated memory: 528.340 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'overlapRemover' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'overlapRemover'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 531.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1' pipeline 'VITIS_LOOP_25_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.16 seconds; current allocated memory: 536.375 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Kernel_Connector_4x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'Kernel_Connector_4x/in_r' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'Kernel_Connector_4x/out_r' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'Kernel_Connector_4x' to 's_axilite & ap_ctrl_chain'.
+INFO: [RTGEN 206-100] Bundling port 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Kernel_Connector_4x'.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_cells_pt_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_cells_flags_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_cells_last_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_jets_pt_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_jets_flags_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'Kernel_Connector_4x_cleanJets_last_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'towers_U(Kernel_Connector_4x_fifo_w37_d8192_A)' using Vivado Default RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 538.355 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.32 seconds. CPU system time: 0.05 seconds. Elapsed time: 0.37 seconds; current allocated memory: 541.242 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.65 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.69 seconds; current allocated memory: 552.633 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for Kernel_Connector_4x.
+INFO: [VLOG 209-307] Generating Verilog RTL for Kernel_Connector_4x.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 188.08 MHz
+INFO: [HLS 200-112] Total CPU user time: 22.64 seconds. Total CPU system time: 4.94 seconds. Total elapsed time: 31.57 seconds; peak allocated memory: 553.043 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 0m 35s

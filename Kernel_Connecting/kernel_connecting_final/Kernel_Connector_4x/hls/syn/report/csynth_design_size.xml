@@ -2,54 +2,52 @@
     <item name="Total Instructions per Compilation Phase">
         <table>
             <keys size="4">Phase, Step, Instructions, Description</keys>
-            <column name="Compile/Link">,   919, After all functions are compiled and linked into a single design</column>
+            <column name="Compile/Link">,   922, After all functions are compiled and linked into a single design</column>
             <column name="">, , </column>
             <column name="Unroll/Inline">, , After user unroll and inline pragmas are applied</column>
-            <column name="">(1) unroll,   984, user unroll pragmas are applied</column>
-            <column name="">(2) simplification,   784, simplification of applied user unroll pragmas</column>
-            <column name="">(3) inline,   768, user inline pragmas are applied</column>
-            <column name="">(4) simplification,   758, simplification of applied user inline pragmas</column>
+            <column name="">(1) unroll, 1003, user unroll pragmas are applied</column>
+            <column name="">(2) simplification,   806, simplification of applied user unroll pragmas</column>
+            <column name="">(3) inline,   796, user inline pragmas are applied</column>
+            <column name="">(4) simplification,   774, simplification of applied user inline pragmas</column>
             <column name="">, , </column>
             <column name="Array/Struct">, , After user array partition and struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(1) array partition,   842, user array partition pragmas are applied</column>
-            <column name="">(2) simplification,   743, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
-            <column name="">(3) aggregate/disaggregate ,   745, user struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(4) array reshape,   807, apply array reshape pragmas</column>
-            <column name="">(5) access patterns,   874, array access pattern optmizations</column>
+            <column name="">(1) array partition,   972, user array partition pragmas are applied</column>
+            <column name="">(2) simplification,   723, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
+            <column name="">(3) aggregate/disaggregate ,   728, user struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(4) array reshape,   841, apply array reshape pragmas</column>
+            <column name="">(5) access patterns,   907, array access pattern optmizations</column>
             <column name="">, , </column>
             <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
-            <column name="">(1) loop simplification,   874, loop and instruction simplification</column>
-            <column name="">(2) parallelization, 1038, loops are unrolled or pipelined to meet performance targets</column>
-            <column name="">(3) array partition, 1032, arrays are partitioned to meet performance targets</column>
-            <column name="">(4) simplification, 1032, simplification of design after performance transformations</column>
+            <column name="">(1) loop simplification,   907, loop and instruction simplification</column>
+            <column name="">(2) parallelization, 1071, loops are unrolled or pipelined to meet performance targets</column>
+            <column name="">(3) array partition, 1066, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification, 1066, simplification of design after performance transformations</column>
             <column name="">, , </column>
             <column name="HW Transforms">, , After hardware transfomations</column>
-            <column name="">(1) lowering, 1024, initial conversion to HW specific instructions</column>
-            <column name="">(2) optimizations, 1078, high level synthesis optimizations</column>
+            <column name="">(1) lowering, 1061, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations, 1120, high level synthesis optimizations</column>
         </table>
     </item>
     <item name="Instructions per Function for each Compilation Phase">
         <hiertable>
             <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
             <rows>
-                <row id="0" col0="Kernel_Connector_4x" col1="Kernel_Connector_4x.cpp:31" col2="919" col3="758" col4="874" col5="1032" col6="1078">
+                <row id="0" col0="Kernel_Connector_4x" col1="Kernel_Connector_4x.cpp:3" col2="922" col3="774" col4="907" col5="1066" col6="1120">
                     <row id="1" col0="tower_unpack" col1="tower_unpack.cpp:3" col2="213" col3="37" col4="71" col5="71" col6="78"/>
-                    <row id="8" col0="towers_to_cells" col1="Kernel_Connector_4x.cpp:4" col2="110" col3="" col4="" col5="" col6=""/>
-                    <row id="10" col0="jetFinder" col1="seed_finder.cpp:106" col2="375" col3="224" col4="222" col5="430" col6="457">
-                        <row id="6" col0="collect" col1="seed_finder.cpp:11" col2="97" col3="" col4="" col5="" col6=""/>
-                        <row id="3" col0="findMaxima" col1="seed_finder.cpp:54" col2="146" col3="" col4="" col5="" col6="">
-                            <row id="9" col0="isLocalMax" col1="seed_finder.cpp:35" col2="79" col3="" col4="" col5="" col6="">
-                                <row id="11" col0="wrapPhi" col1="seed_finder.cpp:3" col2="12" col3="" col4="" col5="" col6=""/>
+                    <row id="9" col0="jetFinder" col1="seed_finder.cpp:112" col2="455" col3="250" col4="310" col5="519" col6="537">
+                        <row id="3" col0="collect" col1="seed_finder.cpp:11" col2="120" col3="" col4="" col5="" col6=""/>
+                        <row id="8" col0="findMaxima" col1="seed_finder.cpp:60" col2="146" col3="" col4="" col5="" col6="">
+                            <row id="5" col0="isLocalMax" col1="seed_finder.cpp:41" col2="79" col3="" col4="" col5="" col6="">
+                                <row id="6" col0="wrapPhi" col1="seed_finder.cpp:3" col2="12" col3="" col4="" col5="" col6=""/>
                             </row>
                         </row>
-                        <row id="4" col0="findJets" col1="seed_finder.cpp:74" col2="112" col3="" col4="" col5="" col6="">
-                            <row id="11" col0="wrapPhi" col1="seed_finder.cpp:3" col2="12" col3="" col4="" col5="" col6=""/>
+                        <row id="7" col0="findJets" col1="seed_finder.cpp:80" col2="112" col3="" col4="" col5="" col6="">
+                            <row id="6" col0="wrapPhi" col1="seed_finder.cpp:3" col2="12" col3="" col4="" col5="" col6=""/>
                         </row>
                     </row>
-                    <row id="5" col0="overlapRemover" col1="or.cpp:15" col2="159" col3="416" col4="464" col5="416" col6="416">
-                        <row id="2" col0="overlaps" col1="or.cpp:3" col2="31" col3="150" col3_disp="150 (10 calls)" col4="150" col4_disp="150 (10 calls)" col5="150" col5_disp=" 150 (10 calls)" col6="150" col6_disp=" 150 (10 calls)"/>
+                    <row id="2" col0="overlapRemover" col1="or.cpp:15" col2="220" col3="463" col4="512" col5="462" col6="486">
+                        <row id="4" col0="overlaps" col1="or.cpp:3" col2="31" col3="150" col3_disp="150 (10 calls)" col4="150" col4_disp="150 (10 calls)" col5="150" col5_disp=" 150 (10 calls)" col6="150" col6_disp=" 150 (10 calls)"/>
                     </row>
-                    <row id="7" col0="write_clean_jets" col1="Kernel_Connector_4x.cpp:24" col2="17" col3="" col4="" col5="" col6=""/>
                 </row>
             </rows>
             <notes/>

@@ -1,0 +1,164 @@
+<ENTRY>
+{
+ "thisFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/stream_csim.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "Thu Dec 17 19:44:47 2026",
+ "timestampMillis": "1797565487409",
+ "buildStep": {
+  "cmdId": "bbd00a13-6d8a-47dd-8bbd-794349ecc418",
+  "name": "vitis-run",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/logs/stream_csim.steps.log",
+  "commandLine": "/ssd/tools/AMD_FPGA/Vitis/2024.1/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg --work_dir stream_csim ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/hls_config.cfg",
+   "--work_dir",
+   "stream_csim"
+  ],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 19:44:47 2026",
+ "timestampMillis": "1797565487409",
+ "status": {
+  "cmdId": "bbd00a13-6d8a-47dd-8bbd-794349ecc418",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "Thu Dec 17 19:44:53 2026",
+ "timestampMillis": "1797565493181",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "Kernel_Connector_4x",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/Kernel_Connector_4x.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/KernelConnector4x.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/tower_unpack.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/tower_unpack/jet_types.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/seed_finder/seed_finder.h",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.cpp",
+     "/ssd/bnl_home/ahead_user16/JetOR_streaming/primitive_or/or.h"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2024.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "Thu Dec 17 19:44:53 2026",
+ "timestampMillis": "1797565493182",
+ "buildStep": {
+  "cmdId": "88445a5c-f9fc-4669-a37f-057d39c4663a",
+  "name": "csim_design",
+  "logFile": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/hls.log",
+  "commandLine": "csim_design",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 19:44:53 2026",
+ "timestampMillis": "1797565493182",
+ "status": {
+  "cmdId": "88445a5c-f9fc-4669-a37f-057d39c4663a",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 19:45:03 2026",
+ "timestampMillis": "1797565503924",
+ "status": {
+  "cmdId": "88445a5c-f9fc-4669-a37f-057d39c4663a",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "Thu Dec 17 19:45:04 2026",
+ "timestampMillis": "1797565504113",
+ "status": {
+  "cmdId": "bbd00a13-6d8a-47dd-8bbd-794349ecc418",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 19:45:04 2026",
+ "timestampMillis": "1797565504113",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "Thu Dec 17 19:45:04 2026",
+ "timestampMillis": "1797565504113",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

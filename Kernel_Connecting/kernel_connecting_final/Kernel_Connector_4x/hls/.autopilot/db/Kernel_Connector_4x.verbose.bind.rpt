@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'Kernel_Connector_4x'
 ================================================================
-* Date:           Thu Dec 17 11:33:43 2026
+* Date:           Thu Dec 17 20:20:47 2026
 
 * Version:        2024.1 (Build 5069499 on May 21 2024)
 * Project:        Kernel_Connector_4x
@@ -25,25 +25,23 @@
 
 + Latency: 
     * Summary: 
-    +---------+---------+----------+----------+-----+-----+---------+
-    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
-    |   min   |   max   |    min   |    max   | min | max |   Type  |
-    +---------+---------+----------+----------+-----+-----+---------+
-    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
-    +---------+---------+----------+----------+-----+-----+---------+
+    +---------+---------+----------+----------+-----+-----+----------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+    |   min   |   max   |    min   |    max   | min | max |   Type   |
+    +---------+---------+----------+----------+-----+-----+----------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|  dataflow|
+    +---------+---------+----------+----------+-----+-----+----------+
 
     + Detail: 
         * Instance: 
-        +---------------------------------------------------------+----------------------------------------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
-        |                                                         |                                              |  Latency (cycles) |   Latency (absolute)  |  Interval  |                    Pipeline                   |
-        |                         Instance                        |                    Module                    |   min   |   max   |    min    |    max    | min |  max |                      Type                     |
-        +---------------------------------------------------------+----------------------------------------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
-        |grp_tower_unpack_fu_94                                   |tower_unpack                                  |        2|     8194|  20.000 ns|  81.940 us|    1|  8193|  loop auto-rewind stp(delay=0 clock cycles(s))|
-        |grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101   |Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1   |        2|     8193|  20.000 ns|  81.930 us|    1|  8192|  loop auto-rewind stp(delay=0 clock cycles(s))|
-        |grp_jetFinder_fu_117                                     |jetFinder                                     |        ?|        ?|          ?|          ?|    ?|     ?|                                             no|
-        |grp_overlapRemover_fu_144                                |overlapRemover                                |        ?|        ?|          ?|          ?|    ?|     ?|                                             no|
-        |grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167  |Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1  |        ?|        ?|          ?|          ?|    0|     0|  loop auto-rewind stp(delay=0 clock cycles(s))|
-        +---------------------------------------------------------+----------------------------------------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+        +---------------------------+----------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+        |                           |                |  Latency (cycles) |   Latency (absolute)  |  Interval  |                    Pipeline                   |
+        |          Instance         |     Module     |   min   |   max   |    min    |    max    | min |  max |                      Type                     |
+        +---------------------------+----------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+        |grp_tower_unpack_fu_82     |tower_unpack    |        3|     8195|  30.000 ns|  81.950 us|    1|  8193|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |grp_jetFinder_fu_89        |jetFinder       |        ?|        ?|          ?|          ?|    ?|     ?|                                             no|
+        |grp_overlapRemover_fu_109  |overlapRemover  |        ?|        ?|          ?|          ?|    ?|     ?|                                             no|
+        +---------------------------+----------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
 
         * Loop: 
         N/A
@@ -58,7 +56,7 @@ ExposeGlobal: 0
 ============================================================
 IsTopModel: 1
 ResetActiveHigh: 1
-IsCombinational: 0
+IsCombinational: 2
 IsDatapathOnly: 0
 HasWiredReturn: 1
 HasMFsm: 0
@@ -74,9 +72,10 @@ IsGatedGlobalClock: 0
 ============================================================
 + Verbose Summary: Schedule
 ============================================================
-* Number of FSM states : 12
+* Number of FSM states : 8
 * Pipeline : 0
-* Dataflow Pipeline: 0
+* Dataflow Pipeline: 1
+  DF-Pipeline-0: Size = 8, States = { 1 2 3 4 5 6 7 8 }
 
 * FSM state transitions: 
 1 --> 2 
@@ -86,63 +85,46 @@ IsGatedGlobalClock: 0
 5 --> 6 
 6 --> 7 
 7 --> 8 
-8 --> 9 
-9 --> 10 
-10 --> 11 
-11 --> 12 
-12 --> 
+8 --> 
 
 * FSM state operations: 
 
 State 1 <SV = 0> <Delay = 0.00>
-ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%count_11_loc = alloca i64 1"   --->   Operation 13 'alloca' 'count_11_loc' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%towers = alloca i64 1"   --->   Operation 14 'alloca' 'towers' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO">   --->   Core 77 'FIFO' <Latency = 0> <II = 1> <Delay = 1.20> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 37> <Depth = 8192> <FIFO>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%towers = alloca i64 1"   --->   Operation 9 'alloca' 'towers' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 1.37> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 37> <Depth = 16> <FIFO>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%jets = alloca i64 1"   --->   Operation 10 'alloca' 'jets' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO">   --->   Core 77 'FIFO' <Latency = 0> <II = 1> <Delay = 1.13> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 160> <Depth = 16> <FIFO>
 
-State 2 <SV = 1> <Delay = 0.94>
-ST_2 : Operation 15 [2/2] (0.94ns)   --->   "%call_ln47 = call void @tower_unpack, i128 %in_r, i37 %towers" [../Kernel_Connector_4x.cpp:47]   --->   Operation 15 'call' 'call_ln47' <Predicate = true> <Delay = 0.94> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+State 2 <SV = 1> <Delay = 0.00>
+ST_2 : Operation 11 [2/2] (0.00ns)   --->   "%call_ln16 = call void @tower_unpack, i128 %in_r, i37 %towers" [../Kernel_Connector_4x.cpp:16]   --->   Operation 11 'call' 'call_ln16' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
 
-State 3 <SV = 2> <Delay = 1.53>
-ST_3 : Operation 16 [1/2] (1.53ns)   --->   "%call_ln47 = call void @tower_unpack, i128 %in_r, i37 %towers" [../Kernel_Connector_4x.cpp:47]   --->   Operation 16 'call' 'call_ln47' <Predicate = true> <Delay = 1.53> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+State 3 <SV = 2> <Delay = 0.00>
+ST_3 : Operation 12 [1/2] (0.00ns)   --->   "%call_ln16 = call void @tower_unpack, i128 %in_r, i37 %towers" [../Kernel_Connector_4x.cpp:16]   --->   Operation 12 'call' 'call_ln16' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
 
 State 4 <SV = 3> <Delay = 0.00>
-ST_4 : Operation 17 [1/1] (0.00ns)   --->   "%empty_112 = wait i32 @_ssdm_op_Wait"   --->   Operation 17 'wait' 'empty_112' <Predicate = true> <Delay = 0.00>
-ST_4 : Operation 18 [2/2] (0.00ns)   --->   "%call_ln0 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1, i37 %towers, i32 %count_11_loc, i13 %cells_pt, i10 %cells_eta, i9 %cells_phi, i4 %cells_flags, i1 %cells_last"   --->   Operation 18 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_4 : Operation 13 [2/2] (0.00ns)   --->   "%call_ln17 = call void @jetFinder, i37 %towers, i160 %jets, i7 %seeds_eta, i6 %seeds_phi, i32 %jets_pt_1, i7 %jets_eta_1, i6 %jets_phi_1, i4 %jets_flags_1, i1 %jets_last" [../Kernel_Connector_4x.cpp:17]   --->   Operation 13 'call' 'call_ln17' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
 
-State 5 <SV = 4> <Delay = 1.71>
-ST_5 : Operation 19 [1/2] (1.71ns)   --->   "%call_ln0 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1, i37 %towers, i32 %count_11_loc, i13 %cells_pt, i10 %cells_eta, i9 %cells_phi, i4 %cells_flags, i1 %cells_last"   --->   Operation 19 'call' 'call_ln0' <Predicate = true> <Delay = 1.71> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+State 5 <SV = 4> <Delay = 0.00>
+ST_5 : Operation 14 [1/2] (0.00ns)   --->   "%call_ln17 = call void @jetFinder, i37 %towers, i160 %jets, i7 %seeds_eta, i6 %seeds_phi, i32 %jets_pt_1, i7 %jets_eta_1, i6 %jets_phi_1, i4 %jets_flags_1, i1 %jets_last" [../Kernel_Connector_4x.cpp:17]   --->   Operation 14 'call' 'call_ln17' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
 
-State 6 <SV = 5> <Delay = 0.88>
-ST_6 : Operation 20 [1/1] (0.00ns)   --->   "%count_11_loc_load = load i32 %count_11_loc"   --->   Operation 20 'load' 'count_11_loc_load' <Predicate = true> <Delay = 0.00>
-ST_6 : Operation 21 [1/1] (0.00ns)   --->   "%empty_113 = wait i32 @_ssdm_op_Wait"   --->   Operation 21 'wait' 'empty_113' <Predicate = true> <Delay = 0.00>
-ST_6 : Operation 22 [2/2] (0.88ns)   --->   "%numJets = call i32 @jetFinder, i32 %count_11_loc_load, i10 %cells_eta, i9 %cells_phi, i13 %cells_pt, i4 %cells_flags, i1 %cells_last, i7 %seeds_eta, i6 %seeds_phi, i32 %jets_pt, i7 %jets_eta, i6 %jets_phi, i4 %jets_flags" [../Kernel_Connector_4x.cpp:49]   --->   Operation 22 'call' 'numJets' <Predicate = true> <Delay = 0.88> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+State 6 <SV = 5> <Delay = 0.00>
+ST_6 : Operation 15 [2/2] (0.00ns)   --->   "%call_ln18 = call void @overlapRemover, i160 %jets, i160 %out_r, i32 %jets_eta, i32 %jets_phi, i32 %jets_pt, i32 %jets_flags" [../Kernel_Connector_4x.cpp:18]   --->   Operation 15 'call' 'call_ln18' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
 
 State 7 <SV = 6> <Delay = 0.00>
-ST_7 : Operation 23 [1/2] (0.00ns)   --->   "%numJets = call i32 @jetFinder, i32 %count_11_loc_load, i10 %cells_eta, i9 %cells_phi, i13 %cells_pt, i4 %cells_flags, i1 %cells_last, i7 %seeds_eta, i6 %seeds_phi, i32 %jets_pt, i7 %jets_eta, i6 %jets_phi, i4 %jets_flags" [../Kernel_Connector_4x.cpp:49]   --->   Operation 23 'call' 'numJets' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
+ST_7 : Operation 16 [1/2] (0.00ns)   --->   "%call_ln18 = call void @overlapRemover, i160 %jets, i160 %out_r, i32 %jets_eta, i32 %jets_phi, i32 %jets_pt, i32 %jets_flags" [../Kernel_Connector_4x.cpp:18]   --->   Operation 16 'call' 'call_ln18' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
 
 State 8 <SV = 7> <Delay = 0.00>
-ST_8 : Operation 24 [2/2] (0.00ns)   --->   "%numClean = call i32 @overlapRemover, i32 %numJets, i7 %jets_eta, i6 %jets_phi, i32 %jets_pt, i4 %jets_flags, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [../Kernel_Connector_4x.cpp:50]   --->   Operation 24 'call' 'numClean' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
-
-State 9 <SV = 8> <Delay = 0.00>
-ST_9 : Operation 25 [1/2] (0.00ns)   --->   "%numClean = call i32 @overlapRemover, i32 %numJets, i7 %jets_eta, i6 %jets_phi, i32 %jets_pt, i4 %jets_flags, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [../Kernel_Connector_4x.cpp:50]   --->   Operation 25 'call' 'numClean' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
-
-State 10 <SV = 9> <Delay = 1.26>
-ST_10 : Operation 26 [1/1] (0.00ns)   --->   "%empty_114 = wait i32 @_ssdm_op_Wait"   --->   Operation 26 'wait' 'empty_114' <Predicate = true> <Delay = 0.00>
-ST_10 : Operation 27 [2/2] (1.26ns)   --->   "%call_ln50 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1, i32 %numClean, i160 %out_r, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [../Kernel_Connector_4x.cpp:50]   --->   Operation 27 'call' 'call_ln50' <Predicate = true> <Delay = 1.26> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
-
-State 11 <SV = 10> <Delay = 1.65>
-ST_11 : Operation 28 [1/2] (1.65ns)   --->   "%call_ln50 = call void @Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1, i32 %numClean, i160 %out_r, i32 %cleanJets_eta, i32 %cleanJets_phi, i32 %cleanJets_pt, i32 %cleanJets_flags, i1 %cleanJets_last" [../Kernel_Connector_4x.cpp:50]   --->   Operation 28 'call' 'call_ln50' <Predicate = true> <Delay = 1.65> <CoreType = "Generic">   --->   Core 0 '' <Latency = 0> <II = 1> <Delay = 1.00> <Generic> <Opcode : >
-
-State 12 <SV = 11> <Delay = 0.00>
-ST_12 : Operation 29 [1/1] (0.00ns)   --->   "%spectopmodule_ln31 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_13" [../Kernel_Connector_4x.cpp:31]   --->   Operation 29 'spectopmodule' 'spectopmodule_ln31' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 30 [1/1] (0.00ns)   --->   "%specinterface_ln31 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_14, i32 0, i32 0, void @empty_11, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0" [../Kernel_Connector_4x.cpp:31]   --->   Operation 30 'specinterface' 'specinterface_ln31' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 31 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %in_r, void @empty_8, i32 1, i32 1, void @empty_7, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 31 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 32 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %in_r"   --->   Operation 32 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 33 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i160 %out_r, void @empty_8, i32 1, i32 1, void @empty_7, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 33 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 34 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i160 %out_r"   --->   Operation 34 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 35 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_5, i32 0, i32 0, void @empty_11, i32 0, i32 0, void @empty_4, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 35 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 36 [1/1] (0.00ns)   --->   "%empty = specchannel i32 @_ssdm_op_SpecChannel, void @towers_str, i32 1, void @p_str, void @p_str, i32 8192, i32 8192, i37 %towers, i37 %towers"   --->   Operation 36 'specchannel' 'empty' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 37 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i37 %towers, void @empty_3, i32 0, i32 0, void @empty_11, i32 0, i32 0, void @empty_11, void @empty_11, void @empty_11, i32 0, i32 0, i32 0, i32 0, void @empty_11, void @empty_11, i32 4294967295, i32 0, i32 0"   --->   Operation 37 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_12 : Operation 38 [1/1] (0.00ns)   --->   "%ret_ln52 = ret" [../Kernel_Connector_4x.cpp:52]   --->   Operation 38 'ret' 'ret_ln52' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 17 [1/1] (0.00ns)   --->   "%specdataflowpipeline_ln6 = specdataflowpipeline void @_ssdm_op_SpecDataflowPipeline, i32 4294967295, i32 0, void @empty_12" [../Kernel_Connector_4x.cpp:6]   --->   Operation 17 'specdataflowpipeline' 'specdataflowpipeline_ln6' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 18 [1/1] (0.00ns)   --->   "%spectopmodule_ln3 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_9" [../Kernel_Connector_4x.cpp:3]   --->   Operation 18 'spectopmodule' 'spectopmodule_ln3' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 19 [1/1] (0.00ns)   --->   "%specinterface_ln3 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_2, i32 0, i32 0, void @empty_12, i32 0, i32 0, void @empty_12, void @empty_12, void @empty_12, i32 0, i32 0, i32 0, i32 0, void @empty_12, void @empty_12, i32 4294967295, i32 0, i32 0" [../Kernel_Connector_4x.cpp:3]   --->   Operation 19 'specinterface' 'specinterface_ln3' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 20 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %in_r, void @empty_13, i32 1, i32 1, void @empty_6, i32 0, i32 0, void @empty_12, void @empty_12, void @empty_12, i32 0, i32 0, i32 0, i32 0, void @empty_12, void @empty_12, i32 4294967295, i32 0, i32 0"   --->   Operation 20 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 21 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i128 %in_r"   --->   Operation 21 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 22 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i160 %out_r, void @empty_13, i32 1, i32 1, void @empty_6, i32 0, i32 0, void @empty_12, void @empty_12, void @empty_12, i32 0, i32 0, i32 0, i32 0, void @empty_12, void @empty_12, i32 4294967295, i32 0, i32 0"   --->   Operation 22 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 23 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i160 %out_r"   --->   Operation 23 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 24 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_5, i32 0, i32 0, void @empty_12, i32 0, i32 0, void @empty, void @empty_12, void @empty_12, i32 0, i32 0, i32 0, i32 0, void @empty_12, void @empty_12, i32 4294967295, i32 0, i32 0"   --->   Operation 24 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 25 [1/1] (0.00ns)   --->   "%empty = specchannel i32 @_ssdm_op_SpecChannel, void @towers_str, i32 1, void @p_str, void @p_str, i32 16, i32 16, i37 %towers, i37 %towers"   --->   Operation 25 'specchannel' 'empty' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 26 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i37 %towers, void @empty_16, i32 0, i32 0, void @empty_12, i32 0, i32 0, void @empty_12, void @empty_12, void @empty_12, i32 0, i32 0, i32 0, i32 0, void @empty_12, void @empty_12, i32 4294967295, i32 0, i32 0"   --->   Operation 26 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 27 [1/1] (0.00ns)   --->   "%empty_135 = specchannel i32 @_ssdm_op_SpecChannel, void @jets_str, i32 1, void @p_str, void @p_str, i32 16, i32 16, i160 %jets, i160 %jets"   --->   Operation 27 'specchannel' 'empty_135' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 28 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i160 %jets, void @empty_16, i32 0, i32 0, void @empty_12, i32 0, i32 0, void @empty_12, void @empty_12, void @empty_12, i32 0, i32 0, i32 0, i32 0, void @empty_12, void @empty_12, i32 4294967295, i32 0, i32 0"   --->   Operation 28 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 29 [1/1] (0.00ns)   --->   "%ret_ln19 = ret" [../Kernel_Connector_4x.cpp:19]   --->   Operation 29 'ret' 'ret_ln19' <Predicate = true> <Delay = 0.00>
 
 
 ============================================================
@@ -158,49 +140,41 @@ STG Binding:
 Port [ Return ] is wired: 1; IO mode=ap_ctrl_chain:ce=0
 Port [ in_r]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=axis:ce=0
 Port [ out_r]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=1; type=0; pingpong=0; private_global=0; IO mode=axis:ce=0
-Port [ cells_pt]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cells_eta]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cells_phi]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cells_flags]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cells_last]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
 Port [ seeds_eta]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
 Port [ seeds_phi]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ jets_pt]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ jets_eta]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ jets_phi]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ jets_flags]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cleanJets_eta]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cleanJets_phi]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cleanJets_pt]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cleanJets_flags]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
-Port [ cleanJets_last]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_pt_1]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_eta_1]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_phi_1]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_flags_1]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_last]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_eta]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_phi]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_pt]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
+Port [ jets_flags]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=0; MemPort=[23]; IO mode=ap_memory:ce=0
 ---------------- STG Properties END ------------------
 
 ---------------- Datapath Model BEGIN ----------------
 
 <LifeTime>
 <method=bitvector/>
-count_11_loc       (alloca       ) [ 0011111000000]
-towers             (alloca       ) [ 0011111111111]
-call_ln47          (call         ) [ 0000000000000]
-empty_112          (wait         ) [ 0000000000000]
-call_ln0           (call         ) [ 0000000000000]
-count_11_loc_load  (load         ) [ 0000000100000]
-empty_113          (wait         ) [ 0000000000000]
-numJets            (call         ) [ 0000000011000]
-numClean           (call         ) [ 0000000000110]
-empty_114          (wait         ) [ 0000000000000]
-call_ln50          (call         ) [ 0000000000000]
-spectopmodule_ln31 (spectopmodule) [ 0000000000000]
-specinterface_ln31 (specinterface) [ 0000000000000]
-specinterface_ln0  (specinterface) [ 0000000000000]
-specbitsmap_ln0    (specbitsmap  ) [ 0000000000000]
-specinterface_ln0  (specinterface) [ 0000000000000]
-specbitsmap_ln0    (specbitsmap  ) [ 0000000000000]
-specinterface_ln0  (specinterface) [ 0000000000000]
-empty              (specchannel  ) [ 0000000000000]
-specinterface_ln0  (specinterface) [ 0000000000000]
-ret_ln52           (ret          ) [ 0000000000000]
+towers                   (alloca              ) [ 001111111]
+jets                     (alloca              ) [ 001111111]
+call_ln16                (call                ) [ 000000000]
+call_ln17                (call                ) [ 000000000]
+call_ln18                (call                ) [ 000000000]
+specdataflowpipeline_ln6 (specdataflowpipeline) [ 000000000]
+spectopmodule_ln3        (spectopmodule       ) [ 000000000]
+specinterface_ln3        (specinterface       ) [ 000000000]
+specinterface_ln0        (specinterface       ) [ 000000000]
+specbitsmap_ln0          (specbitsmap         ) [ 000000000]
+specinterface_ln0        (specinterface       ) [ 000000000]
+specbitsmap_ln0          (specbitsmap         ) [ 000000000]
+specinterface_ln0        (specinterface       ) [ 000000000]
+empty                    (specchannel         ) [ 000000000]
+specinterface_ln0        (specinterface       ) [ 000000000]
+empty_135                (specchannel         ) [ 000000000]
+specinterface_ln0        (specinterface       ) [ 000000000]
+ret_ln19                 (ret                 ) [ 000000000]
 </LifeTime>
 
 <model>
@@ -224,59 +198,9 @@ ret_ln52           (ret          ) [ 0000000000000]
 </bind>
 </comp>
 
-<comp id="4" class="1000" name="cells_pt">
+<comp id="4" class="1000" name="seeds_eta">
 <pin_list>
 <pin id="5" dir="1" index="0" bw="1" slack="0"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="cells_pt"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
-</bind>
-</comp>
-
-<comp id="6" class="1000" name="cells_eta">
-<pin_list>
-<pin id="7" dir="1" index="0" bw="1" slack="0"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="cells_eta"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
-</bind>
-</comp>
-
-<comp id="8" class="1000" name="cells_phi">
-<pin_list>
-<pin id="9" dir="1" index="0" bw="1" slack="0"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="cells_phi"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
-</bind>
-</comp>
-
-<comp id="10" class="1000" name="cells_flags">
-<pin_list>
-<pin id="11" dir="1" index="0" bw="1" slack="0"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="cells_flags"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
-</bind>
-</comp>
-
-<comp id="12" class="1000" name="cells_last">
-<pin_list>
-<pin id="13" dir="1" index="0" bw="1" slack="0"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="cells_last"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
-</bind>
-</comp>
-
-<comp id="14" class="1000" name="seeds_eta">
-<pin_list>
-<pin id="15" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
 <StgValue><ssdm name="seeds_eta"/><MemPortTyVec>2 3 </MemPortTyVec>
@@ -284,9 +208,9 @@ ret_ln52           (ret          ) [ 0000000000000]
 </bind>
 </comp>
 
-<comp id="16" class="1000" name="seeds_phi">
+<comp id="6" class="1000" name="seeds_phi">
 <pin_list>
-<pin id="17" dir="1" index="0" bw="1" slack="0"/>
+<pin id="7" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
 <StgValue><ssdm name="seeds_phi"/><MemPortTyVec>2 3 </MemPortTyVec>
@@ -294,19 +218,59 @@ ret_ln52           (ret          ) [ 0000000000000]
 </bind>
 </comp>
 
-<comp id="18" class="1000" name="jets_pt">
+<comp id="8" class="1000" name="jets_pt_1">
 <pin_list>
-<pin id="19" dir="1" index="0" bw="1" slack="0"/>
+<pin id="9" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="jets_pt"/><MemPortTyVec>2 3 </MemPortTyVec>
+<StgValue><ssdm name="jets_pt_1"/><MemPortTyVec>2 3 </MemPortTyVec>
 </StgValue>
 </bind>
 </comp>
 
-<comp id="20" class="1000" name="jets_eta">
+<comp id="10" class="1000" name="jets_eta_1">
 <pin_list>
-<pin id="21" dir="1" index="0" bw="1" slack="0"/>
+<pin id="11" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="jets_eta_1"/><MemPortTyVec>2 3 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="12" class="1000" name="jets_phi_1">
+<pin_list>
+<pin id="13" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="jets_phi_1"/><MemPortTyVec>2 3 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="14" class="1000" name="jets_flags_1">
+<pin_list>
+<pin id="15" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="jets_flags_1"/><MemPortTyVec>2 3 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="16" class="1000" name="jets_last">
+<pin_list>
+<pin id="17" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="jets_last"/><MemPortTyVec>2 3 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="18" class="1000" name="jets_eta">
+<pin_list>
+<pin id="19" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
 <StgValue><ssdm name="jets_eta"/><MemPortTyVec>2 3 </MemPortTyVec>
@@ -314,12 +278,22 @@ ret_ln52           (ret          ) [ 0000000000000]
 </bind>
 </comp>
 
-<comp id="22" class="1000" name="jets_phi">
+<comp id="20" class="1000" name="jets_phi">
+<pin_list>
+<pin id="21" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="jets_phi"/><MemPortTyVec>2 3 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="22" class="1000" name="jets_pt">
 <pin_list>
 <pin id="23" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="jets_phi"/><MemPortTyVec>2 3 </MemPortTyVec>
+<StgValue><ssdm name="jets_pt"/><MemPortTyVec>2 3 </MemPortTyVec>
 </StgValue>
 </bind>
 </comp>
@@ -334,59 +308,54 @@ ret_ln52           (ret          ) [ 0000000000000]
 </bind>
 </comp>
 
-<comp id="26" class="1000" name="cleanJets_eta">
+<comp id="26" class="1001" name="const_26">
 <pin_list>
 <pin id="27" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="cleanJets_eta"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
+<StgValue><ssdm name=""/></StgValue>
 </bind>
 </comp>
 
-<comp id="28" class="1000" name="cleanJets_phi">
+<comp id="28" class="1001" name="const_28">
 <pin_list>
 <pin id="29" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="cleanJets_phi"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
+<StgValue><ssdm name="tower_unpack"/></StgValue>
 </bind>
 </comp>
 
-<comp id="30" class="1000" name="cleanJets_pt">
+<comp id="30" class="1001" name="const_30">
 <pin_list>
 <pin id="31" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="cleanJets_pt"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
+<StgValue><ssdm name="jetFinder"/></StgValue>
 </bind>
 </comp>
 
-<comp id="32" class="1000" name="cleanJets_flags">
+<comp id="32" class="1001" name="const_32">
 <pin_list>
 <pin id="33" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="cleanJets_flags"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
+<StgValue><ssdm name="overlapRemover"/></StgValue>
 </bind>
 </comp>
 
-<comp id="34" class="1000" name="cleanJets_last">
+<comp id="34" class="1001" name="const_34">
 <pin_list>
-<pin id="35" dir="1" index="0" bw="1" slack="0"/>
+<pin id="35" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="cleanJets_last"/><MemPortTyVec>2 3 </MemPortTyVec>
-</StgValue>
+<StgValue><ssdm name="_ssdm_op_SpecDataflowPipeline"/></StgValue>
 </bind>
 </comp>
 
 <comp id="36" class="1001" name="const_36">
 <pin_list>
-<pin id="37" dir="1" index="0" bw="1" slack="0"/>
+<pin id="37" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
 <StgValue><ssdm name=""/></StgValue>
@@ -395,10 +364,10 @@ ret_ln52           (ret          ) [ 0000000000000]
 
 <comp id="38" class="1001" name="const_38">
 <pin_list>
-<pin id="39" dir="1" index="0" bw="1" slack="0"/>
+<pin id="39" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="tower_unpack"/></StgValue>
+<StgValue><ssdm name=""/></StgValue>
 </bind>
 </comp>
 
@@ -407,43 +376,43 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="41" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="_ssdm_op_Wait"/></StgValue>
+<StgValue><ssdm name="empty_12"/></StgValue>
 </bind>
 </comp>
 
 <comp id="42" class="1001" name="const_42">
 <pin_list>
-<pin id="43" dir="1" index="0" bw="1" slack="0"/>
+<pin id="43" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1"/></StgValue>
+<StgValue><ssdm name="_ssdm_op_SpecTopModule"/></StgValue>
 </bind>
 </comp>
 
 <comp id="44" class="1001" name="const_44">
 <pin_list>
-<pin id="45" dir="1" index="0" bw="1" slack="0"/>
+<pin id="45" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="jetFinder"/></StgValue>
+<StgValue><ssdm name="empty_9"/></StgValue>
 </bind>
 </comp>
 
 <comp id="46" class="1001" name="const_46">
 <pin_list>
-<pin id="47" dir="1" index="0" bw="1" slack="0"/>
+<pin id="47" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="overlapRemover"/></StgValue>
+<StgValue><ssdm name="_ssdm_op_SpecInterface"/></StgValue>
 </bind>
 </comp>
 
 <comp id="48" class="1001" name="const_48">
 <pin_list>
-<pin id="49" dir="1" index="0" bw="1" slack="0"/>
+<pin id="49" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1"/></StgValue>
+<StgValue><ssdm name="empty_2"/></StgValue>
 </bind>
 </comp>
 
@@ -452,7 +421,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="51" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="_ssdm_op_SpecTopModule"/></StgValue>
+<StgValue><ssdm name="empty_13"/></StgValue>
 </bind>
 </comp>
 
@@ -461,7 +430,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="53" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_13"/></StgValue>
+<StgValue><ssdm name=""/></StgValue>
 </bind>
 </comp>
 
@@ -470,7 +439,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="55" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="_ssdm_op_SpecInterface"/></StgValue>
+<StgValue><ssdm name="empty_6"/></StgValue>
 </bind>
 </comp>
 
@@ -479,7 +448,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="57" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name=""/></StgValue>
+<StgValue><ssdm name="_ssdm_op_SpecBitsMap"/></StgValue>
 </bind>
 </comp>
 
@@ -488,7 +457,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="59" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_14"/></StgValue>
+<StgValue><ssdm name="empty_5"/></StgValue>
 </bind>
 </comp>
 
@@ -497,7 +466,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="61" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_11"/></StgValue>
+<StgValue><ssdm name="empty"/></StgValue>
 </bind>
 </comp>
 
@@ -506,7 +475,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="63" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name=""/></StgValue>
+<StgValue><ssdm name="_ssdm_op_SpecChannel"/></StgValue>
 </bind>
 </comp>
 
@@ -515,7 +484,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="65" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_8"/></StgValue>
+<StgValue><ssdm name="towers_str"/></StgValue>
 </bind>
 </comp>
 
@@ -524,7 +493,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="67" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name=""/></StgValue>
+<StgValue><ssdm name="p_str"/></StgValue>
 </bind>
 </comp>
 
@@ -533,7 +502,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="69" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_7"/></StgValue>
+<StgValue><ssdm name=""/></StgValue>
 </bind>
 </comp>
 
@@ -542,7 +511,7 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="71" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="_ssdm_op_SpecBitsMap"/></StgValue>
+<StgValue><ssdm name="empty_16"/></StgValue>
 </bind>
 </comp>
 
@@ -551,79 +520,14 @@ ret_ln52           (ret          ) [ 0000000000000]
 <pin id="73" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_5"/></StgValue>
+<StgValue><ssdm name="jets_str"/></StgValue>
 </bind>
 </comp>
 
-<comp id="74" class="1001" name="const_74">
+<comp id="74" class="1004" name="towers_fu_74">
 <pin_list>
-<pin id="75" dir="1" index="0" bw="1" slack="2147483647"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="empty_4"/></StgValue>
-</bind>
-</comp>
-
-<comp id="76" class="1001" name="const_76">
-<pin_list>
-<pin id="77" dir="1" index="0" bw="1" slack="2147483647"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="_ssdm_op_SpecChannel"/></StgValue>
-</bind>
-</comp>
-
-<comp id="78" class="1001" name="const_78">
-<pin_list>
-<pin id="79" dir="1" index="0" bw="1" slack="2147483647"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="towers_str"/></StgValue>
-</bind>
-</comp>
-
-<comp id="80" class="1001" name="const_80">
-<pin_list>
-<pin id="81" dir="1" index="0" bw="1" slack="2147483647"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="p_str"/></StgValue>
-</bind>
-</comp>
-
-<comp id="82" class="1001" name="const_82">
-<pin_list>
-<pin id="83" dir="1" index="0" bw="1" slack="2147483647"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name=""/></StgValue>
-</bind>
-</comp>
-
-<comp id="84" class="1001" name="const_84">
-<pin_list>
-<pin id="85" dir="1" index="0" bw="1" slack="2147483647"/>
-</pin_list>
-<bind>
-<StgValue><ssdm name="empty_3"/></StgValue>
-</bind>
-</comp>
-
-<comp id="86" class="1004" name="count_11_loc_fu_86">
-<pin_list>
-<pin id="87" dir="0" index="0" bw="1" slack="0"/>
-<pin id="88" dir="1" index="1" bw="32" slack="3"/>
-</pin_list>
-<bind>
-<opcode="alloca(26) " fcode="alloca"/>
-<opset="count_11_loc/1 "/>
-</bind>
-</comp>
-
-<comp id="90" class="1004" name="towers_fu_90">
-<pin_list>
-<pin id="91" dir="0" index="0" bw="1" slack="0"/>
-<pin id="92" dir="1" index="1" bw="37" slack="1"/>
+<pin id="75" dir="0" index="0" bw="1" slack="0"/>
+<pin id="76" dir="1" index="1" bw="37" slack="1"/>
 </pin_list>
 <bind>
 <opcode="alloca(26) " fcode="alloca"/>
@@ -631,252 +535,137 @@ ret_ln52           (ret          ) [ 0000000000000]
 </bind>
 </comp>
 
-<comp id="94" class="1004" name="grp_tower_unpack_fu_94">
+<comp id="78" class="1004" name="jets_fu_78">
 <pin_list>
-<pin id="95" dir="0" index="0" bw="0" slack="0"/>
-<pin id="96" dir="0" index="1" bw="128" slack="0"/>
-<pin id="97" dir="0" index="2" bw="37" slack="1"/>
-<pin id="98" dir="1" index="3" bw="0" slack="2147483647"/>
+<pin id="79" dir="0" index="0" bw="1" slack="0"/>
+<pin id="80" dir="1" index="1" bw="160" slack="3"/>
+</pin_list>
+<bind>
+<opcode="alloca(26) " fcode="alloca"/>
+<opset="jets/1 "/>
+</bind>
+</comp>
+
+<comp id="82" class="1004" name="grp_tower_unpack_fu_82">
+<pin_list>
+<pin id="83" dir="0" index="0" bw="0" slack="0"/>
+<pin id="84" dir="0" index="1" bw="128" slack="0"/>
+<pin id="85" dir="0" index="2" bw="37" slack="1"/>
+<pin id="86" dir="1" index="3" bw="0" slack="2147483647"/>
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="call_ln47/2 "/>
+<opset="call_ln16/2 "/>
 </bind>
 </comp>
 
-<comp id="101" class="1004" name="grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101">
+<comp id="89" class="1004" name="grp_jetFinder_fu_89">
 <pin_list>
-<pin id="102" dir="0" index="0" bw="0" slack="0"/>
-<pin id="103" dir="0" index="1" bw="37" slack="3"/>
-<pin id="104" dir="0" index="2" bw="32" slack="3"/>
-<pin id="105" dir="0" index="3" bw="13" slack="0"/>
-<pin id="106" dir="0" index="4" bw="10" slack="0"/>
-<pin id="107" dir="0" index="5" bw="9" slack="0"/>
-<pin id="108" dir="0" index="6" bw="4" slack="0"/>
-<pin id="109" dir="0" index="7" bw="1" slack="0"/>
-<pin id="110" dir="1" index="8" bw="0" slack="2147483647"/>
+<pin id="90" dir="0" index="0" bw="0" slack="0"/>
+<pin id="91" dir="0" index="1" bw="37" slack="3"/>
+<pin id="92" dir="0" index="2" bw="160" slack="3"/>
+<pin id="93" dir="0" index="3" bw="7" slack="0"/>
+<pin id="94" dir="0" index="4" bw="6" slack="0"/>
+<pin id="95" dir="0" index="5" bw="32" slack="0"/>
+<pin id="96" dir="0" index="6" bw="7" slack="0"/>
+<pin id="97" dir="0" index="7" bw="6" slack="0"/>
+<pin id="98" dir="0" index="8" bw="4" slack="0"/>
+<pin id="99" dir="0" index="9" bw="1" slack="0"/>
+<pin id="100" dir="1" index="10" bw="0" slack="2147483647"/>
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="call_ln0/4 "/>
+<opset="call_ln17/4 "/>
 </bind>
 </comp>
 
-<comp id="117" class="1004" name="grp_jetFinder_fu_117">
+<comp id="109" class="1004" name="grp_overlapRemover_fu_109">
 <pin_list>
-<pin id="118" dir="0" index="0" bw="32" slack="0"/>
-<pin id="119" dir="0" index="1" bw="32" slack="0"/>
-<pin id="120" dir="0" index="2" bw="10" slack="0"/>
-<pin id="121" dir="0" index="3" bw="9" slack="0"/>
-<pin id="122" dir="0" index="4" bw="13" slack="0"/>
-<pin id="123" dir="0" index="5" bw="4" slack="0"/>
-<pin id="124" dir="0" index="6" bw="1" slack="0"/>
-<pin id="125" dir="0" index="7" bw="7" slack="0"/>
-<pin id="126" dir="0" index="8" bw="6" slack="0"/>
-<pin id="127" dir="0" index="9" bw="32" slack="0"/>
-<pin id="128" dir="0" index="10" bw="7" slack="0"/>
-<pin id="129" dir="0" index="11" bw="6" slack="0"/>
-<pin id="130" dir="0" index="12" bw="4" slack="0"/>
-<pin id="131" dir="1" index="13" bw="32" slack="1"/>
+<pin id="110" dir="0" index="0" bw="0" slack="0"/>
+<pin id="111" dir="0" index="1" bw="160" slack="5"/>
+<pin id="112" dir="0" index="2" bw="160" slack="0"/>
+<pin id="113" dir="0" index="3" bw="32" slack="0"/>
+<pin id="114" dir="0" index="4" bw="32" slack="0"/>
+<pin id="115" dir="0" index="5" bw="32" slack="0"/>
+<pin id="116" dir="0" index="6" bw="32" slack="0"/>
+<pin id="117" dir="1" index="7" bw="0" slack="2147483647"/>
 </pin_list>
 <bind>
 <opcode="call(48) " fcode="call"/>
-<opset="numJets/6 "/>
+<opset="call_ln18/6 "/>
 </bind>
 </comp>
 
-<comp id="144" class="1004" name="grp_overlapRemover_fu_144">
+<comp id="124" class="1005" name="towers_reg_124">
 <pin_list>
-<pin id="145" dir="0" index="0" bw="32" slack="0"/>
-<pin id="146" dir="0" index="1" bw="32" slack="1"/>
-<pin id="147" dir="0" index="2" bw="7" slack="0"/>
-<pin id="148" dir="0" index="3" bw="6" slack="0"/>
-<pin id="149" dir="0" index="4" bw="32" slack="0"/>
-<pin id="150" dir="0" index="5" bw="4" slack="0"/>
-<pin id="151" dir="0" index="6" bw="32" slack="0"/>
-<pin id="152" dir="0" index="7" bw="32" slack="0"/>
-<pin id="153" dir="0" index="8" bw="32" slack="0"/>
-<pin id="154" dir="0" index="9" bw="32" slack="0"/>
-<pin id="155" dir="0" index="10" bw="1" slack="0"/>
-<pin id="156" dir="1" index="11" bw="32" slack="1"/>
-</pin_list>
-<bind>
-<opcode="call(48) " fcode="call"/>
-<opset="numClean/8 "/>
-</bind>
-</comp>
-
-<comp id="167" class="1004" name="grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167">
-<pin_list>
-<pin id="168" dir="0" index="0" bw="0" slack="0"/>
-<pin id="169" dir="0" index="1" bw="32" slack="1"/>
-<pin id="170" dir="0" index="2" bw="160" slack="0"/>
-<pin id="171" dir="0" index="3" bw="32" slack="0"/>
-<pin id="172" dir="0" index="4" bw="32" slack="0"/>
-<pin id="173" dir="0" index="5" bw="32" slack="0"/>
-<pin id="174" dir="0" index="6" bw="32" slack="0"/>
-<pin id="175" dir="0" index="7" bw="1" slack="0"/>
-<pin id="176" dir="1" index="8" bw="0" slack="2147483647"/>
-</pin_list>
-<bind>
-<opcode="call(48) " fcode="call"/>
-<opset="call_ln50/10 "/>
-</bind>
-</comp>
-
-<comp id="184" class="1004" name="count_11_loc_load_load_fu_184">
-<pin_list>
-<pin id="185" dir="0" index="0" bw="32" slack="5"/>
-<pin id="186" dir="1" index="1" bw="32" slack="0"/>
-</pin_list>
-<bind>
-<opcode="load(27) " fcode="load"/>
-<opset="count_11_loc_load/6 "/>
-</bind>
-</comp>
-
-<comp id="188" class="1005" name="count_11_loc_reg_188">
-<pin_list>
-<pin id="189" dir="0" index="0" bw="32" slack="3"/>
-<pin id="190" dir="1" index="1" bw="32" slack="3"/>
-</pin_list>
-<bind>
-<opset="count_11_loc "/>
-</bind>
-</comp>
-
-<comp id="194" class="1005" name="towers_reg_194">
-<pin_list>
-<pin id="195" dir="0" index="0" bw="37" slack="1"/>
-<pin id="196" dir="1" index="1" bw="37" slack="1"/>
+<pin id="125" dir="0" index="0" bw="37" slack="1"/>
+<pin id="126" dir="1" index="1" bw="37" slack="1"/>
 </pin_list>
 <bind>
 <opset="towers "/>
 </bind>
 </comp>
 
-<comp id="203" class="1005" name="numJets_reg_203">
+<comp id="130" class="1005" name="jets_reg_130">
 <pin_list>
-<pin id="204" dir="0" index="0" bw="32" slack="1"/>
-<pin id="205" dir="1" index="1" bw="32" slack="1"/>
+<pin id="131" dir="0" index="0" bw="160" slack="3"/>
+<pin id="132" dir="1" index="1" bw="160" slack="3"/>
 </pin_list>
 <bind>
-<opset="numJets "/>
-</bind>
-</comp>
-
-<comp id="208" class="1005" name="numClean_reg_208">
-<pin_list>
-<pin id="209" dir="0" index="0" bw="32" slack="1"/>
-<pin id="210" dir="1" index="1" bw="32" slack="1"/>
-</pin_list>
-<bind>
-<opset="numClean "/>
+<opset="jets "/>
 </bind>
 </comp>
 
 </comp_list>
 
 <net_list>
-<net id="89"><net_src comp="36" pin="0"/><net_sink comp="86" pin=0"/></net>
+<net id="77"><net_src comp="26" pin="0"/><net_sink comp="74" pin=0"/></net>
 
-<net id="93"><net_src comp="36" pin="0"/><net_sink comp="90" pin=0"/></net>
+<net id="81"><net_src comp="26" pin="0"/><net_sink comp="78" pin=0"/></net>
 
-<net id="99"><net_src comp="38" pin="0"/><net_sink comp="94" pin=0"/></net>
+<net id="87"><net_src comp="28" pin="0"/><net_sink comp="82" pin=0"/></net>
 
-<net id="100"><net_src comp="0" pin="0"/><net_sink comp="94" pin=1"/></net>
+<net id="88"><net_src comp="0" pin="0"/><net_sink comp="82" pin=1"/></net>
 
-<net id="111"><net_src comp="42" pin="0"/><net_sink comp="101" pin=0"/></net>
+<net id="101"><net_src comp="30" pin="0"/><net_sink comp="89" pin=0"/></net>
 
-<net id="112"><net_src comp="4" pin="0"/><net_sink comp="101" pin=3"/></net>
+<net id="102"><net_src comp="4" pin="0"/><net_sink comp="89" pin=3"/></net>
 
-<net id="113"><net_src comp="6" pin="0"/><net_sink comp="101" pin=4"/></net>
+<net id="103"><net_src comp="6" pin="0"/><net_sink comp="89" pin=4"/></net>
 
-<net id="114"><net_src comp="8" pin="0"/><net_sink comp="101" pin=5"/></net>
+<net id="104"><net_src comp="8" pin="0"/><net_sink comp="89" pin=5"/></net>
 
-<net id="115"><net_src comp="10" pin="0"/><net_sink comp="101" pin=6"/></net>
+<net id="105"><net_src comp="10" pin="0"/><net_sink comp="89" pin=6"/></net>
 
-<net id="116"><net_src comp="12" pin="0"/><net_sink comp="101" pin=7"/></net>
+<net id="106"><net_src comp="12" pin="0"/><net_sink comp="89" pin=7"/></net>
 
-<net id="132"><net_src comp="44" pin="0"/><net_sink comp="117" pin=0"/></net>
+<net id="107"><net_src comp="14" pin="0"/><net_sink comp="89" pin=8"/></net>
 
-<net id="133"><net_src comp="6" pin="0"/><net_sink comp="117" pin=2"/></net>
+<net id="108"><net_src comp="16" pin="0"/><net_sink comp="89" pin=9"/></net>
 
-<net id="134"><net_src comp="8" pin="0"/><net_sink comp="117" pin=3"/></net>
+<net id="118"><net_src comp="32" pin="0"/><net_sink comp="109" pin=0"/></net>
 
-<net id="135"><net_src comp="4" pin="0"/><net_sink comp="117" pin=4"/></net>
+<net id="119"><net_src comp="2" pin="0"/><net_sink comp="109" pin=2"/></net>
 
-<net id="136"><net_src comp="10" pin="0"/><net_sink comp="117" pin=5"/></net>
+<net id="120"><net_src comp="18" pin="0"/><net_sink comp="109" pin=3"/></net>
 
-<net id="137"><net_src comp="12" pin="0"/><net_sink comp="117" pin=6"/></net>
+<net id="121"><net_src comp="20" pin="0"/><net_sink comp="109" pin=4"/></net>
 
-<net id="138"><net_src comp="14" pin="0"/><net_sink comp="117" pin=7"/></net>
+<net id="122"><net_src comp="22" pin="0"/><net_sink comp="109" pin=5"/></net>
 
-<net id="139"><net_src comp="16" pin="0"/><net_sink comp="117" pin=8"/></net>
+<net id="123"><net_src comp="24" pin="0"/><net_sink comp="109" pin=6"/></net>
 
-<net id="140"><net_src comp="18" pin="0"/><net_sink comp="117" pin=9"/></net>
+<net id="127"><net_src comp="74" pin="1"/><net_sink comp="124" pin=0"/></net>
 
-<net id="141"><net_src comp="20" pin="0"/><net_sink comp="117" pin=10"/></net>
+<net id="128"><net_src comp="124" pin="1"/><net_sink comp="82" pin=2"/></net>
 
-<net id="142"><net_src comp="22" pin="0"/><net_sink comp="117" pin=11"/></net>
+<net id="129"><net_src comp="124" pin="1"/><net_sink comp="89" pin=1"/></net>
 
-<net id="143"><net_src comp="24" pin="0"/><net_sink comp="117" pin=12"/></net>
+<net id="133"><net_src comp="78" pin="1"/><net_sink comp="130" pin=0"/></net>
 
-<net id="157"><net_src comp="46" pin="0"/><net_sink comp="144" pin=0"/></net>
+<net id="134"><net_src comp="130" pin="1"/><net_sink comp="89" pin=2"/></net>
 
-<net id="158"><net_src comp="20" pin="0"/><net_sink comp="144" pin=2"/></net>
-
-<net id="159"><net_src comp="22" pin="0"/><net_sink comp="144" pin=3"/></net>
-
-<net id="160"><net_src comp="18" pin="0"/><net_sink comp="144" pin=4"/></net>
-
-<net id="161"><net_src comp="24" pin="0"/><net_sink comp="144" pin=5"/></net>
-
-<net id="162"><net_src comp="26" pin="0"/><net_sink comp="144" pin=6"/></net>
-
-<net id="163"><net_src comp="28" pin="0"/><net_sink comp="144" pin=7"/></net>
-
-<net id="164"><net_src comp="30" pin="0"/><net_sink comp="144" pin=8"/></net>
-
-<net id="165"><net_src comp="32" pin="0"/><net_sink comp="144" pin=9"/></net>
-
-<net id="166"><net_src comp="34" pin="0"/><net_sink comp="144" pin=10"/></net>
-
-<net id="177"><net_src comp="48" pin="0"/><net_sink comp="167" pin=0"/></net>
-
-<net id="178"><net_src comp="2" pin="0"/><net_sink comp="167" pin=2"/></net>
-
-<net id="179"><net_src comp="26" pin="0"/><net_sink comp="167" pin=3"/></net>
-
-<net id="180"><net_src comp="28" pin="0"/><net_sink comp="167" pin=4"/></net>
-
-<net id="181"><net_src comp="30" pin="0"/><net_sink comp="167" pin=5"/></net>
-
-<net id="182"><net_src comp="32" pin="0"/><net_sink comp="167" pin=6"/></net>
-
-<net id="183"><net_src comp="34" pin="0"/><net_sink comp="167" pin=7"/></net>
-
-<net id="187"><net_src comp="184" pin="1"/><net_sink comp="117" pin=1"/></net>
-
-<net id="191"><net_src comp="86" pin="1"/><net_sink comp="188" pin=0"/></net>
-
-<net id="192"><net_src comp="188" pin="1"/><net_sink comp="101" pin=2"/></net>
-
-<net id="193"><net_src comp="188" pin="1"/><net_sink comp="184" pin=0"/></net>
-
-<net id="197"><net_src comp="90" pin="1"/><net_sink comp="194" pin=0"/></net>
-
-<net id="198"><net_src comp="194" pin="1"/><net_sink comp="94" pin=2"/></net>
-
-<net id="199"><net_src comp="194" pin="1"/><net_sink comp="101" pin=1"/></net>
-
-<net id="206"><net_src comp="117" pin="13"/><net_sink comp="203" pin=0"/></net>
-
-<net id="207"><net_src comp="203" pin="1"/><net_sink comp="144" pin=1"/></net>
-
-<net id="211"><net_src comp="144" pin="11"/><net_sink comp="208" pin=0"/></net>
-
-<net id="212"><net_src comp="208" pin="1"/><net_sink comp="167" pin=1"/></net>
+<net id="135"><net_src comp="130" pin="1"/><net_sink comp="109" pin=1"/></net>
 
 </net_list>
 
@@ -885,41 +674,31 @@ ret_ln52           (ret          ) [ 0000000000000]
 
 * FSMD analyzer results:
   - Output states:
-	Port: out_r | {10 11 }
-	Port: cells_pt | {4 5 }
-	Port: cells_eta | {4 5 }
-	Port: cells_phi | {4 5 }
-	Port: cells_flags | {4 5 }
-	Port: cells_last | {4 5 }
-	Port: seeds_eta | {6 7 }
-	Port: seeds_phi | {6 7 }
-	Port: jets_pt | {6 7 }
+	Port: out_r | {6 7 }
+	Port: seeds_eta | {4 5 }
+	Port: seeds_phi | {4 5 }
+	Port: jets_pt_1 | {4 5 }
+	Port: jets_eta_1 | {4 5 }
+	Port: jets_phi_1 | {4 5 }
+	Port: jets_flags_1 | {4 5 }
+	Port: jets_last | {4 5 }
 	Port: jets_eta | {6 7 }
 	Port: jets_phi | {6 7 }
+	Port: jets_pt | {6 7 }
 	Port: jets_flags | {6 7 }
-	Port: cleanJets_eta | {8 9 }
-	Port: cleanJets_phi | {8 9 }
-	Port: cleanJets_pt | {8 9 }
-	Port: cleanJets_flags | {8 9 }
-	Port: cleanJets_last | {8 9 }
  - Input state : 
 	Port: Kernel_Connector_4x : in_r | {2 3 }
-	Port: Kernel_Connector_4x : cells_pt | {6 7 }
-	Port: Kernel_Connector_4x : cells_eta | {6 7 }
-	Port: Kernel_Connector_4x : cells_phi | {6 7 }
-	Port: Kernel_Connector_4x : cells_flags | {6 7 }
-	Port: Kernel_Connector_4x : cells_last | {6 7 }
-	Port: Kernel_Connector_4x : seeds_eta | {6 7 }
-	Port: Kernel_Connector_4x : seeds_phi | {6 7 }
-	Port: Kernel_Connector_4x : jets_pt | {8 9 }
-	Port: Kernel_Connector_4x : jets_eta | {8 9 }
-	Port: Kernel_Connector_4x : jets_phi | {8 9 }
-	Port: Kernel_Connector_4x : jets_flags | {8 9 }
-	Port: Kernel_Connector_4x : cleanJets_eta | {10 11 }
-	Port: Kernel_Connector_4x : cleanJets_phi | {10 11 }
-	Port: Kernel_Connector_4x : cleanJets_pt | {10 11 }
-	Port: Kernel_Connector_4x : cleanJets_flags | {10 11 }
-	Port: Kernel_Connector_4x : cleanJets_last | {10 11 }
+	Port: Kernel_Connector_4x : seeds_eta | {4 5 }
+	Port: Kernel_Connector_4x : seeds_phi | {4 5 }
+	Port: Kernel_Connector_4x : jets_pt_1 | {4 5 }
+	Port: Kernel_Connector_4x : jets_eta_1 | {4 5 }
+	Port: Kernel_Connector_4x : jets_phi_1 | {4 5 }
+	Port: Kernel_Connector_4x : jets_flags_1 | {4 5 }
+	Port: Kernel_Connector_4x : jets_last | {4 5 }
+	Port: Kernel_Connector_4x : jets_eta | {6 7 }
+	Port: Kernel_Connector_4x : jets_phi | {6 7 }
+	Port: Kernel_Connector_4x : jets_pt | {6 7 }
+	Port: Kernel_Connector_4x : jets_flags | {6 7 }
   - Chain level:
 	State 1
 	State 2
@@ -927,13 +706,8 @@ ret_ln52           (ret          ) [ 0000000000000]
 	State 4
 	State 5
 	State 6
-		numJets : 1
 	State 7
 	State 8
-	State 9
-	State 10
-	State 11
-	State 12
 
 
 ============================================================
@@ -941,53 +715,44 @@ ret_ln52           (ret          ) [ 0000000000000]
 ============================================================
 
 * Functional unit list:
-|----------|---------------------------------------------------------|---------|---------|---------|---------|---------|
-| Operation|                     Functional Unit                     |   BRAM  |  Delay  |    FF   |   LUT   |   URAM  |
-|----------|---------------------------------------------------------|---------|---------|---------|---------|---------|
-|          |                  grp_tower_unpack_fu_94                 |    0    |    0    |    49   |    63   |    0    |
-|          |  grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101 |    0    |    0    |    45   |   100   |    0    |
-|   call   |                   grp_jetFinder_fu_117                  |   130   |  18.963 |   1115  |   2557  |    0    |
-|          |                grp_overlapRemover_fu_144                |    0    |  18.189 |   3810  |   8544  |    0    |
-|          | grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167 |    0    |  1.935  |    51   |   122   |    0    |
-|----------|---------------------------------------------------------|---------|---------|---------|---------|---------|
-|   Total  |                                                         |   130   |  39.087 |   5070  |  11386  |    0    |
-|----------|---------------------------------------------------------|---------|---------|---------|---------|---------|
+|----------|---------------------------|---------|---------|---------|---------|---------|
+| Operation|      Functional Unit      |   BRAM  |  Delay  |    FF   |   LUT   |   URAM  |
+|----------|---------------------------|---------|---------|---------|---------|---------|
+|          |   grp_tower_unpack_fu_82  |    0    |    0    |    48   |    61   |    0    |
+|   call   |    grp_jetFinder_fu_89    |   130   |  19.737 |   975   |   2628  |    0    |
+|          | grp_overlapRemover_fu_109 |    0    |  18.189 |   4006  |   8411  |    0    |
+|----------|---------------------------|---------|---------|---------|---------|---------|
+|   Total  |                           |   130   |  37.926 |   5029  |  11100  |    0    |
+|----------|---------------------------|---------|---------|---------|---------|---------|
 
 Memories:
-+---------------+--------+--------+--------+--------+
-|               |  BRAM  |   FF   |   LUT  |  URAM  |
-+---------------+--------+--------+--------+--------+
-|   cells_eta   |    8   |    0   |    0   |    0   |
-|  cells_flags  |    2   |    0   |    0   |    0   |
-|   cells_last  |    1   |    0   |    0   |    0   |
-|   cells_phi   |    8   |    0   |    0   |    0   |
-|    cells_pt   |    8   |    0   |    0   |    0   |
-| cleanJets_eta |    0   |   32   |   33   |    0   |
-|cleanJets_flags|    0   |   32   |   33   |    0   |
-| cleanJets_last|    0   |    2   |    3   |    0   |
-| cleanJets_phi |    0   |   32   |   33   |    0   |
-|  cleanJets_pt |    0   |   32   |   33   |    0   |
-|    jets_eta   |    1   |    0   |    0   |    0   |
-|   jets_flags  |    1   |    0   |    0   |    0   |
-|    jets_phi   |    1   |    0   |    0   |    0   |
-|    jets_pt    |    4   |    0   |    0   |    0   |
-|   seeds_eta   |    1   |    0   |    0   |    0   |
-|   seeds_phi   |    1   |    0   |    0   |    0   |
-+---------------+--------+--------+--------+--------+
-|     Total     |   36   |   130  |   135  |    0   |
-+---------------+--------+--------+--------+--------+
++------------+--------+--------+--------+--------+
+|            |  BRAM  |   FF   |   LUT  |  URAM  |
++------------+--------+--------+--------+--------+
+|  jets_eta  |    4   |    0   |    0   |    0   |
+| jets_eta_1 |    1   |    0   |    0   |    0   |
+| jets_flags |    4   |    0   |    0   |    0   |
+|jets_flags_1|    1   |    0   |    0   |    0   |
+|  jets_last |    1   |    0   |    0   |    0   |
+|  jets_phi  |    4   |    0   |    0   |    0   |
+| jets_phi_1 |    1   |    0   |    0   |    0   |
+|   jets_pt  |    4   |    0   |    0   |    0   |
+|  jets_pt_1 |    4   |    0   |    0   |    0   |
+|  seeds_eta |    1   |    0   |    0   |    0   |
+|  seeds_phi |    1   |    0   |    0   |    0   |
++------------+--------+--------+--------+--------+
+|    Total   |   26   |    0   |    0   |    0   |
++------------+--------+--------+--------+--------+
 
 * Register list:
-+--------------------+--------+
-|                    |   FF   |
-+--------------------+--------+
-|count_11_loc_reg_188|   32   |
-|  numClean_reg_208  |   32   |
-|   numJets_reg_203  |   32   |
-|   towers_reg_194   |   37   |
-+--------------------+--------+
-|        Total       |   133  |
-+--------------------+--------+
++--------------+--------+
+|              |   FF   |
++--------------+--------+
+| jets_reg_130 |   160  |
+|towers_reg_124|   37   |
++--------------+--------+
+|     Total    |   197  |
++--------------+--------+
 
 * Multiplexer (MUX) list: 
 |--------|------|------|------|--------|
@@ -1002,10 +767,10 @@ Memories:
 +-----------+--------+--------+--------+--------+--------+
 |           |  BRAM  |  Delay |   FF   |   LUT  |  URAM  |
 +-----------+--------+--------+--------+--------+--------+
-|  Function |   130  |   39   |  5070  |  11386 |    0   |
-|   Memory  |   36   |    -   |   130  |   135  |    0   |
+|  Function |   130  |   37   |  5029  |  11100 |    0   |
+|   Memory  |   26   |    -   |    0   |    0   |    0   |
 |Multiplexer|    -   |    -   |    -   |    -   |    -   |
-|  Register |    -   |    -   |   133  |    -   |    -   |
+|  Register |    -   |    -   |   197  |    -   |    -   |
 +-----------+--------+--------+--------+--------+--------+
-|   Total   |   166  |   39   |  5333  |  11521 |    0   |
+|   Total   |   156  |   37   |  5226  |  11100 |    0   |
 +-----------+--------+--------+--------+--------+--------+

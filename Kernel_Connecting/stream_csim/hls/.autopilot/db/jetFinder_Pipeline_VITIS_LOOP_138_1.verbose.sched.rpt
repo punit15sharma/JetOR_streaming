@@ -1,0 +1,162 @@
+
+
+================================================================
+== Vitis HLS Report for 'jetFinder_Pipeline_VITIS_LOOP_138_1'
+================================================================
+* Date:           Thu Dec 17 19:46:24 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        stream_csim
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  2.342 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                   |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                     |
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+    |        ?|        ?|         ?|         ?|    0|    0|  loop auto-rewind stp(delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+-----------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_138_1  |        ?|        ?|         2|          1|          1|     ?|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 2
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 2
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 2, States = { 1 2 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.65>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%n_5 = alloca i32 1" [../seed_finder/seed_finder.cpp:138]   --->   Operation 5 'alloca' 'n_5' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i160 %jets, void @empty_16, i32 0, i32 0, void @empty_12, i32 0, i32 0, void @empty_12, void @empty_12, void @empty_12, i32 0, i32 0, i32 0, i32 0, void @empty_12, void @empty_12, i32 4294967295, i32 0, i32 0"   --->   Operation 6 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%count_10_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %count_10"   --->   Operation 7 'read' 'count_10_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.38ns)   --->   "%store_ln138 = store i31 0, i31 %n_5" [../seed_finder/seed_finder.cpp:138]   --->   Operation 8 'store' 'store_ln138' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc"   --->   Operation 9 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%n = load i31 %n_5" [../seed_finder/seed_finder.cpp:138]   --->   Operation 10 'load' 'n' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%zext_ln138_1 = zext i31 %n" [../seed_finder/seed_finder.cpp:138]   --->   Operation 11 'zext' 'zext_ln138_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.88ns)   --->   "%icmp_ln138 = icmp_slt  i32 %zext_ln138_1, i32 %count_10_read" [../seed_finder/seed_finder.cpp:138]   --->   Operation 12 'icmp' 'icmp_ln138' <Predicate = true> <Delay = 0.88> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.88> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 13 [1/1] (0.87ns)   --->   "%add_ln138 = add i31 %n, i31 1" [../seed_finder/seed_finder.cpp:138]   --->   Operation 13 'add' 'add_ln138' <Predicate = true> <Delay = 0.87> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.87> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%br_ln138 = br i1 %icmp_ln138, void %cleanup.loopexit.exitStub, void %for.inc.split" [../seed_finder/seed_finder.cpp:138]   --->   Operation 14 'br' 'br_ln138' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%zext_ln138 = zext i31 %n" [../seed_finder/seed_finder.cpp:138]   --->   Operation 15 'zext' 'zext_ln138' <Predicate = (icmp_ln138)> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%jets_eta_1_addr = getelementptr i7 %jets_eta_1, i64 0, i64 %zext_ln138" [../seed_finder/seed_finder.cpp:140]   --->   Operation 16 'getelementptr' 'jets_eta_1_addr' <Predicate = (icmp_ln138)> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%jets_phi_1_addr = getelementptr i6 %jets_phi_1, i64 0, i64 %zext_ln138" [../seed_finder/seed_finder.cpp:140]   --->   Operation 17 'getelementptr' 'jets_phi_1_addr' <Predicate = (icmp_ln138)> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%jets_pt_1_addr = getelementptr i32 %jets_pt_1, i64 0, i64 %zext_ln138" [../seed_finder/seed_finder.cpp:140]   --->   Operation 18 'getelementptr' 'jets_pt_1_addr' <Predicate = (icmp_ln138)> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%jets_flags_1_addr = getelementptr i4 %jets_flags_1, i64 0, i64 %zext_ln138" [../seed_finder/seed_finder.cpp:140]   --->   Operation 19 'getelementptr' 'jets_flags_1_addr' <Predicate = (icmp_ln138)> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%jets_last_addr = getelementptr i1 %jets_last, i64 0, i64 %zext_ln138" [../seed_finder/seed_finder.cpp:140]   --->   Operation 20 'getelementptr' 'jets_last_addr' <Predicate = (icmp_ln138)> <Delay = 0.00>
+ST_1 : Operation 21 [2/2] (1.17ns)   --->   "%jets_eta_1_load = load i11 %jets_eta_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 21 'load' 'jets_eta_1_load' <Predicate = (icmp_ln138)> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 1568> <RAM>
+ST_1 : Operation 22 [2/2] (1.17ns)   --->   "%jets_phi_1_load = load i11 %jets_phi_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 22 'load' 'jets_phi_1_load' <Predicate = (icmp_ln138)> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 1568> <RAM>
+ST_1 : Operation 23 [2/2] (1.20ns)   --->   "%jets_pt_1_load = load i11 %jets_pt_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 23 'load' 'jets_pt_1_load' <Predicate = (icmp_ln138)> <Delay = 1.20> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.20> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 1568> <RAM>
+ST_1 : Operation 24 [2/2] (1.17ns)   --->   "%jets_flags_1_load = load i11 %jets_flags_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 24 'load' 'jets_flags_1_load' <Predicate = (icmp_ln138)> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 4> <Depth = 1568> <RAM>
+ST_1 : Operation 25 [2/2] (1.17ns)   --->   "%jets_last_load = load i11 %jets_last_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 25 'load' 'jets_last_load' <Predicate = (icmp_ln138)> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 1568> <RAM>
+ST_1 : Operation 26 [1/1] (0.38ns)   --->   "%store_ln138 = store i31 %add_ln138, i31 %n_5" [../seed_finder/seed_finder.cpp:138]   --->   Operation 26 'store' 'store_ln138' <Predicate = (icmp_ln138)> <Delay = 0.38>
+ST_1 : Operation 41 [1/1] (0.38ns)   --->   "%ret_ln0 = ret"   --->   Operation 41 'ret' 'ret_ln0' <Predicate = (!icmp_ln138)> <Delay = 0.38>
+
+State 2 <SV = 1> <Delay = 2.34>
+ST_2 : Operation 27 [1/1] (0.00ns)   --->   "%specpipeline_ln139 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_12" [../seed_finder/seed_finder.cpp:139]   --->   Operation 27 'specpipeline' 'specpipeline_ln139' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 28 [1/1] (0.00ns)   --->   "%specloopname_ln138 = specloopname void @_ssdm_op_SpecLoopName, void @empty_17" [../seed_finder/seed_finder.cpp:138]   --->   Operation 28 'specloopname' 'specloopname_ln138' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 29 [1/2] (1.17ns)   --->   "%jets_eta_1_load = load i11 %jets_eta_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 29 'load' 'jets_eta_1_load' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 7> <Depth = 1568> <RAM>
+ST_2 : Operation 30 [1/1] (0.00ns)   --->   "%jets_eta_1_load_cast = zext i7 %jets_eta_1_load" [../seed_finder/seed_finder.cpp:140]   --->   Operation 30 'zext' 'jets_eta_1_load_cast' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 31 [1/2] (1.17ns)   --->   "%jets_phi_1_load = load i11 %jets_phi_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 31 'load' 'jets_phi_1_load' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 6> <Depth = 1568> <RAM>
+ST_2 : Operation 32 [1/1] (0.00ns)   --->   "%jets_phi_1_load_cast = zext i6 %jets_phi_1_load" [../seed_finder/seed_finder.cpp:140]   --->   Operation 32 'zext' 'jets_phi_1_load_cast' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 33 [1/2] (1.20ns)   --->   "%jets_pt_1_load = load i11 %jets_pt_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 33 'load' 'jets_pt_1_load' <Predicate = true> <Delay = 1.20> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.20> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 32> <Depth = 1568> <RAM>
+ST_2 : Operation 34 [1/2] (1.17ns)   --->   "%jets_flags_1_load = load i11 %jets_flags_1_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 34 'load' 'jets_flags_1_load' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 4> <Depth = 1568> <RAM>
+ST_2 : Operation 35 [1/1] (0.00ns)   --->   "%jets_flags_1_load_cast = zext i4 %jets_flags_1_load" [../seed_finder/seed_finder.cpp:140]   --->   Operation 35 'zext' 'jets_flags_1_load_cast' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 36 [1/2] (1.17ns)   --->   "%jets_last_load = load i11 %jets_last_addr" [../seed_finder/seed_finder.cpp:140]   --->   Operation 36 'load' 'jets_last_load' <Predicate = true> <Delay = 1.17> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 1.17> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 1568> <RAM>
+ST_2 : Operation 37 [1/1] (0.00ns)   --->   "%or_ln140_7 = bitconcatenate i129 @_ssdm_op_BitConcatenate.i129.i1.i32.i32.i32.i32, i1 %jets_last_load, i32 %jets_flags_1_load_cast, i32 %jets_pt_1_load, i32 %jets_phi_1_load_cast, i32 %jets_eta_1_load_cast" [../seed_finder/seed_finder.cpp:140]   --->   Operation 37 'bitconcatenate' 'or_ln140_7' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 38 [1/1] (0.00ns)   --->   "%zext_ln140 = zext i129 %or_ln140_7" [../seed_finder/seed_finder.cpp:140]   --->   Operation 38 'zext' 'zext_ln140' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 39 [1/1] (1.13ns)   --->   "%write_ln140 = write void @_ssdm_op_Write.ap_fifo.volatile.i160P0A, i160 %jets, i160 %zext_ln140" [../seed_finder/seed_finder.cpp:140]   --->   Operation 39 'write' 'write_ln140' <Predicate = true> <Delay = 1.13> <CoreInst = "FIFO">   --->   Core 77 'FIFO' <Latency = 0> <II = 1> <Delay = 1.13> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 160> <Depth = 16> <FIFO>
+ST_2 : Operation 40 [1/1] (0.00ns)   --->   "%br_ln138 = br void %for.inc" [../seed_finder/seed_finder.cpp:138]   --->   Operation 40 'br' 'br_ln138' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 1.654ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln138', ../seed_finder/seed_finder.cpp:138) of constant 0 on local variable 'n', ../seed_finder/seed_finder.cpp:138 [11]  (0.387 ns)
+	'load' operation 31 bit ('n', ../seed_finder/seed_finder.cpp:138) on local variable 'n', ../seed_finder/seed_finder.cpp:138 [14]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln138', ../seed_finder/seed_finder.cpp:138) [16]  (0.880 ns)
+	'store' operation 0 bit ('store_ln138', ../seed_finder/seed_finder.cpp:138) of variable 'add_ln138', ../seed_finder/seed_finder.cpp:138 on local variable 'n', ../seed_finder/seed_finder.cpp:138 [39]  (0.387 ns)
+
+ <State 2>: 2.342ns
+The critical path consists of the following:
+	'load' operation 32 bit ('jets_pt_1_load', ../seed_finder/seed_finder.cpp:140) on array 'jets_pt_1' [32]  (1.203 ns)
+	fifo write operation ('write_ln140', ../seed_finder/seed_finder.cpp:140) on port 'jets' (../seed_finder/seed_finder.cpp:140) [38]  (1.139 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

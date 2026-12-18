@@ -6,7 +6,7 @@
     <userIPName/>
     <cdfg class_id="1" tracking_level="1" version="0" object_id="_0">
       <name>Kernel_Connector_4x</name>
-      <module_structure>Sequential</module_structure>
+      <module_structure>Dataflow</module_structure>
       <ret_bitwidth>0</ret_bitwidth>
       <ports class_id="2" tracking_level="0" version="0">
         <count>2</count>
@@ -85,14 +85,14 @@
         </item>
       </ports>
       <nodes class_id="8" tracking_level="0" version="0">
-        <count>26</count>
+        <count>6</count>
         <item_version>0</item_version>
         <item class_id="9" tracking_level="1" version="0" object_id="_3">
           <Value>
             <Obj>
               <type>0</type>
-              <id>19</id>
-              <name>count_11_loc</name>
+              <id>22</id>
+              <name>towers</name>
               <fileName/>
               <fileDirectory/>
               <lineNumber>0</lineNumber>
@@ -103,22 +103,22 @@
                 <item_version>0</item_version>
               </inlineStackInfo>
               <originalName/>
-              <rtlName/>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
+              <rtlName>towers_U</rtlName>
+              <control>auto</control>
+              <opType>fifo</opType>
+              <implIndex>srl</implIndex>
+              <coreName>FIFO_SRL</coreName>
+              <isStorage>1</isStorage>
+              <storageDepth>16</storageDepth>
+              <coreId>80</coreId>
+              <rtlModuleName>Kernel_Connector_4x_fifo_w37_d16_S</rtlModuleName>
             </Obj>
-            <bitwidth>32</bitwidth>
+            <bitwidth>37</bitwidth>
           </Value>
           <oprand_edges>
             <count>1</count>
             <item_version>0</item_version>
-            <item>42</item>
+            <item>34</item>
           </oprand_edges>
           <opcode>alloca</opcode>
           <m_Display>0</m_Display>
@@ -133,8 +133,8 @@
           <Value>
             <Obj>
               <type>0</type>
-              <id>27</id>
-              <name>towers</name>
+              <id>25</id>
+              <name>jets</name>
               <fileName/>
               <fileDirectory/>
               <lineNumber>0</lineNumber>
@@ -145,22 +145,22 @@
                 <item_version>0</item_version>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>towers_fifo_U</rtlName>
+              <rtlName>jets_U</rtlName>
               <control>auto</control>
               <opType>fifo</opType>
               <implIndex>memory</implIndex>
               <coreName>FIFO</coreName>
               <isStorage>1</isStorage>
-              <storageDepth>8192</storageDepth>
+              <storageDepth>16</storageDepth>
               <coreId>77</coreId>
-              <rtlModuleName>Kernel_Connector_4x_fifo_w37_d8192_A</rtlModuleName>
+              <rtlModuleName>Kernel_Connector_4x_fifo_w160_d16_A</rtlModuleName>
             </Obj>
-            <bitwidth>37</bitwidth>
+            <bitwidth>160</bitwidth>
           </Value>
           <oprand_edges>
             <count>1</count>
             <item_version>0</item_version>
-            <item>43</item>
+            <item>35</item>
           </oprand_edges>
           <opcode>alloca</opcode>
           <m_Display>0</m_Display>
@@ -175,11 +175,11 @@
           <Value>
             <Obj>
               <type>0</type>
-              <id>30</id>
-              <name>_ln47</name>
+              <id>28</id>
+              <name>_ln16</name>
               <fileName>../Kernel_Connector_4x.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>47</lineNumber>
+              <lineNumber>16</lineNumber>
               <contextFuncName>Kernel_Connector_4x</contextFuncName>
               <contextNormFuncName>Kernel_Connector_4x</contextNormFuncName>
               <inlineStackInfo>
@@ -195,13 +195,13 @@
                         <first>../Kernel_Connector_4x.cpp</first>
                         <second>Kernel_Connector_4x</second>
                       </first>
-                      <second>47</second>
+                      <second>16</second>
                     </item>
                   </second>
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>grp_tower_unpack_fu_94</rtlName>
+              <rtlName>tower_unpack_U0</rtlName>
               <control/>
               <opType/>
               <implIndex/>
@@ -216,16 +216,16 @@
           <oprand_edges>
             <count>3</count>
             <item_version>0</item_version>
-            <item>45</item>
-            <item>46</item>
-            <item>47</item>
+            <item>37</item>
+            <item>38</item>
+            <item>39</item>
           </oprand_edges>
           <opcode>call</opcode>
           <m_Display>0</m_Display>
           <m_isOnCriticalPath>0</m_isOnCriticalPath>
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0.94</m_delay>
+          <m_delay>0.00</m_delay>
           <m_topoIndex>3</m_topoIndex>
           <m_clusterGroupNumber>-1</m_clusterGroupNumber>
         </item>
@@ -233,62 +233,33 @@
           <Value>
             <Obj>
               <type>0</type>
-              <id>31</id>
-              <name>empty_112</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
+              <id>29</id>
+              <name>_ln17</name>
+              <fileName>../Kernel_Connector_4x.cpp</fileName>
+              <fileDirectory>../.</fileDirectory>
+              <lineNumber>17</lineNumber>
+              <contextFuncName>Kernel_Connector_4x</contextFuncName>
+              <contextNormFuncName>Kernel_Connector_4x</contextNormFuncName>
               <inlineStackInfo>
-                <count>0</count>
+                <count>1</count>
                 <item_version>0</item_version>
+                <item>
+                  <first>/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final</first>
+                  <second>
+                    <count>1</count>
+                    <item_version>0</item_version>
+                    <item>
+                      <first>
+                        <first>../Kernel_Connector_4x.cpp</first>
+                        <second>Kernel_Connector_4x</second>
+                      </first>
+                      <second>17</second>
+                    </item>
+                  </second>
+                </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName/>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>32</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>2</count>
-            <item_version>0</item_version>
-            <item>49</item>
-            <item>235</item>
-          </oprand_edges>
-          <opcode>wait</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0.00</m_delay>
-          <m_topoIndex>4</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_7">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>32</id>
-              <name>_ln0</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101</rtlName>
+              <rtlName>jetFinder_U0</rtlName>
               <control/>
               <opType/>
               <implIndex/>
@@ -301,19 +272,85 @@
             <bitwidth>0</bitwidth>
           </Value>
           <oprand_edges>
-            <count>11</count>
+            <count>12</count>
             <item_version>0</item_version>
+            <item>41</item>
+            <item>42</item>
+            <item>43</item>
+            <item>48</item>
+            <item>49</item>
+            <item>50</item>
             <item>51</item>
             <item>52</item>
             <item>53</item>
-            <item>67</item>
-            <item>68</item>
-            <item>69</item>
-            <item>70</item>
-            <item>71</item>
-            <item>236</item>
-            <item>244</item>
-            <item>245</item>
+            <item>54</item>
+            <item>229</item>
+            <item>230</item>
+          </oprand_edges>
+          <opcode>call</opcode>
+          <m_Display>0</m_Display>
+          <m_isOnCriticalPath>0</m_isOnCriticalPath>
+          <m_isLCDNode>0</m_isLCDNode>
+          <m_isStartOfPath>0</m_isStartOfPath>
+          <m_delay>0.00</m_delay>
+          <m_topoIndex>4</m_topoIndex>
+          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
+        </item>
+        <item class_id_reference="9" object_id="_7">
+          <Value>
+            <Obj>
+              <type>0</type>
+              <id>30</id>
+              <name>_ln18</name>
+              <fileName>../Kernel_Connector_4x.cpp</fileName>
+              <fileDirectory>../.</fileDirectory>
+              <lineNumber>18</lineNumber>
+              <contextFuncName>Kernel_Connector_4x</contextFuncName>
+              <contextNormFuncName>Kernel_Connector_4x</contextNormFuncName>
+              <inlineStackInfo>
+                <count>1</count>
+                <item_version>0</item_version>
+                <item>
+                  <first>/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final</first>
+                  <second>
+                    <count>1</count>
+                    <item_version>0</item_version>
+                    <item>
+                      <first>
+                        <first>../Kernel_Connector_4x.cpp</first>
+                        <second>Kernel_Connector_4x</second>
+                      </first>
+                      <second>18</second>
+                    </item>
+                  </second>
+                </item>
+              </inlineStackInfo>
+              <originalName/>
+              <rtlName>overlapRemover_U0</rtlName>
+              <control/>
+              <opType/>
+              <implIndex/>
+              <coreName/>
+              <isStorage>0</isStorage>
+              <storageDepth>0</storageDepth>
+              <coreId>4294967295</coreId>
+              <rtlModuleName/>
+            </Obj>
+            <bitwidth>0</bitwidth>
+          </Value>
+          <oprand_edges>
+            <count>10</count>
+            <item_version>0</item_version>
+            <item>45</item>
+            <item>46</item>
+            <item>47</item>
+            <item>55</item>
+            <item>56</item>
+            <item>57</item>
+            <item>58</item>
+            <item>227</item>
+            <item>228</item>
+            <item>231</item>
           </oprand_edges>
           <opcode>call</opcode>
           <m_Display>0</m_Display>
@@ -328,98 +365,11 @@
           <Value>
             <Obj>
               <type>0</type>
-              <id>33</id>
-              <name>count_11_loc_load</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName/>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>32</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>2</count>
-            <item_version>0</item_version>
-            <item>54</item>
-            <item>243</item>
-          </oprand_edges>
-          <opcode>load</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0.00</m_delay>
-          <m_topoIndex>6</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_9">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>34</id>
-              <name>empty_113</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName/>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>32</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>55</item>
-            <item>233</item>
-            <item>237</item>
-          </oprand_edges>
-          <opcode>wait</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0.00</m_delay>
-          <m_topoIndex>7</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_10">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>35</id>
-              <name>numJets</name>
+              <id>31</id>
+              <name>_ln19</name>
               <fileName>../Kernel_Connector_4x.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
-              <lineNumber>49</lineNumber>
+              <lineNumber>19</lineNumber>
               <contextFuncName>Kernel_Connector_4x</contextFuncName>
               <contextNormFuncName>Kernel_Connector_4x</contextNormFuncName>
               <inlineStackInfo>
@@ -435,258 +385,7 @@
                         <first>../Kernel_Connector_4x.cpp</first>
                         <second>Kernel_Connector_4x</second>
                       </first>
-                      <second>49</second>
-                    </item>
-                  </second>
-                </item>
-              </inlineStackInfo>
-              <originalName>numJets</originalName>
-              <rtlName>grp_jetFinder_fu_117</rtlName>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>32</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>16</count>
-            <item_version>0</item_version>
-            <item>57</item>
-            <item>58</item>
-            <item>72</item>
-            <item>73</item>
-            <item>74</item>
-            <item>75</item>
-            <item>76</item>
-            <item>77</item>
-            <item>78</item>
-            <item>79</item>
-            <item>80</item>
-            <item>81</item>
-            <item>82</item>
-            <item>232</item>
-            <item>238</item>
-            <item>246</item>
-          </oprand_edges>
-          <opcode>call</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0.88</m_delay>
-          <m_topoIndex>8</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_11">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>36</id>
-              <name>numClean</name>
-              <fileName>../Kernel_Connector_4x.cpp</fileName>
-              <fileDirectory>../.</fileDirectory>
-              <lineNumber>50</lineNumber>
-              <contextFuncName>Kernel_Connector_4x</contextFuncName>
-              <contextNormFuncName>Kernel_Connector_4x</contextNormFuncName>
-              <inlineStackInfo>
-                <count>1</count>
-                <item_version>0</item_version>
-                <item>
-                  <first>/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final</first>
-                  <second>
-                    <count>1</count>
-                    <item_version>0</item_version>
-                    <item>
-                      <first>
-                        <first>../Kernel_Connector_4x.cpp</first>
-                        <second>Kernel_Connector_4x</second>
-                      </first>
-                      <second>50</second>
-                    </item>
-                  </second>
-                </item>
-              </inlineStackInfo>
-              <originalName>numClean</originalName>
-              <rtlName>grp_overlapRemover_fu_144</rtlName>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>32</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>14</count>
-            <item_version>0</item_version>
-            <item>60</item>
-            <item>61</item>
-            <item>83</item>
-            <item>84</item>
-            <item>85</item>
-            <item>86</item>
-            <item>87</item>
-            <item>88</item>
-            <item>89</item>
-            <item>90</item>
-            <item>91</item>
-            <item>231</item>
-            <item>239</item>
-            <item>247</item>
-          </oprand_edges>
-          <opcode>call</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0.00</m_delay>
-          <m_topoIndex>9</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_12">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>37</id>
-              <name>empty_114</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName/>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>32</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>4</count>
-            <item_version>0</item_version>
-            <item>62</item>
-            <item>234</item>
-            <item>240</item>
-            <item>241</item>
-          </oprand_edges>
-          <opcode>wait</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0.00</m_delay>
-          <m_topoIndex>10</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_13">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>38</id>
-              <name>_ln50</name>
-              <fileName>../Kernel_Connector_4x.cpp</fileName>
-              <fileDirectory>../.</fileDirectory>
-              <lineNumber>50</lineNumber>
-              <contextFuncName>Kernel_Connector_4x</contextFuncName>
-              <contextNormFuncName>Kernel_Connector_4x</contextNormFuncName>
-              <inlineStackInfo>
-                <count>1</count>
-                <item_version>0</item_version>
-                <item>
-                  <first>/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final</first>
-                  <second>
-                    <count>1</count>
-                    <item_version>0</item_version>
-                    <item>
-                      <first>
-                        <first>../Kernel_Connector_4x.cpp</first>
-                        <second>Kernel_Connector_4x</second>
-                      </first>
-                      <second>50</second>
-                    </item>
-                  </second>
-                </item>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167</rtlName>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>11</count>
-            <item_version>0</item_version>
-            <item>64</item>
-            <item>65</item>
-            <item>66</item>
-            <item>92</item>
-            <item>93</item>
-            <item>94</item>
-            <item>95</item>
-            <item>96</item>
-            <item>230</item>
-            <item>242</item>
-            <item>248</item>
-          </oprand_edges>
-          <opcode>call</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>1.26</m_delay>
-          <m_topoIndex>11</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_14">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>39</id>
-              <name>_ln52</name>
-              <fileName>../Kernel_Connector_4x.cpp</fileName>
-              <fileDirectory>../.</fileDirectory>
-              <lineNumber>52</lineNumber>
-              <contextFuncName>Kernel_Connector_4x</contextFuncName>
-              <contextNormFuncName>Kernel_Connector_4x</contextNormFuncName>
-              <inlineStackInfo>
-                <count>1</count>
-                <item_version>0</item_version>
-                <item>
-                  <first>/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/kernel_connecting_final</first>
-                  <second>
-                    <count>1</count>
-                    <item_version>0</item_version>
-                    <item>
-                      <first>
-                        <first>../Kernel_Connector_4x.cpp</first>
-                        <second>Kernel_Connector_4x</second>
-                      </first>
-                      <second>52</second>
+                      <second>19</second>
                     </item>
                   </second>
                 </item>
@@ -714,592 +413,18 @@
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
           <m_delay>0.00</m_delay>
-          <m_topoIndex>12</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_15">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>249</id>
-              <name>cells_pt</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cells_pt_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>6272</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cells_pt_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_16">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>250</id>
-              <name>cells_eta</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cells_eta_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>6272</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cells_eta_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_17">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>251</id>
-              <name>cells_phi</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cells_phi_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>6272</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cells_phi_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_18">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>252</id>
-              <name>cells_flags</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cells_flags_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>6272</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cells_flags_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_19">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>253</id>
-              <name>cells_last</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cells_last_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>6272</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cells_last_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_20">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>254</id>
-              <name>jets_pt</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>jets_pt_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>1568</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_jets_pt_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_21">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>255</id>
-              <name>jets_eta</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>jets_eta_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>1568</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_jetFinder_seeds_eta_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_22">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>256</id>
-              <name>jets_phi</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>jets_phi_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>1568</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_jetFinder_seeds_phi_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_23">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>257</id>
-              <name>jets_flags</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>jets_flags_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>1568</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_jets_flags_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_24">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>258</id>
-              <name>cleanJets_eta</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cleanJets_eta_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>10</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_25">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>259</id>
-              <name>cleanJets_phi</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cleanJets_phi_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>10</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_26">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>260</id>
-              <name>cleanJets_pt</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cleanJets_pt_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>10</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_27">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>261</id>
-              <name>cleanJets_flags</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cleanJets_flags_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>10</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cleanJets_eta_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
-          <m_clusterGroupNumber>-1</m_clusterGroupNumber>
-        </item>
-        <item class_id_reference="9" object_id="_28">
-          <Value>
-            <Obj>
-              <type>0</type>
-              <id>262</id>
-              <name>cleanJets_last</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName>cleanJets_last_U</rtlName>
-              <control>auto</control>
-              <opType>ram_1p</opType>
-              <implIndex>auto</implIndex>
-              <coreName>RAM</coreName>
-              <isStorage>1</isStorage>
-              <storageDepth>10</storageDepth>
-              <coreId>82</coreId>
-              <rtlModuleName>Kernel_Connector_4x_cleanJets_last_RAM_AUTO_1R1W</rtlModuleName>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <oprand_edges>
-            <count>0</count>
-            <item_version>0</item_version>
-          </oprand_edges>
-          <opcode>GlobalMem</opcode>
-          <m_Display>0</m_Display>
-          <m_isOnCriticalPath>0</m_isOnCriticalPath>
-          <m_isLCDNode>0</m_isLCDNode>
-          <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>0</m_delay>
-          <m_topoIndex>-1</m_topoIndex>
+          <m_topoIndex>6</m_topoIndex>
           <m_clusterGroupNumber>-1</m_clusterGroupNumber>
         </item>
       </nodes>
       <consts class_id="15" tracking_level="0" version="0">
-        <count>6</count>
+        <count>4</count>
         <item_version>0</item_version>
-        <item class_id="16" tracking_level="1" version="0" object_id="_29">
+        <item class_id="16" tracking_level="1" version="0" object_id="_9">
           <Value>
             <Obj>
               <type>2</type>
-              <id>41</id>
+              <id>33</id>
               <name>empty</name>
               <fileName/>
               <fileDirectory/>
@@ -1326,11 +451,11 @@
           <const_type>0</const_type>
           <content>1</content>
         </item>
-        <item class_id_reference="16" object_id="_30">
+        <item class_id_reference="16" object_id="_10">
           <Value>
             <Obj>
               <type>2</type>
-              <id>44</id>
+              <id>36</id>
               <name>tower_unpack</name>
               <fileName/>
               <fileDirectory/>
@@ -1357,42 +482,11 @@
           <const_type>6</const_type>
           <content>&lt;constant:tower_unpack&gt;</content>
         </item>
-        <item class_id_reference="16" object_id="_31">
+        <item class_id_reference="16" object_id="_11">
           <Value>
             <Obj>
               <type>2</type>
-              <id>50</id>
-              <name>Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName/>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>0</bitwidth>
-          </Value>
-          <const_type>6</const_type>
-          <content>&lt;constant:Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1&gt;</content>
-        </item>
-        <item class_id_reference="16" object_id="_32">
-          <Value>
-            <Obj>
-              <type>2</type>
-              <id>56</id>
+              <id>40</id>
               <name>jetFinder</name>
               <fileName/>
               <fileDirectory/>
@@ -1414,48 +508,17 @@
               <coreId>4294967295</coreId>
               <rtlModuleName/>
             </Obj>
-            <bitwidth>32</bitwidth>
+            <bitwidth>0</bitwidth>
           </Value>
           <const_type>6</const_type>
           <content>&lt;constant:jetFinder&gt;</content>
         </item>
-        <item class_id_reference="16" object_id="_33">
+        <item class_id_reference="16" object_id="_12">
           <Value>
             <Obj>
               <type>2</type>
-              <id>59</id>
+              <id>44</id>
               <name>overlapRemover</name>
-              <fileName/>
-              <fileDirectory/>
-              <lineNumber>0</lineNumber>
-              <contextFuncName/>
-              <contextNormFuncName/>
-              <inlineStackInfo>
-                <count>0</count>
-                <item_version>0</item_version>
-              </inlineStackInfo>
-              <originalName/>
-              <rtlName/>
-              <control/>
-              <opType/>
-              <implIndex/>
-              <coreName/>
-              <isStorage>0</isStorage>
-              <storageDepth>0</storageDepth>
-              <coreId>4294967295</coreId>
-              <rtlModuleName/>
-            </Obj>
-            <bitwidth>32</bitwidth>
-          </Value>
-          <const_type>6</const_type>
-          <content>&lt;constant:overlapRemover&gt;</content>
-        </item>
-        <item class_id_reference="16" object_id="_34">
-          <Value>
-            <Obj>
-              <type>2</type>
-              <id>63</id>
-              <name>Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1</name>
               <fileName/>
               <fileDirectory/>
               <lineNumber>0</lineNumber>
@@ -1479,16 +542,16 @@
             <bitwidth>0</bitwidth>
           </Value>
           <const_type>6</const_type>
-          <content>&lt;constant:Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1&gt;</content>
+          <content>&lt;constant:overlapRemover&gt;</content>
         </item>
       </consts>
       <blocks class_id="17" tracking_level="0" version="0">
         <count>1</count>
         <item_version>0</item_version>
-        <item class_id="18" tracking_level="1" version="0" object_id="_35">
+        <item class_id="18" tracking_level="1" version="0" object_id="_13">
           <Obj>
             <type>3</type>
-            <id>40</id>
+            <id>32</id>
             <name>Kernel_Connector_4x</name>
             <fileName/>
             <fileDirectory/>
@@ -1511,479 +574,207 @@
             <rtlModuleName/>
           </Obj>
           <node_objs>
-            <count>12</count>
+            <count>6</count>
             <item_version>0</item_version>
-            <item>19</item>
-            <item>27</item>
+            <item>22</item>
+            <item>25</item>
+            <item>28</item>
+            <item>29</item>
             <item>30</item>
             <item>31</item>
-            <item>32</item>
-            <item>33</item>
-            <item>34</item>
-            <item>35</item>
-            <item>36</item>
-            <item>37</item>
-            <item>38</item>
-            <item>39</item>
           </node_objs>
         </item>
       </blocks>
       <edges class_id="19" tracking_level="0" version="0">
-        <count>65</count>
+        <count>27</count>
         <item_version>0</item_version>
-        <item class_id="20" tracking_level="1" version="0" object_id="_36">
+        <item class_id="20" tracking_level="1" version="0" object_id="_14">
+          <id>34</id>
+          <edge_type>1</edge_type>
+          <source_obj>33</source_obj>
+          <sink_obj>22</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_15">
+          <id>35</id>
+          <edge_type>1</edge_type>
+          <source_obj>33</source_obj>
+          <sink_obj>25</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_16">
+          <id>37</id>
+          <edge_type>1</edge_type>
+          <source_obj>36</source_obj>
+          <sink_obj>28</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_17">
+          <id>38</id>
+          <edge_type>1</edge_type>
+          <source_obj>1</source_obj>
+          <sink_obj>28</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_18">
+          <id>39</id>
+          <edge_type>1</edge_type>
+          <source_obj>22</source_obj>
+          <sink_obj>28</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_19">
+          <id>41</id>
+          <edge_type>1</edge_type>
+          <source_obj>40</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_20">
           <id>42</id>
           <edge_type>1</edge_type>
-          <source_obj>41</source_obj>
-          <sink_obj>19</sink_obj>
+          <source_obj>22</source_obj>
+          <sink_obj>29</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
-        <item class_id_reference="20" object_id="_37">
+        <item class_id_reference="20" object_id="_21">
           <id>43</id>
           <edge_type>1</edge_type>
-          <source_obj>41</source_obj>
-          <sink_obj>27</sink_obj>
+          <source_obj>25</source_obj>
+          <sink_obj>29</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
-        <item class_id_reference="20" object_id="_38">
+        <item class_id_reference="20" object_id="_22">
           <id>45</id>
           <edge_type>1</edge_type>
           <source_obj>44</source_obj>
           <sink_obj>30</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
-        <item class_id_reference="20" object_id="_39">
+        <item class_id_reference="20" object_id="_23">
           <id>46</id>
           <edge_type>1</edge_type>
-          <source_obj>1</source_obj>
+          <source_obj>25</source_obj>
           <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_24">
+          <id>47</id>
+          <edge_type>1</edge_type>
+          <source_obj>2</source_obj>
+          <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_25">
+          <id>48</id>
+          <edge_type>1</edge_type>
+          <source_obj>3</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_26">
+          <id>49</id>
+          <edge_type>1</edge_type>
+          <source_obj>4</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_27">
+          <id>50</id>
+          <edge_type>1</edge_type>
+          <source_obj>5</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_28">
+          <id>51</id>
+          <edge_type>1</edge_type>
+          <source_obj>6</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_29">
+          <id>52</id>
+          <edge_type>1</edge_type>
+          <source_obj>7</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_30">
+          <id>53</id>
+          <edge_type>1</edge_type>
+          <source_obj>8</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_31">
+          <id>54</id>
+          <edge_type>1</edge_type>
+          <source_obj>9</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_32">
+          <id>55</id>
+          <edge_type>1</edge_type>
+          <source_obj>10</source_obj>
+          <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_33">
+          <id>56</id>
+          <edge_type>1</edge_type>
+          <source_obj>11</source_obj>
+          <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_34">
+          <id>57</id>
+          <edge_type>1</edge_type>
+          <source_obj>12</source_obj>
+          <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_35">
+          <id>58</id>
+          <edge_type>1</edge_type>
+          <source_obj>13</source_obj>
+          <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_36">
+          <id>227</id>
+          <edge_type>4</edge_type>
+          <source_obj>29</source_obj>
+          <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_37">
+          <id>228</id>
+          <edge_type>4</edge_type>
+          <source_obj>29</source_obj>
+          <sink_obj>30</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_38">
+          <id>229</id>
+          <edge_type>4</edge_type>
+          <source_obj>28</source_obj>
+          <sink_obj>29</sink_obj>
+          <is_back_edge>0</is_back_edge>
+        </item>
+        <item class_id_reference="20" object_id="_39">
+          <id>230</id>
+          <edge_type>4</edge_type>
+          <source_obj>28</source_obj>
+          <sink_obj>29</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
         <item class_id_reference="20" object_id="_40">
-          <id>47</id>
-          <edge_type>1</edge_type>
-          <source_obj>27</source_obj>
-          <sink_obj>30</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_41">
-          <id>51</id>
-          <edge_type>1</edge_type>
-          <source_obj>50</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_42">
-          <id>52</id>
-          <edge_type>1</edge_type>
-          <source_obj>27</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_43">
-          <id>53</id>
-          <edge_type>1</edge_type>
-          <source_obj>19</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_44">
-          <id>54</id>
-          <edge_type>1</edge_type>
-          <source_obj>19</source_obj>
-          <sink_obj>33</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_45">
-          <id>57</id>
-          <edge_type>1</edge_type>
-          <source_obj>56</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_46">
-          <id>58</id>
-          <edge_type>1</edge_type>
-          <source_obj>33</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_47">
-          <id>60</id>
-          <edge_type>1</edge_type>
-          <source_obj>59</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_48">
-          <id>61</id>
-          <edge_type>1</edge_type>
-          <source_obj>35</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_49">
-          <id>64</id>
-          <edge_type>1</edge_type>
-          <source_obj>63</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_50">
-          <id>65</id>
-          <edge_type>1</edge_type>
-          <source_obj>36</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_51">
-          <id>66</id>
-          <edge_type>1</edge_type>
-          <source_obj>2</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_52">
-          <id>67</id>
-          <edge_type>1</edge_type>
-          <source_obj>3</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_53">
-          <id>68</id>
-          <edge_type>1</edge_type>
-          <source_obj>4</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_54">
-          <id>69</id>
-          <edge_type>1</edge_type>
-          <source_obj>5</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_55">
-          <id>70</id>
-          <edge_type>1</edge_type>
-          <source_obj>6</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_56">
-          <id>71</id>
-          <edge_type>1</edge_type>
-          <source_obj>7</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_57">
-          <id>72</id>
-          <edge_type>1</edge_type>
-          <source_obj>4</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_58">
-          <id>73</id>
-          <edge_type>1</edge_type>
-          <source_obj>5</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_59">
-          <id>74</id>
-          <edge_type>1</edge_type>
-          <source_obj>3</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_60">
-          <id>75</id>
-          <edge_type>1</edge_type>
-          <source_obj>6</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_61">
-          <id>76</id>
-          <edge_type>1</edge_type>
-          <source_obj>7</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_62">
-          <id>77</id>
-          <edge_type>1</edge_type>
-          <source_obj>8</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_63">
-          <id>78</id>
-          <edge_type>1</edge_type>
-          <source_obj>9</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_64">
-          <id>79</id>
-          <edge_type>1</edge_type>
-          <source_obj>10</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_65">
-          <id>80</id>
-          <edge_type>1</edge_type>
-          <source_obj>11</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_66">
-          <id>81</id>
-          <edge_type>1</edge_type>
-          <source_obj>12</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_67">
-          <id>82</id>
-          <edge_type>1</edge_type>
-          <source_obj>13</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_68">
-          <id>83</id>
-          <edge_type>1</edge_type>
-          <source_obj>11</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_69">
-          <id>84</id>
-          <edge_type>1</edge_type>
-          <source_obj>12</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_70">
-          <id>85</id>
-          <edge_type>1</edge_type>
-          <source_obj>10</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_71">
-          <id>86</id>
-          <edge_type>1</edge_type>
-          <source_obj>13</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_72">
-          <id>87</id>
-          <edge_type>1</edge_type>
-          <source_obj>14</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_73">
-          <id>88</id>
-          <edge_type>1</edge_type>
-          <source_obj>15</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_74">
-          <id>89</id>
-          <edge_type>1</edge_type>
-          <source_obj>16</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_75">
-          <id>90</id>
-          <edge_type>1</edge_type>
-          <source_obj>17</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_76">
-          <id>91</id>
-          <edge_type>1</edge_type>
-          <source_obj>18</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_77">
-          <id>92</id>
-          <edge_type>1</edge_type>
-          <source_obj>14</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_78">
-          <id>93</id>
-          <edge_type>1</edge_type>
-          <source_obj>15</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_79">
-          <id>94</id>
-          <edge_type>1</edge_type>
-          <source_obj>16</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_80">
-          <id>95</id>
-          <edge_type>1</edge_type>
-          <source_obj>17</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_81">
-          <id>96</id>
-          <edge_type>1</edge_type>
-          <source_obj>18</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_82">
-          <id>230</id>
-          <edge_type>4</edge_type>
-          <source_obj>36</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_83">
           <id>231</id>
           <edge_type>4</edge_type>
-          <source_obj>35</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_84">
-          <id>232</id>
-          <edge_type>4</edge_type>
-          <source_obj>32</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_85">
-          <id>233</id>
-          <edge_type>4</edge_type>
-          <source_obj>31</source_obj>
-          <sink_obj>34</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_86">
-          <id>234</id>
-          <edge_type>4</edge_type>
-          <source_obj>34</source_obj>
-          <sink_obj>37</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_87">
-          <id>235</id>
-          <edge_type>4</edge_type>
-          <source_obj>30</source_obj>
-          <sink_obj>31</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_88">
-          <id>236</id>
-          <edge_type>4</edge_type>
-          <source_obj>31</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_89">
-          <id>237</id>
-          <edge_type>4</edge_type>
-          <source_obj>32</source_obj>
-          <sink_obj>34</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_90">
-          <id>238</id>
-          <edge_type>4</edge_type>
-          <source_obj>34</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_91">
-          <id>239</id>
-          <edge_type>4</edge_type>
-          <source_obj>34</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_92">
-          <id>240</id>
-          <edge_type>4</edge_type>
-          <source_obj>35</source_obj>
-          <sink_obj>37</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_93">
-          <id>241</id>
-          <edge_type>4</edge_type>
-          <source_obj>36</source_obj>
-          <sink_obj>37</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_94">
-          <id>242</id>
-          <edge_type>4</edge_type>
-          <source_obj>37</source_obj>
-          <sink_obj>38</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_95">
-          <id>243</id>
-          <edge_type>4</edge_type>
-          <source_obj>32</source_obj>
-          <sink_obj>33</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_96">
-          <id>244</id>
-          <edge_type>4</edge_type>
-          <source_obj>30</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_97">
-          <id>245</id>
-          <edge_type>4</edge_type>
-          <source_obj>30</source_obj>
-          <sink_obj>32</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_98">
-          <id>246</id>
-          <edge_type>4</edge_type>
-          <source_obj>32</source_obj>
-          <sink_obj>35</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_99">
-          <id>247</id>
-          <edge_type>4</edge_type>
-          <source_obj>35</source_obj>
-          <sink_obj>36</sink_obj>
-          <is_back_edge>0</is_back_edge>
-        </item>
-        <item class_id_reference="20" object_id="_100">
-          <id>248</id>
-          <edge_type>4</edge_type>
-          <source_obj>36</source_obj>
-          <sink_obj>38</sink_obj>
+          <source_obj>29</source_obj>
+          <sink_obj>30</sink_obj>
           <is_back_edge>0</is_back_edge>
         </item>
       </edges>
@@ -1991,7 +782,7 @@
     <cdfg_regions class_id="21" tracking_level="0" version="0">
       <count>1</count>
       <item_version>0</item_version>
-      <item class_id="22" tracking_level="1" version="0" object_id="_101">
+      <item class_id="22" tracking_level="1" version="0" object_id="_41">
         <mId>1</mId>
         <mTag>Kernel_Connector_4x</mTag>
         <mNormTag>Kernel_Connector_4x</mNormTag>
@@ -2003,7 +794,7 @@
         <basic_blocks>
           <count>1</count>
           <item_version>0</item_version>
-          <item>40</item>
+          <item>32</item>
         </basic_blocks>
         <mII>-1</mII>
         <mDepth>-1</mDepth>
@@ -2011,248 +802,384 @@
         <mMaxTripCount>-1</mMaxTripCount>
         <mMinLatency>-1</mMinLatency>
         <mMaxLatency>-1</mMaxLatency>
-        <mIsDfPipe>0</mIsDfPipe>
-        <mDfPipe class_id="-1"/>
-      </item>
-    </cdfg_regions>
-    <fsm class_id="24" tracking_level="1" version="0" object_id="_102">
-      <states class_id="25" tracking_level="0" version="0">
-        <count>12</count>
-        <item_version>0</item_version>
-        <item class_id="26" tracking_level="1" version="0" object_id="_103">
-          <id>1</id>
-          <operations class_id="27" tracking_level="0" version="0">
+        <mIsDfPipe>1</mIsDfPipe>
+        <mDfPipe class_id="23" tracking_level="1" version="0" object_id="_42">
+          <port_list class_id="24" tracking_level="0" version="0">
             <count>2</count>
             <item_version>0</item_version>
-            <item class_id="28" tracking_level="1" version="0" object_id="_104">
-              <id>19</id>
-              <stage>1</stage>
-              <latency>1</latency>
+            <item class_id="25" tracking_level="1" version="0" object_id="_43">
+              <name>in_r</name>
+              <dir>0</dir>
+              <type>3</type>
+              <need_hs>0</need_hs>
+              <top_port class_id="-1"/>
+              <chan class_id="-1"/>
             </item>
-            <item class_id_reference="28" object_id="_105">
-              <id>27</id>
-              <stage>1</stage>
-              <latency>1</latency>
+            <item class_id_reference="25" object_id="_44">
+              <name>out_r</name>
+              <dir>1</dir>
+              <type>3</type>
+              <need_hs>0</need_hs>
+              <top_port class_id="-1"/>
+              <chan class_id="-1"/>
             </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_106">
-          <id>2</id>
-          <operations>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_107">
-              <id>30</id>
-              <stage>2</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_108">
-          <id>3</id>
-          <operations>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_109">
-              <id>30</id>
-              <stage>1</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_110">
-          <id>4</id>
-          <operations>
-            <count>2</count>
-            <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_111">
-              <id>31</id>
-              <stage>1</stage>
-              <latency>1</latency>
-            </item>
-            <item class_id_reference="28" object_id="_112">
-              <id>32</id>
-              <stage>2</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_113">
-          <id>5</id>
-          <operations>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_114">
-              <id>32</id>
-              <stage>1</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_115">
-          <id>6</id>
-          <operations>
+          </port_list>
+          <process_list class_id="27" tracking_level="0" version="0">
             <count>3</count>
             <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_116">
-              <id>33</id>
-              <stage>1</stage>
-              <latency>1</latency>
+            <item class_id="28" tracking_level="1" version="0" object_id="_45">
+              <type>0</type>
+              <name>tower_unpack_U0</name>
+              <ssdmobj_id>28</ssdmobj_id>
+              <pins class_id="29" tracking_level="0" version="0">
+                <count>1</count>
+                <item_version>0</item_version>
+                <item class_id="30" tracking_level="1" version="0" object_id="_46">
+                  <port class_id_reference="25" object_id="_47">
+                    <name>in_r</name>
+                    <dir>0</dir>
+                    <type>3</type>
+                    <need_hs>0</need_hs>
+                    <top_port class_id_reference="25" object_id_reference="_43"/>
+                    <chan class_id="-1"/>
+                  </port>
+                  <inst class_id="31" tracking_level="1" version="0" object_id="_48">
+                    <type>0</type>
+                    <name>tower_unpack_U0</name>
+                    <ssdmobj_id>28</ssdmobj_id>
+                  </inst>
+                </item>
+              </pins>
+              <in_source_fork>1</in_source_fork>
+              <in_sink_join>0</in_sink_join>
+              <flag_in_gui>0</flag_in_gui>
             </item>
-            <item class_id_reference="28" object_id="_117">
-              <id>34</id>
-              <stage>1</stage>
-              <latency>1</latency>
+            <item class_id_reference="28" object_id="_49">
+              <type>0</type>
+              <name>jetFinder_U0</name>
+              <ssdmobj_id>29</ssdmobj_id>
+              <pins>
+                <count>0</count>
+                <item_version>0</item_version>
+              </pins>
+              <in_source_fork>0</in_source_fork>
+              <in_sink_join>0</in_sink_join>
+              <flag_in_gui>0</flag_in_gui>
             </item>
-            <item class_id_reference="28" object_id="_118">
-              <id>35</id>
-              <stage>2</stage>
-              <latency>2</latency>
+            <item class_id_reference="28" object_id="_50">
+              <type>0</type>
+              <name>overlapRemover_U0</name>
+              <ssdmobj_id>30</ssdmobj_id>
+              <pins>
+                <count>1</count>
+                <item_version>0</item_version>
+                <item class_id_reference="30" object_id="_51">
+                  <port class_id_reference="25" object_id="_52">
+                    <name>out_r</name>
+                    <dir>1</dir>
+                    <type>3</type>
+                    <need_hs>0</need_hs>
+                    <top_port class_id_reference="25" object_id_reference="_44"/>
+                    <chan class_id="-1"/>
+                  </port>
+                  <inst class_id_reference="31" object_id="_53">
+                    <type>0</type>
+                    <name>overlapRemover_U0</name>
+                    <ssdmobj_id>30</ssdmobj_id>
+                  </inst>
+                </item>
+              </pins>
+              <in_source_fork>0</in_source_fork>
+              <in_sink_join>1</in_sink_join>
+              <flag_in_gui>0</flag_in_gui>
             </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_119">
-          <id>7</id>
-          <operations>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_120">
-              <id>35</id>
-              <stage>1</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_121">
-          <id>8</id>
-          <operations>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_122">
-              <id>36</id>
-              <stage>2</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_123">
-          <id>9</id>
-          <operations>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_124">
-              <id>36</id>
-              <stage>1</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_125">
-          <id>10</id>
-          <operations>
+          </process_list>
+          <channel_list class_id="32" tracking_level="0" version="0">
             <count>2</count>
             <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_126">
-              <id>37</id>
-              <stage>1</stage>
-              <latency>1</latency>
+            <item class_id="26" tracking_level="1" version="0" object_id="_54">
+              <type>1</type>
+              <name>towers</name>
+              <ssdmobj_id>22</ssdmobj_id>
+              <ctype>0</ctype>
+              <depth>16</depth>
+              <bitwidth>37</bitwidth>
+              <suggested_type>0</suggested_type>
+              <suggested_depth>16</suggested_depth>
+              <source_list>
+                <count>1</count>
+                <item_version>0</item_version>
+                <item class_id_reference="30" object_id="_55">
+                  <port class_id_reference="25" object_id="_56">
+                    <name>in</name>
+                    <dir>0</dir>
+                    <type>3</type>
+                    <need_hs>0</need_hs>
+                    <top_port class_id="-1"/>
+                    <chan class_id="-1"/>
+                  </port>
+                  <inst class_id_reference="31" object_id_reference="_48"/>
+                </item>
+              </source_list>
+              <sink_list>
+                <count>1</count>
+                <item_version>0</item_version>
+                <item class_id_reference="30" object_id="_57">
+                  <port class_id_reference="25" object_id="_58">
+                    <name>out</name>
+                    <dir>1</dir>
+                    <type>3</type>
+                    <need_hs>0</need_hs>
+                    <top_port class_id="-1"/>
+                    <chan class_id="-1"/>
+                  </port>
+                  <inst class_id_reference="31" object_id="_59">
+                    <type>0</type>
+                    <name>jetFinder_U0</name>
+                    <ssdmobj_id>29</ssdmobj_id>
+                  </inst>
+                </item>
+              </sink_list>
+              <bram_cost>0</bram_cost>
+              <uram_cost>0</uram_cost>
+              <storage_size>37 16 1</storage_size>
             </item>
-            <item class_id_reference="28" object_id="_127">
-              <id>38</id>
-              <stage>2</stage>
-              <latency>2</latency>
+            <item class_id_reference="26" object_id="_60">
+              <type>1</type>
+              <name>jets</name>
+              <ssdmobj_id>25</ssdmobj_id>
+              <ctype>0</ctype>
+              <depth>16</depth>
+              <bitwidth>160</bitwidth>
+              <suggested_type>0</suggested_type>
+              <suggested_depth>16</suggested_depth>
+              <source_list>
+                <count>1</count>
+                <item_version>0</item_version>
+                <item class_id_reference="30" object_id="_61">
+                  <port class_id_reference="25" object_id="_62">
+                    <name>in</name>
+                    <dir>0</dir>
+                    <type>3</type>
+                    <need_hs>0</need_hs>
+                    <top_port class_id="-1"/>
+                    <chan class_id="-1"/>
+                  </port>
+                  <inst class_id_reference="31" object_id_reference="_59"/>
+                </item>
+              </source_list>
+              <sink_list>
+                <count>1</count>
+                <item_version>0</item_version>
+                <item class_id_reference="30" object_id="_63">
+                  <port class_id_reference="25" object_id="_64">
+                    <name>out</name>
+                    <dir>1</dir>
+                    <type>3</type>
+                    <need_hs>0</need_hs>
+                    <top_port class_id="-1"/>
+                    <chan class_id="-1"/>
+                  </port>
+                  <inst class_id_reference="31" object_id_reference="_53"/>
+                </item>
+              </sink_list>
+              <bram_cost>0</bram_cost>
+              <uram_cost>0</uram_cost>
+              <storage_size>160 16 1</storage_size>
             </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_128">
-          <id>11</id>
-          <operations>
-            <count>1</count>
+          </channel_list>
+          <net_list class_id="33" tracking_level="0" version="0">
+            <count>0</count>
             <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_129">
-              <id>38</id>
-              <stage>1</stage>
-              <latency>2</latency>
-            </item>
-          </operations>
-        </item>
-        <item class_id_reference="26" object_id="_130">
-          <id>12</id>
-          <operations>
-            <count>10</count>
+          </net_list>
+        </mDfPipe>
+      </item>
+    </cdfg_regions>
+    <fsm class_id="34" tracking_level="1" version="0" object_id="_65">
+      <states class_id="35" tracking_level="0" version="0">
+        <count>8</count>
+        <item_version>0</item_version>
+        <item class_id="36" tracking_level="1" version="0" object_id="_66">
+          <id>1</id>
+          <operations class_id="37" tracking_level="0" version="0">
+            <count>2</count>
             <item_version>0</item_version>
-            <item class_id_reference="28" object_id="_131">
-              <id>20</id>
-              <stage>1</stage>
-              <latency>1</latency>
-            </item>
-            <item class_id_reference="28" object_id="_132">
-              <id>21</id>
-              <stage>1</stage>
-              <latency>1</latency>
-            </item>
-            <item class_id_reference="28" object_id="_133">
+            <item class_id="38" tracking_level="1" version="0" object_id="_67">
               <id>22</id>
               <stage>1</stage>
               <latency>1</latency>
             </item>
-            <item class_id_reference="28" object_id="_134">
-              <id>23</id>
-              <stage>1</stage>
-              <latency>1</latency>
-            </item>
-            <item class_id_reference="28" object_id="_135">
-              <id>24</id>
-              <stage>1</stage>
-              <latency>1</latency>
-            </item>
-            <item class_id_reference="28" object_id="_136">
+            <item class_id_reference="38" object_id="_68">
               <id>25</id>
               <stage>1</stage>
               <latency>1</latency>
             </item>
-            <item class_id_reference="28" object_id="_137">
+          </operations>
+        </item>
+        <item class_id_reference="36" object_id="_69">
+          <id>2</id>
+          <operations>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item class_id_reference="38" object_id="_70">
+              <id>28</id>
+              <stage>2</stage>
+              <latency>2</latency>
+            </item>
+          </operations>
+        </item>
+        <item class_id_reference="36" object_id="_71">
+          <id>3</id>
+          <operations>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item class_id_reference="38" object_id="_72">
+              <id>28</id>
+              <stage>1</stage>
+              <latency>2</latency>
+            </item>
+          </operations>
+        </item>
+        <item class_id_reference="36" object_id="_73">
+          <id>4</id>
+          <operations>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item class_id_reference="38" object_id="_74">
+              <id>29</id>
+              <stage>2</stage>
+              <latency>2</latency>
+            </item>
+          </operations>
+        </item>
+        <item class_id_reference="36" object_id="_75">
+          <id>5</id>
+          <operations>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item class_id_reference="38" object_id="_76">
+              <id>29</id>
+              <stage>1</stage>
+              <latency>2</latency>
+            </item>
+          </operations>
+        </item>
+        <item class_id_reference="36" object_id="_77">
+          <id>6</id>
+          <operations>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item class_id_reference="38" object_id="_78">
+              <id>30</id>
+              <stage>2</stage>
+              <latency>2</latency>
+            </item>
+          </operations>
+        </item>
+        <item class_id_reference="36" object_id="_79">
+          <id>7</id>
+          <operations>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item class_id_reference="38" object_id="_80">
+              <id>30</id>
+              <stage>1</stage>
+              <latency>2</latency>
+            </item>
+          </operations>
+        </item>
+        <item class_id_reference="36" object_id="_81">
+          <id>8</id>
+          <operations>
+            <count>13</count>
+            <item_version>0</item_version>
+            <item class_id_reference="38" object_id="_82">
+              <id>14</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_83">
+              <id>15</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_84">
+              <id>16</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_85">
+              <id>17</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_86">
+              <id>18</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_87">
+              <id>19</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_88">
+              <id>20</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_89">
+              <id>21</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_90">
+              <id>23</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_91">
+              <id>24</id>
+              <stage>1</stage>
+              <latency>1</latency>
+            </item>
+            <item class_id_reference="38" object_id="_92">
               <id>26</id>
               <stage>1</stage>
               <latency>1</latency>
             </item>
-            <item class_id_reference="28" object_id="_138">
-              <id>28</id>
+            <item class_id_reference="38" object_id="_93">
+              <id>27</id>
               <stage>1</stage>
               <latency>1</latency>
             </item>
-            <item class_id_reference="28" object_id="_139">
-              <id>29</id>
-              <stage>1</stage>
-              <latency>1</latency>
-            </item>
-            <item class_id_reference="28" object_id="_140">
-              <id>39</id>
+            <item class_id_reference="38" object_id="_94">
+              <id>31</id>
               <stage>1</stage>
               <latency>1</latency>
             </item>
           </operations>
         </item>
       </states>
-      <transitions class_id="29" tracking_level="0" version="0">
-        <count>11</count>
+      <transitions class_id="39" tracking_level="0" version="0">
+        <count>7</count>
         <item_version>0</item_version>
-        <item class_id="30" tracking_level="1" version="0" object_id="_141">
+        <item class_id="40" tracking_level="1" version="0" object_id="_95">
           <inState>1</inState>
           <outState>2</outState>
-          <condition class_id="31" tracking_level="0" version="0">
+          <condition class_id="41" tracking_level="0" version="0">
             <id>-1</id>
-            <sop class_id="32" tracking_level="0" version="0">
+            <sop class_id="42" tracking_level="0" version="0">
               <count>1</count>
               <item_version>0</item_version>
-              <item class_id="33" tracking_level="0" version="0">
+              <item class_id="43" tracking_level="0" version="0">
                 <count>0</count>
                 <item_version>0</item_version>
               </item>
             </sop>
           </condition>
         </item>
-        <item class_id_reference="30" object_id="_142">
+        <item class_id_reference="40" object_id="_96">
           <inState>2</inState>
           <outState>3</outState>
           <condition>
@@ -2267,7 +1194,7 @@
             </sop>
           </condition>
         </item>
-        <item class_id_reference="30" object_id="_143">
+        <item class_id_reference="40" object_id="_97">
           <inState>3</inState>
           <outState>4</outState>
           <condition>
@@ -2282,7 +1209,7 @@
             </sop>
           </condition>
         </item>
-        <item class_id_reference="30" object_id="_144">
+        <item class_id_reference="40" object_id="_98">
           <inState>4</inState>
           <outState>5</outState>
           <condition>
@@ -2297,7 +1224,7 @@
             </sop>
           </condition>
         </item>
-        <item class_id_reference="30" object_id="_145">
+        <item class_id_reference="40" object_id="_99">
           <inState>5</inState>
           <outState>6</outState>
           <condition>
@@ -2312,7 +1239,7 @@
             </sop>
           </condition>
         </item>
-        <item class_id_reference="30" object_id="_146">
+        <item class_id_reference="40" object_id="_100">
           <inState>6</inState>
           <outState>7</outState>
           <condition>
@@ -2327,7 +1254,7 @@
             </sop>
           </condition>
         </item>
-        <item class_id_reference="30" object_id="_147">
+        <item class_id_reference="40" object_id="_101">
           <inState>7</inState>
           <outState>8</outState>
           <condition>
@@ -2342,78 +1269,18 @@
             </sop>
           </condition>
         </item>
-        <item class_id_reference="30" object_id="_148">
-          <inState>8</inState>
-          <outState>9</outState>
-          <condition>
-            <id>-1</id>
-            <sop>
-              <count>1</count>
-              <item_version>0</item_version>
-              <item>
-                <count>0</count>
-                <item_version>0</item_version>
-              </item>
-            </sop>
-          </condition>
-        </item>
-        <item class_id_reference="30" object_id="_149">
-          <inState>9</inState>
-          <outState>10</outState>
-          <condition>
-            <id>-1</id>
-            <sop>
-              <count>1</count>
-              <item_version>0</item_version>
-              <item>
-                <count>0</count>
-                <item_version>0</item_version>
-              </item>
-            </sop>
-          </condition>
-        </item>
-        <item class_id_reference="30" object_id="_150">
-          <inState>10</inState>
-          <outState>11</outState>
-          <condition>
-            <id>-1</id>
-            <sop>
-              <count>1</count>
-              <item_version>0</item_version>
-              <item>
-                <count>0</count>
-                <item_version>0</item_version>
-              </item>
-            </sop>
-          </condition>
-        </item>
-        <item class_id_reference="30" object_id="_151">
-          <inState>11</inState>
-          <outState>12</outState>
-          <condition>
-            <id>-1</id>
-            <sop>
-              <count>1</count>
-              <item_version>0</item_version>
-              <item>
-                <count>0</count>
-                <item_version>0</item_version>
-              </item>
-            </sop>
-          </condition>
-        </item>
       </transitions>
     </fsm>
-    <res class_id="34" tracking_level="1" version="0" object_id="_152">
-      <dp_component_resource class_id="35" tracking_level="0" version="0">
-        <count>8</count>
+    <res class_id="44" tracking_level="1" version="0" object_id="_102">
+      <dp_component_resource class_id="45" tracking_level="0" version="0">
+        <count>6</count>
         <item_version>0</item_version>
-        <item class_id="36" tracking_level="0" version="0">
+        <item class_id="46" tracking_level="0" version="0">
           <first>control_s_axi_U (control_s_axi)</first>
-          <second class_id="37" tracking_level="0" version="0">
+          <second class_id="47" tracking_level="0" version="0">
             <count>4</count>
             <item_version>0</item_version>
-            <item class_id="38" tracking_level="0" version="0">
+            <item class_id="48" tracking_level="0" version="0">
               <first>BRAM</first>
               <second>0</second>
             </item>
@@ -2432,51 +1299,21 @@
           </second>
         </item>
         <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167 (Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1)</first>
-          <second>
-            <count>2</count>
-            <item_version>0</item_version>
-            <item>
-              <first>FF</first>
-              <second>34</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>128</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101 (Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1)</first>
-          <second>
-            <count>2</count>
-            <item_version>0</item_version>
-            <item>
-              <first>FF</first>
-              <second>48</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>150</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>grp_jetFinder_fu_117 (jetFinder)</first>
+          <first>jetFinder_U0 (jetFinder)</first>
           <second>
             <count>4</count>
             <item_version>0</item_version>
             <item>
               <first>BRAM</first>
-              <second>132</second>
+              <second>140</second>
             </item>
             <item>
               <first>FF</first>
-              <second>704</second>
+              <second>601</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>2908</second>
+              <second>3229</second>
             </item>
             <item>
               <first>URAM</first>
@@ -2485,78 +1322,63 @@
           </second>
         </item>
         <item>
-          <first>grp_overlapRemover_fu_144 (overlapRemover)</first>
-          <second>
-            <count>2</count>
-            <item_version>0</item_version>
-            <item>
-              <first>FF</first>
-              <second>2905</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>8428</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>grp_tower_unpack_fu_94 (tower_unpack)</first>
-          <second>
-            <count>2</count>
-            <item_version>0</item_version>
-            <item>
-              <first>FF</first>
-              <second>52</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>157</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>regslice_both_in_r_U (Kernel_Connector_4x_regslice_both)</first>
-          <second>
-            <count>0</count>
-            <item_version>0</item_version>
-          </second>
-        </item>
-        <item>
-          <first>regslice_both_out_r_U (Kernel_Connector_4x_regslice_both)</first>
-          <second>
-            <count>0</count>
-            <item_version>0</item_version>
-          </second>
-        </item>
-      </dp_component_resource>
-      <dp_expression_resource>
-        <count>2</count>
-        <item_version>0</item_version>
-        <item>
-          <first>ap_block_state1 ( or ) </first>
+          <first>overlapRemover_U0 (overlapRemover)</first>
           <second>
             <count>4</count>
             <item_version>0</item_version>
             <item>
-              <first>(0P0)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(1P1)</first>
-              <second>1</second>
+              <first>BRAM</first>
+              <second>16</second>
             </item>
             <item>
               <first>FF</first>
-              <second>0</second>
+              <second>3121</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>2</second>
+              <second>8625</second>
+            </item>
+            <item>
+              <first>URAM</first>
+              <second>0</second>
             </item>
           </second>
         </item>
         <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_out_r_TREADY ( and ) </first>
+          <first>start_for_jetFinder_U0_U (start_for_jetFinder_U0)</first>
+          <second>
+            <count>0</count>
+            <item_version>0</item_version>
+          </second>
+        </item>
+        <item>
+          <first>start_for_overlapRemover_U0_U (start_for_overlapRemover_U0)</first>
+          <second>
+            <count>0</count>
+            <item_version>0</item_version>
+          </second>
+        </item>
+        <item>
+          <first>tower_unpack_U0 (tower_unpack)</first>
+          <second>
+            <count>2</count>
+            <item_version>0</item_version>
+            <item>
+              <first>FF</first>
+              <second>53</second>
+            </item>
+            <item>
+              <first>LUT</first>
+              <second>172</second>
+            </item>
+          </second>
+        </item>
+      </dp_component_resource>
+      <dp_expression_resource>
+        <count>1</count>
+        <item_version>0</item_version>
+        <item>
+          <first>ap_idle ( and ) </first>
           <second>
             <count>4</count>
             <item_version>0</item_version>
@@ -2580,16 +1402,47 @@
         </item>
       </dp_expression_resource>
       <dp_fifo_resource>
-        <count>1</count>
+        <count>2</count>
         <item_version>0</item_version>
         <item>
-          <first>towers_fifo_U</first>
+          <first>jets_U</first>
           <second>
             <count>6</count>
             <item_version>0</item_version>
             <item>
               <first>(0Depth)</first>
-              <second>8192</second>
+              <second>16</second>
+            </item>
+            <item>
+              <first>(1Bits)</first>
+              <second>160</second>
+            </item>
+            <item>
+              <first>(2Size:D*B)</first>
+              <second>2560</second>
+            </item>
+            <item>
+              <first>BRAM</first>
+              <second>0</second>
+            </item>
+            <item>
+              <first>FF</first>
+              <second>784</second>
+            </item>
+            <item>
+              <first>LUT</first>
+              <second>429</second>
+            </item>
+          </second>
+        </item>
+        <item>
+          <first>towers_U</first>
+          <second>
+            <count>5</count>
+            <item_version>0</item_version>
+            <item>
+              <first>(0Depth)</first>
+              <second>16</second>
             </item>
             <item>
               <first>(1Bits)</first>
@@ -2597,1887 +1450,30 @@
             </item>
             <item>
               <first>(2Size:D*B)</first>
-              <second>303104</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>2</second>
+              <second>592</second>
             </item>
             <item>
               <first>FF</first>
-              <second>159</second>
+              <second>7</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>108</second>
+              <second>46</second>
             </item>
           </second>
         </item>
       </dp_fifo_resource>
       <dp_memory_resource>
-        <count>14</count>
+        <count>0</count>
         <item_version>0</item_version>
-        <item>
-          <first>cells_eta_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>6272</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>10</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>62720</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>8</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_flags_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>6272</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>25088</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_last_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>6272</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>6272</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_phi_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>6272</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>9</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>56448</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>8</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_pt_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>6272</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>81536</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>8</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_eta_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>10</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>320</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_flags_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>10</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>320</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_last_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>10</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>10</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_phi_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>10</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>320</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_pt_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>10</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>320</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_eta_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>1568</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>7</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>10976</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_flags_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>1568</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>6272</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_phi_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>1568</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>6</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>9408</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_pt_U</first>
-          <second>
-            <count>8</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Words)</first>
-              <second>1568</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>(2Banks)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(3W*Bits*Banks)</first>
-              <second>50176</second>
-            </item>
-            <item>
-              <first>BRAM</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>URAM</first>
-              <second>0</second>
-            </item>
-          </second>
-        </item>
       </dp_memory_resource>
       <dp_multiplexer_resource>
-        <count>47</count>
+        <count>0</count>
         <item_version>0</item_version>
-        <item>
-          <first>ap_NS_fsm</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>65</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>ap_done</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_eta_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>39</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_eta_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_eta_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_flags_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>39</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_flags_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_flags_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_last_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>39</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_last_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_last_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_phi_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>39</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_phi_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_phi_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_pt_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>13</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>39</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_pt_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cells_pt_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_eta_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>12</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_eta_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_eta_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_flags_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>12</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_flags_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_flags_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_last_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>12</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_last_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_last_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_phi_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>12</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_phi_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_phi_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_pt_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>4</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>12</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_pt_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_pt_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>in_r_TREADY_int_regslice</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_eta_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>11</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_eta_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_eta_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_flags_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>11</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_flags_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_flags_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_phi_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>11</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_phi_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_phi_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_pt_address0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>11</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>33</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_pt_ce0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>3</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>14</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>jets_pt_we0</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>towers_read</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>towers_write</first>
-          <second>
-            <count>5</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(0Size)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>(1Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(2Count)</first>
-              <second>2</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>LUT</first>
-              <second>9</second>
-            </item>
-          </second>
-        </item>
       </dp_multiplexer_resource>
       <dp_register_resource>
-        <count>12</count>
+        <count>3</count>
         <item_version>0</item_version>
-        <item>
-          <first>ap_CS_fsm</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>12</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>12</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>ap_done_reg</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>1</second>
-            </item>
-          </second>
-        </item>
         <item>
           <first>ap_rst_n_inv</first>
           <second>
@@ -4535,142 +1531,9 @@
             </item>
           </second>
         </item>
-        <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167_ap_start_reg</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>1</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101_ap_start_reg</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>1</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>grp_jetFinder_fu_117_ap_start_reg</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>1</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>grp_overlapRemover_fu_144_ap_start_reg</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>1</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>grp_tower_unpack_fu_94_ap_start_reg</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>1</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>1</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>numClean_reg_208</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>32</second>
-            </item>
-          </second>
-        </item>
-        <item>
-          <first>numJets_reg_203</first>
-          <second>
-            <count>3</count>
-            <item_version>0</item_version>
-            <item>
-              <first>(Bits)</first>
-              <second>32</second>
-            </item>
-            <item>
-              <first>(Consts)</first>
-              <second>0</second>
-            </item>
-            <item>
-              <first>FF</first>
-              <second>32</second>
-            </item>
-          </second>
-        </item>
       </dp_register_resource>
       <dp_dsp_resource>
-        <count>8</count>
+        <count>6</count>
         <item_version>0</item_version>
         <item>
           <first>control_s_axi_U</first>
@@ -4680,96 +1543,66 @@
           </second>
         </item>
         <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167</first>
+          <first>jetFinder_U0</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
           </second>
         </item>
         <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101</first>
+          <first>overlapRemover_U0</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
           </second>
         </item>
         <item>
-          <first>grp_jetFinder_fu_117</first>
+          <first>start_for_jetFinder_U0_U</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
           </second>
         </item>
         <item>
-          <first>grp_overlapRemover_fu_144</first>
+          <first>start_for_overlapRemover_U0_U</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
           </second>
         </item>
         <item>
-          <first>grp_tower_unpack_fu_94</first>
-          <second>
-            <count>0</count>
-            <item_version>0</item_version>
-          </second>
-        </item>
-        <item>
-          <first>regslice_both_in_r_U</first>
-          <second>
-            <count>0</count>
-            <item_version>0</item_version>
-          </second>
-        </item>
-        <item>
-          <first>regslice_both_out_r_U</first>
+          <first>tower_unpack_U0</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
           </second>
         </item>
       </dp_dsp_resource>
-      <dp_component_map class_id="39" tracking_level="0" version="0">
-        <count>5</count>
+      <dp_component_map class_id="49" tracking_level="0" version="0">
+        <count>3</count>
         <item_version>0</item_version>
-        <item class_id="40" tracking_level="0" version="0">
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167 (Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1)</first>
+        <item class_id="50" tracking_level="0" version="0">
+          <first>jetFinder_U0 (jetFinder)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
-            <item>38</item>
+            <item>29</item>
           </second>
         </item>
         <item>
-          <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101 (Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1)</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>32</item>
-          </second>
-        </item>
-        <item>
-          <first>grp_jetFinder_fu_117 (jetFinder)</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>35</item>
-          </second>
-        </item>
-        <item>
-          <first>grp_overlapRemover_fu_144 (overlapRemover)</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>36</item>
-          </second>
-        </item>
-        <item>
-          <first>grp_tower_unpack_fu_94 (tower_unpack)</first>
+          <first>overlapRemover_U0 (overlapRemover)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
             <item>30</item>
+          </second>
+        </item>
+        <item>
+          <first>tower_unpack_U0 (tower_unpack)</first>
+          <second>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item>28</item>
           </second>
         </item>
       </dp_component_map>
@@ -4778,626 +1611,258 @@
         <item_version>0</item_version>
       </dp_expression_map>
       <dp_fifo_map>
-        <count>1</count>
+        <count>2</count>
         <item_version>0</item_version>
         <item>
-          <first>towers_fifo_U</first>
+          <first>jets_U</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
-            <item>512</item>
+            <item>127</item>
+          </second>
+        </item>
+        <item>
+          <first>towers_U</first>
+          <second>
+            <count>1</count>
+            <item_version>0</item_version>
+            <item>110</item>
           </second>
         </item>
       </dp_fifo_map>
       <dp_memory_map>
-        <count>14</count>
+        <count>0</count>
         <item_version>0</item_version>
-        <item>
-          <first>cells_eta_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>55</item>
-          </second>
-        </item>
-        <item>
-          <first>cells_flags_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>75</item>
-          </second>
-        </item>
-        <item>
-          <first>cells_last_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>85</item>
-          </second>
-        </item>
-        <item>
-          <first>cells_phi_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>65</item>
-          </second>
-        </item>
-        <item>
-          <first>cells_pt_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>45</item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_eta_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>135</item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_flags_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>162</item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_last_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>172</item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_phi_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>144</item>
-          </second>
-        </item>
-        <item>
-          <first>cleanJets_pt_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>153</item>
-          </second>
-        </item>
-        <item>
-          <first>jets_eta_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>105</item>
-          </second>
-        </item>
-        <item>
-          <first>jets_flags_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>125</item>
-          </second>
-        </item>
-        <item>
-          <first>jets_phi_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>115</item>
-          </second>
-        </item>
-        <item>
-          <first>jets_pt_U</first>
-          <second>
-            <count>1</count>
-            <item_version>0</item_version>
-            <item>95</item>
-          </second>
-        </item>
       </dp_memory_map>
     </res>
-    <node_label_latency class_id="41" tracking_level="0" version="0">
-      <count>26</count>
+    <node_label_latency class_id="51" tracking_level="0" version="0">
+      <count>6</count>
       <item_version>0</item_version>
-      <item class_id="42" tracking_level="0" version="0">
-        <first>19</first>
-        <second class_id="43" tracking_level="0" version="0">
+      <item class_id="52" tracking_level="0" version="0">
+        <first>22</first>
+        <second class_id="53" tracking_level="0" version="0">
           <first>0</first>
           <second>0</second>
         </second>
       </item>
       <item>
-        <first>27</first>
+        <first>25</first>
         <second>
           <first>0</first>
           <second>0</second>
         </second>
       </item>
       <item>
-        <first>30</first>
+        <first>28</first>
         <second>
           <first>1</first>
           <second>1</second>
         </second>
       </item>
       <item>
+        <first>29</first>
+        <second>
+          <first>3</first>
+          <second>1</second>
+        </second>
+      </item>
+      <item>
+        <first>30</first>
+        <second>
+          <first>5</first>
+          <second>1</second>
+        </second>
+      </item>
+      <item>
         <first>31</first>
         <second>
-          <first>3</first>
-          <second>0</second>
-        </second>
-      </item>
-      <item>
-        <first>32</first>
-        <second>
-          <first>3</first>
-          <second>1</second>
-        </second>
-      </item>
-      <item>
-        <first>33</first>
-        <second>
-          <first>5</first>
-          <second>0</second>
-        </second>
-      </item>
-      <item>
-        <first>34</first>
-        <second>
-          <first>5</first>
-          <second>0</second>
-        </second>
-      </item>
-      <item>
-        <first>35</first>
-        <second>
-          <first>5</first>
-          <second>1</second>
-        </second>
-      </item>
-      <item>
-        <first>36</first>
-        <second>
           <first>7</first>
-          <second>1</second>
-        </second>
-      </item>
-      <item>
-        <first>37</first>
-        <second>
-          <first>9</first>
           <second>0</second>
-        </second>
-      </item>
-      <item>
-        <first>38</first>
-        <second>
-          <first>9</first>
-          <second>1</second>
-        </second>
-      </item>
-      <item>
-        <first>39</first>
-        <second>
-          <first>11</first>
-          <second>0</second>
-        </second>
-      </item>
-      <item>
-        <first>249</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>250</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>251</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>252</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>253</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>254</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>255</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>256</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>257</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>258</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>259</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>260</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>261</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
-        </second>
-      </item>
-      <item>
-        <first>262</first>
-        <second>
-          <first>0</first>
-          <second>2</second>
         </second>
       </item>
     </node_label_latency>
-    <bblk_ent_exit class_id="44" tracking_level="0" version="0">
+    <bblk_ent_exit class_id="54" tracking_level="0" version="0">
       <count>1</count>
       <item_version>0</item_version>
-      <item class_id="45" tracking_level="0" version="0">
-        <first>40</first>
-        <second class_id="46" tracking_level="0" version="0">
+      <item class_id="55" tracking_level="0" version="0">
+        <first>32</first>
+        <second class_id="56" tracking_level="0" version="0">
           <first>0</first>
-          <second>11</second>
+          <second>7</second>
         </second>
       </item>
     </bblk_ent_exit>
-    <regions class_id="47" tracking_level="0" version="0">
-      <count>0</count>
+    <regions class_id="57" tracking_level="0" version="0">
+      <count>1</count>
       <item_version>0</item_version>
-    </regions>
-    <dp_fu_nodes class_id="48" tracking_level="0" version="0">
-      <count>8</count>
-      <item_version>0</item_version>
-      <item class_id="49" tracking_level="0" version="0">
-        <first>86</first>
-        <second>
+      <item class_id="58" tracking_level="1" version="0" object_id="_103">
+        <region_name>Kernel_Connector_4x</region_name>
+        <basic_blocks>
           <count>1</count>
           <item_version>0</item_version>
+          <item>32</item>
+        </basic_blocks>
+        <nodes>
+          <count>18</count>
+          <item_version>0</item_version>
+          <item>14</item>
+          <item>15</item>
+          <item>16</item>
+          <item>17</item>
+          <item>18</item>
           <item>19</item>
-        </second>
-      </item>
-      <item>
-        <first>90</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
+          <item>20</item>
+          <item>21</item>
+          <item>22</item>
+          <item>23</item>
+          <item>24</item>
+          <item>25</item>
+          <item>26</item>
           <item>27</item>
-        </second>
-      </item>
-      <item>
-        <first>94</first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
+          <item>28</item>
+          <item>29</item>
           <item>30</item>
-          <item>30</item>
-        </second>
-      </item>
-      <item>
-        <first>101</first>
-        <second>
-          <count>2</count>
+          <item>31</item>
+        </nodes>
+        <anchor_node>-1</anchor_node>
+        <region_type>16</region_type>
+        <interval>0</interval>
+        <pipe_depth>0</pipe_depth>
+        <mDBIIViolationVec class_id="59" tracking_level="0" version="0">
+          <count>0</count>
           <item_version>0</item_version>
-          <item>32</item>
-          <item>32</item>
-        </second>
+        </mDBIIViolationVec>
       </item>
-      <item>
-        <first>117</first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>35</item>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>144</first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>36</item>
-          <item>36</item>
-        </second>
-      </item>
-      <item>
-        <first>167</first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>38</item>
-          <item>38</item>
-        </second>
-      </item>
-      <item>
-        <first>184</first>
+    </regions>
+    <dp_fu_nodes class_id="60" tracking_level="0" version="0">
+      <count>5</count>
+      <item_version>0</item_version>
+      <item class_id="61" tracking_level="0" version="0">
+        <first>74</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>33</item>
+          <item>22</item>
+        </second>
+      </item>
+      <item>
+        <first>78</first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>25</item>
+        </second>
+      </item>
+      <item>
+        <first>82</first>
+        <second>
+          <count>2</count>
+          <item_version>0</item_version>
+          <item>28</item>
+          <item>28</item>
+        </second>
+      </item>
+      <item>
+        <first>89</first>
+        <second>
+          <count>2</count>
+          <item_version>0</item_version>
+          <item>29</item>
+          <item>29</item>
+        </second>
+      </item>
+      <item>
+        <first>109</first>
+        <second>
+          <count>2</count>
+          <item_version>0</item_version>
+          <item>30</item>
+          <item>30</item>
         </second>
       </item>
     </dp_fu_nodes>
-    <dp_fu_nodes_expression class_id="51" tracking_level="0" version="0">
+    <dp_fu_nodes_expression class_id="63" tracking_level="0" version="0">
       <count>2</count>
       <item_version>0</item_version>
-      <item class_id="52" tracking_level="0" version="0">
-        <first>count_11_loc_fu_86</first>
+      <item class_id="64" tracking_level="0" version="0">
+        <first>jets_fu_78</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>19</item>
+          <item>25</item>
         </second>
       </item>
       <item>
-        <first>towers_fu_90</first>
+        <first>towers_fu_74</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>27</item>
+          <item>22</item>
         </second>
       </item>
     </dp_fu_nodes_expression>
     <dp_fu_nodes_module>
-      <count>5</count>
+      <count>3</count>
       <item_version>0</item_version>
       <item>
-        <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167</first>
+        <first>grp_jetFinder_fu_89</first>
         <second>
           <count>2</count>
           <item_version>0</item_version>
-          <item>38</item>
-          <item>38</item>
+          <item>29</item>
+          <item>29</item>
         </second>
       </item>
       <item>
-        <first>grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101</first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>32</item>
-          <item>32</item>
-        </second>
-      </item>
-      <item>
-        <first>grp_jetFinder_fu_117</first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>35</item>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>grp_overlapRemover_fu_144</first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>36</item>
-          <item>36</item>
-        </second>
-      </item>
-      <item>
-        <first>grp_tower_unpack_fu_94</first>
+        <first>grp_overlapRemover_fu_109</first>
         <second>
           <count>2</count>
           <item_version>0</item_version>
           <item>30</item>
           <item>30</item>
+        </second>
+      </item>
+      <item>
+        <first>grp_tower_unpack_fu_82</first>
+        <second>
+          <count>2</count>
+          <item_version>0</item_version>
+          <item>28</item>
+          <item>28</item>
         </second>
       </item>
     </dp_fu_nodes_module>
     <dp_fu_nodes_io>
-      <count>1</count>
+      <count>0</count>
       <item_version>0</item_version>
-      <item>
-        <first>count_11_loc_load_load_fu_184</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>33</item>
-        </second>
-      </item>
     </dp_fu_nodes_io>
     <return_ports>
       <count>0</count>
       <item_version>0</item_version>
     </return_ports>
-    <dp_mem_port_nodes class_id="53" tracking_level="0" version="0">
-      <count>16</count>
+    <dp_mem_port_nodes class_id="65" tracking_level="0" version="0">
+      <count>11</count>
       <item_version>0</item_version>
-      <item class_id="54" tracking_level="0" version="0">
-        <first class_id="55" tracking_level="0" version="0">
-          <first>cells_eta</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>32</item>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cells_flags</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>32</item>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cells_last</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>32</item>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cells_phi</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>32</item>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cells_pt</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>32</item>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cleanJets_eta</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>36</item>
-          <item>38</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cleanJets_flags</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>36</item>
-          <item>38</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cleanJets_last</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>36</item>
-          <item>38</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cleanJets_phi</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>36</item>
-          <item>38</item>
-        </second>
-      </item>
-      <item>
-        <first>
-          <first>cleanJets_pt</first>
-          <second>100</second>
-        </first>
-        <second>
-          <count>2</count>
-          <item_version>0</item_version>
-          <item>36</item>
-          <item>38</item>
-        </second>
-      </item>
-      <item>
-        <first>
+      <item class_id="66" tracking_level="0" version="0">
+        <first class_id="67" tracking_level="0" version="0">
           <first>jets_eta</first>
           <second>100</second>
         </first>
         <second>
-          <count>2</count>
+          <count>1</count>
           <item_version>0</item_version>
-          <item>35</item>
-          <item>36</item>
+          <item>30</item>
+        </second>
+      </item>
+      <item>
+        <first>
+          <first>jets_eta_1</first>
+          <second>100</second>
+        </first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>29</item>
         </second>
       </item>
       <item>
@@ -5406,10 +1871,31 @@
           <second>100</second>
         </first>
         <second>
-          <count>2</count>
+          <count>1</count>
           <item_version>0</item_version>
-          <item>35</item>
-          <item>36</item>
+          <item>30</item>
+        </second>
+      </item>
+      <item>
+        <first>
+          <first>jets_flags_1</first>
+          <second>100</second>
+        </first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>29</item>
+        </second>
+      </item>
+      <item>
+        <first>
+          <first>jets_last</first>
+          <second>100</second>
+        </first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>29</item>
         </second>
       </item>
       <item>
@@ -5418,10 +1904,20 @@
           <second>100</second>
         </first>
         <second>
-          <count>2</count>
+          <count>1</count>
           <item_version>0</item_version>
-          <item>35</item>
-          <item>36</item>
+          <item>30</item>
+        </second>
+      </item>
+      <item>
+        <first>
+          <first>jets_phi_1</first>
+          <second>100</second>
+        </first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>29</item>
         </second>
       </item>
       <item>
@@ -5430,10 +1926,20 @@
           <second>100</second>
         </first>
         <second>
-          <count>2</count>
+          <count>1</count>
           <item_version>0</item_version>
-          <item>35</item>
-          <item>36</item>
+          <item>30</item>
+        </second>
+      </item>
+      <item>
+        <first>
+          <first>jets_pt_1</first>
+          <second>100</second>
+        </first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>29</item>
         </second>
       </item>
       <item>
@@ -5444,7 +1950,7 @@
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>35</item>
+          <item>29</item>
         </second>
       </item>
       <item>
@@ -5455,79 +1961,47 @@
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>35</item>
+          <item>29</item>
         </second>
       </item>
     </dp_mem_port_nodes>
     <dp_reg_nodes>
-      <count>4</count>
+      <count>2</count>
       <item_version>0</item_version>
       <item>
-        <first>188</first>
+        <first>124</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>19</item>
+          <item>22</item>
         </second>
       </item>
       <item>
-        <first>194</first>
+        <first>130</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>27</item>
-        </second>
-      </item>
-      <item>
-        <first>203</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>208</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>36</item>
+          <item>25</item>
         </second>
       </item>
     </dp_reg_nodes>
     <dp_regname_nodes>
-      <count>4</count>
+      <count>2</count>
       <item_version>0</item_version>
       <item>
-        <first>count_11_loc_reg_188</first>
+        <first>jets_reg_130</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>19</item>
+          <item>25</item>
         </second>
       </item>
       <item>
-        <first>numClean_reg_208</first>
+        <first>towers_reg_124</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>36</item>
-        </second>
-      </item>
-      <item>
-        <first>numJets_reg_203</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>35</item>
-        </second>
-      </item>
-      <item>
-        <first>towers_reg_194</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>27</item>
+          <item>22</item>
         </second>
       </item>
     </dp_regname_nodes>
@@ -5539,10 +2013,10 @@
       <count>0</count>
       <item_version>0</item_version>
     </dp_regname_phi>
-    <dp_port_io_nodes class_id="56" tracking_level="0" version="0">
+    <dp_port_io_nodes class_id="68" tracking_level="0" version="0">
       <count>2</count>
       <item_version>0</item_version>
-      <item class_id="57" tracking_level="0" version="0">
+      <item class_id="69" tracking_level="0" version="0">
         <first>in_r</first>
         <second>
           <count>1</count>
@@ -5552,7 +2026,7 @@
             <second>
               <count>1</count>
               <item_version>0</item_version>
-              <item>30</item>
+              <item>28</item>
             </second>
           </item>
         </second>
@@ -5567,7 +2041,7 @@
             <second>
               <count>1</count>
               <item_version>0</item_version>
-              <item>38</item>
+              <item>30</item>
             </second>
           </item>
         </second>
@@ -5578,45 +2052,38 @@
       <item_version>0</item_version>
     </port2core>
     <node2core>
-      <count>6</count>
+      <count>5</count>
       <item_version>0</item_version>
       <item>
-        <first>27</first>
+        <first>22</first>
+        <second>
+          <first>666</first>
+          <second>10</second>
+        </second>
+      </item>
+      <item>
+        <first>25</first>
         <second>
           <first>666</first>
           <second>7</second>
         </second>
       </item>
       <item>
+        <first>28</first>
+        <second>
+          <first>-1</first>
+          <second>-1</second>
+        </second>
+      </item>
+      <item>
+        <first>29</first>
+        <second>
+          <first>-1</first>
+          <second>-1</second>
+        </second>
+      </item>
+      <item>
         <first>30</first>
-        <second>
-          <first>-1</first>
-          <second>-1</second>
-        </second>
-      </item>
-      <item>
-        <first>32</first>
-        <second>
-          <first>-1</first>
-          <second>-1</second>
-        </second>
-      </item>
-      <item>
-        <first>35</first>
-        <second>
-          <first>-1</first>
-          <second>-1</second>
-        </second>
-      </item>
-      <item>
-        <first>36</first>
-        <second>
-          <first>-1</first>
-          <second>-1</second>
-        </second>
-      </item>
-      <item>
-        <first>38</first>
         <second>
           <first>-1</first>
           <second>-1</second>

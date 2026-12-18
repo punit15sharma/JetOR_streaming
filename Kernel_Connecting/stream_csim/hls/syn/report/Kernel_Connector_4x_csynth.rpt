@@ -1,0 +1,165 @@
+
+
+================================================================
+== Vitis HLS Report for 'Kernel_Connector_4x'
+================================================================
+* Date:           Thu Dec 17 19:46:26 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        stream_csim
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  5.317 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+----------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+    |   min   |   max   |    min   |    max   | min | max |   Type   |
+    +---------+---------+----------+----------+-----+-----+----------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|  dataflow|
+    +---------+---------+----------+----------+-----+-----+----------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------+----------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+        |                   |                |  Latency (cycles) |   Latency (absolute)  |  Interval  |                    Pipeline                   |
+        |      Instance     |     Module     |   min   |   max   |    min    |    max    | min |  max |                      Type                     |
+        +-------------------+----------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+        |tower_unpack_U0    |tower_unpack    |        3|     8195|  30.000 ns|  81.950 us|    1|  8193|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |jetFinder_U0       |jetFinder       |        ?|        ?|          ?|          ?|    ?|     ?|                                             no|
+        |overlapRemover_U0  |overlapRemover  |        ?|        ?|          ?|          ?|    ?|     ?|                                             no|
+        +-------------------+----------------+---------+---------+-----------+-----------+-----+------+-----------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|        2|     -|
+|FIFO                 |        0|      -|      791|      475|     -|
+|Instance             |      156|      -|     3811|    12066|     0|
+|Memory               |        -|      -|        -|        -|     -|
+|Multiplexer          |        -|      -|        -|        -|     -|
+|Register             |        -|      -|        3|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |      156|      0|     4605|    12543|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     1344|   3072|   864000|   432000|   320|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |       11|      0|       ~0|        2|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     5376|  12288|  3456000|  1728000|  1280|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        2|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    +-------------------+----------------+---------+----+------+------+-----+
+    |      Instance     |     Module     | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +-------------------+----------------+---------+----+------+------+-----+
+    |control_s_axi_U    |control_s_axi   |        0|   0|    36|    40|    0|
+    |jetFinder_U0       |jetFinder       |      140|   0|   601|  3229|    0|
+    |overlapRemover_U0  |overlapRemover  |       16|   0|  3121|  8625|    0|
+    |tower_unpack_U0    |tower_unpack    |        0|   0|    53|   172|    0|
+    +-------------------+----------------+---------+----+------+------+-----+
+    |Total              |                |      156|   0|  3811| 12066|    0|
+    +-------------------+----------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +----------+---------+-----+----+-----+------+-----+---------+
+    |   Name   | BRAM_18K|  FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +----------+---------+-----+----+-----+------+-----+---------+
+    |jets_U    |        0|  784|   0|    -|    16|  160|     2560|
+    |towers_U  |        0|    7|   0|    -|    16|   37|      592|
+    +----------+---------+-----+----+-----+------+-----+---------+
+    |Total     |        0|  791|   0|    0|    32|  197|     3152|
+    +----------+---------+-----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +--------------+----------+----+---+----+------------+------------+
+    | Variable Name| Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------+----------+----+---+----+------------+------------+
+    |ap_idle       |       and|   0|  0|   2|           1|           1|
+    +--------------+----------+----+---+----+------------+------------+
+    |Total         |          |   0|  0|   2|           1|           1|
+    +--------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    N/A
+
+    * Register: 
+    +--------------+---+----+-----+-----------+
+    |     Name     | FF| LUT| Bits| Const Bits|
+    +--------------+---+----+-----+-----------+
+    |ap_rst_n_inv  |  1|   0|    1|          0|
+    |ap_rst_reg_1  |  1|   0|    1|          0|
+    |ap_rst_reg_2  |  1|   0|    1|          0|
+    +--------------+---+----+-----+-----------+
+    |Total         |  3|   0|    3|          0|
+    +--------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+---------------+---------------------+--------------+
+|       RTL Ports       | Dir | Bits|    Protocol   |    Source Object    |    C Type    |
++-----------------------+-----+-----+---------------+---------------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|          s_axi|              control|   return void|
+|s_axi_control_AWREADY  |  out|    1|          s_axi|              control|   return void|
+|s_axi_control_AWADDR   |   in|    4|          s_axi|              control|   return void|
+|s_axi_control_WVALID   |   in|    1|          s_axi|              control|   return void|
+|s_axi_control_WREADY   |  out|    1|          s_axi|              control|   return void|
+|s_axi_control_WDATA    |   in|   32|          s_axi|              control|   return void|
+|s_axi_control_WSTRB    |   in|    4|          s_axi|              control|   return void|
+|s_axi_control_ARVALID  |   in|    1|          s_axi|              control|   return void|
+|s_axi_control_ARREADY  |  out|    1|          s_axi|              control|   return void|
+|s_axi_control_ARADDR   |   in|    4|          s_axi|              control|   return void|
+|s_axi_control_RVALID   |  out|    1|          s_axi|              control|   return void|
+|s_axi_control_RREADY   |   in|    1|          s_axi|              control|   return void|
+|s_axi_control_RDATA    |  out|   32|          s_axi|              control|   return void|
+|s_axi_control_RRESP    |  out|    2|          s_axi|              control|   return void|
+|s_axi_control_BVALID   |  out|    1|          s_axi|              control|   return void|
+|s_axi_control_BREADY   |   in|    1|          s_axi|              control|   return void|
+|s_axi_control_BRESP    |  out|    2|          s_axi|              control|   return void|
+|ap_clk                 |   in|    1|  ap_ctrl_chain|  Kernel_Connector_4x|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_chain|  Kernel_Connector_4x|  return value|
+|interrupt              |  out|    1|  ap_ctrl_chain|  Kernel_Connector_4x|  return value|
+|in_r_TDATA             |   in|  128|           axis|                 in_r|       pointer|
+|in_r_TVALID            |   in|    1|           axis|                 in_r|       pointer|
+|in_r_TREADY            |  out|    1|           axis|                 in_r|       pointer|
+|out_r_TDATA            |  out|  160|           axis|                out_r|       pointer|
+|out_r_TVALID           |  out|    1|           axis|                out_r|       pointer|
+|out_r_TREADY           |   in|    1|           axis|                out_r|       pointer|
++-----------------------+-----+-----+---------------+---------------------+--------------+
+

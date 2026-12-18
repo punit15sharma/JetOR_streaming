@@ -1,18 +1,12 @@
 {
   "0": {
     "basicblocks": 1,
-    "calls": "1 6 8 3 5",
+    "calls": "1 9 2",
     "file": "Kernel_Connector_4x.cpp",
-    "fileloc": 31,
-    "instructions": 44,
-    "loads": {
-      "L": 3
-    },
+    "fileloc": 3,
+    "instructions": 32,
     "name": "Kernel_Connector_4x",
-    "stores": {
-      "L": 4
-    },
-    "total_instructions": 919
+    "total_instructions": 922
   },
   "1": {
     "basicblocks": 13,
@@ -29,7 +23,39 @@
     },
     "total_instructions": 213
   },
-  "10": {
+  "2": {
+    "basicblocks": 50,
+    "calls": "4",
+    "file": "or.cpp",
+    "fileloc": 15,
+    "instructions": 175,
+    "loads": {
+      "G": 1,
+      "L": 9
+    },
+    "name": "overlapRemover",
+    "stores": {
+      "G": 1,
+      "L": 17
+    },
+    "total_instructions": 220
+  },
+  "3": {
+    "basicblocks": 27,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 11,
+    "instructions": 89,
+    "loads": {
+      "L": 1
+    },
+    "name": "collect",
+    "stores": {
+      "L": 4
+    },
+    "total_instructions": 120
+  },
+  "4": {
     "basicblocks": 9,
     "calls": "",
     "file": "or.cpp",
@@ -41,26 +67,32 @@
     "name": "overlaps",
     "total_instructions": 31
   },
-  "11": {
-    "basicblocks": 18,
-    "calls": "7",
+  "5": {
+    "basicblocks": 30,
+    "calls": "6",
     "file": "seed_finder.cpp",
-    "fileloc": 54,
+    "fileloc": 41,
     "instructions": 67,
     "loads": {
       "L": 2
     },
-    "name": "findMaxima",
-    "stores": {
-      "L": 7
-    },
-    "total_instructions": 146
+    "name": "isLocalMax",
+    "total_instructions": 79
   },
-  "2": {
-    "basicblocks": 30,
-    "calls": "9",
+  "6": {
+    "basicblocks": 6,
+    "calls": "",
     "file": "seed_finder.cpp",
-    "fileloc": 74,
+    "fileloc": 3,
+    "instructions": 12,
+    "name": "wrapPhi",
+    "total_instructions": 12
+  },
+  "7": {
+    "basicblocks": 30,
+    "calls": "6",
+    "file": "seed_finder.cpp",
+    "fileloc": 80,
     "instructions": 100,
     "loads": {
       "L": 5
@@ -71,85 +103,34 @@
     },
     "total_instructions": 112
   },
-  "3": {
-    "basicblocks": 36,
-    "calls": "10",
-    "file": "or.cpp",
-    "fileloc": 15,
-    "instructions": 128,
-    "loads": {
-      "L": 9
-    },
-    "name": "overlapRemover",
-    "stores": {
-      "L": 14
-    },
-    "total_instructions": 159
-  },
-  "4": {
-    "basicblocks": 29,
-    "calls": "",
+  "8": {
+    "basicblocks": 18,
+    "calls": "5",
     "file": "seed_finder.cpp",
-    "fileloc": 11,
-    "instructions": 97,
-    "loads": {
-      "L": 13
-    },
-    "name": "collect",
-    "stores": {
-      "L": 5
-    },
-    "total_instructions": 97
-  },
-  "5": {
-    "basicblocks": 7,
-    "calls": "",
-    "file": "Kernel_Connector_4x.cpp",
-    "fileloc": 24,
-    "instructions": 13,
-    "name": "write_clean_jets",
-    "total_instructions": 17
-  },
-  "6": {
-    "basicblocks": 14,
-    "calls": "",
-    "file": "Kernel_Connector_4x.cpp",
-    "fileloc": 4,
-    "instructions": 74,
-    "name": "towers_to_cells",
-    "stores": {
-      "L": 6
-    },
-    "total_instructions": 110
-  },
-  "7": {
-    "basicblocks": 30,
-    "calls": "9",
-    "file": "seed_finder.cpp",
-    "fileloc": 35,
+    "fileloc": 60,
     "instructions": 67,
     "loads": {
       "L": 2
     },
-    "name": "isLocalMax",
-    "total_instructions": 79
-  },
-  "8": {
-    "basicblocks": 1,
-    "calls": "4 11 2",
-    "file": "seed_finder.cpp",
-    "fileloc": 106,
-    "instructions": 20,
-    "name": "jetFinder",
-    "total_instructions": 375
+    "name": "findMaxima",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 146
   },
   "9": {
-    "basicblocks": 6,
-    "calls": "",
+    "basicblocks": 12,
+    "calls": "3 8 7",
     "file": "seed_finder.cpp",
-    "fileloc": 3,
-    "instructions": 12,
-    "name": "wrapPhi",
-    "total_instructions": 12
+    "fileloc": 112,
+    "instructions": 69,
+    "loads": {
+      "L": 2
+    },
+    "name": "jetFinder",
+    "stores": {
+      "L": 7
+    },
+    "total_instructions": 455
   }
 }

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'overlapRemover'" level="0">
-<item name = "Date">Thu Dec 17 11:33:43 2026
+<item name = "Date">Thu Dec 17 20:20:46 2026
 </item>
 <item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
 <item name = "Project">Kernel_Connector_4x</item>
@@ -35,7 +35,7 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_24_1">?, ?, ?, -, -, 0 ~ 10, no</column>
+<column name="- VITIS_LOOP_38_2">5, 15739, 6 ~ 1574, -, -, 0 ~ 10, no</column>
 </table>
 </item>
 </section>

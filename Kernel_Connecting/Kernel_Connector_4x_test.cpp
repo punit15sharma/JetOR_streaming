@@ -61,42 +61,44 @@ bool same_jet(const Cell &a, const Cell &b) {
            a.flags == b.flags && a.last == b.last;
 }
 
+void drain_jets(hls::stream<Cell> &in, std::vector<Cell> &jets_out) {
+    jets_out.clear();
+    while (!in.empty()) {
+        jets_out.push_back(in.read());
+    }
+}
+
 // Same three stages, called directly, so the connector can be checked against them.
 bool reference_jets(const std::vector<unsigned long long> &words,
                     std::vector<Cell> &jets_out) {
     hls::stream<tower_word_t> in;
     hls::stream<tower_t> unpacked;
+    hls::stream<Cell> jets;
+    hls::stream<Cell> clean;
     push_event(in, words);
     tower_unpack(in, unpacked);
 
-    static Cell cells[MAX_CELLS];
-    static Cell seeds[MAX_SEEDS];
-    static Cell jets[MAX_SEEDS];
-    static Cell cleanJets[MAX_CLEAN];
-    int numCells = 0;
-    while (!unpacked.empty() && numCells < MAX_CELLS) {
-        tower_t tower = unpacked.read();
-        cells[numCells].pt = (int)tower.ptt;
-        cells[numCells].eta = (int)tower.eta;
-        cells[numCells].phi = (int)tower.phi;
-        cells[numCells].flags = (int)tower.flags;
-        cells[numCells].last = (int)tower.last;
-        numCells++;
-    }
-    if (!unpacked.empty()) {
-        std::cerr << "Reference left unread towers\n";
-        return false;
+    int numTowers = 0;
+    hls::stream<tower_t> towers;
+    while (!unpacked.empty()) {
+        towers.write(unpacked.read());
+        numTowers++;
     }
 
-    int numSeeds = 0, numJets = 0, numClean = 0;
-    jetFinder(cells, numCells, seeds, numSeeds, jets, numJets);
-    overlapRemover(jets, numJets, cleanJets, numClean);
-    jets_out.clear();
-    for (int i = 0; i < numClean; i++) {
-        jets_out.push_back(cleanJets[i]);
+    jetFinder(towers, jets);
+    int numJets = 0;
+    hls::stream<Cell> jet_copy;
+    while (!jets.empty()) {
+        Cell jet = jets.read();
+        jet_copy.write(jet);
+        if (!(jet.pt == 0 && jet.last == 1)) {
+            numJets++;
+        }
     }
-    std::cout << "Reference: " << numCells << " towers, " << numSeeds
-              << " seeds, " << numJets << " jets, " << numClean << " clean\n";
+    overlapRemover(jet_copy, clean);
+    drain_jets(clean, jets_out);
+    std::cout << "Reference: " << numTowers << " towers, " << numJets
+              << " jets, " << jets_out.size() << " clean\n";
     return true;
 }
 

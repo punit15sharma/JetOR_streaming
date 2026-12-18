@@ -1,0 +1,3 @@
+relativeroot=/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
+original_argv=--mode hls --impl --config hls_config.cfg --work_dir stream_csim 
+

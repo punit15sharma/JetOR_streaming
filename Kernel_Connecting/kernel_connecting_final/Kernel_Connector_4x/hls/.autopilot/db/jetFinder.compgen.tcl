@@ -11,6 +11,21 @@ if {${::AESL::PGuard_rtl_comp_handler}} {
 
 
 if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler Kernel_Connector_4x_jetFinder_jets_pt_1_RAM_AUTO_1R1W BINDTYPE {storage} TYPE {ram} IMPL {auto} LATENCY 2 ALLOW_PRAGMA 1
+}
+
+
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler Kernel_Connector_4x_jetFinder_jets_flags_1_RAM_AUTO_1R1W BINDTYPE {storage} TYPE {ram} IMPL {auto} LATENCY 2 ALLOW_PRAGMA 1
+}
+
+
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler Kernel_Connector_4x_jetFinder_jets_last_RAM_AUTO_1R1W BINDTYPE {storage} TYPE {ram} IMPL {auto} LATENCY 2 ALLOW_PRAGMA 1
+}
+
+
+if {${::AESL::PGuard_rtl_comp_handler}} {
 	::AP::rtl_comp_handler Kernel_Connector_4x_jetFinder_A_RAM_1WNR_AUTO_1R1W BINDTYPE {storage} TYPE {ram_1wnr} IMPL {auto} LATENCY 2 ALLOW_PRAGMA 1
 }
 
@@ -27,189 +42,33 @@ if {${::AESL::PGuard_autoexp_gen}} {
     AESL_LIB_XILADAPTER::native_axis_begin
 }
 
-# XIL_BRAM:
+# Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 56 \
-    name cells_eta \
-    reset_level 1 \
-    sync_rst true \
+eval "cg_default_interface_gen_dc { \
+    id 54 \
+    name towers \
+    type fifo \
     dir I \
-    corename cells_eta \
-    op interface \
-    ports { cells_eta_address0 { O 13 vector } cells_eta_ce0 { O 1 bit } cells_eta_q0 { I 10 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'cells_eta'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 57 \
-    name cells_phi \
     reset_level 1 \
     sync_rst true \
-    dir I \
-    corename cells_phi \
+    corename dc_towers \
     op interface \
-    ports { cells_phi_address0 { O 13 vector } cells_phi_ce0 { O 1 bit } cells_phi_q0 { I 9 vector } } \
+    ports { towers_dout { I 37 vector } towers_num_data_valid { I 5 vector } towers_fifo_cap { I 5 vector } towers_empty_n { I 1 bit } towers_read { O 1 bit } } \
 } "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'cells_phi'"
 }
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 58 \
-    name cells_pt \
-    reset_level 1 \
-    sync_rst true \
-    dir I \
-    corename cells_pt \
-    op interface \
-    ports { cells_pt_address0 { O 13 vector } cells_pt_ce0 { O 1 bit } cells_pt_q0 { I 13 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'cells_pt'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 59 \
-    name cells_flags \
-    reset_level 1 \
-    sync_rst true \
-    dir I \
-    corename cells_flags \
-    op interface \
-    ports { cells_flags_address0 { O 13 vector } cells_flags_ce0 { O 1 bit } cells_flags_q0 { I 4 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'cells_flags'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 60 \
-    name cells_last \
-    reset_level 1 \
-    sync_rst true \
-    dir I \
-    corename cells_last \
-    op interface \
-    ports { cells_last_address0 { O 13 vector } cells_last_ce0 { O 1 bit } cells_last_q0 { I 1 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'cells_last'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 61 \
-    name jets_pt \
-    reset_level 1 \
-    sync_rst true \
-    dir O \
-    corename jets_pt \
-    op interface \
-    ports { jets_pt_address0 { O 11 vector } jets_pt_ce0 { O 1 bit } jets_pt_we0 { O 1 bit } jets_pt_d0 { O 32 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'jets_pt'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 62 \
-    name jets_eta \
-    reset_level 1 \
-    sync_rst true \
-    dir O \
-    corename jets_eta \
-    op interface \
-    ports { jets_eta_address0 { O 11 vector } jets_eta_ce0 { O 1 bit } jets_eta_we0 { O 1 bit } jets_eta_d0 { O 7 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'jets_eta'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 63 \
-    name jets_phi \
-    reset_level 1 \
-    sync_rst true \
-    dir O \
-    corename jets_phi \
-    op interface \
-    ports { jets_phi_address0 { O 11 vector } jets_phi_ce0 { O 1 bit } jets_phi_we0 { O 1 bit } jets_phi_d0 { O 6 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'jets_phi'"
-}
-}
-
-
-# XIL_BRAM:
-if {${::AESL::PGuard_autoexp_gen}} {
-if {[info proc ::AESL_LIB_XILADAPTER::xil_bram_gen] == "::AESL_LIB_XILADAPTER::xil_bram_gen"} {
-eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
-    id 64 \
-    name jets_flags \
-    reset_level 1 \
-    sync_rst true \
-    dir O \
-    corename jets_flags \
-    op interface \
-    ports { jets_flags_address0 { O 11 vector } jets_flags_ce0 { O 1 bit } jets_flags_we0 { O 1 bit } jets_flags_d0 { O 4 vector } } \
-} "
-} else {
-puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'jets_flags'"
-}
-}
-
 
 # Direct connection:
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
     id 55 \
-    name numCells \
-    type other \
-    dir I \
+    name jets \
+    type fifo \
+    dir O \
     reset_level 1 \
     sync_rst true \
-    corename dc_numCells \
+    corename dc_jets \
     op interface \
-    ports { numCells { I 32 vector } } \
+    ports { jets_din { O 160 vector } jets_num_data_valid { I 5 vector } jets_fifo_cap { I 5 vector } jets_full_n { I 1 bit } jets_write { O 1 bit } } \
 } "
 }
 
@@ -223,21 +82,7 @@ eval "cg_default_interface_gen_dc { \
     sync_rst true \
     corename ap_ctrl \
     op interface \
-    ports { ap_start { I 1 bit } ap_ready { O 1 bit } ap_done { O 1 bit } ap_idle { O 1 bit } } \
-} "
-}
-
-# Direct connection:
-if {${::AESL::PGuard_autoexp_gen}} {
-eval "cg_default_interface_gen_dc { \
-    id -2 \
-    name ap_return \
-    type ap_return \
-    reset_level 1 \
-    sync_rst true \
-    corename ap_return \
-    op interface \
-    ports { ap_return { O 32 vector } } \
+    ports { ap_start { I 1 bit } ap_ready { O 1 bit } ap_done { O 1 bit } ap_idle { O 1 bit } ap_continue { I 1 bit } } \
 } "
 }
 
@@ -248,7 +93,7 @@ set DataWd 1
 if {${::AESL::PGuard_autoexp_gen}} {
 if {[info proc cg_default_interface_gen_clock] == "cg_default_interface_gen_clock"} {
 eval "cg_default_interface_gen_clock { \
-    id -3 \
+    id -2 \
     name ${PortName} \
     reset_level 1 \
     sync_rst true \
@@ -268,7 +113,7 @@ set DataWd 1
 if {${::AESL::PGuard_autoexp_gen}} {
 if {[info proc cg_default_interface_gen_reset] == "cg_default_interface_gen_reset"} {
 eval "cg_default_interface_gen_reset { \
-    id -4 \
+    id -3 \
     name ${PortName} \
     reset_level 1 \
     sync_rst true \

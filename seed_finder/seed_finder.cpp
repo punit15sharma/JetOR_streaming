@@ -8,7 +8,7 @@ static int wrapPhi(int phi) {
     return phi;
 }
 
-static void collect(Cell cells[MAX_CELLS], int numCells, int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS])
+static void collect(hls::stream<tower_t> &in, int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS])
 {
     for (int eta = 0; eta < ETA_BINS; eta++)
         for (int phi = 0; phi < PHI_BINS; phi++)
@@ -17,17 +17,23 @@ static void collect(Cell cells[MAX_CELLS], int numCells, int A[ETA_BINS][PHI_BIN
             A[eta][phi] = 0;
             F[eta][phi] = 0;
         }
-    for (int k = 0; k < numCells; k++)
+
+    bool done = false;
+    for (int n = 0; n < MAX_TOWERS; n++)
     {
-        #pragma HLS PIPELINE II=3
-        Cell cell = cells[k];
-        if (cell.eta >= 0 && cell.eta < ETA_BINS && cell.phi >= 0 && cell.phi < PHI_BINS)
-        {
-            A[cell.eta][cell.phi] += cell.pt;
-            F[cell.eta][cell.phi] = cell.flags;
-        }
-        if (cell.last == 1)
+        #pragma HLS PIPELINE II=1
+        if (done)
             break;
+
+        tower_t tower = in.read();
+        int eta = (int)tower.eta;
+        int phi = (int)tower.phi;
+        if (eta >= 0 && eta < ETA_BINS && phi >= 0 && phi < PHI_BINS)
+        {
+            A[eta][phi] += (int)tower.ptt;
+            F[eta][phi] = (int)tower.flags;
+        }
+        done = tower.last;
     }
 }
 
@@ -103,11 +109,34 @@ static void findJets(int A[ETA_BINS][PHI_BINS], int F[ETA_BINS][PHI_BINS], Cell 
     numJets = count;
 }
 
-void jetFinder(Cell cells[MAX_CELLS], int numCells, Cell seeds[MAX_SEEDS], int &numSeeds, Cell jets[MAX_SEEDS], int &numJets)
+void jetFinder(hls::stream<tower_t> &in, hls::stream<Cell> &out)
 {
+#pragma HLS INLINE off
+
     int A[ETA_BINS][PHI_BINS];
     int F[ETA_BINS][PHI_BINS];
-    collect(cells, numCells, A, F);
+    static Cell seeds[MAX_SEEDS];
+    static Cell jets[MAX_SEEDS];
+    int numSeeds = 0;
+    int numJets = 0;
+
+    collect(in, A, F);
     findMaxima(A, F, seeds, numSeeds);
     findJets(A, F, seeds, numSeeds, jets, numJets);
+
+    if (numJets == 0) {
+        Cell empty;
+        empty.eta = 0;
+        empty.phi = 0;
+        empty.pt = 0;
+        empty.flags = 0;
+        empty.last = 1;
+        out.write(empty);
+        return;
+    }
+
+    for (int n = 0; n < numJets; n++) {
+#pragma HLS PIPELINE II=1
+        out.write(jets[n]);
+    }
 }

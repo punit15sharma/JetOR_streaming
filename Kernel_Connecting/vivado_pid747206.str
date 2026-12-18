@@ -1,0 +1,253 @@
+/*
+
+AMD Vivado v2024.1 (64-bit) [Major: 2024, Minor: 1]
+SW Build: 5076996 on Wed May 22 18:36:09 MDT 2024
+IP Build: 5075265 on Wed May 22 21:45:21 MDT 2024
+IP Build: 5075265 on Wed May 22 21:45:21 MDT 2024
+
+Process ID (PID): 747206
+License: Customer
+Mode: GUI Mode
+
+Current time: 	Thu Dec 17 20:14:12 PST 2026
+Time zone: 	Pacific Standard Time (America/Los_Angeles)
+
+OS: AlmaLinux release 9.8 (Olive Jaguar)
+OS Version: 5.14.0-687.66.2.el9_8.x86_64
+OS Architecture: amd64
+Available processors (cores): 64
+LSB Release Description: AlmaLinux release 9.8 (Olive Jaguar)
+
+Display: 66.0
+Screen size: 1512x982
+Local screen bounds: x = 0, y = 27, width = 1512, height = 955
+Screen resolution (DPI): 100
+Available screens: 1
+Default font: family=Dialog,name=Dialog,style=plain,size=12
+Scale size: 12
+OS font scaling: 100%
+Anti-Alias Enabled: false
+
+Java version: 	21.0.1 64-bit
+JavaFX version: 21.0.1
+Java home: 	/ssd/tools/AMD_FPGA/Vivado/2024.1/tps/lnx64/jre21.0.1_12
+Java executable: 	/ssd/tools/AMD_FPGA/Vivado/2024.1/tps/lnx64/jre21.0.1_12/bin/java
+Java arguments: 	[-Dsun.java2d.pmoffscreen=false, -Dhttps.protocols=TLSv1,TLSv1.1,TLSv1.2, -Dsun.java2d.xrender=false, -Dsun.java2d.uiScale.enabled=false, -Dswing.aatext=true, -XX:-UsePerfData, -Djdk.map.althashing.threshold=512, -XX:StringTableSize=4072, -XX:+UseStringDeduplication, -XX:MaxGCPauseMillis=200, -XX:+ParallelRefProcEnabled, --add-opens=java.desktop/javax.swing.plaf.synth=ALL-UNNAMED, --add-opens=java.base/java.nio=ALL-UNNAMED, --add-opens=java.desktop/sun.swing=ALL-UNNAMED, --add-opens=java.desktop/javax.swing=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.tree=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.plaf.synth=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED, --add-opens=java.desktop/javax.swing=ALL-UNNAMED, --add-opens=java.desktop/javax.swing.tree=ALL-UNNAMED, --add-opens=java.desktop/java.awt.event=ALL-UNNAMED, --add-exports=java.desktop/javax.swing.plaf.synth=ALL-UNNAMED, --add-exports=java.base/java.nio=ALL-UNNAMED, --add-exports=java.desktop/sun.swing=ALL-UNNAMED, --add-exports=java.desktop/javax.swing=ALL-UNNAMED, --add-exports=java.desktop/javax.swing.tree=ALL-UNNAMED, --add-exports=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED, --add-exports=java.desktop/sun.swing=ALL-UNNAMED, --add-exports=java.desktop/sun.swing.table=ALL-UNNAMED, --add-exports=java.desktop/sun.swing.plaf.synth=ALL-UNNAMED, --add-exports=java.desktop/sun.awt.shell=ALL-UNNAMED, --add-exports=java.base/sun.security.action=ALL-UNNAMED, --add-exports=java.desktop/sun.font=ALL-UNNAMED, --add-opens=java.desktop/sun.awt.X11=ALL-UNNAMED, -XX:NewSize=80m, -XX:MaxNewSize=80m, -Xms512m, -Xmx4072m, -Xss10m, -Xrs]
+Java initial memory (-Xms): 	512 MB
+Java maximum memory (-Xmx):	 3 GB
+
+User name: 	ahead_user16
+User home directory: /ssd/bnl_home/ahead_user16
+User working directory: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting
+User country: 	US
+User language: 	en
+User locale: 	en_US
+
+RDI_BASEROOT: /ssd/tools/AMD_FPGA/Vivado
+HDI_APPROOT: /ssd/tools/AMD_FPGA/Vivado/2024.1
+RDI_DATADIR: /ssd/tools/AMD_FPGA/SharedData/2024.1/data:/ssd/tools/AMD_FPGA/Vivado/2024.1/data
+RDI_BINDIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/bin
+
+Vivado preferences file: /bnl_home/ahead_user16/.Xilinx/Vivado/2024.1/vivado.xml
+Vivado preferences directory: /bnl_home/ahead_user16/.Xilinx/Vivado/2024.1/
+Vivado layouts directory: /ssd/bnl_home/ahead_user16/.Xilinx/Vivado/2024.1/data/layouts
+PlanAhead jar file: 	/ssd/tools/AMD_FPGA/Vivado/2024.1/lib/classes/planAhead.jar
+Vivado log file: 	/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/vivado.log
+Vivado journal file: 	/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/vivado.jou
+Engine tmp dir: 	./.Xil/Vivado-747206-atlas-fpga
+Non-Default Parameters:	[]
+
+Xilinx & AMD Environment Variables
+--------------------------------------------------------------------------------------------
+RDI_APPROOT: /ssd/tools/AMD_FPGA/Vivado/2024.1
+RDI_BASEROOT: /ssd/tools/AMD_FPGA/Vivado
+RDI_BINROOT: /ssd/tools/AMD_FPGA/Vivado/2024.1/bin
+RDI_BUILD: yes
+RDI_DATADIR: /ssd/tools/AMD_FPGA/SharedData/2024.1/data:/ssd/tools/AMD_FPGA/Vivado/2024.1/data
+RDI_INSTALLROOT: /ssd/tools/AMD_FPGA
+RDI_INSTALLVER: 2024.1
+RDI_JAVA_PLATFORM: 
+RDI_JAVA_VERSION: 21.0.1_12
+RDI_LIBDIR: /ssd/tools/AMD_FPGA/Vivado/2024.1/lib/lnx64.o/Rhel/9:/ssd/tools/AMD_FPGA/Vivado/2024.1/lib/lnx64.o/Rhel:/ssd/tools/AMD_FPGA/Vivado/2024.1/lib/lnx64.o
+RDI_OPT_EXT: .o
+RDI_PATCHROOT: 
+RDI_PLATFORM: lnx64
+RDI_PREPEND_PATH: /ssd/tools/AMD_FPGA/Vitis/2024.1/bin:/ssd/tools/AMD_FPGA/Vivado/2024.1/ids_lite/ISE/bin/lin64
+RDI_PROG: /ssd/tools/AMD_FPGA/Vivado/2024.1/bin/unwrapped/lnx64.o/vivado
+RDI_SESSION_INFO: /bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting:atlas-fpga_1797567237_747156
+RDI_SHARED_DATA: /ssd/tools/AMD_FPGA/SharedData/2024.1/data
+RDI_TPS_ROOT: /ssd/tools/AMD_FPGA/Vivado/2024.1/tps/lnx64
+RDI_USE_JDK21: True
+SHELL: /bin/bash
+XILINX: /ssd/tools/AMD_FPGA/Vivado/2024.1/ids_lite/ISE
+XILINXD_LICENSE_FILE: 2100@uceftrk01.ps.uci.edu
+XILINX_DSP: /ssd/tools/AMD_FPGA/Vivado/2024.1/ids_lite/ISE
+XILINX_HLS: /ssd/tools/AMD_FPGA/Vitis_HLS/2024.1
+XILINX_PLANAHEAD: /ssd/tools/AMD_FPGA/Vivado/2024.1
+XILINX_SDK: /ssd/tools/AMD_FPGA/Vitis/2024.1
+XILINX_VITIS: /ssd/tools/AMD_FPGA/Vitis/2024.1
+XILINX_VIVADO: /ssd/tools/AMD_FPGA/Vivado/2024.1
+XILINX_VIVADO_HLS: /ssd/tools/AMD_FPGA/Vivado/2024.1
+XILINX_XRT: /opt/xilinx/xrt
+
+
+GUI allocated memory:	512 MB
+GUI max memory:		4,072 MB
+Engine allocated memory: 1,685 MB
+
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+*/
+
+// TclEventType: START_GUI
+// TclEventType: PROJECT_OPEN_DIALOG
+// Tcl Message: start_gui 
+// TclEventType: PROJECT_OPEN_DIALOG
+// [GUI Memory]: 90 MB (+92153kb) [00:00:06]
+// [Engine Memory]: 1,579 MB (+1504590kb) [00:00:06]
+// Opening Vivado Project: stream_csim/hls/impl/verilog/project.xpr. Version: Vivado v2024.1 
+// TclEventType: DEBUG_PROBE_SET_CHANGE
+// TclEventType: FLOW_ADDED
+// Tcl Message: open_project stream_csim/hls/impl/verilog/project.xpr 
+// HMemoryUtils.trashcanNow. Engine heap size: 1,778 MB. GUI used memory: 66 MB. Current time: 12/17/26, 8:14:13 PM PST
+// TclEventType: MSGMGR_MOVEMSG
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: FILE_SET_NEW
+// TclEventType: RUN_COMPLETED
+// TclEventType: RUN_STATUS_CHANGE
+// TclEventType: RUN_COMPLETED
+// TclEventType: RUN_STATUS_CHANGE
+// TclEventType: RUN_COMPLETED
+// TclEventType: RUN_STATUS_CHANGE
+// TclEventType: RUN_CURRENT
+// TclEventType: MSGMGR_REFRESH_MSG
+// TclEventType: PROJECT_DASHBOARD_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: PROJECT_DASHBOARD_GADGET_NEW
+// TclEventType: PROJECT_DASHBOARD_GADGET_CHANGE
+// TclEventType: COMPOSITE_FILE_CHANGE
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: PROJECT_NEW
+// [GUI Memory]: 133 MB (+40289kb) [00:00:16]
+// [Engine Memory]: 1,994 MB (+352231kb) [00:00:16]
+// WARNING: HEventQueue.dispatchEvent() is taking  1654 ms.
+// Tcl Message: open_project stream_csim/hls/impl/verilog/project.xpr 
+// Tcl Message: Scanning sources... Finished scanning sources 
+// Tcl Message: INFO: [IP_Flow 19-234] Refreshing IP repositories INFO: [IP_Flow 19-1700] Loaded user IP repository '/ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/impl/ip'. INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/ssd/tools/AMD_FPGA/Vivado/2024.1/data/ip'. 
+// Project name: project; location: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/stream_csim/hls/impl/verilog; part: xcu250-figd2104-2L-e
+// Tcl Message: open_project: Time (s): cpu = 00:00:24 ; elapsed = 00:00:11 . Memory (MB): peak = 8197.492 ; gain = 505.410 ; free physical = 31222 ; free virtual = 58994 
+dismissDialog("Open Project"); // bj (Open Project Progress)
+// [Engine Memory]: 2,137 MB (+45105kb) [00:00:21]
+// TclEventType: FILE_SET_CHANGE
+// TclEventType: DG_GRAPH_STALE
+// Tcl Message: update_compile_order -fileset sources_1 
+// Elapsed time: 12 seconds
+selectTree(PAResourceEtoH.FlowNavigatorTreePanel_FLOW_NAVIGATOR_TREE, "[, Program and Debug, Open Hardware Manager]", 22, true); // g (PAResourceEtoH.FlowNavigatorTreePanel_FLOW_NAVIGATOR_TREE, Flow Navigator Tree) - Node
+// Run Command: PAResourceCommand.PACommandNames_OPEN_HARDWARE_MANAGER
+// Tcl (Dont Echo) Command: 'rdi::info_commands get_hw_probes'
+// Tcl (Dont Echo) Command: 'load_features labtools'
+// TclEventType: LOAD_FEATURE
+// TclEventType: HW_SESSION_OPEN
+// Tcl Message: open_hw_manager 
+closeView(PAResourceOtoP.PAViews_PROJECT_SUMMARY, "Project Summary"); // u (PAResourceOtoP.PAViews_PROJECT_SUMMARY, PlanAheadTabProject Summary)
+dismissDialog("Open Hardware Manager"); // bj (Open Hardware Manager Progress)
+selectButton(PAResourceTtoZ.TaskBanner_CLOSE, (String) null); // j (PAResourceTtoZ.TaskBanner_CLOSE)
+closeTask("Program and Debug", "Hardware Manager", "DesignTask.PROGRAM_DEBUG");
+// HMemoryUtils.trashcanNow. Engine heap size: 2,209 MB. GUI used memory: 74 MB. Current time: 12/17/26, 8:14:38 PM PST
+selectButton(RDIResource.BaseDialog_OK, "OK", "Confirm Close"); // a (RDIResource.BaseDialog_OK)
+dismissDialog("Confirm Close"); // t (dialog0)
+// TclEventType: HW_SESSION_CLOSE
+// Tcl Message: close_hw_manager 
+dismissDialog("Close Hardware Manager"); // bj (Close Hardware Manager Progress)
+// [GUI Memory]: 151 MB (+11362kb) [00:00:38]
+// Elapsed time: 41 seconds
+selectTree(PAResourceEtoH.FlowNavigatorTreePanel_FLOW_NAVIGATOR_TREE, "[, Implementation, Open Implemented Design]", 19, true); // g (PAResourceEtoH.FlowNavigatorTreePanel_FLOW_NAVIGATOR_TREE, Flow Navigator Tree) - Node
+// Run Command: PAResourceCommand.PACommandNames_GOTO_IMPLEMENTED_DESIGN
+// Tcl Message: open_run impl_1 
+// HMemoryUtils.trashcanNow. Engine heap size: 2,429 MB. GUI used memory: 74 MB. Current time: 12/17/26, 8:15:23 PM PST
+// TclEventType: SDC_CONSTRAINT_ADD
+// HMemoryUtils.trashcanNow. Engine heap size: 3,794 MB. GUI used memory: 74 MB. Current time: 12/17/26, 8:15:38 PM PST
+// TclEventType: POWER_CNS_STALE
+// TclEventType: FLOORPLAN_MODIFY
+// TclEventType: DESIGN_NEW
+// HMemoryUtils.trashcanNow. Engine heap size: 4,070 MB. GUI used memory: 74 MB. Current time: 12/17/26, 8:15:48 PM PST
+// [Engine Memory]: 4,070 MB (+1915297kb) [00:01:46]
+// TclEventType: DESIGN_NEW
+// [GUI Memory]: 168 MB (+10474kb) [00:01:47]
+// Xgd.load filename: /ssd/bnl_home/ahead_user16/JetOR_streaming/Kernel_Connecting/./.Xil/Vivado-747206-atlas-fpga/xcu250_detail.xgd_3B61911 elapsed time: 4.9s
+// [GUI Memory]: 221 MB (+45928kb) [00:01:52]
+// [Engine Memory]: 4,367 MB (+97574kb) [00:01:52]
+// DeviceModel: Load Xgds SwingWorker Join Forever elapsed time: 5.5s
+// DeviceModel: Load Xgds SwingWorker Join Forever elapsed time: 4s
+// DeviceView Instantiated
+// WARNING: HEventQueue.dispatchEvent() is taking  5456 ms.
+// TclEventType: CURR_DESIGN_SET
+// Tcl Message: INFO: [Device 21-403] Loading part xcu250-figd2104-2L-e 
+// Tcl Message: Netlist sorting complete. Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.07 . Memory (MB): peak = 9385.938 ; gain = 0.000 ; free physical = 29677 ; free virtual = 57454 
+// Tcl Message: INFO: [Netlist 29-17] Analyzing 389 Unisim elements for replacement INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds INFO: [Project 1-479] Netlist was created with Vivado 2024.1 INFO: [Project 1-570] Preparing netlist for logic optimization 
+// Tcl Message: Read ShapeDB Complete: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 9494.688 ; gain = 3.000 ; free physical = 29599 ; free virtual = 57376 
+// Tcl Message: INFO: [Timing 38-478] Restoring timing data from binary archive. INFO: [Timing 38-479] Binary timing data restore complete. INFO: [Project 1-856] Restoring constraints from binary archive. INFO: [Project 1-853] Binary constraint restore complete. INFO: [Designutils 20-5722] Start Reading Physical Databases. 
+// Tcl Message: Reading placement. 
+// Tcl Message: Read Netlist Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29247 ; free virtual = 57025 
+// Tcl Message: Reading placer database... 
+// Tcl Message: Read Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29245 ; free virtual = 57023 Read PlaceDB: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.38 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29312 ; free virtual = 57090 Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29312 ; free virtual = 57090 
+// Tcl Message: Reading routing. 
+// Tcl Message: Read RouteStorage: Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.09 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29313 ; free virtual = 57091 Read Physdb Files: Time (s): cpu = 00:00:00.69 ; elapsed = 00:00:00.52 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29313 ; free virtual = 57091 
+// Tcl Message: Restored from archive | CPU: 0.720000 secs | Memory: 11.931664 MB | 
+// Tcl Message: Finished XDEF File Restore: Time (s): cpu = 00:00:00.7 ; elapsed = 00:00:00.53 . Memory (MB): peak = 9944.164 ; gain = 0.000 ; free physical = 29313 ; free virtual = 57091 Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 10196.891 ; gain = 0.000 ; free physical = 29014 ; free virtual = 56792 
+// Tcl Message: INFO: [Project 1-111] Unisim Transformation Summary:   A total of 8 instances were transformed.   RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 4 instances   RAM32X1S => RAM32X1S (RAMS32): 1 instance    RAM512X1S => RAM512X1S (MUXF7(x4), MUXF8(x2), MUXF9, RAMS64E1(x8)): 3 instances  
+// TclEventType: CURR_DESIGN_SET
+// [Engine Memory]: 4,619 MB (+35091kb) [00:01:53]
+// Device view-level: 0.0
+// [GUI Memory]: 235 MB (+3665kb) [00:01:53]
+// [GUI Memory]: 247 MB (+62kb) [00:01:53]
+// [GUI Memory]: 260 MB (+593kb) [00:01:53]
+// RouteApi: Init Delay Mediator Swing Worker Finished
+// Tcl Message: open_run: Time (s): cpu = 00:00:44 ; elapsed = 00:00:34 . Memory (MB): peak = 10562.070 ; gain = 2240.375 ; free physical = 28303 ; free virtual = 56112 
+// ExpRunCommands.openImplResults elapsed time: 33.9s
+// TclEventType: DRC_ADDED
+// TclEventType: METHODOLOGY_ADDED
+// TclEventType: POWER_UPDATED
+// [GUI Memory]: 275 MB (+2127kb) [00:01:54]
+// [GUI Memory]: 289 MB (+17kb) [00:01:54]
+// WARNING: HEventQueue.dispatchEvent() is taking  1192 ms.
+// TclEventType: TIMING_SUMMARY_UPDATED
+// [Engine Memory]: 4,865 MB (+15784kb) [00:01:55]
+// Elapsed Time for: 'o.a': 36s
+// 'dQ' command handler elapsed time: 36 seconds
+// Elapsed time: 36 seconds
+dismissDialog("Open Implemented Design"); // bj (Open Implemented Design Progress)
+// TclEventType: HFED_INIT_ROUTE_STORAGE_COMPLETED
+// RouteApi::loadEngineXgdAndInitRouteStorage elapsed time: 8.2s
+// Device view-level: 0.0
+// [GUI Memory]: 304 MB (+1344kb) [00:02:09]
+// [Engine Memory]: 6,043 MB (+980216kb) [00:02:09]
+// HMemoryUtils.trashcanNow. Engine heap size: 6,056 MB. GUI used memory: 188 MB. Current time: 12/17/26, 8:45:53 PM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,960 MB. GUI used memory: 185 MB. Current time: 12/17/26, 9:15:53 PM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,940 MB. GUI used memory: 166 MB. Current time: 12/17/26, 9:45:53 PM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/17/26, 10:15:53 PM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/17/26, 10:45:53 PM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/17/26, 11:15:53 PM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/17/26, 11:45:53 PM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 12:15:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 12:45:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 165 MB. Current time: 12/18/26, 1:15:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 1:45:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 165 MB. Current time: 12/18/26, 2:15:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 2:45:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 3:15:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 3:45:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 4:15:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 165 MB. Current time: 12/18/26, 4:45:53 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 165 MB. Current time: 12/18/26, 5:15:54 AM PST
+// HMemoryUtils.trashcanNow. Engine heap size: 5,858 MB. GUI used memory: 166 MB. Current time: 12/18/26, 5:45:54 AM PST

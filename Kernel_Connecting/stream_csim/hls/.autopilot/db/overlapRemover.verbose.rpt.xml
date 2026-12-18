@@ -1,0 +1,350 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'overlapRemover'" level="0">
+<item name = "Date">Thu Dec 17 19:46:26 2026
+</item>
+<item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
+<item name = "Project">stream_csim</item>
+<item name = "Solution">hls (Vitis Kernel Flow Target)</item>
+<item name = "Product family">virtexuplus</item>
+<item name = "Target device">xcu250-figd2104-2L-e</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">10.00 ns, 5.317 ns, 2.70 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">?, ?, ?, ?, ?, ?, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276">overlapRemover_Pipeline_VITIS_LOOP_25_1, 2, 1570, 20.000 ns, 15.700 us, 1, 1569, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291">overlapRemover_Pipeline_VITIS_LOOP_48_3, 3, 1571, 30.000 ns, 15.710 us, 1, 1569, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330">overlapRemover_Pipeline_VITIS_LOOP_83_5, ?, ?, ?, ?, 0, 0, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- VITIS_LOOP_38_2">5, 15739, 6 ~ 1574, -, -, 0 ~ 10, no</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 2878, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, -, 421, 5472, -</column>
+<column name="Memory">16, -, 0, 0, 0</column>
+<column name="Multiplexer">-, -, 0, 275, -</column>
+<column name="Register">-, -, 2700, -, -</column>
+<specialColumn name="Available SLR">1344, 3072, 864000, 432000, 320</specialColumn>
+<specialColumn name="Utilization SLR (%)">1, 0, ~0, 1, 0</specialColumn>
+<specialColumn name="Available">5376, 12288, 3456000, 1728000, 1280</specialColumn>
+<specialColumn name="Utilization (%)">~0, 0, ~0, ~0, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276">overlapRemover_Pipeline_VITIS_LOOP_25_1, 0, 0, 15, 147, 0</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291">overlapRemover_Pipeline_VITIS_LOOP_48_3, 0, 0, 243, 4942, 0</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330">overlapRemover_Pipeline_VITIS_LOOP_83_5, 0, 0, 163, 383, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+<column name="jets_eta_U">jetFinder_jets_pt_1_RAM_AUTO_1R1W, 4, 0, 0, 0, 1568, 32, 1, 50176</column>
+<column name="jets_phi_U">jetFinder_jets_pt_1_RAM_AUTO_1R1W, 4, 0, 0, 0, 1568, 32, 1, 50176</column>
+<column name="jets_pt_U">jetFinder_jets_pt_1_RAM_AUTO_1R1W, 4, 0, 0, 0, 1568, 32, 1, 50176</column>
+<column name="jets_flags_U">jetFinder_jets_pt_1_RAM_AUTO_1R1W, 4, 0, 0, 0, 1568, 32, 1, 50176</column>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="count_4_fu_963_p2">+, 0, 0, 39, 32, 1</column>
+<column name="n_4_fu_549_p2">+, 0, 0, 12, 4, 1</column>
+<column name="sub_fu_1544_p2">+, 0, 0, 39, 32, 2</column>
+<column name="ap_block_state6">and, 0, 0, 2, 1, 1</column>
+<column name="ap_predicate_op271_write_state6">and, 0, 0, 2, 1, 1</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TREADY">and, 0, 0, 2, 1, 1</column>
+<column name="or_cond158_fu_1322_p2">and, 0, 0, 2, 1, 1</column>
+<column name="icmp_ln38_fu_1316_p2">icmp, 0, 0, 12, 4, 4</column>
+<column name="icmp_ln68_1_fu_575_p2">icmp, 0, 0, 12, 4, 1</column>
+<column name="icmp_ln68_2_fu_580_p2">icmp, 0, 0, 12, 4, 2</column>
+<column name="icmp_ln68_3_fu_585_p2">icmp, 0, 0, 12, 4, 2</column>
+<column name="icmp_ln68_4_fu_590_p2">icmp, 0, 0, 12, 4, 3</column>
+<column name="icmp_ln68_5_fu_595_p2">icmp, 0, 0, 12, 4, 3</column>
+<column name="icmp_ln68_6_fu_600_p2">icmp, 0, 0, 12, 4, 3</column>
+<column name="icmp_ln68_7_fu_605_p2">icmp, 0, 0, 12, 4, 3</column>
+<column name="icmp_ln68_8_fu_610_p2">icmp, 0, 0, 12, 4, 5</column>
+<column name="icmp_ln68_fu_570_p2">icmp, 0, 0, 12, 4, 1</column>
+<column name="icmp_ln72_fu_1538_p2">icmp, 0, 0, 39, 32, 1</column>
+<column name="ap_block_state1">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_1_fu_621_p2">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_2_fu_627_p2">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_3_fu_633_p2">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_4_fu_639_p2">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_5_fu_645_p2">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_6_fu_651_p2">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_7_fu_657_p2">or, 0, 0, 2, 1, 1</column>
+<column name="or_ln68_fu_615_p2">or, 0, 0, 2, 1, 1</column>
+<column name="count_1_fu_1308_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_11_fu_956_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_12_fu_949_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_13_fu_942_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_14_fu_935_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_15_fu_928_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_16_fu_921_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_17_fu_914_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_18_fu_907_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_19_fu_900_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_20_fu_893_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_21_fu_1300_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_22_fu_1292_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_23_fu_1284_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_24_fu_1276_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_25_fu_1268_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_26_fu_1260_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_27_fu_1252_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_28_fu_1244_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_29_fu_1236_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_eta_30_fu_1228_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_11_fu_735_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_12_fu_727_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_13_fu_719_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_14_fu_711_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_15_fu_703_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_16_fu_695_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_17_fu_687_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_18_fu_679_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_19_fu_671_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_20_fu_663_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_21_fu_1049_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_22_fu_1040_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_23_fu_1031_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_24_fu_1022_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_25_fu_1013_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_26_fu_1004_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_27_fu_995_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_28_fu_986_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_29_fu_977_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_flags_30_fu_968_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_11_fu_886_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_12_fu_879_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_13_fu_872_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_14_fu_865_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_15_fu_858_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_16_fu_851_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_17_fu_844_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_18_fu_837_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_19_fu_830_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_20_fu_823_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_21_fu_1220_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_22_fu_1212_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_23_fu_1204_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_24_fu_1196_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_25_fu_1188_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_26_fu_1180_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_27_fu_1172_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_28_fu_1164_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_29_fu_1156_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_phi_30_fu_1148_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_11_fu_815_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_12_fu_807_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_13_fu_799_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_14_fu_791_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_15_fu_783_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_16_fu_775_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_17_fu_767_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_18_fu_759_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_19_fu_751_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_20_fu_743_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_21_fu_1139_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_22_fu_1130_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_23_fu_1121_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_24_fu_1112_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_25_fu_1103_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_26_fu_1094_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_27_fu_1085_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_28_fu_1076_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_29_fu_1067_p3">select, 0, 0, 32, 1, 32</column>
+<column name="kept_pt_30_fu_1058_p3">select, 0, 0, 32, 1, 32</column>
+<column name="select_ln25_fu_391_p3">select, 0, 0, 11, 1, 10</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="ap_NS_fsm">54, 10, 1, 10</column>
+<column name="ap_done">9, 2, 1, 2</column>
+<column name="count_fu_80">9, 2, 32, 64</column>
+<column name="jets_eta_address0">14, 3, 11, 33</column>
+<column name="jets_eta_ce0">14, 3, 1, 3</column>
+<column name="jets_eta_we0">9, 2, 1, 2</column>
+<column name="jets_flags_address0">14, 3, 11, 33</column>
+<column name="jets_flags_ce0">14, 3, 1, 3</column>
+<column name="jets_flags_we0">9, 2, 1, 2</column>
+<column name="jets_phi_address0">14, 3, 11, 33</column>
+<column name="jets_phi_ce0">14, 3, 1, 3</column>
+<column name="jets_phi_we0">9, 2, 1, 2</column>
+<column name="jets_pt_address0">14, 3, 11, 33</column>
+<column name="jets_pt_ce0">14, 3, 1, 3</column>
+<column name="jets_pt_we0">9, 2, 1, 2</column>
+<column name="jets_read">9, 2, 1, 2</column>
+<column name="n_fu_76">9, 2, 4, 8</column>
+<column name="out_r_TDATA_blk_n">9, 2, 1, 2</column>
+<column name="out_r_TDATA_int_regslice">14, 3, 160, 480</column>
+<column name="out_r_TVALID_int_regslice">14, 3, 1, 3</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="ap_CS_fsm">9, 0, 9, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="count_1_reg_2127">32, 0, 32, 0</column>
+<column name="count_fu_80">32, 0, 32, 0</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start_reg">1, 0, 1, 0</column>
+<column name="k_2_loc_fu_264">11, 0, 11, 0</column>
+<column name="kept_eta_1_fu_88">32, 0, 32, 0</column>
+<column name="kept_eta_21_reg_2122">32, 0, 32, 0</column>
+<column name="kept_eta_22_reg_2117">32, 0, 32, 0</column>
+<column name="kept_eta_23_reg_2112">32, 0, 32, 0</column>
+<column name="kept_eta_24_reg_2107">32, 0, 32, 0</column>
+<column name="kept_eta_25_reg_2102">32, 0, 32, 0</column>
+<column name="kept_eta_26_reg_2097">32, 0, 32, 0</column>
+<column name="kept_eta_27_reg_2092">32, 0, 32, 0</column>
+<column name="kept_eta_28_reg_2087">32, 0, 32, 0</column>
+<column name="kept_eta_29_reg_2082">32, 0, 32, 0</column>
+<column name="kept_eta_2_fu_92">32, 0, 32, 0</column>
+<column name="kept_eta_30_reg_2077">32, 0, 32, 0</column>
+<column name="kept_eta_3_fu_96">32, 0, 32, 0</column>
+<column name="kept_eta_4_fu_100">32, 0, 32, 0</column>
+<column name="kept_eta_5_fu_104">32, 0, 32, 0</column>
+<column name="kept_eta_6_fu_108">32, 0, 32, 0</column>
+<column name="kept_eta_7_fu_112">32, 0, 32, 0</column>
+<column name="kept_eta_8_fu_116">32, 0, 32, 0</column>
+<column name="kept_eta_9_fu_120">32, 0, 32, 0</column>
+<column name="kept_eta_fu_84">32, 0, 32, 0</column>
+<column name="kept_flags_1_fu_208">32, 0, 32, 0</column>
+<column name="kept_flags_21_reg_1972">32, 0, 32, 0</column>
+<column name="kept_flags_22_reg_1967">32, 0, 32, 0</column>
+<column name="kept_flags_23_reg_1962">32, 0, 32, 0</column>
+<column name="kept_flags_24_reg_1957">32, 0, 32, 0</column>
+<column name="kept_flags_25_reg_1952">32, 0, 32, 0</column>
+<column name="kept_flags_26_reg_1947">32, 0, 32, 0</column>
+<column name="kept_flags_27_reg_1942">32, 0, 32, 0</column>
+<column name="kept_flags_28_reg_1937">32, 0, 32, 0</column>
+<column name="kept_flags_29_reg_1932">32, 0, 32, 0</column>
+<column name="kept_flags_2_fu_212">32, 0, 32, 0</column>
+<column name="kept_flags_30_reg_1927">32, 0, 32, 0</column>
+<column name="kept_flags_3_fu_216">32, 0, 32, 0</column>
+<column name="kept_flags_4_fu_220">32, 0, 32, 0</column>
+<column name="kept_flags_5_fu_224">32, 0, 32, 0</column>
+<column name="kept_flags_6_fu_228">32, 0, 32, 0</column>
+<column name="kept_flags_7_fu_232">32, 0, 32, 0</column>
+<column name="kept_flags_8_fu_236">32, 0, 32, 0</column>
+<column name="kept_flags_9_fu_240">32, 0, 32, 0</column>
+<column name="kept_flags_fu_204">32, 0, 32, 0</column>
+<column name="kept_phi_1_fu_128">32, 0, 32, 0</column>
+<column name="kept_phi_21_reg_2072">32, 0, 32, 0</column>
+<column name="kept_phi_22_reg_2067">32, 0, 32, 0</column>
+<column name="kept_phi_23_reg_2062">32, 0, 32, 0</column>
+<column name="kept_phi_24_reg_2057">32, 0, 32, 0</column>
+<column name="kept_phi_25_reg_2052">32, 0, 32, 0</column>
+<column name="kept_phi_26_reg_2047">32, 0, 32, 0</column>
+<column name="kept_phi_27_reg_2042">32, 0, 32, 0</column>
+<column name="kept_phi_28_reg_2037">32, 0, 32, 0</column>
+<column name="kept_phi_29_reg_2032">32, 0, 32, 0</column>
+<column name="kept_phi_2_fu_132">32, 0, 32, 0</column>
+<column name="kept_phi_30_reg_2027">32, 0, 32, 0</column>
+<column name="kept_phi_3_fu_136">32, 0, 32, 0</column>
+<column name="kept_phi_4_fu_140">32, 0, 32, 0</column>
+<column name="kept_phi_5_fu_144">32, 0, 32, 0</column>
+<column name="kept_phi_6_fu_148">32, 0, 32, 0</column>
+<column name="kept_phi_7_fu_152">32, 0, 32, 0</column>
+<column name="kept_phi_8_fu_156">32, 0, 32, 0</column>
+<column name="kept_phi_9_fu_160">32, 0, 32, 0</column>
+<column name="kept_phi_fu_124">32, 0, 32, 0</column>
+<column name="kept_pt_1_fu_168">32, 0, 32, 0</column>
+<column name="kept_pt_21_reg_2022">32, 0, 32, 0</column>
+<column name="kept_pt_22_reg_2017">32, 0, 32, 0</column>
+<column name="kept_pt_23_reg_2012">32, 0, 32, 0</column>
+<column name="kept_pt_24_reg_2007">32, 0, 32, 0</column>
+<column name="kept_pt_25_reg_2002">32, 0, 32, 0</column>
+<column name="kept_pt_26_reg_1997">32, 0, 32, 0</column>
+<column name="kept_pt_27_reg_1992">32, 0, 32, 0</column>
+<column name="kept_pt_28_reg_1987">32, 0, 32, 0</column>
+<column name="kept_pt_29_reg_1982">32, 0, 32, 0</column>
+<column name="kept_pt_2_fu_172">32, 0, 32, 0</column>
+<column name="kept_pt_30_reg_1977">32, 0, 32, 0</column>
+<column name="kept_pt_3_fu_176">32, 0, 32, 0</column>
+<column name="kept_pt_4_fu_180">32, 0, 32, 0</column>
+<column name="kept_pt_5_fu_184">32, 0, 32, 0</column>
+<column name="kept_pt_6_fu_188">32, 0, 32, 0</column>
+<column name="kept_pt_7_fu_192">32, 0, 32, 0</column>
+<column name="kept_pt_8_fu_196">32, 0, 32, 0</column>
+<column name="kept_pt_9_fu_200">32, 0, 32, 0</column>
+<column name="kept_pt_fu_164">32, 0, 32, 0</column>
+<column name="n_fu_76">4, 0, 4, 0</column>
+<column name="select_ln25_reg_1846">11, 0, 11, 0</column>
+<column name="sub_reg_2138">32, 0, 32, 0</column>
+<column name="targetBlock_reg_1841">1, 0, 1, 0</column>
+<column name="trunc_ln20_reg_1914">4, 0, 4, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, overlapRemover, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, overlapRemover, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, overlapRemover, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, overlapRemover, return value</column>
+<column name="ap_continue">in, 1, ap_ctrl_hs, overlapRemover, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, overlapRemover, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, overlapRemover, return value</column>
+<column name="jets_dout">in, 160, ap_fifo, jets, pointer</column>
+<column name="jets_num_data_valid">in, 5, ap_fifo, jets, pointer</column>
+<column name="jets_fifo_cap">in, 5, ap_fifo, jets, pointer</column>
+<column name="jets_empty_n">in, 1, ap_fifo, jets, pointer</column>
+<column name="jets_read">out, 1, ap_fifo, jets, pointer</column>
+<column name="out_r_TDATA">out, 160, axis, out_r, pointer</column>
+<column name="out_r_TVALID">out, 1, axis, out_r, pointer</column>
+<column name="out_r_TREADY">in, 1, axis, out_r, pointer</column>
+</table>
+</item>
+</section>
+</profile>

@@ -1,0 +1,307 @@
+
+
+================================================================
+== Vitis HLS Report for 'jetFinder'
+================================================================
+* Date:           Thu Dec 17 19:46:25 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        stream_csim
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  4.896 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+------+-------+-----------------------------------------------+
+        |                                                               |                                                    |  Latency (cycles) |   Latency (absolute)  |   Interval   |                    Pipeline                   |
+        |                            Instance                           |                       Module                       |   min   |   max   |    min    |    max    |  min |  max  |                      Type                     |
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+------+-------+-----------------------------------------------+
+        |grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270  |jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2  |     6274|     6274|  62.740 us|  62.740 us|  6273|   6273|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278                  |jetFinder_Pipeline_VITIS_LOOP_22_3                  |        2|    16386|  20.000 ns|   0.164 ms|     1|  16385|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286                  |jetFinder_Pipeline_VITIS_LOOP_64_2                  |       67|       67|   0.670 us|   0.670 us|    65|     65|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303                  |jetFinder_Pipeline_VITIS_LOOP_88_2                  |       11|       11|   0.110 us|   0.110 us|    10|     10|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        |grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329                 |jetFinder_Pipeline_VITIS_LOOP_138_1                 |        ?|        ?|          ?|          ?|     0|      0|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+------+-------+-----------------------------------------------+
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_63_1  |     6860|     6860|        70|          -|          -|    98|        no|
+        |- VITIS_LOOP_83_1  |        ?|        ?|        16|          -|          -|     ?|        no|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+-------+---------+---------+------+
+|         Name        | BRAM_18K|  DSP  |    FF   |   LUT   | URAM |
++---------------------+---------+-------+---------+---------+------+
+|DSP                  |        -|      -|        -|        -|     -|
+|Expression           |        -|      -|        0|      595|     -|
+|FIFO                 |        -|      -|        -|        -|     -|
+|Instance             |        -|      -|      204|     1947|     -|
+|Memory               |      140|      -|        0|        0|     0|
+|Multiplexer          |        -|      -|        0|      687|     -|
+|Register             |        -|      -|      397|        -|     -|
++---------------------+---------+-------+---------+---------+------+
+|Total                |      140|      0|      601|     3229|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available SLR        |     1344|   3072|   864000|   432000|   320|
++---------------------+---------+-------+---------+---------+------+
+|Utilization SLR (%)  |       10|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+|Available            |     5376|  12288|  3456000|  1728000|  1280|
++---------------------+---------+-------+---------+---------+------+
+|Utilization (%)      |        2|      0|       ~0|       ~0|     0|
++---------------------+---------+-------+---------+---------+------+
+
++ Detail: 
+    * Instance: 
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+----+-----+-----+
+    |                            Instance                           |                       Module                       | BRAM_18K| DSP| FF | LUT | URAM|
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+----+-----+-----+
+    |grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329                 |jetFinder_Pipeline_VITIS_LOOP_138_1                 |        0|   0|  34|  126|    0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270  |jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2  |        0|   0|  29|  180|    0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278                  |jetFinder_Pipeline_VITIS_LOOP_22_3                  |        0|   0|  49|  259|    0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286                  |jetFinder_Pipeline_VITIS_LOOP_64_2                  |        0|   0|  52|  760|    0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303                  |jetFinder_Pipeline_VITIS_LOOP_88_2                  |        0|   0|  40|  622|    0|
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+----+-----+-----+
+    |Total                                                          |                                                    |        0|   0| 204| 1947|    0|
+    +---------------------------------------------------------------+----------------------------------------------------+---------+----+----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +----------------+--------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |     Memory     |                Module                | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +----------------+--------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |A_U             |jetFinder_A_RAM_1WNR_AUTO_1R1W        |      128|  0|   0|    0|  6272|   32|     1|       200704|
+    |F_U             |jetFinder_F_RAM_AUTO_1R1W             |        2|  0|   0|    0|  6272|    4|     1|        25088|
+    |jets_flags_1_U  |jetFinder_jets_flags_1_RAM_AUTO_1R1W  |        1|  0|   0|    0|  1568|    4|     1|         6272|
+    |jets_last_U     |jetFinder_jets_last_RAM_AUTO_1R1W     |        1|  0|   0|    0|  1568|    1|     1|         1568|
+    |jets_pt_1_U     |jetFinder_jets_pt_1_RAM_AUTO_1R1W     |        4|  0|   0|    0|  1568|   32|     1|        50176|
+    |seeds_eta_U     |jetFinder_seeds_eta_RAM_AUTO_1R1W     |        1|  0|   0|    0|  1568|    7|     1|        10976|
+    |jets_eta_1_U    |jetFinder_seeds_eta_RAM_AUTO_1R1W     |        1|  0|   0|    0|  1568|    7|     1|        10976|
+    |seeds_phi_U     |jetFinder_seeds_phi_RAM_AUTO_1R1W     |        1|  0|   0|    0|  1568|    6|     1|         9408|
+    |jets_phi_1_U    |jetFinder_seeds_phi_RAM_AUTO_1R1W     |        1|  0|   0|    0|  1568|    6|     1|         9408|
+    +----------------+--------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total           |                                      |      140|  0|   0|    0| 23520|   99|     9|       324576|
+    +----------------+--------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |           Variable Name          | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |add_ln107_fu_466_p2               |         +|   0|  0|  18|          11|           2|
+    |add_ln83_fu_444_p2                |         +|   0|  0|  38|          31|           1|
+    |count_9_fu_739_p2                 |         +|   0|  0|  39|          32|           1|
+    |empty_40_fu_371_p2                |         +|   0|  0|  14|           7|           1|
+    |empty_41_fu_403_p2                |         +|   0|  0|  15|           8|           2|
+    |phi_assign_11_fu_490_p2           |         +|   0|  0|  14|           7|           4|
+    |phi_assign_15_fu_529_p2           |         +|   0|  0|  14|           7|           6|
+    |phi_assign_17_fu_552_p2           |         +|   0|  0|  14|           7|           6|
+    |phi_assign_19_fu_575_p2           |         +|   0|  0|  14|           7|           6|
+    |phi_assign_1_fu_513_p2            |         +|   0|  0|  14|           7|           3|
+    |phi_assign_21_fu_582_p2           |         +|   0|  0|  14|           7|           1|
+    |phi_assign_22_fu_588_p2           |         +|   0|  0|  14|           7|           2|
+    |phi_assign_23_fu_617_p2           |         +|   0|  0|  14|           7|           2|
+    |phi_assign_24_fu_646_p2           |         +|   0|  0|  14|           7|           3|
+    |phi_assign_2_fu_536_p2            |         +|   0|  0|  14|           7|           3|
+    |phi_assign_3_fu_559_p2            |         +|   0|  0|  14|           7|           2|
+    |phi_assign_fu_506_p2              |         +|   0|  0|  14|           7|           6|
+    |sub_i_i_5_fu_602_p2               |         +|   0|  0|  14|           7|           7|
+    |sub_i_i_6_fu_631_p2               |         +|   0|  0|  14|           7|           7|
+    |sub_i_i_7_fu_660_p2               |         +|   0|  0|  14|           7|           7|
+    |sub_i_i_8_fu_683_p2               |         +|   0|  0|  14|           7|           7|
+    |and_ln96_fu_725_p2                |       and|   0|  0|   2|           1|           1|
+    |ap_block_state15_on_subcall_done  |       and|   0|  0|   2|           1|           1|
+    |ap_block_state9                   |       and|   0|  0|   2|           1|           1|
+    |ap_predicate_op78_write_state9    |       and|   0|  0|   2|           1|           1|
+    |icmp_ln106_fu_460_p2              |      icmp|   0|  0|  39|          32|           1|
+    |icmp_ln127_fu_480_p2              |      icmp|   0|  0|  39|          32|           1|
+    |icmp_ln63_fu_365_p2               |      icmp|   0|  0|  14|           7|           6|
+    |icmp_ln83_fu_438_p2               |      icmp|   0|  0|  39|          32|          32|
+    |icmp_ln96_1_fu_719_p2             |      icmp|   0|  0|  39|          32|          11|
+    |icmp_ln96_fu_713_p2               |      icmp|   0|  0|  39|          32|           6|
+    |ap_block_state1                   |        or|   0|  0|   2|           1|           1|
+    |phi_assign_5_fu_608_p3            |    select|   0|  0|   7|           1|           7|
+    |phi_assign_6_fu_637_p3            |    select|   0|  0|   7|           1|           7|
+    |phi_assign_7_fu_666_p3            |    select|   0|  0|   7|           1|           7|
+    |phi_assign_8_fu_689_p3            |    select|   0|  0|   7|           1|           7|
+    +----------------------------------+----------+----+---+----+------------+------------+
+    |Total                             |          |   0|  0| 595|         377|         169|
+    +----------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------+----+-----------+-----+-----------+
+    |           Name           | LUT| Input Size| Bits| Total Bits|
+    +--------------------------+----+-----------+-----+-----------+
+    |A_address0                |  26|          5|   13|         65|
+    |A_address1                |  14|          3|   13|         39|
+    |A_address2                |  14|          3|   13|         39|
+    |A_address3                |  14|          3|   13|         39|
+    |A_address4                |  14|          3|   13|         39|
+    |A_address5                |  14|          3|   13|         39|
+    |A_address6                |  14|          3|   13|         39|
+    |A_address7                |  14|          3|   13|         39|
+    |A_address8                |  14|          3|   13|         39|
+    |A_ce0                     |  26|          5|    1|          5|
+    |A_ce1                     |  14|          3|    1|          3|
+    |A_ce2                     |  14|          3|    1|          3|
+    |A_ce3                     |  14|          3|    1|          3|
+    |A_ce4                     |  14|          3|    1|          3|
+    |A_ce5                     |  14|          3|    1|          3|
+    |A_ce6                     |  14|          3|    1|          3|
+    |A_ce7                     |  14|          3|    1|          3|
+    |A_ce8                     |  14|          3|    1|          3|
+    |A_d0                      |  14|          3|   32|         96|
+    |A_we0                     |  14|          3|    1|          3|
+    |F_address0                |  14|          3|   13|         39|
+    |F_ce0                     |  14|          3|    1|          3|
+    |F_d0                      |  14|          3|    4|         12|
+    |F_we0                     |  14|          3|    1|          3|
+    |ap_NS_fsm                 |  65|         16|    1|         16|
+    |ap_done                   |   9|          2|    1|          2|
+    |count_fu_120              |   9|          2|   32|         64|
+    |eta_fu_124                |   9|          2|    7|         14|
+    |jets_blk_n                |   9|          2|    1|          2|
+    |jets_din                  |   9|          2|  160|        320|
+    |jets_eta_1_address0       |   9|          2|   11|         22|
+    |jets_eta_1_ce0            |   9|          2|    1|          2|
+    |jets_flags_1_address0     |   9|          2|   11|         22|
+    |jets_flags_1_ce0          |   9|          2|    1|          2|
+    |jets_last_address0        |   9|          2|   11|         22|
+    |jets_last_address0_local  |  14|          3|   11|         33|
+    |jets_last_ce0             |   9|          2|    1|          2|
+    |jets_last_d0_local        |  14|          3|    1|          3|
+    |jets_phi_1_address0       |   9|          2|   11|         22|
+    |jets_phi_1_ce0            |   9|          2|    1|          2|
+    |jets_pt_1_address0        |   9|          2|   11|         22|
+    |jets_pt_1_ce0             |   9|          2|    1|          2|
+    |jets_write                |   9|          2|    1|          2|
+    |numJets_fu_144            |   9|          2|   32|         64|
+    |real_start                |   9|          2|    1|          2|
+    |s_fu_140                  |   9|          2|   31|         62|
+    |seeds_eta_address0        |   9|          2|   11|         22|
+    |seeds_eta_ce0             |   9|          2|    1|          2|
+    |seeds_eta_we0             |   9|          2|    1|          2|
+    |seeds_phi_address0        |   9|          2|   11|         22|
+    |seeds_phi_ce0             |   9|          2|    1|          2|
+    |seeds_phi_we0             |   9|          2|    1|          2|
+    |towers_read               |   9|          2|    1|          2|
+    +--------------------------+----+-----------+-----+-----------+
+    |Total                     | 687|        150|  544|       1320|
+    +--------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                    Name                                    | FF | LUT| Bits| Const Bits|
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
+    |add_ln83_reg_833                                                            |  31|   0|   31|          0|
+    |and_ln96_reg_959                                                            |   1|   0|    1|          0|
+    |ap_CS_fsm                                                                   |  15|   0|   15|          0|
+    |ap_done_reg                                                                 |   1|   0|    1|          0|
+    |count_fu_120                                                                |  32|   0|   32|          0|
+    |count_load_reg_790                                                          |  32|   0|   32|          0|
+    |empty_40_reg_784                                                            |   7|   0|    7|          0|
+    |empty_41_reg_815                                                            |   8|   0|    8|          0|
+    |etaC_reg_860                                                                |   7|   0|    7|          0|
+    |eta_1_reg_774                                                               |   7|   0|    7|          0|
+    |eta_fu_124                                                                  |   7|   0|    7|          0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_138_1_fu_329_ap_start_reg                 |   1|   0|    1|          0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_13_1_VITIS_LOOP_14_2_fu_270_ap_start_reg  |   1|   0|    1|          0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_22_3_fu_278_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_64_2_fu_286_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_jetFinder_Pipeline_VITIS_LOOP_88_2_fu_303_ap_start_reg                  |   1|   0|    1|          0|
+    |icmp_ln127_reg_856                                                          |   1|   0|    1|          0|
+    |numJets_fu_144                                                              |  32|   0|   32|          0|
+    |numJets_load_2_reg_851                                                      |  32|   0|   32|          0|
+    |phiC_reg_867                                                                |   6|   0|    6|          0|
+    |phi_assign_11_reg_874                                                       |   7|   0|    7|          0|
+    |phi_assign_15_reg_899                                                       |   7|   0|    7|          0|
+    |phi_assign_17_reg_914                                                       |   7|   0|    7|          0|
+    |phi_assign_19_reg_929                                                       |   7|   0|    7|          0|
+    |phi_assign_1_reg_889                                                        |   7|   0|    7|          0|
+    |phi_assign_2_reg_904                                                        |   7|   0|    7|          0|
+    |phi_assign_3_reg_919                                                        |   7|   0|    7|          0|
+    |phi_assign_5_reg_934                                                        |   7|   0|    7|          0|
+    |phi_assign_6_reg_939                                                        |   7|   0|    7|          0|
+    |phi_assign_7_reg_944                                                        |   7|   0|    7|          0|
+    |phi_assign_8_reg_949                                                        |   7|   0|    7|          0|
+    |phi_assign_reg_884                                                          |   7|   0|    7|          0|
+    |s_fu_140                                                                    |  31|   0|   31|          0|
+    |start_once_reg                                                              |   1|   0|    1|          0|
+    |tmp_19_reg_894                                                              |   1|   0|    1|          0|
+    |tmp_20_reg_909                                                              |   1|   0|    1|          0|
+    |tmp_21_reg_924                                                              |   1|   0|    1|          0|
+    |tmp_3_reg_810                                                               |   7|   0|   13|          6|
+    |tmp_4_reg_820                                                               |   7|   0|   13|          6|
+    |tmp_5_reg_825                                                               |   7|   0|   13|          6|
+    |tmp_reg_879                                                                 |   1|   0|    1|          0|
+    |zext_ln98_reg_963                                                           |  32|   0|   64|         32|
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                       | 397|   0|  447|         50|
+    +----------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+--------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  | Source Object|    C Type    |
++-----------------------+-----+-----+------------+--------------+--------------+
+|ap_clk                 |   in|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|start_full_n           |   in|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|ap_continue            |   in|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|start_out              |  out|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|start_write            |  out|    1|  ap_ctrl_hs|     jetFinder|  return value|
+|towers_dout            |   in|   37|     ap_fifo|        towers|       pointer|
+|towers_num_data_valid  |   in|    5|     ap_fifo|        towers|       pointer|
+|towers_fifo_cap        |   in|    5|     ap_fifo|        towers|       pointer|
+|towers_empty_n         |   in|    1|     ap_fifo|        towers|       pointer|
+|towers_read            |  out|    1|     ap_fifo|        towers|       pointer|
+|jets_din               |  out|  160|     ap_fifo|          jets|       pointer|
+|jets_num_data_valid    |   in|    5|     ap_fifo|          jets|       pointer|
+|jets_fifo_cap          |   in|    5|     ap_fifo|          jets|       pointer|
+|jets_full_n            |   in|    1|     ap_fifo|          jets|       pointer|
+|jets_write             |  out|    1|     ap_fifo|          jets|       pointer|
++-----------------------+-----+-----+------------+--------------+--------------+
+

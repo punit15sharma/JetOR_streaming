@@ -11,8 +11,8 @@ use IEEE.numeric_std.all;
 entity Kernel_Connector_4x_overlaps is
 port (
     ap_ready : OUT STD_LOGIC;
-    a_eta : IN STD_LOGIC_VECTOR (6 downto 0);
-    a_phi : IN STD_LOGIC_VECTOR (5 downto 0);
+    a_eta : IN STD_LOGIC_VECTOR (31 downto 0);
+    a_phi : IN STD_LOGIC_VECTOR (31 downto 0);
     b_eta : IN STD_LOGIC_VECTOR (31 downto 0);
     b_phi : IN STD_LOGIC_VECTOR (31 downto 0);
     ap_return : OUT STD_LOGIC_VECTOR (0 downto 0);
@@ -31,21 +31,19 @@ architecture behav of Kernel_Connector_4x_overlaps is
     constant ap_const_logic_0 : STD_LOGIC := '0';
 
 attribute shreg_extract : string;
-    signal zext_ln5_1_fu_54_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal dEta_fu_58_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal tmp_fu_64_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal sub_ln6_fu_72_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal zext_ln5_fu_50_p1 : STD_LOGIC_VECTOR (31 downto 0);
-    signal dPhi_fu_86_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal tmp_1_fu_92_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal dPhi_1_fu_100_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal dPhi_2_fu_106_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal icmp_ln10_fu_114_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal sub_ln10_fu_120_p2 : STD_LOGIC_VECTOR (31 downto 0);
-    signal dEta_1_fu_78_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal dPhi_3_fu_126_p3 : STD_LOGIC_VECTOR (31 downto 0);
-    signal icmp_ln12_fu_134_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal icmp_ln12_1_fu_140_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal dEta_fu_46_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal tmp_fu_52_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal sub_ln6_fu_60_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal dPhi_fu_74_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal tmp_1_fu_80_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal dPhi_1_fu_88_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal dPhi_2_fu_94_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal icmp_ln10_fu_102_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal sub_ln10_fu_108_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal dEta_1_fu_66_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal dPhi_3_fu_114_p3 : STD_LOGIC_VECTOR (31 downto 0);
+    signal icmp_ln12_fu_122_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal icmp_ln12_1_fu_128_p2 : STD_LOGIC_VECTOR (0 downto 0);
 
 
 begin
@@ -53,26 +51,24 @@ begin
 
 
     ap_ready <= ap_const_logic_1;
-    ap_return <= (icmp_ln12_fu_134_p2 and icmp_ln12_1_fu_140_p2);
-    dEta_1_fu_78_p3 <= 
-        sub_ln6_fu_72_p2 when (tmp_fu_64_p3(0) = '1') else 
-        dEta_fu_58_p2;
-    dEta_fu_58_p2 <= std_logic_vector(unsigned(zext_ln5_1_fu_54_p1) - unsigned(b_eta));
-    dPhi_1_fu_100_p2 <= std_logic_vector(unsigned(ap_const_lv32_0) - unsigned(dPhi_fu_86_p2));
-    dPhi_2_fu_106_p3 <= 
-        dPhi_1_fu_100_p2 when (tmp_1_fu_92_p3(0) = '1') else 
-        dPhi_fu_86_p2;
-    dPhi_3_fu_126_p3 <= 
-        sub_ln10_fu_120_p2 when (icmp_ln10_fu_114_p2(0) = '1') else 
-        dPhi_2_fu_106_p3;
-    dPhi_fu_86_p2 <= std_logic_vector(unsigned(zext_ln5_fu_50_p1) - unsigned(b_phi));
-    icmp_ln10_fu_114_p2 <= "1" when (signed(dPhi_2_fu_106_p3) > signed(ap_const_lv32_20)) else "0";
-    icmp_ln12_1_fu_140_p2 <= "1" when (signed(dPhi_3_fu_126_p3) < signed(ap_const_lv32_5)) else "0";
-    icmp_ln12_fu_134_p2 <= "1" when (signed(dEta_1_fu_78_p3) < signed(ap_const_lv32_5)) else "0";
-    sub_ln10_fu_120_p2 <= std_logic_vector(unsigned(ap_const_lv32_40) - unsigned(dPhi_2_fu_106_p3));
-    sub_ln6_fu_72_p2 <= std_logic_vector(unsigned(ap_const_lv32_0) - unsigned(dEta_fu_58_p2));
-    tmp_1_fu_92_p3 <= dPhi_fu_86_p2(31 downto 31);
-    tmp_fu_64_p3 <= dEta_fu_58_p2(31 downto 31);
-    zext_ln5_1_fu_54_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(a_eta),32));
-    zext_ln5_fu_50_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(a_phi),32));
+    ap_return <= (icmp_ln12_fu_122_p2 and icmp_ln12_1_fu_128_p2);
+    dEta_1_fu_66_p3 <= 
+        sub_ln6_fu_60_p2 when (tmp_fu_52_p3(0) = '1') else 
+        dEta_fu_46_p2;
+    dEta_fu_46_p2 <= std_logic_vector(unsigned(a_eta) - unsigned(b_eta));
+    dPhi_1_fu_88_p2 <= std_logic_vector(unsigned(ap_const_lv32_0) - unsigned(dPhi_fu_74_p2));
+    dPhi_2_fu_94_p3 <= 
+        dPhi_1_fu_88_p2 when (tmp_1_fu_80_p3(0) = '1') else 
+        dPhi_fu_74_p2;
+    dPhi_3_fu_114_p3 <= 
+        sub_ln10_fu_108_p2 when (icmp_ln10_fu_102_p2(0) = '1') else 
+        dPhi_2_fu_94_p3;
+    dPhi_fu_74_p2 <= std_logic_vector(unsigned(a_phi) - unsigned(b_phi));
+    icmp_ln10_fu_102_p2 <= "1" when (signed(dPhi_2_fu_94_p3) > signed(ap_const_lv32_20)) else "0";
+    icmp_ln12_1_fu_128_p2 <= "1" when (signed(dPhi_3_fu_114_p3) < signed(ap_const_lv32_5)) else "0";
+    icmp_ln12_fu_122_p2 <= "1" when (signed(dEta_1_fu_66_p3) < signed(ap_const_lv32_5)) else "0";
+    sub_ln10_fu_108_p2 <= std_logic_vector(unsigned(ap_const_lv32_40) - unsigned(dPhi_2_fu_94_p3));
+    sub_ln6_fu_60_p2 <= std_logic_vector(unsigned(ap_const_lv32_0) - unsigned(dEta_fu_46_p2));
+    tmp_1_fu_80_p3 <= dPhi_fu_74_p2(31 downto 31);
+    tmp_fu_52_p3 <= dEta_fu_46_p2(31 downto 31);
 end behav;

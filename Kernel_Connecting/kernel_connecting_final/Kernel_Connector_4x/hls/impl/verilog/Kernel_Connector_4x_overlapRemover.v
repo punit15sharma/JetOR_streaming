@@ -11,515 +11,610 @@ module Kernel_Connector_4x_overlapRemover (
         ap_rst,
         ap_start,
         ap_done,
+        ap_continue,
         ap_idle,
         ap_ready,
-        numJets,
-        jets_eta_address0,
-        jets_eta_ce0,
-        jets_eta_q0,
-        jets_phi_address0,
-        jets_phi_ce0,
-        jets_phi_q0,
-        jets_pt_address0,
-        jets_pt_ce0,
-        jets_pt_q0,
-        jets_flags_address0,
-        jets_flags_ce0,
-        jets_flags_q0,
-        cleanJets_eta_address0,
-        cleanJets_eta_ce0,
-        cleanJets_eta_we0,
-        cleanJets_eta_d0,
-        cleanJets_phi_address0,
-        cleanJets_phi_ce0,
-        cleanJets_phi_we0,
-        cleanJets_phi_d0,
-        cleanJets_pt_address0,
-        cleanJets_pt_ce0,
-        cleanJets_pt_we0,
-        cleanJets_pt_d0,
-        cleanJets_flags_address0,
-        cleanJets_flags_ce0,
-        cleanJets_flags_we0,
-        cleanJets_flags_d0,
-        cleanJets_last_address0,
-        cleanJets_last_ce0,
-        cleanJets_last_we0,
-        cleanJets_last_d0,
-        ap_return
+        jets_dout,
+        jets_num_data_valid,
+        jets_fifo_cap,
+        jets_empty_n,
+        jets_read,
+        out_r_TDATA,
+        out_r_TVALID,
+        out_r_TREADY
 );
 
-parameter    ap_ST_fsm_state1 = 5'd1;
-parameter    ap_ST_fsm_state2 = 5'd2;
-parameter    ap_ST_fsm_state3 = 5'd4;
-parameter    ap_ST_fsm_state4 = 5'd8;
-parameter    ap_ST_fsm_state5 = 5'd16;
+parameter    ap_ST_fsm_state1 = 9'd1;
+parameter    ap_ST_fsm_state2 = 9'd2;
+parameter    ap_ST_fsm_state3 = 9'd4;
+parameter    ap_ST_fsm_state4 = 9'd8;
+parameter    ap_ST_fsm_state5 = 9'd16;
+parameter    ap_ST_fsm_state6 = 9'd32;
+parameter    ap_ST_fsm_state7 = 9'd64;
+parameter    ap_ST_fsm_state8 = 9'd128;
+parameter    ap_ST_fsm_state9 = 9'd256;
 
 input   ap_clk;
 input   ap_rst;
 input   ap_start;
 output   ap_done;
+input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [31:0] numJets;
-output  [10:0] jets_eta_address0;
-output   jets_eta_ce0;
-input  [6:0] jets_eta_q0;
-output  [10:0] jets_phi_address0;
-output   jets_phi_ce0;
-input  [5:0] jets_phi_q0;
-output  [10:0] jets_pt_address0;
-output   jets_pt_ce0;
-input  [31:0] jets_pt_q0;
-output  [10:0] jets_flags_address0;
-output   jets_flags_ce0;
-input  [3:0] jets_flags_q0;
-output  [3:0] cleanJets_eta_address0;
-output   cleanJets_eta_ce0;
-output   cleanJets_eta_we0;
-output  [31:0] cleanJets_eta_d0;
-output  [3:0] cleanJets_phi_address0;
-output   cleanJets_phi_ce0;
-output   cleanJets_phi_we0;
-output  [31:0] cleanJets_phi_d0;
-output  [3:0] cleanJets_pt_address0;
-output   cleanJets_pt_ce0;
-output   cleanJets_pt_we0;
-output  [31:0] cleanJets_pt_d0;
-output  [3:0] cleanJets_flags_address0;
-output   cleanJets_flags_ce0;
-output   cleanJets_flags_we0;
-output  [31:0] cleanJets_flags_d0;
-output  [3:0] cleanJets_last_address0;
-output   cleanJets_last_ce0;
-output   cleanJets_last_we0;
-output  [0:0] cleanJets_last_d0;
-output  [31:0] ap_return;
+input  [159:0] jets_dout;
+input  [4:0] jets_num_data_valid;
+input  [4:0] jets_fifo_cap;
+input   jets_empty_n;
+output   jets_read;
+output  [159:0] out_r_TDATA;
+output   out_r_TVALID;
+input   out_r_TREADY;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
+reg jets_read;
 
-(* fsm_encoding = "none" *) reg   [4:0] ap_CS_fsm;
+reg    ap_done_reg;
+(* fsm_encoding = "none" *) reg   [8:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-wire   [31:0] kept_flags_30_fu_931_p3;
-reg   [31:0] kept_flags_30_reg_1860;
-wire    ap_CS_fsm_state4;
-wire   [31:0] kept_flags_29_fu_940_p3;
-reg   [31:0] kept_flags_29_reg_1865;
-wire   [31:0] kept_flags_28_fu_949_p3;
-reg   [31:0] kept_flags_28_reg_1870;
-wire   [31:0] kept_flags_27_fu_958_p3;
-reg   [31:0] kept_flags_27_reg_1875;
-wire   [31:0] kept_flags_26_fu_967_p3;
-reg   [31:0] kept_flags_26_reg_1880;
-wire   [31:0] kept_flags_25_fu_976_p3;
-reg   [31:0] kept_flags_25_reg_1885;
-wire   [31:0] kept_flags_24_fu_985_p3;
-reg   [31:0] kept_flags_24_reg_1890;
-wire   [31:0] kept_flags_23_fu_994_p3;
-reg   [31:0] kept_flags_23_reg_1895;
-wire   [31:0] kept_flags_22_fu_1003_p3;
-reg   [31:0] kept_flags_22_reg_1900;
-wire   [31:0] kept_flags_21_fu_1012_p3;
-reg   [31:0] kept_flags_21_reg_1905;
-wire   [31:0] kept_pt_30_fu_1021_p3;
-reg   [31:0] kept_pt_30_reg_1910;
-wire   [31:0] kept_pt_29_fu_1030_p3;
-reg   [31:0] kept_pt_29_reg_1915;
-wire   [31:0] kept_pt_28_fu_1039_p3;
-reg   [31:0] kept_pt_28_reg_1920;
-wire   [31:0] kept_pt_27_fu_1048_p3;
-reg   [31:0] kept_pt_27_reg_1925;
-wire   [31:0] kept_pt_26_fu_1057_p3;
-reg   [31:0] kept_pt_26_reg_1930;
-wire   [31:0] kept_pt_25_fu_1066_p3;
-reg   [31:0] kept_pt_25_reg_1935;
-wire   [31:0] kept_pt_24_fu_1075_p3;
-reg   [31:0] kept_pt_24_reg_1940;
-wire   [31:0] kept_pt_23_fu_1084_p3;
-reg   [31:0] kept_pt_23_reg_1945;
-wire   [31:0] kept_pt_22_fu_1093_p3;
-reg   [31:0] kept_pt_22_reg_1950;
-wire   [31:0] kept_pt_21_fu_1102_p3;
-reg   [31:0] kept_pt_21_reg_1955;
-wire   [31:0] kept_phi_30_fu_1111_p3;
-reg   [31:0] kept_phi_30_reg_1960;
-wire   [31:0] kept_phi_29_fu_1119_p3;
-reg   [31:0] kept_phi_29_reg_1965;
-wire   [31:0] kept_phi_28_fu_1127_p3;
-reg   [31:0] kept_phi_28_reg_1970;
-wire   [31:0] kept_phi_27_fu_1135_p3;
-reg   [31:0] kept_phi_27_reg_1975;
-wire   [31:0] kept_phi_26_fu_1143_p3;
-reg   [31:0] kept_phi_26_reg_1980;
-wire   [31:0] kept_phi_25_fu_1151_p3;
-reg   [31:0] kept_phi_25_reg_1985;
-wire   [31:0] kept_phi_24_fu_1159_p3;
-reg   [31:0] kept_phi_24_reg_1990;
-wire   [31:0] kept_phi_23_fu_1167_p3;
-reg   [31:0] kept_phi_23_reg_1995;
-wire   [31:0] kept_phi_22_fu_1175_p3;
-reg   [31:0] kept_phi_22_reg_2000;
-wire   [31:0] kept_phi_21_fu_1183_p3;
-reg   [31:0] kept_phi_21_reg_2005;
-wire   [31:0] kept_eta_30_fu_1191_p3;
-reg   [31:0] kept_eta_30_reg_2010;
-wire   [31:0] kept_eta_29_fu_1199_p3;
-reg   [31:0] kept_eta_29_reg_2015;
-wire   [31:0] kept_eta_28_fu_1207_p3;
-reg   [31:0] kept_eta_28_reg_2020;
-wire   [31:0] kept_eta_27_fu_1215_p3;
-reg   [31:0] kept_eta_27_reg_2025;
-wire   [31:0] kept_eta_26_fu_1223_p3;
-reg   [31:0] kept_eta_26_reg_2030;
-wire   [31:0] kept_eta_25_fu_1231_p3;
-reg   [31:0] kept_eta_25_reg_2035;
-wire   [31:0] kept_eta_24_fu_1239_p3;
-reg   [31:0] kept_eta_24_reg_2040;
-wire   [31:0] kept_eta_23_fu_1247_p3;
-reg   [31:0] kept_eta_23_reg_2045;
-wire   [31:0] kept_eta_22_fu_1255_p3;
-reg   [31:0] kept_eta_22_reg_2050;
-wire   [31:0] kept_eta_21_fu_1263_p3;
-reg   [31:0] kept_eta_21_reg_2055;
-wire   [31:0] count_2_fu_1271_p3;
-reg   [31:0] count_2_reg_2060;
-wire   [31:0] sub_fu_1501_p2;
-reg   [31:0] sub_reg_2068;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_done;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_idle;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_ready;
-wire   [0:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out_ap_vld;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out_ap_vld;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out_ap_vld;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out_ap_vld;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out_ap_vld;
-wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_eta_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_eta_ce0;
-wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_phi_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_phi_ce0;
-wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_pt_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_pt_ce0;
-wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_flags_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_flags_ce0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_done;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_idle;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_ready;
-wire   [3:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_ce0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_we0;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_d0;
-wire   [3:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_ce0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_we0;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_d0;
-wire   [3:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_ce0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_we0;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_d0;
-wire   [3:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_ce0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_we0;
-wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_d0;
-wire   [3:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_address0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_ce0;
-wire    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_we0;
-wire   [0:0] grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_d0;
-reg    grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start_reg;
+reg   [10:0] jets_eta_address0;
+reg    jets_eta_ce0;
+reg    jets_eta_we0;
+wire   [31:0] jets_eta_q0;
+reg   [10:0] jets_phi_address0;
+reg    jets_phi_ce0;
+reg    jets_phi_we0;
+wire   [31:0] jets_phi_q0;
+reg   [10:0] jets_pt_address0;
+reg    jets_pt_ce0;
+reg    jets_pt_we0;
+wire   [31:0] jets_pt_q0;
+reg   [10:0] jets_flags_address0;
+reg    jets_flags_ce0;
+reg    jets_flags_we0;
+wire   [31:0] jets_flags_q0;
+reg    out_r_TDATA_blk_n;
+wire    ap_CS_fsm_state6;
+wire   [0:0] or_cond158_fu_1322_p2;
+wire   [0:0] icmp_ln72_fu_1538_p2;
+wire    ap_CS_fsm_state8;
+wire   [0:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_return;
+reg   [0:0] targetBlock_reg_1841;
 wire    ap_CS_fsm_state2;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_done;
+wire   [10:0] select_ln25_fu_391_p3;
+reg   [10:0] select_ln25_reg_1846;
 wire    ap_CS_fsm_state3;
-reg    grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start_reg;
-wire   [0:0] or_cond36_fu_1285_p2;
+wire   [3:0] trunc_ln20_fu_482_p1;
+reg   [3:0] trunc_ln20_reg_1914;
+wire    ap_CS_fsm_state4;
+wire   [31:0] kept_flags_30_fu_968_p3;
+reg   [31:0] kept_flags_30_reg_1927;
+reg    ap_predicate_op271_write_state6;
+reg    ap_block_state6;
+reg    ap_block_state6_io;
+wire   [31:0] kept_flags_29_fu_977_p3;
+reg   [31:0] kept_flags_29_reg_1932;
+wire   [31:0] kept_flags_28_fu_986_p3;
+reg   [31:0] kept_flags_28_reg_1937;
+wire   [31:0] kept_flags_27_fu_995_p3;
+reg   [31:0] kept_flags_27_reg_1942;
+wire   [31:0] kept_flags_26_fu_1004_p3;
+reg   [31:0] kept_flags_26_reg_1947;
+wire   [31:0] kept_flags_25_fu_1013_p3;
+reg   [31:0] kept_flags_25_reg_1952;
+wire   [31:0] kept_flags_24_fu_1022_p3;
+reg   [31:0] kept_flags_24_reg_1957;
+wire   [31:0] kept_flags_23_fu_1031_p3;
+reg   [31:0] kept_flags_23_reg_1962;
+wire   [31:0] kept_flags_22_fu_1040_p3;
+reg   [31:0] kept_flags_22_reg_1967;
+wire   [31:0] kept_flags_21_fu_1049_p3;
+reg   [31:0] kept_flags_21_reg_1972;
+wire   [31:0] kept_pt_30_fu_1058_p3;
+reg   [31:0] kept_pt_30_reg_1977;
+wire   [31:0] kept_pt_29_fu_1067_p3;
+reg   [31:0] kept_pt_29_reg_1982;
+wire   [31:0] kept_pt_28_fu_1076_p3;
+reg   [31:0] kept_pt_28_reg_1987;
+wire   [31:0] kept_pt_27_fu_1085_p3;
+reg   [31:0] kept_pt_27_reg_1992;
+wire   [31:0] kept_pt_26_fu_1094_p3;
+reg   [31:0] kept_pt_26_reg_1997;
+wire   [31:0] kept_pt_25_fu_1103_p3;
+reg   [31:0] kept_pt_25_reg_2002;
+wire   [31:0] kept_pt_24_fu_1112_p3;
+reg   [31:0] kept_pt_24_reg_2007;
+wire   [31:0] kept_pt_23_fu_1121_p3;
+reg   [31:0] kept_pt_23_reg_2012;
+wire   [31:0] kept_pt_22_fu_1130_p3;
+reg   [31:0] kept_pt_22_reg_2017;
+wire   [31:0] kept_pt_21_fu_1139_p3;
+reg   [31:0] kept_pt_21_reg_2022;
+wire   [31:0] kept_phi_30_fu_1148_p3;
+reg   [31:0] kept_phi_30_reg_2027;
+wire   [31:0] kept_phi_29_fu_1156_p3;
+reg   [31:0] kept_phi_29_reg_2032;
+wire   [31:0] kept_phi_28_fu_1164_p3;
+reg   [31:0] kept_phi_28_reg_2037;
+wire   [31:0] kept_phi_27_fu_1172_p3;
+reg   [31:0] kept_phi_27_reg_2042;
+wire   [31:0] kept_phi_26_fu_1180_p3;
+reg   [31:0] kept_phi_26_reg_2047;
+wire   [31:0] kept_phi_25_fu_1188_p3;
+reg   [31:0] kept_phi_25_reg_2052;
+wire   [31:0] kept_phi_24_fu_1196_p3;
+reg   [31:0] kept_phi_24_reg_2057;
+wire   [31:0] kept_phi_23_fu_1204_p3;
+reg   [31:0] kept_phi_23_reg_2062;
+wire   [31:0] kept_phi_22_fu_1212_p3;
+reg   [31:0] kept_phi_22_reg_2067;
+wire   [31:0] kept_phi_21_fu_1220_p3;
+reg   [31:0] kept_phi_21_reg_2072;
+wire   [31:0] kept_eta_30_fu_1228_p3;
+reg   [31:0] kept_eta_30_reg_2077;
+wire   [31:0] kept_eta_29_fu_1236_p3;
+reg   [31:0] kept_eta_29_reg_2082;
+wire   [31:0] kept_eta_28_fu_1244_p3;
+reg   [31:0] kept_eta_28_reg_2087;
+wire   [31:0] kept_eta_27_fu_1252_p3;
+reg   [31:0] kept_eta_27_reg_2092;
+wire   [31:0] kept_eta_26_fu_1260_p3;
+reg   [31:0] kept_eta_26_reg_2097;
+wire   [31:0] kept_eta_25_fu_1268_p3;
+reg   [31:0] kept_eta_25_reg_2102;
+wire   [31:0] kept_eta_24_fu_1276_p3;
+reg   [31:0] kept_eta_24_reg_2107;
+wire   [31:0] kept_eta_23_fu_1284_p3;
+reg   [31:0] kept_eta_23_reg_2112;
+wire   [31:0] kept_eta_22_fu_1292_p3;
+reg   [31:0] kept_eta_22_reg_2117;
+wire   [31:0] kept_eta_21_fu_1300_p3;
+reg   [31:0] kept_eta_21_reg_2122;
+wire   [31:0] count_1_fu_1308_p3;
+reg   [31:0] count_1_reg_2127;
+wire   [31:0] sub_fu_1544_p2;
+reg   [31:0] sub_reg_2138;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_idle;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_ready;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_read;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_k_2_out;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_k_2_out_ap_vld;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_ce0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_we0;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_d0;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_ce0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_we0;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_d0;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_ce0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_we0;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_d0;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_ce0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_we0;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_d0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_done;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_idle;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_ready;
+wire   [0:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out_ap_vld;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out_ap_vld;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out_ap_vld;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out_ap_vld;
+wire   [31:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out_ap_vld;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_eta_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_eta_ce0;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_phi_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_phi_ce0;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_pt_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_pt_ce0;
+wire   [10:0] grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_flags_address0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_flags_ce0;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_done;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_idle;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_ready;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TREADY;
+wire   [159:0] grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TDATA;
+wire    grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TVALID;
+reg    grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start_reg;
+reg    ap_block_state1_ignore_call51;
+reg   [10:0] k_2_loc_fu_264;
+reg    grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start_reg;
 wire    ap_CS_fsm_state5;
-reg   [3:0] n_fu_66;
-wire   [3:0] n_5_fu_512_p2;
-reg   [31:0] count_fu_70;
-reg   [31:0] kept_eta_fu_74;
-reg   [31:0] kept_eta_1_fu_78;
-reg   [31:0] kept_eta_2_fu_82;
-reg   [31:0] kept_eta_3_fu_86;
-reg   [31:0] kept_eta_4_fu_90;
-reg   [31:0] kept_eta_5_fu_94;
-reg   [31:0] kept_eta_6_fu_98;
-reg   [31:0] kept_eta_7_fu_102;
-reg   [31:0] kept_eta_8_fu_106;
-reg   [31:0] kept_eta_9_fu_110;
-reg   [31:0] kept_phi_fu_114;
-reg   [31:0] kept_phi_1_fu_118;
-reg   [31:0] kept_phi_2_fu_122;
-reg   [31:0] kept_phi_3_fu_126;
-reg   [31:0] kept_phi_4_fu_130;
-reg   [31:0] kept_phi_5_fu_134;
-reg   [31:0] kept_phi_6_fu_138;
-reg   [31:0] kept_phi_7_fu_142;
-reg   [31:0] kept_phi_8_fu_146;
-reg   [31:0] kept_phi_9_fu_150;
-reg   [31:0] kept_pt_fu_154;
-reg   [31:0] kept_pt_1_fu_158;
-reg   [31:0] kept_pt_2_fu_162;
-reg   [31:0] kept_pt_3_fu_166;
-reg   [31:0] kept_pt_4_fu_170;
-reg   [31:0] kept_pt_5_fu_174;
-reg   [31:0] kept_pt_6_fu_178;
-reg   [31:0] kept_pt_7_fu_182;
-reg   [31:0] kept_pt_8_fu_186;
-reg   [31:0] kept_pt_9_fu_190;
-reg   [31:0] kept_flags_fu_194;
-reg   [31:0] kept_flags_1_fu_198;
-reg   [31:0] kept_flags_2_fu_202;
-reg   [31:0] kept_flags_3_fu_206;
-reg   [31:0] kept_flags_4_fu_210;
-reg   [31:0] kept_flags_5_fu_214;
-reg   [31:0] kept_flags_6_fu_218;
-reg   [31:0] kept_flags_7_fu_222;
-reg   [31:0] kept_flags_8_fu_226;
-reg   [31:0] kept_flags_9_fu_230;
-wire   [0:0] icmp_ln54_6_fu_563_p2;
-wire   [0:0] icmp_ln54_7_fu_568_p2;
-wire   [0:0] icmp_ln54_5_fu_558_p2;
-wire   [0:0] icmp_ln54_4_fu_553_p2;
-wire   [0:0] or_ln54_1_fu_584_p2;
-wire   [0:0] or_ln54_fu_578_p2;
-wire   [0:0] icmp_ln54_1_fu_538_p2;
-wire   [0:0] icmp_ln54_fu_533_p2;
-wire   [0:0] icmp_ln54_2_fu_543_p2;
-wire   [0:0] icmp_ln54_8_fu_573_p2;
-wire   [0:0] or_ln54_4_fu_602_p2;
-wire   [0:0] icmp_ln54_3_fu_548_p2;
-wire   [0:0] or_ln54_5_fu_608_p2;
-wire   [0:0] or_ln54_3_fu_596_p2;
-wire   [0:0] or_ln54_6_fu_614_p2;
-wire   [0:0] or_ln54_2_fu_590_p2;
-wire   [0:0] or_ln54_7_fu_620_p2;
-wire   [31:0] kept_flags_20_fu_626_p3;
-wire   [31:0] kept_flags_19_fu_634_p3;
-wire   [31:0] kept_flags_18_fu_642_p3;
-wire   [31:0] kept_flags_17_fu_650_p3;
-wire   [31:0] kept_flags_16_fu_658_p3;
-wire   [31:0] kept_flags_15_fu_666_p3;
-wire   [31:0] kept_flags_14_fu_674_p3;
-wire   [31:0] kept_flags_13_fu_682_p3;
-wire   [31:0] kept_flags_12_fu_690_p3;
-wire   [31:0] kept_flags_11_fu_698_p3;
-wire   [31:0] kept_pt_20_fu_706_p3;
-wire   [31:0] kept_pt_19_fu_714_p3;
-wire   [31:0] kept_pt_18_fu_722_p3;
-wire   [31:0] kept_pt_17_fu_730_p3;
-wire   [31:0] kept_pt_16_fu_738_p3;
-wire   [31:0] kept_pt_15_fu_746_p3;
-wire   [31:0] kept_pt_14_fu_754_p3;
-wire   [31:0] kept_pt_13_fu_762_p3;
-wire   [31:0] kept_pt_12_fu_770_p3;
-wire   [31:0] kept_pt_11_fu_778_p3;
-wire   [31:0] kept_phi_20_fu_786_p3;
-wire   [31:0] kept_phi_19_fu_793_p3;
-wire   [31:0] kept_phi_18_fu_800_p3;
-wire   [31:0] kept_phi_17_fu_807_p3;
-wire   [31:0] kept_phi_16_fu_814_p3;
-wire   [31:0] kept_phi_15_fu_821_p3;
-wire   [31:0] kept_phi_14_fu_828_p3;
-wire   [31:0] kept_phi_13_fu_835_p3;
-wire   [31:0] kept_phi_12_fu_842_p3;
-wire   [31:0] kept_phi_11_fu_849_p3;
-wire   [31:0] kept_eta_20_fu_856_p3;
-wire   [31:0] kept_eta_19_fu_863_p3;
-wire   [31:0] kept_eta_18_fu_870_p3;
-wire   [31:0] kept_eta_17_fu_877_p3;
-wire   [31:0] kept_eta_16_fu_884_p3;
-wire   [31:0] kept_eta_15_fu_891_p3;
-wire   [31:0] kept_eta_14_fu_898_p3;
-wire   [31:0] kept_eta_13_fu_905_p3;
-wire   [31:0] kept_eta_12_fu_912_p3;
-wire   [31:0] kept_eta_11_fu_919_p3;
-wire   [31:0] count_4_fu_926_p2;
-wire   [0:0] icmp_ln24_fu_1279_p2;
-reg   [4:0] ap_NS_fsm;
+reg    grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start_reg;
+reg    ap_block_state6_ignore_call2;
+wire    ap_CS_fsm_state7;
+reg   [3:0] n_fu_76;
+wire   [3:0] n_4_fu_549_p2;
+reg    ap_block_state1;
+reg   [31:0] count_fu_80;
+reg   [31:0] kept_eta_fu_84;
+reg   [31:0] kept_eta_1_fu_88;
+reg   [31:0] kept_eta_2_fu_92;
+reg   [31:0] kept_eta_3_fu_96;
+reg   [31:0] kept_eta_4_fu_100;
+reg   [31:0] kept_eta_5_fu_104;
+reg   [31:0] kept_eta_6_fu_108;
+reg   [31:0] kept_eta_7_fu_112;
+reg   [31:0] kept_eta_8_fu_116;
+reg   [31:0] kept_eta_9_fu_120;
+reg   [31:0] kept_phi_fu_124;
+reg   [31:0] kept_phi_1_fu_128;
+reg   [31:0] kept_phi_2_fu_132;
+reg   [31:0] kept_phi_3_fu_136;
+reg   [31:0] kept_phi_4_fu_140;
+reg   [31:0] kept_phi_5_fu_144;
+reg   [31:0] kept_phi_6_fu_148;
+reg   [31:0] kept_phi_7_fu_152;
+reg   [31:0] kept_phi_8_fu_156;
+reg   [31:0] kept_phi_9_fu_160;
+reg   [31:0] kept_pt_fu_164;
+reg   [31:0] kept_pt_1_fu_168;
+reg   [31:0] kept_pt_2_fu_172;
+reg   [31:0] kept_pt_3_fu_176;
+reg   [31:0] kept_pt_4_fu_180;
+reg   [31:0] kept_pt_5_fu_184;
+reg   [31:0] kept_pt_6_fu_188;
+reg   [31:0] kept_pt_7_fu_192;
+reg   [31:0] kept_pt_8_fu_196;
+reg   [31:0] kept_pt_9_fu_200;
+reg   [31:0] kept_flags_fu_204;
+reg   [31:0] kept_flags_1_fu_208;
+reg   [31:0] kept_flags_2_fu_212;
+reg   [31:0] kept_flags_3_fu_216;
+reg   [31:0] kept_flags_4_fu_220;
+reg   [31:0] kept_flags_5_fu_224;
+reg   [31:0] kept_flags_6_fu_228;
+reg   [31:0] kept_flags_7_fu_232;
+reg   [31:0] kept_flags_8_fu_236;
+reg   [31:0] kept_flags_9_fu_240;
+wire   [0:0] icmp_ln68_6_fu_600_p2;
+wire   [0:0] icmp_ln68_7_fu_605_p2;
+wire   [0:0] icmp_ln68_5_fu_595_p2;
+wire   [0:0] icmp_ln68_4_fu_590_p2;
+wire   [0:0] or_ln68_1_fu_621_p2;
+wire   [0:0] or_ln68_fu_615_p2;
+wire   [0:0] icmp_ln68_1_fu_575_p2;
+wire   [0:0] icmp_ln68_fu_570_p2;
+wire   [0:0] icmp_ln68_2_fu_580_p2;
+wire   [0:0] icmp_ln68_8_fu_610_p2;
+wire   [0:0] or_ln68_4_fu_639_p2;
+wire   [0:0] icmp_ln68_3_fu_585_p2;
+wire   [0:0] or_ln68_5_fu_645_p2;
+wire   [0:0] or_ln68_3_fu_633_p2;
+wire   [0:0] or_ln68_6_fu_651_p2;
+wire   [0:0] or_ln68_2_fu_627_p2;
+wire   [0:0] or_ln68_7_fu_657_p2;
+wire   [31:0] kept_flags_20_fu_663_p3;
+wire   [31:0] kept_flags_19_fu_671_p3;
+wire   [31:0] kept_flags_18_fu_679_p3;
+wire   [31:0] kept_flags_17_fu_687_p3;
+wire   [31:0] kept_flags_16_fu_695_p3;
+wire   [31:0] kept_flags_15_fu_703_p3;
+wire   [31:0] kept_flags_14_fu_711_p3;
+wire   [31:0] kept_flags_13_fu_719_p3;
+wire   [31:0] kept_flags_12_fu_727_p3;
+wire   [31:0] kept_flags_11_fu_735_p3;
+wire   [31:0] kept_pt_20_fu_743_p3;
+wire   [31:0] kept_pt_19_fu_751_p3;
+wire   [31:0] kept_pt_18_fu_759_p3;
+wire   [31:0] kept_pt_17_fu_767_p3;
+wire   [31:0] kept_pt_16_fu_775_p3;
+wire   [31:0] kept_pt_15_fu_783_p3;
+wire   [31:0] kept_pt_14_fu_791_p3;
+wire   [31:0] kept_pt_13_fu_799_p3;
+wire   [31:0] kept_pt_12_fu_807_p3;
+wire   [31:0] kept_pt_11_fu_815_p3;
+wire   [31:0] kept_phi_20_fu_823_p3;
+wire   [31:0] kept_phi_19_fu_830_p3;
+wire   [31:0] kept_phi_18_fu_837_p3;
+wire   [31:0] kept_phi_17_fu_844_p3;
+wire   [31:0] kept_phi_16_fu_851_p3;
+wire   [31:0] kept_phi_15_fu_858_p3;
+wire   [31:0] kept_phi_14_fu_865_p3;
+wire   [31:0] kept_phi_13_fu_872_p3;
+wire   [31:0] kept_phi_12_fu_879_p3;
+wire   [31:0] kept_phi_11_fu_886_p3;
+wire   [31:0] kept_eta_20_fu_893_p3;
+wire   [31:0] kept_eta_19_fu_900_p3;
+wire   [31:0] kept_eta_18_fu_907_p3;
+wire   [31:0] kept_eta_17_fu_914_p3;
+wire   [31:0] kept_eta_16_fu_921_p3;
+wire   [31:0] kept_eta_15_fu_928_p3;
+wire   [31:0] kept_eta_14_fu_935_p3;
+wire   [31:0] kept_eta_13_fu_942_p3;
+wire   [31:0] kept_eta_12_fu_949_p3;
+wire   [31:0] kept_eta_11_fu_956_p3;
+wire   [31:0] count_4_fu_963_p2;
+wire   [0:0] icmp_ln38_fu_1316_p2;
+wire    ap_CS_fsm_state9;
+wire    regslice_both_out_r_U_apdone_blk;
+reg   [8:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
-wire    ap_ST_fsm_state2_blk;
-reg    ap_ST_fsm_state3_blk;
+reg    ap_ST_fsm_state2_blk;
+wire    ap_ST_fsm_state3_blk;
 wire    ap_ST_fsm_state4_blk;
 reg    ap_ST_fsm_state5_blk;
+reg    ap_ST_fsm_state6_blk;
+reg    ap_ST_fsm_state7_blk;
+reg    ap_ST_fsm_state8_blk;
+reg    ap_ST_fsm_state9_blk;
+reg   [159:0] out_r_TDATA_int_regslice;
+reg    out_r_TVALID_int_regslice;
+wire    out_r_TREADY_int_regslice;
+wire    regslice_both_out_r_U_vld_out;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 ap_CS_fsm = 5'd1;
-#0 grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start_reg = 1'b0;
-#0 grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start_reg = 1'b0;
-#0 n_fu_66 = 4'd0;
-#0 count_fu_70 = 32'd0;
-#0 kept_eta_fu_74 = 32'd0;
-#0 kept_eta_1_fu_78 = 32'd0;
-#0 kept_eta_2_fu_82 = 32'd0;
-#0 kept_eta_3_fu_86 = 32'd0;
-#0 kept_eta_4_fu_90 = 32'd0;
-#0 kept_eta_5_fu_94 = 32'd0;
-#0 kept_eta_6_fu_98 = 32'd0;
-#0 kept_eta_7_fu_102 = 32'd0;
-#0 kept_eta_8_fu_106 = 32'd0;
-#0 kept_eta_9_fu_110 = 32'd0;
-#0 kept_phi_fu_114 = 32'd0;
-#0 kept_phi_1_fu_118 = 32'd0;
-#0 kept_phi_2_fu_122 = 32'd0;
-#0 kept_phi_3_fu_126 = 32'd0;
-#0 kept_phi_4_fu_130 = 32'd0;
-#0 kept_phi_5_fu_134 = 32'd0;
-#0 kept_phi_6_fu_138 = 32'd0;
-#0 kept_phi_7_fu_142 = 32'd0;
-#0 kept_phi_8_fu_146 = 32'd0;
-#0 kept_phi_9_fu_150 = 32'd0;
-#0 kept_pt_fu_154 = 32'd0;
-#0 kept_pt_1_fu_158 = 32'd0;
-#0 kept_pt_2_fu_162 = 32'd0;
-#0 kept_pt_3_fu_166 = 32'd0;
-#0 kept_pt_4_fu_170 = 32'd0;
-#0 kept_pt_5_fu_174 = 32'd0;
-#0 kept_pt_6_fu_178 = 32'd0;
-#0 kept_pt_7_fu_182 = 32'd0;
-#0 kept_pt_8_fu_186 = 32'd0;
-#0 kept_pt_9_fu_190 = 32'd0;
-#0 kept_flags_fu_194 = 32'd0;
-#0 kept_flags_1_fu_198 = 32'd0;
-#0 kept_flags_2_fu_202 = 32'd0;
-#0 kept_flags_3_fu_206 = 32'd0;
-#0 kept_flags_4_fu_210 = 32'd0;
-#0 kept_flags_5_fu_214 = 32'd0;
-#0 kept_flags_6_fu_218 = 32'd0;
-#0 kept_flags_7_fu_222 = 32'd0;
-#0 kept_flags_8_fu_226 = 32'd0;
-#0 kept_flags_9_fu_230 = 32'd0;
+#0 ap_done_reg = 1'b0;
+#0 ap_CS_fsm = 9'd1;
+#0 grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start_reg = 1'b0;
+#0 grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start_reg = 1'b0;
+#0 grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start_reg = 1'b0;
+#0 n_fu_76 = 4'd0;
+#0 count_fu_80 = 32'd0;
+#0 kept_eta_fu_84 = 32'd0;
+#0 kept_eta_1_fu_88 = 32'd0;
+#0 kept_eta_2_fu_92 = 32'd0;
+#0 kept_eta_3_fu_96 = 32'd0;
+#0 kept_eta_4_fu_100 = 32'd0;
+#0 kept_eta_5_fu_104 = 32'd0;
+#0 kept_eta_6_fu_108 = 32'd0;
+#0 kept_eta_7_fu_112 = 32'd0;
+#0 kept_eta_8_fu_116 = 32'd0;
+#0 kept_eta_9_fu_120 = 32'd0;
+#0 kept_phi_fu_124 = 32'd0;
+#0 kept_phi_1_fu_128 = 32'd0;
+#0 kept_phi_2_fu_132 = 32'd0;
+#0 kept_phi_3_fu_136 = 32'd0;
+#0 kept_phi_4_fu_140 = 32'd0;
+#0 kept_phi_5_fu_144 = 32'd0;
+#0 kept_phi_6_fu_148 = 32'd0;
+#0 kept_phi_7_fu_152 = 32'd0;
+#0 kept_phi_8_fu_156 = 32'd0;
+#0 kept_phi_9_fu_160 = 32'd0;
+#0 kept_pt_fu_164 = 32'd0;
+#0 kept_pt_1_fu_168 = 32'd0;
+#0 kept_pt_2_fu_172 = 32'd0;
+#0 kept_pt_3_fu_176 = 32'd0;
+#0 kept_pt_4_fu_180 = 32'd0;
+#0 kept_pt_5_fu_184 = 32'd0;
+#0 kept_pt_6_fu_188 = 32'd0;
+#0 kept_pt_7_fu_192 = 32'd0;
+#0 kept_pt_8_fu_196 = 32'd0;
+#0 kept_pt_9_fu_200 = 32'd0;
+#0 kept_flags_fu_204 = 32'd0;
+#0 kept_flags_1_fu_208 = 32'd0;
+#0 kept_flags_2_fu_212 = 32'd0;
+#0 kept_flags_3_fu_216 = 32'd0;
+#0 kept_flags_4_fu_220 = 32'd0;
+#0 kept_flags_5_fu_224 = 32'd0;
+#0 kept_flags_6_fu_228 = 32'd0;
+#0 kept_flags_7_fu_232 = 32'd0;
+#0 kept_flags_8_fu_236 = 32'd0;
+#0 kept_flags_9_fu_240 = 32'd0;
 end
 
-Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_34_2 grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260(
+Kernel_Connector_4x_jetFinder_jets_pt_1_RAM_AUTO_1R1W #(
+    .DataWidth( 32 ),
+    .AddressRange( 1568 ),
+    .AddressWidth( 11 ))
+jets_eta_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .address0(jets_eta_address0),
+    .ce0(jets_eta_ce0),
+    .we0(jets_eta_we0),
+    .d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_d0),
+    .q0(jets_eta_q0)
+);
+
+Kernel_Connector_4x_jetFinder_jets_pt_1_RAM_AUTO_1R1W #(
+    .DataWidth( 32 ),
+    .AddressRange( 1568 ),
+    .AddressWidth( 11 ))
+jets_phi_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .address0(jets_phi_address0),
+    .ce0(jets_phi_ce0),
+    .we0(jets_phi_we0),
+    .d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_d0),
+    .q0(jets_phi_q0)
+);
+
+Kernel_Connector_4x_jetFinder_jets_pt_1_RAM_AUTO_1R1W #(
+    .DataWidth( 32 ),
+    .AddressRange( 1568 ),
+    .AddressWidth( 11 ))
+jets_pt_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .address0(jets_pt_address0),
+    .ce0(jets_pt_ce0),
+    .we0(jets_pt_we0),
+    .d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_d0),
+    .q0(jets_pt_q0)
+);
+
+Kernel_Connector_4x_jetFinder_jets_pt_1_RAM_AUTO_1R1W #(
+    .DataWidth( 32 ),
+    .AddressRange( 1568 ),
+    .AddressWidth( 11 ))
+jets_flags_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .address0(jets_flags_address0),
+    .ce0(jets_flags_ce0),
+    .we0(jets_flags_we0),
+    .d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_d0),
+    .q0(jets_flags_q0)
+);
+
+Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_25_1 grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start),
-    .ap_done(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_done),
-    .ap_idle(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_idle),
-    .ap_ready(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_ready),
-    .numJets(numJets),
-    .count(count_fu_70),
-    .kept_eta(kept_eta_fu_74),
-    .kept_phi(kept_phi_fu_114),
-    .kept_eta_1(kept_eta_1_fu_78),
-    .kept_phi_1(kept_phi_1_fu_118),
-    .kept_eta_2(kept_eta_2_fu_82),
-    .kept_phi_2(kept_phi_2_fu_122),
-    .kept_eta_3(kept_eta_3_fu_86),
-    .kept_phi_3(kept_phi_3_fu_126),
-    .kept_eta_4(kept_eta_4_fu_90),
-    .kept_phi_4(kept_phi_4_fu_130),
-    .kept_eta_5(kept_eta_5_fu_94),
-    .kept_phi_5(kept_phi_5_fu_134),
-    .kept_eta_6(kept_eta_6_fu_98),
-    .kept_phi_6(kept_phi_6_fu_138),
-    .kept_eta_7(kept_eta_7_fu_102),
-    .kept_phi_7(kept_phi_7_fu_142),
-    .kept_eta_8(kept_eta_8_fu_106),
-    .kept_phi_8(kept_phi_8_fu_146),
-    .kept_eta_9(kept_eta_9_fu_110),
-    .kept_phi_9(kept_phi_9_fu_150),
-    .found_out(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out),
-    .found_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out_ap_vld),
-    .best_eta_2_out(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out),
-    .best_eta_2_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out_ap_vld),
-    .best_phi_2_out(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out),
-    .best_phi_2_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out_ap_vld),
-    .best_pt_2_out(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out),
-    .best_pt_2_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out_ap_vld),
-    .best_flags_2_out(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out),
-    .best_flags_2_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out_ap_vld),
-    .jets_eta_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_eta_address0),
-    .jets_eta_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_eta_ce0),
+    .ap_start(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start),
+    .ap_done(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_done),
+    .ap_idle(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_idle),
+    .ap_ready(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_ready),
+    .jets_dout(jets_dout),
+    .jets_num_data_valid(5'd0),
+    .jets_fifo_cap(5'd0),
+    .jets_empty_n(jets_empty_n),
+    .jets_read(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_read),
+    .k_2_out(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_k_2_out),
+    .k_2_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_k_2_out_ap_vld),
+    .jets_eta_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_address0),
+    .jets_eta_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_ce0),
+    .jets_eta_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_we0),
+    .jets_eta_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_d0),
+    .jets_phi_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_address0),
+    .jets_phi_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_ce0),
+    .jets_phi_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_we0),
+    .jets_phi_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_d0),
+    .jets_pt_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_address0),
+    .jets_pt_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_ce0),
+    .jets_pt_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_we0),
+    .jets_pt_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_d0),
+    .jets_flags_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_address0),
+    .jets_flags_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_ce0),
+    .jets_flags_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_we0),
+    .jets_flags_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_d0),
+    .ap_return(grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_return)
+);
+
+Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_48_3 grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst),
+    .ap_start(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start),
+    .ap_done(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_done),
+    .ap_idle(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_idle),
+    .ap_ready(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_ready),
+    .numJets_0120(select_ln25_reg_1846),
+    .count(count_fu_80),
+    .kept_eta(kept_eta_fu_84),
+    .kept_phi(kept_phi_fu_124),
+    .kept_eta_1(kept_eta_1_fu_88),
+    .kept_phi_1(kept_phi_1_fu_128),
+    .kept_eta_2(kept_eta_2_fu_92),
+    .kept_phi_2(kept_phi_2_fu_132),
+    .kept_eta_3(kept_eta_3_fu_96),
+    .kept_phi_3(kept_phi_3_fu_136),
+    .kept_eta_4(kept_eta_4_fu_100),
+    .kept_phi_4(kept_phi_4_fu_140),
+    .kept_eta_5(kept_eta_5_fu_104),
+    .kept_phi_5(kept_phi_5_fu_144),
+    .kept_eta_6(kept_eta_6_fu_108),
+    .kept_phi_6(kept_phi_6_fu_148),
+    .kept_eta_7(kept_eta_7_fu_112),
+    .kept_phi_7(kept_phi_7_fu_152),
+    .kept_eta_8(kept_eta_8_fu_116),
+    .kept_phi_8(kept_phi_8_fu_156),
+    .kept_eta_9(kept_eta_9_fu_120),
+    .kept_phi_9(kept_phi_9_fu_160),
+    .found_out(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out),
+    .found_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out_ap_vld),
+    .best_flags_1_out(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out),
+    .best_flags_1_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out_ap_vld),
+    .best_pt_1_out(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out),
+    .best_pt_1_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out_ap_vld),
+    .best_phi_1_out(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out),
+    .best_phi_1_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out_ap_vld),
+    .best_eta_1_out(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out),
+    .best_eta_1_out_ap_vld(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out_ap_vld),
+    .jets_eta_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_eta_address0),
+    .jets_eta_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_eta_ce0),
     .jets_eta_q0(jets_eta_q0),
-    .jets_phi_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_phi_address0),
-    .jets_phi_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_phi_ce0),
+    .jets_phi_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_phi_address0),
+    .jets_phi_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_phi_ce0),
     .jets_phi_q0(jets_phi_q0),
-    .jets_pt_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_pt_address0),
-    .jets_pt_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_pt_ce0),
+    .jets_pt_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_pt_address0),
+    .jets_pt_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_pt_ce0),
     .jets_pt_q0(jets_pt_q0),
-    .jets_flags_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_flags_address0),
-    .jets_flags_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_flags_ce0),
+    .jets_flags_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_flags_address0),
+    .jets_flags_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_flags_ce0),
     .jets_flags_q0(jets_flags_q0)
 );
 
-Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_58_4 grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299(
+Kernel_Connector_4x_overlapRemover_Pipeline_VITIS_LOOP_83_5 grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start),
-    .ap_done(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_done),
-    .ap_idle(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_idle),
-    .ap_ready(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_ready),
-    .count_2(count_2_reg_2060),
-    .kept_eta_21(kept_eta_21_reg_2055),
-    .kept_eta_22(kept_eta_22_reg_2050),
-    .kept_eta_23(kept_eta_23_reg_2045),
-    .kept_eta_24(kept_eta_24_reg_2040),
-    .kept_eta_25(kept_eta_25_reg_2035),
-    .kept_eta_26(kept_eta_26_reg_2030),
-    .kept_eta_27(kept_eta_27_reg_2025),
-    .kept_eta_28(kept_eta_28_reg_2020),
-    .kept_eta_29(kept_eta_29_reg_2015),
-    .kept_eta_30(kept_eta_30_reg_2010),
-    .kept_phi_21(kept_phi_21_reg_2005),
-    .kept_phi_22(kept_phi_22_reg_2000),
-    .kept_phi_23(kept_phi_23_reg_1995),
-    .kept_phi_24(kept_phi_24_reg_1990),
-    .kept_phi_25(kept_phi_25_reg_1985),
-    .kept_phi_26(kept_phi_26_reg_1980),
-    .kept_phi_27(kept_phi_27_reg_1975),
-    .kept_phi_28(kept_phi_28_reg_1970),
-    .kept_phi_29(kept_phi_29_reg_1965),
-    .kept_phi_30(kept_phi_30_reg_1960),
-    .kept_pt_21(kept_pt_21_reg_1955),
-    .kept_pt_22(kept_pt_22_reg_1950),
-    .kept_pt_23(kept_pt_23_reg_1945),
-    .kept_pt_24(kept_pt_24_reg_1940),
-    .kept_pt_25(kept_pt_25_reg_1935),
-    .kept_pt_26(kept_pt_26_reg_1930),
-    .kept_pt_27(kept_pt_27_reg_1925),
-    .kept_pt_28(kept_pt_28_reg_1920),
-    .kept_pt_29(kept_pt_29_reg_1915),
-    .kept_pt_30(kept_pt_30_reg_1910),
-    .kept_flags_21(kept_flags_21_reg_1905),
-    .kept_flags_22(kept_flags_22_reg_1900),
-    .kept_flags_23(kept_flags_23_reg_1895),
-    .kept_flags_24(kept_flags_24_reg_1890),
-    .kept_flags_25(kept_flags_25_reg_1885),
-    .kept_flags_26(kept_flags_26_reg_1880),
-    .kept_flags_27(kept_flags_27_reg_1875),
-    .kept_flags_28(kept_flags_28_reg_1870),
-    .kept_flags_29(kept_flags_29_reg_1865),
-    .kept_flags_30(kept_flags_30_reg_1860),
-    .sub(sub_reg_2068),
-    .cleanJets_eta_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_address0),
-    .cleanJets_eta_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_ce0),
-    .cleanJets_eta_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_we0),
-    .cleanJets_eta_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_d0),
-    .cleanJets_phi_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_address0),
-    .cleanJets_phi_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_ce0),
-    .cleanJets_phi_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_we0),
-    .cleanJets_phi_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_d0),
-    .cleanJets_pt_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_address0),
-    .cleanJets_pt_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_ce0),
-    .cleanJets_pt_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_we0),
-    .cleanJets_pt_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_d0),
-    .cleanJets_flags_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_address0),
-    .cleanJets_flags_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_ce0),
-    .cleanJets_flags_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_we0),
-    .cleanJets_flags_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_d0),
-    .cleanJets_last_address0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_address0),
-    .cleanJets_last_ce0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_ce0),
-    .cleanJets_last_we0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_we0),
-    .cleanJets_last_d0(grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_d0)
+    .ap_start(grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start),
+    .ap_done(grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_done),
+    .ap_idle(grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_idle),
+    .ap_ready(grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_ready),
+    .out_r_TREADY(grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TREADY),
+    .count_1(count_1_reg_2127),
+    .kept_eta_21(kept_eta_21_reg_2122),
+    .kept_eta_22(kept_eta_22_reg_2117),
+    .kept_eta_23(kept_eta_23_reg_2112),
+    .kept_eta_24(kept_eta_24_reg_2107),
+    .kept_eta_25(kept_eta_25_reg_2102),
+    .kept_eta_26(kept_eta_26_reg_2097),
+    .kept_eta_27(kept_eta_27_reg_2092),
+    .kept_eta_28(kept_eta_28_reg_2087),
+    .kept_eta_29(kept_eta_29_reg_2082),
+    .kept_eta_30(kept_eta_30_reg_2077),
+    .kept_phi_21(kept_phi_21_reg_2072),
+    .kept_phi_22(kept_phi_22_reg_2067),
+    .kept_phi_23(kept_phi_23_reg_2062),
+    .kept_phi_24(kept_phi_24_reg_2057),
+    .kept_phi_25(kept_phi_25_reg_2052),
+    .kept_phi_26(kept_phi_26_reg_2047),
+    .kept_phi_27(kept_phi_27_reg_2042),
+    .kept_phi_28(kept_phi_28_reg_2037),
+    .kept_phi_29(kept_phi_29_reg_2032),
+    .kept_phi_30(kept_phi_30_reg_2027),
+    .kept_pt_21(kept_pt_21_reg_2022),
+    .kept_pt_22(kept_pt_22_reg_2017),
+    .kept_pt_23(kept_pt_23_reg_2012),
+    .kept_pt_24(kept_pt_24_reg_2007),
+    .kept_pt_25(kept_pt_25_reg_2002),
+    .kept_pt_26(kept_pt_26_reg_1997),
+    .kept_pt_27(kept_pt_27_reg_1992),
+    .kept_pt_28(kept_pt_28_reg_1987),
+    .kept_pt_29(kept_pt_29_reg_1982),
+    .kept_pt_30(kept_pt_30_reg_1977),
+    .kept_flags_21(kept_flags_21_reg_1972),
+    .kept_flags_22(kept_flags_22_reg_1967),
+    .kept_flags_23(kept_flags_23_reg_1962),
+    .kept_flags_24(kept_flags_24_reg_1957),
+    .kept_flags_25(kept_flags_25_reg_1952),
+    .kept_flags_26(kept_flags_26_reg_1947),
+    .kept_flags_27(kept_flags_27_reg_1942),
+    .kept_flags_28(kept_flags_28_reg_1937),
+    .kept_flags_29(kept_flags_29_reg_1932),
+    .kept_flags_30(kept_flags_30_reg_1927),
+    .sub(sub_reg_2138),
+    .out_r_TDATA(grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TDATA),
+    .out_r_TVALID(grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TVALID)
+);
+
+Kernel_Connector_4x_regslice_both #(
+    .DataWidth( 160 ))
+regslice_both_out_r_U(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst),
+    .data_in(out_r_TDATA_int_regslice),
+    .vld_in(out_r_TVALID_int_regslice),
+    .ack_in(out_r_TREADY_int_regslice),
+    .data_out(out_r_TDATA),
+    .vld_out(regslice_both_out_r_U_vld_out),
+    .ack_out(out_r_TREADY),
+    .apdone_blk(regslice_both_out_r_U_apdone_blk)
 );
 
 always @ (posedge ap_clk) begin
@@ -532,153 +627,201 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start_reg <= 1'b0;
+        ap_done_reg <= 1'b0;
     end else begin
-        if ((1'b1 == ap_CS_fsm_state2)) begin
-            grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start_reg <= 1'b1;
-        end else if ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_ready == 1'b1)) begin
-            grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start_reg <= 1'b0;
+        if ((ap_continue == 1'b1)) begin
+            ap_done_reg <= 1'b0;
+        end else if (((1'b1 == ap_CS_fsm_state9) & (regslice_both_out_r_U_apdone_blk == 1'b0))) begin
+            ap_done_reg <= 1'b1;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start_reg <= 1'b0;
+        grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start_reg <= 1'b0;
     end else begin
-        if (((or_cond36_fu_1285_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state4))) begin
-            grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start_reg <= 1'b1;
-        end else if ((grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_ready == 1'b1)) begin
-            grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start_reg <= 1'b0;
+        if (((1'b1 == ap_CS_fsm_state1) & (1'b0 == ap_block_state1_ignore_call51))) begin
+            grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start_reg <= 1'b1;
+        end else if ((grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_ready == 1'b1)) begin
+            grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        count_fu_70 <= 32'd0;
-    end else if ((1'b1 == ap_CS_fsm_state4)) begin
-        count_fu_70 <= count_2_fu_1271_p3;
+    if (ap_rst == 1'b1) begin
+        grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start_reg <= 1'b0;
+    end else begin
+        if ((1'b1 == ap_CS_fsm_state4)) begin
+            grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start_reg <= 1'b1;
+        end else if ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_ready == 1'b1)) begin
+            grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start_reg <= 1'b0;
+        end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        n_fu_66 <= 4'd0;
-    end else if ((1'b1 == ap_CS_fsm_state4)) begin
-        n_fu_66 <= n_5_fu_512_p2;
+    if (ap_rst == 1'b1) begin
+        grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start_reg <= 1'b0;
+    end else begin
+        if ((~((1'b1 == ap_block_state6_ignore_call2) | (1'b1 == ap_block_state6_io)) & (icmp_ln72_fu_1538_p2 == 1'd0) & (or_cond158_fu_1322_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state6))) begin
+            grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start_reg <= 1'b1;
+        end else if ((grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_ready == 1'b1)) begin
+            grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state1) & (1'b0 == ap_block_state1))) begin
+        count_fu_80 <= 32'd0;
+    end else if ((~((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6)) & (1'b1 == ap_CS_fsm_state6))) begin
+        count_fu_80 <= count_1_fu_1308_p3;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state1) & (1'b0 == ap_block_state1))) begin
+        n_fu_76 <= 4'd0;
+    end else if ((~((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6)) & (1'b1 == ap_CS_fsm_state6))) begin
+        n_fu_76 <= n_4_fu_549_p2;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((~((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6)) & (1'b1 == ap_CS_fsm_state6))) begin
+        count_1_reg_2127 <= count_1_fu_1308_p3;
+        kept_eta_1_fu_88 <= kept_eta_22_fu_1292_p3;
+        kept_eta_21_reg_2122 <= kept_eta_21_fu_1300_p3;
+        kept_eta_22_reg_2117 <= kept_eta_22_fu_1292_p3;
+        kept_eta_23_reg_2112 <= kept_eta_23_fu_1284_p3;
+        kept_eta_24_reg_2107 <= kept_eta_24_fu_1276_p3;
+        kept_eta_25_reg_2102 <= kept_eta_25_fu_1268_p3;
+        kept_eta_26_reg_2097 <= kept_eta_26_fu_1260_p3;
+        kept_eta_27_reg_2092 <= kept_eta_27_fu_1252_p3;
+        kept_eta_28_reg_2087 <= kept_eta_28_fu_1244_p3;
+        kept_eta_29_reg_2082 <= kept_eta_29_fu_1236_p3;
+        kept_eta_2_fu_92 <= kept_eta_23_fu_1284_p3;
+        kept_eta_30_reg_2077 <= kept_eta_30_fu_1228_p3;
+        kept_eta_3_fu_96 <= kept_eta_24_fu_1276_p3;
+        kept_eta_4_fu_100 <= kept_eta_25_fu_1268_p3;
+        kept_eta_5_fu_104 <= kept_eta_26_fu_1260_p3;
+        kept_eta_6_fu_108 <= kept_eta_27_fu_1252_p3;
+        kept_eta_7_fu_112 <= kept_eta_28_fu_1244_p3;
+        kept_eta_8_fu_116 <= kept_eta_29_fu_1236_p3;
+        kept_eta_9_fu_120 <= kept_eta_30_fu_1228_p3;
+        kept_eta_fu_84 <= kept_eta_21_fu_1300_p3;
+        kept_flags_1_fu_208 <= kept_flags_22_fu_1040_p3;
+        kept_flags_21_reg_1972 <= kept_flags_21_fu_1049_p3;
+        kept_flags_22_reg_1967 <= kept_flags_22_fu_1040_p3;
+        kept_flags_23_reg_1962 <= kept_flags_23_fu_1031_p3;
+        kept_flags_24_reg_1957 <= kept_flags_24_fu_1022_p3;
+        kept_flags_25_reg_1952 <= kept_flags_25_fu_1013_p3;
+        kept_flags_26_reg_1947 <= kept_flags_26_fu_1004_p3;
+        kept_flags_27_reg_1942 <= kept_flags_27_fu_995_p3;
+        kept_flags_28_reg_1937 <= kept_flags_28_fu_986_p3;
+        kept_flags_29_reg_1932 <= kept_flags_29_fu_977_p3;
+        kept_flags_2_fu_212 <= kept_flags_23_fu_1031_p3;
+        kept_flags_30_reg_1927 <= kept_flags_30_fu_968_p3;
+        kept_flags_3_fu_216 <= kept_flags_24_fu_1022_p3;
+        kept_flags_4_fu_220 <= kept_flags_25_fu_1013_p3;
+        kept_flags_5_fu_224 <= kept_flags_26_fu_1004_p3;
+        kept_flags_6_fu_228 <= kept_flags_27_fu_995_p3;
+        kept_flags_7_fu_232 <= kept_flags_28_fu_986_p3;
+        kept_flags_8_fu_236 <= kept_flags_29_fu_977_p3;
+        kept_flags_9_fu_240 <= kept_flags_30_fu_968_p3;
+        kept_flags_fu_204 <= kept_flags_21_fu_1049_p3;
+        kept_phi_1_fu_128 <= kept_phi_22_fu_1212_p3;
+        kept_phi_21_reg_2072 <= kept_phi_21_fu_1220_p3;
+        kept_phi_22_reg_2067 <= kept_phi_22_fu_1212_p3;
+        kept_phi_23_reg_2062 <= kept_phi_23_fu_1204_p3;
+        kept_phi_24_reg_2057 <= kept_phi_24_fu_1196_p3;
+        kept_phi_25_reg_2052 <= kept_phi_25_fu_1188_p3;
+        kept_phi_26_reg_2047 <= kept_phi_26_fu_1180_p3;
+        kept_phi_27_reg_2042 <= kept_phi_27_fu_1172_p3;
+        kept_phi_28_reg_2037 <= kept_phi_28_fu_1164_p3;
+        kept_phi_29_reg_2032 <= kept_phi_29_fu_1156_p3;
+        kept_phi_2_fu_132 <= kept_phi_23_fu_1204_p3;
+        kept_phi_30_reg_2027 <= kept_phi_30_fu_1148_p3;
+        kept_phi_3_fu_136 <= kept_phi_24_fu_1196_p3;
+        kept_phi_4_fu_140 <= kept_phi_25_fu_1188_p3;
+        kept_phi_5_fu_144 <= kept_phi_26_fu_1180_p3;
+        kept_phi_6_fu_148 <= kept_phi_27_fu_1172_p3;
+        kept_phi_7_fu_152 <= kept_phi_28_fu_1164_p3;
+        kept_phi_8_fu_156 <= kept_phi_29_fu_1156_p3;
+        kept_phi_9_fu_160 <= kept_phi_30_fu_1148_p3;
+        kept_phi_fu_124 <= kept_phi_21_fu_1220_p3;
+        kept_pt_1_fu_168 <= kept_pt_22_fu_1130_p3;
+        kept_pt_21_reg_2022 <= kept_pt_21_fu_1139_p3;
+        kept_pt_22_reg_2017 <= kept_pt_22_fu_1130_p3;
+        kept_pt_23_reg_2012 <= kept_pt_23_fu_1121_p3;
+        kept_pt_24_reg_2007 <= kept_pt_24_fu_1112_p3;
+        kept_pt_25_reg_2002 <= kept_pt_25_fu_1103_p3;
+        kept_pt_26_reg_1997 <= kept_pt_26_fu_1094_p3;
+        kept_pt_27_reg_1992 <= kept_pt_27_fu_1085_p3;
+        kept_pt_28_reg_1987 <= kept_pt_28_fu_1076_p3;
+        kept_pt_29_reg_1982 <= kept_pt_29_fu_1067_p3;
+        kept_pt_2_fu_172 <= kept_pt_23_fu_1121_p3;
+        kept_pt_30_reg_1977 <= kept_pt_30_fu_1058_p3;
+        kept_pt_3_fu_176 <= kept_pt_24_fu_1112_p3;
+        kept_pt_4_fu_180 <= kept_pt_25_fu_1103_p3;
+        kept_pt_5_fu_184 <= kept_pt_26_fu_1094_p3;
+        kept_pt_6_fu_188 <= kept_pt_27_fu_1085_p3;
+        kept_pt_7_fu_192 <= kept_pt_28_fu_1076_p3;
+        kept_pt_8_fu_196 <= kept_pt_29_fu_1067_p3;
+        kept_pt_9_fu_200 <= kept_pt_30_fu_1058_p3;
+        kept_pt_fu_164 <= kept_pt_21_fu_1139_p3;
+        sub_reg_2138 <= sub_fu_1544_p2;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_k_2_out_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+        k_2_loc_fu_264 <= grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_k_2_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        select_ln25_reg_1846 <= select_ln25_fu_391_p3;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state2) & (grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_done == 1'b1))) begin
+        targetBlock_reg_1841 <= grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_return;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state4)) begin
-        count_2_reg_2060 <= count_2_fu_1271_p3;
-        kept_eta_1_fu_78 <= kept_eta_22_fu_1255_p3;
-        kept_eta_21_reg_2055 <= kept_eta_21_fu_1263_p3;
-        kept_eta_22_reg_2050 <= kept_eta_22_fu_1255_p3;
-        kept_eta_23_reg_2045 <= kept_eta_23_fu_1247_p3;
-        kept_eta_24_reg_2040 <= kept_eta_24_fu_1239_p3;
-        kept_eta_25_reg_2035 <= kept_eta_25_fu_1231_p3;
-        kept_eta_26_reg_2030 <= kept_eta_26_fu_1223_p3;
-        kept_eta_27_reg_2025 <= kept_eta_27_fu_1215_p3;
-        kept_eta_28_reg_2020 <= kept_eta_28_fu_1207_p3;
-        kept_eta_29_reg_2015 <= kept_eta_29_fu_1199_p3;
-        kept_eta_2_fu_82 <= kept_eta_23_fu_1247_p3;
-        kept_eta_30_reg_2010 <= kept_eta_30_fu_1191_p3;
-        kept_eta_3_fu_86 <= kept_eta_24_fu_1239_p3;
-        kept_eta_4_fu_90 <= kept_eta_25_fu_1231_p3;
-        kept_eta_5_fu_94 <= kept_eta_26_fu_1223_p3;
-        kept_eta_6_fu_98 <= kept_eta_27_fu_1215_p3;
-        kept_eta_7_fu_102 <= kept_eta_28_fu_1207_p3;
-        kept_eta_8_fu_106 <= kept_eta_29_fu_1199_p3;
-        kept_eta_9_fu_110 <= kept_eta_30_fu_1191_p3;
-        kept_eta_fu_74 <= kept_eta_21_fu_1263_p3;
-        kept_flags_1_fu_198 <= kept_flags_22_fu_1003_p3;
-        kept_flags_21_reg_1905 <= kept_flags_21_fu_1012_p3;
-        kept_flags_22_reg_1900 <= kept_flags_22_fu_1003_p3;
-        kept_flags_23_reg_1895 <= kept_flags_23_fu_994_p3;
-        kept_flags_24_reg_1890 <= kept_flags_24_fu_985_p3;
-        kept_flags_25_reg_1885 <= kept_flags_25_fu_976_p3;
-        kept_flags_26_reg_1880 <= kept_flags_26_fu_967_p3;
-        kept_flags_27_reg_1875 <= kept_flags_27_fu_958_p3;
-        kept_flags_28_reg_1870 <= kept_flags_28_fu_949_p3;
-        kept_flags_29_reg_1865 <= kept_flags_29_fu_940_p3;
-        kept_flags_2_fu_202 <= kept_flags_23_fu_994_p3;
-        kept_flags_30_reg_1860 <= kept_flags_30_fu_931_p3;
-        kept_flags_3_fu_206 <= kept_flags_24_fu_985_p3;
-        kept_flags_4_fu_210 <= kept_flags_25_fu_976_p3;
-        kept_flags_5_fu_214 <= kept_flags_26_fu_967_p3;
-        kept_flags_6_fu_218 <= kept_flags_27_fu_958_p3;
-        kept_flags_7_fu_222 <= kept_flags_28_fu_949_p3;
-        kept_flags_8_fu_226 <= kept_flags_29_fu_940_p3;
-        kept_flags_9_fu_230 <= kept_flags_30_fu_931_p3;
-        kept_flags_fu_194 <= kept_flags_21_fu_1012_p3;
-        kept_phi_1_fu_118 <= kept_phi_22_fu_1175_p3;
-        kept_phi_21_reg_2005 <= kept_phi_21_fu_1183_p3;
-        kept_phi_22_reg_2000 <= kept_phi_22_fu_1175_p3;
-        kept_phi_23_reg_1995 <= kept_phi_23_fu_1167_p3;
-        kept_phi_24_reg_1990 <= kept_phi_24_fu_1159_p3;
-        kept_phi_25_reg_1985 <= kept_phi_25_fu_1151_p3;
-        kept_phi_26_reg_1980 <= kept_phi_26_fu_1143_p3;
-        kept_phi_27_reg_1975 <= kept_phi_27_fu_1135_p3;
-        kept_phi_28_reg_1970 <= kept_phi_28_fu_1127_p3;
-        kept_phi_29_reg_1965 <= kept_phi_29_fu_1119_p3;
-        kept_phi_2_fu_122 <= kept_phi_23_fu_1167_p3;
-        kept_phi_30_reg_1960 <= kept_phi_30_fu_1111_p3;
-        kept_phi_3_fu_126 <= kept_phi_24_fu_1159_p3;
-        kept_phi_4_fu_130 <= kept_phi_25_fu_1151_p3;
-        kept_phi_5_fu_134 <= kept_phi_26_fu_1143_p3;
-        kept_phi_6_fu_138 <= kept_phi_27_fu_1135_p3;
-        kept_phi_7_fu_142 <= kept_phi_28_fu_1127_p3;
-        kept_phi_8_fu_146 <= kept_phi_29_fu_1119_p3;
-        kept_phi_9_fu_150 <= kept_phi_30_fu_1111_p3;
-        kept_phi_fu_114 <= kept_phi_21_fu_1183_p3;
-        kept_pt_1_fu_158 <= kept_pt_22_fu_1093_p3;
-        kept_pt_21_reg_1955 <= kept_pt_21_fu_1102_p3;
-        kept_pt_22_reg_1950 <= kept_pt_22_fu_1093_p3;
-        kept_pt_23_reg_1945 <= kept_pt_23_fu_1084_p3;
-        kept_pt_24_reg_1940 <= kept_pt_24_fu_1075_p3;
-        kept_pt_25_reg_1935 <= kept_pt_25_fu_1066_p3;
-        kept_pt_26_reg_1930 <= kept_pt_26_fu_1057_p3;
-        kept_pt_27_reg_1925 <= kept_pt_27_fu_1048_p3;
-        kept_pt_28_reg_1920 <= kept_pt_28_fu_1039_p3;
-        kept_pt_29_reg_1915 <= kept_pt_29_fu_1030_p3;
-        kept_pt_2_fu_162 <= kept_pt_23_fu_1084_p3;
-        kept_pt_30_reg_1910 <= kept_pt_30_fu_1021_p3;
-        kept_pt_3_fu_166 <= kept_pt_24_fu_1075_p3;
-        kept_pt_4_fu_170 <= kept_pt_25_fu_1066_p3;
-        kept_pt_5_fu_174 <= kept_pt_26_fu_1057_p3;
-        kept_pt_6_fu_178 <= kept_pt_27_fu_1048_p3;
-        kept_pt_7_fu_182 <= kept_pt_28_fu_1039_p3;
-        kept_pt_8_fu_186 <= kept_pt_29_fu_1030_p3;
-        kept_pt_9_fu_190 <= kept_pt_30_fu_1021_p3;
-        kept_pt_fu_154 <= kept_pt_21_fu_1102_p3;
-        sub_reg_2068 <= sub_fu_1501_p2;
+        trunc_ln20_reg_1914 <= trunc_ln20_fu_482_p1;
     end
 end
 
 always @ (*) begin
-    if ((ap_start == 1'b0)) begin
+    if ((1'b1 == ap_block_state1)) begin
         ap_ST_fsm_state1_blk = 1'b1;
     end else begin
         ap_ST_fsm_state1_blk = 1'b0;
     end
 end
 
-assign ap_ST_fsm_state2_blk = 1'b0;
-
 always @ (*) begin
-    if ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_done == 1'b0)) begin
-        ap_ST_fsm_state3_blk = 1'b1;
+    if ((grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_done == 1'b0)) begin
+        ap_ST_fsm_state2_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state3_blk = 1'b0;
+        ap_ST_fsm_state2_blk = 1'b0;
     end
 end
+
+assign ap_ST_fsm_state3_blk = 1'b0;
 
 assign ap_ST_fsm_state4_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_done == 1'b0)) begin
+    if ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_done == 1'b0)) begin
         ap_ST_fsm_state5_blk = 1'b1;
     end else begin
         ap_ST_fsm_state5_blk = 1'b0;
@@ -686,10 +829,42 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state5)) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)))) begin
+    if (((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6))) begin
+        ap_ST_fsm_state6_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state6_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_done == 1'b0)) begin
+        ap_ST_fsm_state7_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state7_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((out_r_TREADY_int_regslice == 1'b0)) begin
+        ap_ST_fsm_state8_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state8_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((regslice_both_out_r_U_apdone_blk == 1'b1)) begin
+        ap_ST_fsm_state9_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state9_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b1 == ap_CS_fsm_state9) & (regslice_both_out_r_U_apdone_blk == 1'b0))) begin
         ap_done = 1'b1;
     end else begin
-        ap_done = 1'b0;
+        ap_done = ap_done_reg;
     end
 end
 
@@ -702,7 +877,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+    if (((1'b1 == ap_CS_fsm_state9) & (regslice_both_out_r_U_apdone_blk == 1'b0))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -710,36 +885,212 @@ always @ (*) begin
 end
 
 always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_eta_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_eta_address0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_eta_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_address0;
+    end else begin
+        jets_eta_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_eta_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_eta_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_eta_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_ce0;
+    end else begin
+        jets_eta_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_eta_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_eta_we0;
+    end else begin
+        jets_eta_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_flags_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_flags_address0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_flags_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_address0;
+    end else begin
+        jets_flags_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_flags_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_flags_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_flags_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_ce0;
+    end else begin
+        jets_flags_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_flags_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_flags_we0;
+    end else begin
+        jets_flags_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_phi_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_phi_address0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_phi_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_address0;
+    end else begin
+        jets_phi_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_phi_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_phi_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_phi_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_ce0;
+    end else begin
+        jets_phi_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_phi_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_phi_we0;
+    end else begin
+        jets_phi_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_pt_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_pt_address0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_pt_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_address0;
+    end else begin
+        jets_pt_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        jets_pt_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_jets_pt_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_pt_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_ce0;
+    end else begin
+        jets_pt_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_pt_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_pt_we0;
+    end else begin
+        jets_pt_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        jets_read = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_jets_read;
+    end else begin
+        jets_read = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b1 == ap_CS_fsm_state8) | ((icmp_ln72_fu_1538_p2 == 1'd1) & (or_cond158_fu_1322_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state6)))) begin
+        out_r_TDATA_blk_n = out_r_TREADY_int_regslice;
+    end else begin
+        out_r_TDATA_blk_n = 1'b1;
+    end
+end
+
+always @ (*) begin
+    if (((1'b1 == ap_CS_fsm_state6) & (1'b0 == ap_block_state6) & (ap_predicate_op271_write_state6 == 1'b1))) begin
+        out_r_TDATA_int_regslice = 160'd340282366920938463463374607431768211456;
+    end else if (((grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TVALID == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
+        out_r_TDATA_int_regslice = grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TDATA;
+    end else begin
+        out_r_TDATA_int_regslice = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((~((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6)) & (1'b1 == ap_CS_fsm_state6) & (ap_predicate_op271_write_state6 == 1'b1))) begin
+        out_r_TVALID_int_regslice = 1'b1;
+    end else if ((1'b1 == ap_CS_fsm_state7)) begin
+        out_r_TVALID_int_regslice = grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TVALID;
+    end else begin
+        out_r_TVALID_int_regslice = 1'b0;
+    end
+end
+
+always @ (*) begin
     case (ap_CS_fsm)
         ap_ST_fsm_state1 : begin
-            if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
+            if (((1'b1 == ap_CS_fsm_state1) & (1'b0 == ap_block_state1))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state1;
             end
         end
         ap_ST_fsm_state2 : begin
-            ap_NS_fsm = ap_ST_fsm_state3;
-        end
-        ap_ST_fsm_state3 : begin
-            if (((1'b1 == ap_CS_fsm_state3) & (grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_done == 1'b1))) begin
-                ap_NS_fsm = ap_ST_fsm_state4;
-            end else begin
+            if (((1'b1 == ap_CS_fsm_state2) & (grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_done == 1'b1))) begin
                 ap_NS_fsm = ap_ST_fsm_state3;
-            end
-        end
-        ap_ST_fsm_state4 : begin
-            if (((or_cond36_fu_1285_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state4))) begin
-                ap_NS_fsm = ap_ST_fsm_state5;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end
         end
+        ap_ST_fsm_state3 : begin
+            ap_NS_fsm = ap_ST_fsm_state4;
+        end
+        ap_ST_fsm_state4 : begin
+            ap_NS_fsm = ap_ST_fsm_state5;
+        end
         ap_ST_fsm_state5 : begin
-            if (((grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-                ap_NS_fsm = ap_ST_fsm_state1;
+            if (((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+                ap_NS_fsm = ap_ST_fsm_state6;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state5;
+            end
+        end
+        ap_ST_fsm_state6 : begin
+            if ((~((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6)) & (icmp_ln72_fu_1538_p2 == 1'd1) & (or_cond158_fu_1322_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state6))) begin
+                ap_NS_fsm = ap_ST_fsm_state8;
+            end else if ((~((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6)) & (icmp_ln72_fu_1538_p2 == 1'd0) & (or_cond158_fu_1322_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state6))) begin
+                ap_NS_fsm = ap_ST_fsm_state7;
+            end else if ((~((1'b1 == ap_block_state6_io) | (1'b1 == ap_block_state6)) & (or_cond158_fu_1322_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state6))) begin
+                ap_NS_fsm = ap_ST_fsm_state4;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state6;
+            end
+        end
+        ap_ST_fsm_state7 : begin
+            if (((grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
+                ap_NS_fsm = ap_ST_fsm_state9;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state7;
+            end
+        end
+        ap_ST_fsm_state8 : begin
+            if (((1'b1 == ap_CS_fsm_state8) & (out_r_TREADY_int_regslice == 1'b1))) begin
+                ap_NS_fsm = ap_ST_fsm_state9;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state8;
+            end
+        end
+        ap_ST_fsm_state9 : begin
+            if (((1'b1 == ap_CS_fsm_state9) & (regslice_both_out_r_U_apdone_blk == 1'b0))) begin
+                ap_NS_fsm = ap_ST_fsm_state1;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state9;
             end
         end
         default : begin
@@ -758,272 +1109,258 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
 assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
-assign ap_return = count_2_reg_2060;
+assign ap_CS_fsm_state6 = ap_CS_fsm[32'd5];
 
-assign cleanJets_eta_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_address0;
+assign ap_CS_fsm_state7 = ap_CS_fsm[32'd6];
 
-assign cleanJets_eta_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_ce0;
+assign ap_CS_fsm_state8 = ap_CS_fsm[32'd7];
 
-assign cleanJets_eta_d0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_d0;
+assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
 
-assign cleanJets_eta_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_eta_we0;
+always @ (*) begin
+    ap_block_state1 = ((ap_done_reg == 1'b1) | (ap_start == 1'b0));
+end
 
-assign cleanJets_flags_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_address0;
+always @ (*) begin
+    ap_block_state1_ignore_call51 = ((ap_done_reg == 1'b1) | (ap_start == 1'b0));
+end
 
-assign cleanJets_flags_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_ce0;
+always @ (*) begin
+    ap_block_state6 = ((ap_predicate_op271_write_state6 == 1'b1) & (out_r_TREADY_int_regslice == 1'b0));
+end
 
-assign cleanJets_flags_d0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_d0;
+always @ (*) begin
+    ap_block_state6_ignore_call2 = ((ap_predicate_op271_write_state6 == 1'b1) & (out_r_TREADY_int_regslice == 1'b0));
+end
 
-assign cleanJets_flags_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_flags_we0;
+always @ (*) begin
+    ap_block_state6_io = ((ap_predicate_op271_write_state6 == 1'b1) & (out_r_TREADY_int_regslice == 1'b0));
+end
 
-assign cleanJets_last_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_address0;
+always @ (*) begin
+    ap_predicate_op271_write_state6 = ((icmp_ln72_fu_1538_p2 == 1'd1) & (or_cond158_fu_1322_p2 == 1'd0));
+end
 
-assign cleanJets_last_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_ce0;
+assign count_1_fu_1308_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? count_4_fu_963_p2 : count_fu_80);
 
-assign cleanJets_last_d0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_d0;
+assign count_4_fu_963_p2 = (count_fu_80 + 32'd1);
 
-assign cleanJets_last_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_last_we0;
+assign grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start = grp_overlapRemover_Pipeline_VITIS_LOOP_25_1_fu_276_ap_start_reg;
 
-assign cleanJets_phi_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_address0;
+assign grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start = grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_ap_start_reg;
 
-assign cleanJets_phi_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_ce0;
+assign grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start = grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_ap_start_reg;
 
-assign cleanJets_phi_d0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_d0;
+assign grp_overlapRemover_Pipeline_VITIS_LOOP_83_5_fu_330_out_r_TREADY = (out_r_TREADY_int_regslice & ap_CS_fsm_state7);
 
-assign cleanJets_phi_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_phi_we0;
+assign icmp_ln38_fu_1316_p2 = ((n_4_fu_549_p2 < 4'd10) ? 1'b1 : 1'b0);
 
-assign cleanJets_pt_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_address0;
+assign icmp_ln68_1_fu_575_p2 = ((trunc_ln20_reg_1914 == 4'd1) ? 1'b1 : 1'b0);
 
-assign cleanJets_pt_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_ce0;
+assign icmp_ln68_2_fu_580_p2 = ((trunc_ln20_reg_1914 == 4'd2) ? 1'b1 : 1'b0);
 
-assign cleanJets_pt_d0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_d0;
+assign icmp_ln68_3_fu_585_p2 = ((trunc_ln20_reg_1914 == 4'd3) ? 1'b1 : 1'b0);
 
-assign cleanJets_pt_we0 = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_cleanJets_pt_we0;
+assign icmp_ln68_4_fu_590_p2 = ((trunc_ln20_reg_1914 == 4'd4) ? 1'b1 : 1'b0);
 
-assign count_2_fu_1271_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? count_4_fu_926_p2 : count_fu_70);
+assign icmp_ln68_5_fu_595_p2 = ((trunc_ln20_reg_1914 == 4'd5) ? 1'b1 : 1'b0);
 
-assign count_4_fu_926_p2 = (count_fu_70 + 32'd1);
+assign icmp_ln68_6_fu_600_p2 = ((trunc_ln20_reg_1914 == 4'd6) ? 1'b1 : 1'b0);
 
-assign grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_ap_start_reg;
+assign icmp_ln68_7_fu_605_p2 = ((trunc_ln20_reg_1914 == 4'd7) ? 1'b1 : 1'b0);
 
-assign grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start = grp_overlapRemover_Pipeline_VITIS_LOOP_58_4_fu_299_ap_start_reg;
+assign icmp_ln68_8_fu_610_p2 = ((trunc_ln20_reg_1914 == 4'd8) ? 1'b1 : 1'b0);
 
-assign icmp_ln24_fu_1279_p2 = ((n_5_fu_512_p2 < 4'd10) ? 1'b1 : 1'b0);
+assign icmp_ln68_fu_570_p2 = ((trunc_ln20_reg_1914 == 4'd0) ? 1'b1 : 1'b0);
 
-assign icmp_ln54_1_fu_538_p2 = ((count_fu_70 == 32'd1) ? 1'b1 : 1'b0);
+assign icmp_ln72_fu_1538_p2 = ((count_1_fu_1308_p3 == 32'd0) ? 1'b1 : 1'b0);
 
-assign icmp_ln54_2_fu_543_p2 = ((count_fu_70 == 32'd2) ? 1'b1 : 1'b0);
+assign kept_eta_11_fu_956_p3 = ((icmp_ln68_fu_570_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_fu_84);
 
-assign icmp_ln54_3_fu_548_p2 = ((count_fu_70 == 32'd3) ? 1'b1 : 1'b0);
+assign kept_eta_12_fu_949_p3 = ((icmp_ln68_1_fu_575_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_1_fu_88);
 
-assign icmp_ln54_4_fu_553_p2 = ((count_fu_70 == 32'd4) ? 1'b1 : 1'b0);
+assign kept_eta_13_fu_942_p3 = ((icmp_ln68_2_fu_580_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_2_fu_92);
 
-assign icmp_ln54_5_fu_558_p2 = ((count_fu_70 == 32'd5) ? 1'b1 : 1'b0);
+assign kept_eta_14_fu_935_p3 = ((icmp_ln68_3_fu_585_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_3_fu_96);
 
-assign icmp_ln54_6_fu_563_p2 = ((count_fu_70 == 32'd6) ? 1'b1 : 1'b0);
+assign kept_eta_15_fu_928_p3 = ((icmp_ln68_4_fu_590_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_4_fu_100);
 
-assign icmp_ln54_7_fu_568_p2 = ((count_fu_70 == 32'd7) ? 1'b1 : 1'b0);
+assign kept_eta_16_fu_921_p3 = ((icmp_ln68_5_fu_595_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_5_fu_104);
 
-assign icmp_ln54_8_fu_573_p2 = ((count_fu_70 == 32'd8) ? 1'b1 : 1'b0);
+assign kept_eta_17_fu_914_p3 = ((icmp_ln68_6_fu_600_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_6_fu_108);
 
-assign icmp_ln54_fu_533_p2 = ((count_fu_70 == 32'd0) ? 1'b1 : 1'b0);
+assign kept_eta_18_fu_907_p3 = ((icmp_ln68_7_fu_605_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_7_fu_112);
 
-assign jets_eta_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_eta_address0;
+assign kept_eta_19_fu_900_p3 = ((icmp_ln68_8_fu_610_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out : kept_eta_8_fu_116);
 
-assign jets_eta_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_eta_ce0;
+assign kept_eta_20_fu_893_p3 = ((or_ln68_7_fu_657_p2[0:0] == 1'b1) ? kept_eta_9_fu_120 : grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_eta_1_out);
 
-assign jets_flags_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_flags_address0;
+assign kept_eta_21_fu_1300_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_11_fu_956_p3 : kept_eta_fu_84);
 
-assign jets_flags_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_flags_ce0;
+assign kept_eta_22_fu_1292_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_12_fu_949_p3 : kept_eta_1_fu_88);
 
-assign jets_phi_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_phi_address0;
+assign kept_eta_23_fu_1284_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_13_fu_942_p3 : kept_eta_2_fu_92);
 
-assign jets_phi_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_phi_ce0;
+assign kept_eta_24_fu_1276_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_14_fu_935_p3 : kept_eta_3_fu_96);
 
-assign jets_pt_address0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_pt_address0;
+assign kept_eta_25_fu_1268_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_15_fu_928_p3 : kept_eta_4_fu_100);
 
-assign jets_pt_ce0 = grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_jets_pt_ce0;
+assign kept_eta_26_fu_1260_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_16_fu_921_p3 : kept_eta_5_fu_104);
 
-assign kept_eta_11_fu_919_p3 = ((icmp_ln54_fu_533_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_fu_74);
+assign kept_eta_27_fu_1252_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_17_fu_914_p3 : kept_eta_6_fu_108);
 
-assign kept_eta_12_fu_912_p3 = ((icmp_ln54_1_fu_538_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_1_fu_78);
+assign kept_eta_28_fu_1244_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_18_fu_907_p3 : kept_eta_7_fu_112);
 
-assign kept_eta_13_fu_905_p3 = ((icmp_ln54_2_fu_543_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_2_fu_82);
+assign kept_eta_29_fu_1236_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_19_fu_900_p3 : kept_eta_8_fu_116);
 
-assign kept_eta_14_fu_898_p3 = ((icmp_ln54_3_fu_548_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_3_fu_86);
+assign kept_eta_30_fu_1228_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_eta_20_fu_893_p3 : kept_eta_9_fu_120);
 
-assign kept_eta_15_fu_891_p3 = ((icmp_ln54_4_fu_553_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_4_fu_90);
+assign kept_flags_11_fu_735_p3 = ((icmp_ln68_fu_570_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_fu_204);
 
-assign kept_eta_16_fu_884_p3 = ((icmp_ln54_5_fu_558_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_5_fu_94);
+assign kept_flags_12_fu_727_p3 = ((icmp_ln68_1_fu_575_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_1_fu_208);
 
-assign kept_eta_17_fu_877_p3 = ((icmp_ln54_6_fu_563_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_6_fu_98);
+assign kept_flags_13_fu_719_p3 = ((icmp_ln68_2_fu_580_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_2_fu_212);
 
-assign kept_eta_18_fu_870_p3 = ((icmp_ln54_7_fu_568_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_7_fu_102);
+assign kept_flags_14_fu_711_p3 = ((icmp_ln68_3_fu_585_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_3_fu_216);
 
-assign kept_eta_19_fu_863_p3 = ((icmp_ln54_8_fu_573_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out : kept_eta_8_fu_106);
+assign kept_flags_15_fu_703_p3 = ((icmp_ln68_4_fu_590_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_4_fu_220);
 
-assign kept_eta_20_fu_856_p3 = ((or_ln54_7_fu_620_p2[0:0] == 1'b1) ? kept_eta_9_fu_110 : grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_eta_2_out);
+assign kept_flags_16_fu_695_p3 = ((icmp_ln68_5_fu_595_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_5_fu_224);
 
-assign kept_eta_21_fu_1263_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_11_fu_919_p3 : kept_eta_fu_74);
+assign kept_flags_17_fu_687_p3 = ((icmp_ln68_6_fu_600_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_6_fu_228);
 
-assign kept_eta_22_fu_1255_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_12_fu_912_p3 : kept_eta_1_fu_78);
+assign kept_flags_18_fu_679_p3 = ((icmp_ln68_7_fu_605_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_7_fu_232);
 
-assign kept_eta_23_fu_1247_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_13_fu_905_p3 : kept_eta_2_fu_82);
+assign kept_flags_19_fu_671_p3 = ((icmp_ln68_8_fu_610_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out : kept_flags_8_fu_236);
 
-assign kept_eta_24_fu_1239_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_14_fu_898_p3 : kept_eta_3_fu_86);
+assign kept_flags_20_fu_663_p3 = ((or_ln68_7_fu_657_p2[0:0] == 1'b1) ? kept_flags_9_fu_240 : grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_flags_1_out);
 
-assign kept_eta_25_fu_1231_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_15_fu_891_p3 : kept_eta_4_fu_90);
+assign kept_flags_21_fu_1049_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_11_fu_735_p3 : kept_flags_fu_204);
 
-assign kept_eta_26_fu_1223_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_16_fu_884_p3 : kept_eta_5_fu_94);
+assign kept_flags_22_fu_1040_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_12_fu_727_p3 : kept_flags_1_fu_208);
 
-assign kept_eta_27_fu_1215_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_17_fu_877_p3 : kept_eta_6_fu_98);
+assign kept_flags_23_fu_1031_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_13_fu_719_p3 : kept_flags_2_fu_212);
 
-assign kept_eta_28_fu_1207_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_18_fu_870_p3 : kept_eta_7_fu_102);
+assign kept_flags_24_fu_1022_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_14_fu_711_p3 : kept_flags_3_fu_216);
 
-assign kept_eta_29_fu_1199_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_19_fu_863_p3 : kept_eta_8_fu_106);
+assign kept_flags_25_fu_1013_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_15_fu_703_p3 : kept_flags_4_fu_220);
 
-assign kept_eta_30_fu_1191_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_eta_20_fu_856_p3 : kept_eta_9_fu_110);
+assign kept_flags_26_fu_1004_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_16_fu_695_p3 : kept_flags_5_fu_224);
 
-assign kept_flags_11_fu_698_p3 = ((icmp_ln54_fu_533_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_fu_194);
+assign kept_flags_27_fu_995_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_17_fu_687_p3 : kept_flags_6_fu_228);
 
-assign kept_flags_12_fu_690_p3 = ((icmp_ln54_1_fu_538_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_1_fu_198);
+assign kept_flags_28_fu_986_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_18_fu_679_p3 : kept_flags_7_fu_232);
 
-assign kept_flags_13_fu_682_p3 = ((icmp_ln54_2_fu_543_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_2_fu_202);
+assign kept_flags_29_fu_977_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_19_fu_671_p3 : kept_flags_8_fu_236);
 
-assign kept_flags_14_fu_674_p3 = ((icmp_ln54_3_fu_548_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_3_fu_206);
+assign kept_flags_30_fu_968_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_flags_20_fu_663_p3 : kept_flags_9_fu_240);
 
-assign kept_flags_15_fu_666_p3 = ((icmp_ln54_4_fu_553_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_4_fu_210);
+assign kept_phi_11_fu_886_p3 = ((icmp_ln68_fu_570_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_fu_124);
 
-assign kept_flags_16_fu_658_p3 = ((icmp_ln54_5_fu_558_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_5_fu_214);
+assign kept_phi_12_fu_879_p3 = ((icmp_ln68_1_fu_575_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_1_fu_128);
 
-assign kept_flags_17_fu_650_p3 = ((icmp_ln54_6_fu_563_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_6_fu_218);
+assign kept_phi_13_fu_872_p3 = ((icmp_ln68_2_fu_580_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_2_fu_132);
 
-assign kept_flags_18_fu_642_p3 = ((icmp_ln54_7_fu_568_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_7_fu_222);
+assign kept_phi_14_fu_865_p3 = ((icmp_ln68_3_fu_585_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_3_fu_136);
 
-assign kept_flags_19_fu_634_p3 = ((icmp_ln54_8_fu_573_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out : kept_flags_8_fu_226);
+assign kept_phi_15_fu_858_p3 = ((icmp_ln68_4_fu_590_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_4_fu_140);
 
-assign kept_flags_20_fu_626_p3 = ((or_ln54_7_fu_620_p2[0:0] == 1'b1) ? kept_flags_9_fu_230 : grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_flags_2_out);
+assign kept_phi_16_fu_851_p3 = ((icmp_ln68_5_fu_595_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_5_fu_144);
 
-assign kept_flags_21_fu_1012_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_11_fu_698_p3 : kept_flags_fu_194);
+assign kept_phi_17_fu_844_p3 = ((icmp_ln68_6_fu_600_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_6_fu_148);
 
-assign kept_flags_22_fu_1003_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_12_fu_690_p3 : kept_flags_1_fu_198);
+assign kept_phi_18_fu_837_p3 = ((icmp_ln68_7_fu_605_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_7_fu_152);
 
-assign kept_flags_23_fu_994_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_13_fu_682_p3 : kept_flags_2_fu_202);
+assign kept_phi_19_fu_830_p3 = ((icmp_ln68_8_fu_610_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out : kept_phi_8_fu_156);
 
-assign kept_flags_24_fu_985_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_14_fu_674_p3 : kept_flags_3_fu_206);
+assign kept_phi_20_fu_823_p3 = ((or_ln68_7_fu_657_p2[0:0] == 1'b1) ? kept_phi_9_fu_160 : grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_phi_1_out);
 
-assign kept_flags_25_fu_976_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_15_fu_666_p3 : kept_flags_4_fu_210);
+assign kept_phi_21_fu_1220_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_11_fu_886_p3 : kept_phi_fu_124);
 
-assign kept_flags_26_fu_967_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_16_fu_658_p3 : kept_flags_5_fu_214);
+assign kept_phi_22_fu_1212_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_12_fu_879_p3 : kept_phi_1_fu_128);
 
-assign kept_flags_27_fu_958_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_17_fu_650_p3 : kept_flags_6_fu_218);
+assign kept_phi_23_fu_1204_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_13_fu_872_p3 : kept_phi_2_fu_132);
 
-assign kept_flags_28_fu_949_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_18_fu_642_p3 : kept_flags_7_fu_222);
+assign kept_phi_24_fu_1196_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_14_fu_865_p3 : kept_phi_3_fu_136);
 
-assign kept_flags_29_fu_940_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_19_fu_634_p3 : kept_flags_8_fu_226);
+assign kept_phi_25_fu_1188_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_15_fu_858_p3 : kept_phi_4_fu_140);
 
-assign kept_flags_30_fu_931_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_flags_20_fu_626_p3 : kept_flags_9_fu_230);
+assign kept_phi_26_fu_1180_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_16_fu_851_p3 : kept_phi_5_fu_144);
 
-assign kept_phi_11_fu_849_p3 = ((icmp_ln54_fu_533_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_fu_114);
+assign kept_phi_27_fu_1172_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_17_fu_844_p3 : kept_phi_6_fu_148);
 
-assign kept_phi_12_fu_842_p3 = ((icmp_ln54_1_fu_538_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_1_fu_118);
+assign kept_phi_28_fu_1164_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_18_fu_837_p3 : kept_phi_7_fu_152);
 
-assign kept_phi_13_fu_835_p3 = ((icmp_ln54_2_fu_543_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_2_fu_122);
+assign kept_phi_29_fu_1156_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_19_fu_830_p3 : kept_phi_8_fu_156);
 
-assign kept_phi_14_fu_828_p3 = ((icmp_ln54_3_fu_548_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_3_fu_126);
+assign kept_phi_30_fu_1148_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_phi_20_fu_823_p3 : kept_phi_9_fu_160);
 
-assign kept_phi_15_fu_821_p3 = ((icmp_ln54_4_fu_553_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_4_fu_130);
+assign kept_pt_11_fu_815_p3 = ((icmp_ln68_fu_570_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_fu_164);
 
-assign kept_phi_16_fu_814_p3 = ((icmp_ln54_5_fu_558_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_5_fu_134);
+assign kept_pt_12_fu_807_p3 = ((icmp_ln68_1_fu_575_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_1_fu_168);
 
-assign kept_phi_17_fu_807_p3 = ((icmp_ln54_6_fu_563_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_6_fu_138);
+assign kept_pt_13_fu_799_p3 = ((icmp_ln68_2_fu_580_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_2_fu_172);
 
-assign kept_phi_18_fu_800_p3 = ((icmp_ln54_7_fu_568_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_7_fu_142);
+assign kept_pt_14_fu_791_p3 = ((icmp_ln68_3_fu_585_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_3_fu_176);
 
-assign kept_phi_19_fu_793_p3 = ((icmp_ln54_8_fu_573_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out : kept_phi_8_fu_146);
+assign kept_pt_15_fu_783_p3 = ((icmp_ln68_4_fu_590_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_4_fu_180);
 
-assign kept_phi_20_fu_786_p3 = ((or_ln54_7_fu_620_p2[0:0] == 1'b1) ? kept_phi_9_fu_150 : grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_phi_2_out);
+assign kept_pt_16_fu_775_p3 = ((icmp_ln68_5_fu_595_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_5_fu_184);
 
-assign kept_phi_21_fu_1183_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_11_fu_849_p3 : kept_phi_fu_114);
+assign kept_pt_17_fu_767_p3 = ((icmp_ln68_6_fu_600_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_6_fu_188);
 
-assign kept_phi_22_fu_1175_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_12_fu_842_p3 : kept_phi_1_fu_118);
+assign kept_pt_18_fu_759_p3 = ((icmp_ln68_7_fu_605_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_7_fu_192);
 
-assign kept_phi_23_fu_1167_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_13_fu_835_p3 : kept_phi_2_fu_122);
+assign kept_pt_19_fu_751_p3 = ((icmp_ln68_8_fu_610_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out : kept_pt_8_fu_196);
 
-assign kept_phi_24_fu_1159_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_14_fu_828_p3 : kept_phi_3_fu_126);
+assign kept_pt_20_fu_743_p3 = ((or_ln68_7_fu_657_p2[0:0] == 1'b1) ? kept_pt_9_fu_200 : grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_best_pt_1_out);
 
-assign kept_phi_25_fu_1151_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_15_fu_821_p3 : kept_phi_4_fu_130);
+assign kept_pt_21_fu_1139_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_11_fu_815_p3 : kept_pt_fu_164);
 
-assign kept_phi_26_fu_1143_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_16_fu_814_p3 : kept_phi_5_fu_134);
+assign kept_pt_22_fu_1130_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_12_fu_807_p3 : kept_pt_1_fu_168);
 
-assign kept_phi_27_fu_1135_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_17_fu_807_p3 : kept_phi_6_fu_138);
+assign kept_pt_23_fu_1121_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_13_fu_799_p3 : kept_pt_2_fu_172);
 
-assign kept_phi_28_fu_1127_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_18_fu_800_p3 : kept_phi_7_fu_142);
+assign kept_pt_24_fu_1112_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_14_fu_791_p3 : kept_pt_3_fu_176);
 
-assign kept_phi_29_fu_1119_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_19_fu_793_p3 : kept_phi_8_fu_146);
+assign kept_pt_25_fu_1103_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_15_fu_783_p3 : kept_pt_4_fu_180);
 
-assign kept_phi_30_fu_1111_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_phi_20_fu_786_p3 : kept_phi_9_fu_150);
+assign kept_pt_26_fu_1094_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_16_fu_775_p3 : kept_pt_5_fu_184);
 
-assign kept_pt_11_fu_778_p3 = ((icmp_ln54_fu_533_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_fu_154);
+assign kept_pt_27_fu_1085_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_17_fu_767_p3 : kept_pt_6_fu_188);
 
-assign kept_pt_12_fu_770_p3 = ((icmp_ln54_1_fu_538_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_1_fu_158);
+assign kept_pt_28_fu_1076_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_18_fu_759_p3 : kept_pt_7_fu_192);
 
-assign kept_pt_13_fu_762_p3 = ((icmp_ln54_2_fu_543_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_2_fu_162);
+assign kept_pt_29_fu_1067_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_19_fu_751_p3 : kept_pt_8_fu_196);
 
-assign kept_pt_14_fu_754_p3 = ((icmp_ln54_3_fu_548_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_3_fu_166);
+assign kept_pt_30_fu_1058_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out[0:0] == 1'b1) ? kept_pt_20_fu_743_p3 : kept_pt_9_fu_200);
 
-assign kept_pt_15_fu_746_p3 = ((icmp_ln54_4_fu_553_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_4_fu_170);
+assign n_4_fu_549_p2 = (n_fu_76 + 4'd1);
 
-assign kept_pt_16_fu_738_p3 = ((icmp_ln54_5_fu_558_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_5_fu_174);
+assign or_cond158_fu_1322_p2 = (icmp_ln38_fu_1316_p2 & grp_overlapRemover_Pipeline_VITIS_LOOP_48_3_fu_291_found_out);
 
-assign kept_pt_17_fu_730_p3 = ((icmp_ln54_6_fu_563_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_6_fu_178);
+assign or_ln68_1_fu_621_p2 = (icmp_ln68_5_fu_595_p2 | icmp_ln68_4_fu_590_p2);
 
-assign kept_pt_18_fu_722_p3 = ((icmp_ln54_7_fu_568_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_7_fu_182);
+assign or_ln68_2_fu_627_p2 = (or_ln68_fu_615_p2 | or_ln68_1_fu_621_p2);
 
-assign kept_pt_19_fu_714_p3 = ((icmp_ln54_8_fu_573_p2[0:0] == 1'b1) ? grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out : kept_pt_8_fu_186);
+assign or_ln68_3_fu_633_p2 = (icmp_ln68_fu_570_p2 | icmp_ln68_1_fu_575_p2);
 
-assign kept_pt_20_fu_706_p3 = ((or_ln54_7_fu_620_p2[0:0] == 1'b1) ? kept_pt_9_fu_190 : grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_best_pt_2_out);
+assign or_ln68_4_fu_639_p2 = (icmp_ln68_8_fu_610_p2 | icmp_ln68_2_fu_580_p2);
 
-assign kept_pt_21_fu_1102_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_11_fu_778_p3 : kept_pt_fu_154);
+assign or_ln68_5_fu_645_p2 = (or_ln68_4_fu_639_p2 | icmp_ln68_3_fu_585_p2);
 
-assign kept_pt_22_fu_1093_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_12_fu_770_p3 : kept_pt_1_fu_158);
+assign or_ln68_6_fu_651_p2 = (or_ln68_5_fu_645_p2 | or_ln68_3_fu_633_p2);
 
-assign kept_pt_23_fu_1084_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_13_fu_762_p3 : kept_pt_2_fu_162);
+assign or_ln68_7_fu_657_p2 = (or_ln68_6_fu_651_p2 | or_ln68_2_fu_627_p2);
 
-assign kept_pt_24_fu_1075_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_14_fu_754_p3 : kept_pt_3_fu_166);
+assign or_ln68_fu_615_p2 = (icmp_ln68_7_fu_605_p2 | icmp_ln68_6_fu_600_p2);
 
-assign kept_pt_25_fu_1066_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_15_fu_746_p3 : kept_pt_4_fu_170);
+assign out_r_TVALID = regslice_both_out_r_U_vld_out;
 
-assign kept_pt_26_fu_1057_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_16_fu_738_p3 : kept_pt_5_fu_174);
+assign select_ln25_fu_391_p3 = ((targetBlock_reg_1841[0:0] == 1'b1) ? 11'd1568 : k_2_loc_fu_264);
 
-assign kept_pt_27_fu_1048_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_17_fu_730_p3 : kept_pt_6_fu_178);
+assign sub_fu_1544_p2 = ($signed(count_1_fu_1308_p3) + $signed(32'd4294967295));
 
-assign kept_pt_28_fu_1039_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_18_fu_722_p3 : kept_pt_7_fu_182);
-
-assign kept_pt_29_fu_1030_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_19_fu_714_p3 : kept_pt_8_fu_186);
-
-assign kept_pt_30_fu_1021_p3 = ((grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out[0:0] == 1'b1) ? kept_pt_20_fu_706_p3 : kept_pt_9_fu_190);
-
-assign n_5_fu_512_p2 = (n_fu_66 + 4'd1);
-
-assign or_cond36_fu_1285_p2 = (icmp_ln24_fu_1279_p2 & grp_overlapRemover_Pipeline_VITIS_LOOP_34_2_fu_260_found_out);
-
-assign or_ln54_1_fu_584_p2 = (icmp_ln54_5_fu_558_p2 | icmp_ln54_4_fu_553_p2);
-
-assign or_ln54_2_fu_590_p2 = (or_ln54_fu_578_p2 | or_ln54_1_fu_584_p2);
-
-assign or_ln54_3_fu_596_p2 = (icmp_ln54_fu_533_p2 | icmp_ln54_1_fu_538_p2);
-
-assign or_ln54_4_fu_602_p2 = (icmp_ln54_8_fu_573_p2 | icmp_ln54_2_fu_543_p2);
-
-assign or_ln54_5_fu_608_p2 = (or_ln54_4_fu_602_p2 | icmp_ln54_3_fu_548_p2);
-
-assign or_ln54_6_fu_614_p2 = (or_ln54_5_fu_608_p2 | or_ln54_3_fu_596_p2);
-
-assign or_ln54_7_fu_620_p2 = (or_ln54_6_fu_614_p2 | or_ln54_2_fu_590_p2);
-
-assign or_ln54_fu_578_p2 = (icmp_ln54_7_fu_568_p2 | icmp_ln54_6_fu_563_p2);
-
-assign sub_fu_1501_p2 = ($signed(count_2_fu_1271_p3) + $signed(32'd4294967295));
+assign trunc_ln20_fu_482_p1 = count_fu_80[3:0];
 
 endmodule //Kernel_Connector_4x_overlapRemover

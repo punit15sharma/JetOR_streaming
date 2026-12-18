@@ -52316,7 +52316,7 @@ namespace std __attribute__ ((__visibility__ ("default")))
 }
 # 65 "/ssd/tools/AMD_FPGA/Vitis_HLS/2024.1/tps/lnx64/gcc-8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../include/c++/8.3.0/queue" 2 3
 # 9 "../../seed_finder/seed_finder.h" 2
-# 18 "../../seed_finder/seed_finder.h"
+# 19 "../../seed_finder/seed_finder.h"
 const int MAX_CELLS = ETA_BINS * PHI_BINS;
 
 const int MAX_SEEDS = (ETA_BINS / 2) * (PHI_BINS / 2);
@@ -52333,9 +52333,10 @@ struct Cell
     int last;
 };
 
-void jetFinder(Cell cells[MAX_CELLS], int numCells,
-                Cell seeds[MAX_SEEDS], int &numSeeds,
-                Cell jets[MAX_SEEDS], int &numJets);
+
+
+
+void jetFinder(hls::stream<tower_t> &in, hls::stream<Cell> &out);
 # 6 "../KernelConnector4x.h" 2
 # 1 "../../primitive_or/or.h" 1
 
@@ -52347,65 +52348,35 @@ const int MAX_CLEAN = 10;
 
 const int OR_DIST = (2 * JET_RADIUS + 1) / 2;
 
-void overlapRemover(Cell jets[MAX_SEEDS], int numJets,
-                    Cell cleanJets[MAX_CLEAN], int &numClean);
+
+
+
+void overlapRemover(hls::stream<Cell> &in, hls::stream<Cell> &out);
 # 7 "../KernelConnector4x.h" 2
+
 
 
 __attribute__((sdx_kernel("Kernel_Connector_4x", 0))) void Kernel_Connector_4x(hls::stream<tower_word_t> &in, hls::stream<Cell> &out);
 # 2 "../Kernel_Connector_4x.cpp" 2
 
-
-static void towers_to_cells(hls::stream<tower_t> &in, Cell cells[MAX_CELLS], int &numCells) {
-    int count = 0;
-    VITIS_LOOP_6_1: for (int n = 0; n < MAX_TOWERS; n++) {
-#pragma HLS PIPELINE II=1
- tower_t tower = in.read();
-        if (count < MAX_CELLS) {
-            cells[count].pt = (int)tower.ptt;
-            cells[count].eta = (int)tower.eta;
-            cells[count].phi = (int)tower.phi;
-            cells[count].flags = (int)tower.flags;
-            cells[count].last = (int)tower.last;
-            count++;
-        }
-        if (tower.last) {
-            break;
-        }
-    }
-    numCells = count;
-}
-
-static void write_clean_jets(Cell cleanJets[MAX_CLEAN], int numClean, hls::stream<Cell> &out) {
-    VITIS_LOOP_25_1: for (int n = 0; n < numClean; n++) {
-#pragma HLS PIPELINE II=1
- out.write(cleanJets[n]);
-    }
-}
-
 __attribute__((sdx_kernel("Kernel_Connector_4x", 0))) void Kernel_Connector_4x(hls::stream<tower_word_t> &in, hls::stream<Cell> &out) {
 #line 1 "directive"
 #pragma HLSDIRECTIVE TOP name=Kernel_Connector_4x
-# 31 "../Kernel_Connector_4x.cpp"
+# 3 "../Kernel_Connector_4x.cpp"
 
 #pragma HLS INTERFACE axis port=in
 #pragma HLS INTERFACE axis port=out
+#pragma HLS DATAFLOW
+
+
+
 
  hls::stream<tower_t> towers;
-#pragma HLS STREAM variable=towers depth=MAX_TOWERS
+    hls::stream<Cell> jets;
+#pragma HLS STREAM variable=towers depth=16
+#pragma HLS STREAM variable=jets depth=16
 
- static Cell cells[MAX_CELLS];
-    static Cell seeds[MAX_SEEDS];
-    static Cell jets[MAX_SEEDS];
-    static Cell cleanJets[MAX_CLEAN];
-    int numCells = 0;
-    int numSeeds = 0;
-    int numJets = 0;
-    int numClean = 0;
-
-    tower_unpack(in, towers);
-    towers_to_cells(towers, cells, numCells);
-    jetFinder(cells, numCells, seeds, numSeeds, jets, numJets);
-    overlapRemover(jets, numJets, cleanJets, numClean);
-    write_clean_jets(cleanJets, numClean, out);
+ tower_unpack(in, towers);
+    jetFinder(towers, jets);
+    overlapRemover(jets, out);
 }

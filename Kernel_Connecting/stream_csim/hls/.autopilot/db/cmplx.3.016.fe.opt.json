@@ -1,0 +1,69 @@
+{
+  "0": {
+    "basicblocks": 1,
+    "calls": "2 3 1",
+    "file": "Kernel_Connector_4x.cpp",
+    "fileloc": 3,
+    "instructions": 19,
+    "name": "Kernel_Connector_4x",
+    "total_instructions": 1120
+  },
+  "1": {
+    "basicblocks": 50,
+    "calls": "4 4 4 4 4 4 4 4 4 4",
+    "file": "or.cpp",
+    "fileloc": 15,
+    "instructions": 336,
+    "loads": {
+      "G": 4,
+      "L": 1
+    },
+    "name": "overlapRemover",
+    "stores": {
+      "G": 5,
+      "L": 2
+    },
+    "total_instructions": 486
+  },
+  "2": {
+    "basicblocks": 7,
+    "calls": "",
+    "file": "tower_unpack.cpp",
+    "fileloc": 3,
+    "instructions": 78,
+    "loads": {
+      "L": 1
+    },
+    "name": "tower_unpack",
+    "stores": {
+      "L": 1
+    },
+    "total_instructions": 78
+  },
+  "3": {
+    "basicblocks": 107,
+    "calls": "",
+    "file": "seed_finder.cpp",
+    "fileloc": 112,
+    "instructions": 537,
+    "loads": {
+      "G": 7,
+      "L": 21
+    },
+    "name": "jetFinder",
+    "stores": {
+      "G": 8,
+      "L": 6
+    },
+    "total_instructions": 537
+  },
+  "4": {
+    "basicblocks": 1,
+    "calls": "",
+    "file": "or.cpp",
+    "fileloc": 3,
+    "instructions": 15,
+    "name": "overlaps",
+    "total_instructions": 15
+  }
+}

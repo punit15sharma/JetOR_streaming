@@ -10,13 +10,19 @@ module Kernel_Connector_4x_tower_unpack (
         ap_clk,
         ap_rst,
         ap_start,
+        start_full_n,
         ap_done,
+        ap_continue,
         ap_idle,
         ap_ready,
         in_r_TVALID,
         towers_din,
+        towers_num_data_valid,
+        towers_fifo_cap,
         towers_full_n,
         towers_write,
+        start_out,
+        start_write,
         in_r_TDATA,
         in_r_TREADY
 );
@@ -26,84 +32,100 @@ parameter    ap_ST_fsm_pp0_stage0 = 1'd1;
 input   ap_clk;
 input   ap_rst;
 input   ap_start;
+input   start_full_n;
 output   ap_done;
+input   ap_continue;
 output   ap_idle;
 output   ap_ready;
 input   in_r_TVALID;
 output  [36:0] towers_din;
+input  [4:0] towers_num_data_valid;
+input  [4:0] towers_fifo_cap;
 input   towers_full_n;
 output   towers_write;
+output   start_out;
+output   start_write;
 input  [127:0] in_r_TDATA;
 output   in_r_TREADY;
 
 reg ap_idle;
-reg in_r_TREADY;
+reg start_write;
 
+reg    real_start;
+reg    start_once_reg;
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
 wire    ap_enable_reg_pp0_iter0;
 reg    ap_enable_reg_pp0_iter1;
 reg    ap_idle_pp0;
-wire   [0:0] icmp_ln7_fu_110_p2;
-reg   [0:0] ap_phi_mux_done_phi_fu_94_p4;
-reg    ap_predicate_op19_read_state1;
+wire    internal_ap_ready;
+reg   [0:0] ap_phi_mux_done2_phi_fu_94_p4;
+reg    ap_done_reg;
 reg    ap_block_state1_pp0_stage0_iter0;
-reg   [0:0] or_ln23_reg_226;
+reg   [0:0] done2_reg_91;
+reg   [0:0] or_ln23_reg_236;
+reg    ap_predicate_op32_write_state2;
 reg    ap_block_state2_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_subdone;
+wire   [0:0] icmp_ln7_fu_173_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 reg    in_r_TDATA_blk_n;
 wire    ap_block_pp0_stage0;
 reg    towers_blk_n;
-reg   [0:0] done_reg_91;
-reg   [0:0] icmp_ln7_reg_206;
+wire   [0:0] done_fu_116_p3;
+reg   [0:0] done_reg_210;
 reg    ap_block_pp0_stage0_11001;
-wire   [0:0] word_last_fu_122_p3;
-reg   [0:0] word_last_reg_210;
-wire   [11:0] tower_ptt_fu_130_p4;
-reg   [11:0] tower_ptt_reg_216;
-reg   [3:0] tower_flags_reg_221;
-wire   [0:0] or_ln23_fu_156_p2;
-reg   [6:0] tmp_1_reg_230;
-wire   [7:0] trunc_ln24_fu_172_p1;
-reg   [7:0] trunc_ln24_reg_235;
+wire   [7:0] tower_eta_fu_124_p1;
+reg   [7:0] tower_eta_reg_216;
+reg   [6:0] tower_phi_reg_221;
+wire   [11:0] tower_ptt_fu_138_p4;
+reg   [11:0] tower_ptt_reg_226;
+reg   [3:0] tower_flags_reg_231;
+wire   [0:0] or_ln23_fu_164_p2;
+reg   [0:0] icmp_ln7_reg_240;
 wire    ap_loop_init;
-reg   [13:0] n_fu_74;
-wire   [13:0] n_2_fu_116_p2;
-reg   [13:0] ap_sig_allocacmp_n_1;
-wire   [36:0] or_ln24_7_fu_184_p8;
+reg   [12:0] n1_fu_74;
+wire   [12:0] n_fu_110_p2;
+reg   [12:0] ap_sig_allocacmp_n1_load;
+reg   [12:0] ap_sig_allocacmp_n1_load_1;
+wire   [36:0] or_ln24_7_fu_187_p8;
 reg    ap_block_pp0_stage0_01001;
 reg    towers_write_local;
-wire   [0:0] icmp_ln23_fu_150_p2;
-wire   [12:0] zext_ln14_fu_181_p1;
-reg    ap_done_reg;
+wire   [0:0] icmp_ln23_fu_158_p2;
+wire   [12:0] zext_ln14_fu_184_p1;
 wire    ap_continue_int;
 reg    ap_done_int;
+reg    ap_loop_exit_ready_pp0_iter1_reg;
 reg   [0:0] ap_NS_fsm;
 wire    ap_enable_pp0;
 wire    ap_start_int;
-wire    ap_ready_sig;
 wire    ap_done_sig;
-reg    ap_condition_231;
-reg    ap_condition_236;
-reg    ap_condition_239;
+wire    regslice_both_in_r_U_apdone_blk;
+wire   [127:0] in_r_TDATA_int_regslice;
+wire    in_r_TVALID_int_regslice;
+reg    in_r_TREADY_int_regslice;
+wire    regslice_both_in_r_U_ack_in;
+reg    ap_condition_265;
+reg    ap_condition_271;
+reg    ap_condition_116;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
+#0 start_once_reg = 1'b0;
 #0 ap_CS_fsm = 1'd1;
 #0 ap_enable_reg_pp0_iter1 = 1'b0;
-#0 n_fu_74 = 14'd0;
 #0 ap_done_reg = 1'b0;
+#0 n1_fu_74 = 13'd0;
 end
 
-Kernel_Connector_4x_flow_control_loop_pipe_sequential_init flow_control_loop_pipe_sequential_init_U(
+Kernel_Connector_4x_flow_control_loop_pipe flow_control_loop_pipe_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(ap_start),
-    .ap_ready(ap_ready_sig),
+    .ap_start(real_start),
+    .ap_ready(internal_ap_ready),
     .ap_done(ap_done_sig),
     .ap_start_int(ap_start_int),
     .ap_loop_init(ap_loop_init),
@@ -111,7 +133,22 @@ Kernel_Connector_4x_flow_control_loop_pipe_sequential_init flow_control_loop_pip
     .ap_loop_exit_ready(ap_condition_exit_pp0_iter0_stage0),
     .ap_loop_exit_done(ap_done_int),
     .ap_continue_int(ap_continue_int),
-    .ap_done_int(ap_done_int)
+    .ap_done_int(ap_done_int),
+    .ap_continue(ap_continue)
+);
+
+Kernel_Connector_4x_regslice_both #(
+    .DataWidth( 128 ))
+regslice_both_in_r_U(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst),
+    .data_in(in_r_TDATA),
+    .vld_in(in_r_TVALID),
+    .ack_in(regslice_both_in_r_U_ack_in),
+    .data_out(in_r_TDATA_int_regslice),
+    .vld_out(in_r_TVALID_int_regslice),
+    .ack_out(in_r_TREADY_int_regslice),
+    .apdone_blk(regslice_both_in_r_U_apdone_blk)
 );
 
 always @ (posedge ap_clk) begin
@@ -128,7 +165,7 @@ always @ (posedge ap_clk) begin
     end else begin
         if ((ap_continue_int == 1'b1)) begin
             ap_done_reg <= 1'b0;
-        end else if (((ap_loop_exit_ready == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        end else if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_loop_exit_ready_pp0_iter1_reg == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
             ap_done_reg <= 1'b1;
         end
     end
@@ -138,53 +175,73 @@ always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
         ap_enable_reg_pp0_iter1 <= 1'b0;
     end else begin
-        if ((1'b1 == ap_condition_exit_pp0_iter0_stage0)) begin
-            ap_enable_reg_pp0_iter1 <= 1'b0;
-        end else if (((1'b0 == ap_block_pp0_stage0_subdone) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        if (((1'b0 == ap_block_pp0_stage0_subdone) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
             ap_enable_reg_pp0_iter1 <= ap_start_int;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
+    if (ap_rst == 1'b1) begin
+        start_once_reg <= 1'b0;
+    end else begin
+        if (((real_start == 1'b1) & (internal_ap_ready == 1'b0))) begin
+            start_once_reg <= 1'b1;
+        end else if ((internal_ap_ready == 1'b1)) begin
+            start_once_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_pp0_stage0)) begin
-        if ((1'b1 == ap_condition_236)) begin
-            done_reg_91 <= word_last_reg_210;
+        if (((ap_loop_exit_ready == 1'b0) & (1'b0 == ap_block_pp0_stage0_subdone))) begin
+            ap_loop_exit_ready_pp0_iter1_reg <= 1'b0;
+        end else if ((1'b0 == ap_block_pp0_stage0_11001)) begin
+            ap_loop_exit_ready_pp0_iter1_reg <= ap_loop_exit_ready;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_pp0_stage0)) begin
+        if ((1'b1 == ap_condition_271)) begin
+            done2_reg_91 <= done_reg_210;
         end else if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_loop_init == 1'b1))) begin
-            done_reg_91 <= 1'd0;
+            done2_reg_91 <= 1'd0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if ((1'b1 == ap_condition_239)) begin
-            n_fu_74 <= n_2_fu_116_p2;
+    if ((1'b1 == ap_condition_116)) begin
+        if ((ap_phi_mux_done2_phi_fu_94_p4 == 1'd0)) begin
+            n1_fu_74 <= n_fu_110_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            n_fu_74 <= 14'd0;
+            n1_fu_74 <= 13'd0;
         end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        icmp_ln7_reg_206 <= icmp_ln7_fu_110_p2;
-        or_ln23_reg_226 <= or_ln23_fu_156_p2;
-        tmp_1_reg_230 <= {{in_r_TDATA[14:8]}};
-        tower_flags_reg_221 <= {{in_r_TDATA[30:27]}};
-        tower_ptt_reg_216 <= {{in_r_TDATA[26:15]}};
-        trunc_ln24_reg_235 <= trunc_ln24_fu_172_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        word_last_reg_210 <= in_r_TDATA[128'd64];
+        done_reg_210 <= in_r_TDATA_int_regslice[128'd64];
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        icmp_ln7_reg_240 <= icmp_ln7_fu_173_p2;
+        or_ln23_reg_236 <= or_ln23_fu_164_p2;
+        tower_eta_reg_216 <= tower_eta_fu_124_p1;
+        tower_flags_reg_231 <= {{in_r_TDATA_int_regslice[30:27]}};
+        tower_phi_reg_221 <= {{in_r_TDATA_int_regslice[14:8]}};
+        tower_ptt_reg_226 <= {{in_r_TDATA_int_regslice[26:15]}};
     end
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & ((ap_phi_mux_done_phi_fu_94_p4 == 1'd1) | (icmp_ln7_fu_110_p2 == 1'd1)))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & ((icmp_ln7_fu_173_p2 == 1'd1) | (ap_phi_mux_done2_phi_fu_94_p4 == 1'd1)))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -192,7 +249,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((ap_loop_exit_ready == 1'b1) & (1'b0 == ap_block_pp0_stage0_subdone) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_loop_exit_ready_pp0_iter1_reg == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_done_int = 1'b1;
     end else begin
         ap_done_int = ap_done_reg;
@@ -217,15 +274,15 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_pp0_stage0)) begin
-        if ((1'b1 == ap_condition_231)) begin
-            ap_phi_mux_done_phi_fu_94_p4 = word_last_reg_210;
+        if ((1'b1 == ap_condition_265)) begin
+            ap_phi_mux_done2_phi_fu_94_p4 = done_reg_210;
         end else if ((ap_loop_init == 1'b1)) begin
-            ap_phi_mux_done_phi_fu_94_p4 = 1'd0;
+            ap_phi_mux_done2_phi_fu_94_p4 = 1'd0;
         end else begin
-            ap_phi_mux_done_phi_fu_94_p4 = done_reg_91;
+            ap_phi_mux_done2_phi_fu_94_p4 = done2_reg_91;
         end
     end else begin
-        ap_phi_mux_done_phi_fu_94_p4 = done_reg_91;
+        ap_phi_mux_done2_phi_fu_94_p4 = done2_reg_91;
     end
 end
 
@@ -238,31 +295,55 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
-        ap_sig_allocacmp_n_1 = 14'd0;
+    if (((1'b0 == ap_block_pp0_stage0) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
+        ap_sig_allocacmp_n1_load = 13'd0;
     end else begin
-        ap_sig_allocacmp_n_1 = n_fu_74;
+        ap_sig_allocacmp_n1_load = n1_fu_74;
     end
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0) & (ap_predicate_op19_read_state1 == 1'b1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        in_r_TDATA_blk_n = in_r_TVALID;
+    if (((1'b0 == ap_block_pp0_stage0) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
+        ap_sig_allocacmp_n1_load_1 = 13'd0;
+    end else begin
+        ap_sig_allocacmp_n1_load_1 = n1_fu_74;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0) & (ap_done_reg == 1'b0) & (ap_phi_mux_done2_phi_fu_94_p4 == 1'd0) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        in_r_TDATA_blk_n = in_r_TVALID_int_regslice;
     end else begin
         in_r_TDATA_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_predicate_op19_read_state1 == 1'b1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        in_r_TREADY = 1'b1;
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_phi_mux_done2_phi_fu_94_p4 == 1'd0) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        in_r_TREADY_int_regslice = 1'b1;
     end else begin
-        in_r_TREADY = 1'b0;
+        in_r_TREADY_int_regslice = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((or_ln23_reg_226 == 1'd1) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((start_full_n == 1'b0) & (start_once_reg == 1'b0))) begin
+        real_start = 1'b0;
+    end else begin
+        real_start = ap_start;
+    end
+end
+
+always @ (*) begin
+    if (((real_start == 1'b1) & (start_once_reg == 1'b0))) begin
+        start_write = 1'b1;
+    end else begin
+        start_write = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0) & (ap_predicate_op32_write_state2 == 1'b1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         towers_blk_n = towers_full_n;
     end else begin
         towers_blk_n = 1'b1;
@@ -270,7 +351,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((or_ln23_reg_226 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_predicate_op32_write_state2 == 1'b1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         towers_write_local = 1'b1;
     end else begin
         towers_write_local = 1'b0;
@@ -293,35 +374,35 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = (((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_block_state2_pp0_stage0_iter1)) | ((ap_start_int == 1'b1) & (1'b1 == ap_block_state1_pp0_stage0_iter0)));
+    ap_block_pp0_stage0_01001 = ((ap_done_reg == 1'b1) | ((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_block_state2_pp0_stage0_iter1)) | ((ap_start_int == 1'b1) & (1'b1 == ap_block_state1_pp0_stage0_iter0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = (((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_block_state2_pp0_stage0_iter1)) | ((ap_start_int == 1'b1) & (1'b1 == ap_block_state1_pp0_stage0_iter0)));
+    ap_block_pp0_stage0_11001 = ((ap_done_reg == 1'b1) | ((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_block_state2_pp0_stage0_iter1)) | ((ap_start_int == 1'b1) & (1'b1 == ap_block_state1_pp0_stage0_iter0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = (((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_block_state2_pp0_stage0_iter1)) | ((ap_start_int == 1'b1) & (1'b1 == ap_block_state1_pp0_stage0_iter0)));
+    ap_block_pp0_stage0_subdone = ((ap_done_reg == 1'b1) | ((ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_block_state2_pp0_stage0_iter1)) | ((ap_start_int == 1'b1) & (1'b1 == ap_block_state1_pp0_stage0_iter0)));
 end
 
 always @ (*) begin
-    ap_block_state1_pp0_stage0_iter0 = ((ap_predicate_op19_read_state1 == 1'b1) & (in_r_TVALID == 1'b0));
+    ap_block_state1_pp0_stage0_iter0 = ((ap_done_reg == 1'b1) | ((ap_phi_mux_done2_phi_fu_94_p4 == 1'd0) & (in_r_TVALID_int_regslice == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = ((or_ln23_reg_226 == 1'd1) & (towers_full_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1 = ((ap_predicate_op32_write_state2 == 1'b1) & (towers_full_n == 1'b0));
 end
 
 always @ (*) begin
-    ap_condition_231 = ((icmp_ln7_reg_206 == 1'd0) & (done_reg_91 == 1'd0) & (1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_condition_116 = ((1'b0 == ap_block_pp0_stage0_11001) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0));
 end
 
 always @ (*) begin
-    ap_condition_236 = ((icmp_ln7_reg_206 == 1'd0) & (done_reg_91 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_condition_265 = ((1'b0 == ap_block_pp0_stage0) & (done2_reg_91 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (icmp_ln7_reg_240 == 1'd0));
 end
 
 always @ (*) begin
-    ap_condition_239 = ((ap_phi_mux_done_phi_fu_94_p4 == 1'd0) & (icmp_ln7_fu_110_p2 == 1'd0) & (ap_start_int == 1'b1));
+    ap_condition_271 = ((1'b0 == ap_block_pp0_stage0_11001) & (done2_reg_91 == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (icmp_ln7_reg_240 == 1'd0));
 end
 
 assign ap_done = ap_done_sig;
@@ -333,31 +414,35 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 always @ (*) begin
-    ap_predicate_op19_read_state1 = ((ap_phi_mux_done_phi_fu_94_p4 == 1'd0) & (icmp_ln7_fu_110_p2 == 1'd0));
+    ap_predicate_op32_write_state2 = ((or_ln23_reg_236 == 1'd1) & (done2_reg_91 == 1'd0));
 end
 
-assign ap_ready = ap_ready_sig;
+assign ap_ready = internal_ap_ready;
 
-assign icmp_ln23_fu_150_p2 = ((tower_ptt_fu_130_p4 != 12'd0) ? 1'b1 : 1'b0);
+assign done_fu_116_p3 = in_r_TDATA_int_regslice[128'd64];
 
-assign icmp_ln7_fu_110_p2 = ((ap_sig_allocacmp_n_1 == 14'd8192) ? 1'b1 : 1'b0);
+assign icmp_ln23_fu_158_p2 = ((tower_ptt_fu_138_p4 != 12'd0) ? 1'b1 : 1'b0);
 
-assign n_2_fu_116_p2 = (ap_sig_allocacmp_n_1 + 14'd1);
+assign icmp_ln7_fu_173_p2 = ((ap_sig_allocacmp_n1_load_1 == 13'd8191) ? 1'b1 : 1'b0);
 
-assign or_ln23_fu_156_p2 = (word_last_fu_122_p3 | icmp_ln23_fu_150_p2);
+assign in_r_TREADY = regslice_both_in_r_U_ack_in;
 
-assign or_ln24_7_fu_184_p8 = {{{{{{{word_last_reg_210}, {tower_flags_reg_221}}, {2'd0}}, {tmp_1_reg_230}}, {2'd0}}, {trunc_ln24_reg_235}}, {zext_ln14_fu_181_p1}};
+assign n_fu_110_p2 = (ap_sig_allocacmp_n1_load + 13'd1);
 
-assign tower_ptt_fu_130_p4 = {{in_r_TDATA[26:15]}};
+assign or_ln23_fu_164_p2 = (icmp_ln23_fu_158_p2 | done_fu_116_p3);
 
-assign towers_din = or_ln24_7_fu_184_p8;
+assign or_ln24_7_fu_187_p8 = {{{{{{{done_reg_210}, {tower_flags_reg_231}}, {2'd0}}, {tower_phi_reg_221}}, {2'd0}}, {tower_eta_reg_216}}, {zext_ln14_fu_184_p1}};
+
+assign start_out = real_start;
+
+assign tower_eta_fu_124_p1 = in_r_TDATA_int_regslice[7:0];
+
+assign tower_ptt_fu_138_p4 = {{in_r_TDATA_int_regslice[26:15]}};
+
+assign towers_din = or_ln24_7_fu_187_p8;
 
 assign towers_write = towers_write_local;
 
-assign trunc_ln24_fu_172_p1 = in_r_TDATA[7:0];
-
-assign word_last_fu_122_p3 = in_r_TDATA[128'd64];
-
-assign zext_ln14_fu_181_p1 = tower_ptt_reg_216;
+assign zext_ln14_fu_184_p1 = tower_ptt_reg_226;
 
 endmodule //Kernel_Connector_4x_tower_unpack

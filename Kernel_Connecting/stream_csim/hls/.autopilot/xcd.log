@@ -1,0 +1,25 @@
+Thu Dec 17 19:45:53 2026: Running xcd server. This server was built by gradle.
+Thu Dec 17 19:45:53 2026: Server was asked to start on port: '43515'
+Thu Dec 17 19:45:53 2026: Server is using token UUID: '1e32c8fe-73fd-43c5-96bc-31a6d7b5ba3e'
+Thu Dec 17 19:45:53 2026: SESSION_MGR: creating session with session uuid: '6d04a3e9-ade5-4ab9-8d63-1f78fcd2ec76' and name 'default'
+Thu Dec 17 19:45:53 2026: Attempting to start server on port '43515'
+Thu Dec 17 19:45:53 2026: XCD main fifo: created main fifo '/tmp/xcdmain1e32c8fe-73fd-43c5-96bc-31a6d7b5ba3e', fd read = 12
+Thu Dec 17 19:45:53 2026: Running Dispatch Server
+Thu Dec 17 19:45:53 2026: Version 2.2.0
+Thu Dec 17 19:45:54 2026: Dispatch Server: Accepted socket connection from client
+Thu Dec 17 19:45:54 2026: Starting Socket connection
+Thu Dec 17 19:45:54 2026: EXCHANGE_TOKEN received, server token: 1e32c8fe-73fd-43c5-96bc-31a6d7b5ba3e, passed token: 1e32c8fe-73fd-43c5-96bc-31a6d7b5ba3e
+Thu Dec 17 19:45:54 2026: SESSION_MGR: creating session with session uuid: 'b97e5ba7-375b-49a6-ac29-c7af079fc772' and name 'vitis_hls'
+Thu Dec 17 19:45:54 2026: KERNEL_SVC: creating session with uuid: 'b97e5ba7-375b-49a6-ac29-c7af079fc772' and name 'vitis_hls'
+Thu Dec 17 19:45:54 2026: GUIDANCE_SMGR: creating guidance session with uuid: 'b97e5ba7-375b-49a6-ac29-c7af079fc772' and name 'vitis_hls'
+Thu Dec 17 19:46:27 2026: STOP_SERVER received, server token: 1e32c8fe-73fd-43c5-96bc-31a6d7b5ba3e, passed token: 1e32c8fe-73fd-43c5-96bc-31a6d7b5ba3e
+Thu Dec 17 19:46:27 2026: Socket received request to stop server.
+Thu Dec 17 19:46:27 2026: Dispatch Server: do_await_stop
+Thu Dec 17 19:46:27 2026: Dispatch Server: stopping mainFifo_
+Thu Dec 17 19:46:27 2026: XCD main fifo: Stopping
+Thu Dec 17 19:46:27 2026: XCD main fifo: do_read error code: Operation canceled
+Thu Dec 17 19:46:27 2026: XCD main fifo: bytes_transferred: 0
+Thu Dec 17 19:46:27 2026: SERVER: destructor for server bound to port 43515
+Thu Dec 17 19:46:27 2026: XCD main fifo: Good unlink of /tmp/xcdmain1e32c8fe-73fd-43c5-96bc-31a6d7b5ba3e
+Thu Dec 17 19:46:27 2026: Server exiting with status 0.
+Thu Dec 17 19:46:27 2026: Closing log file.

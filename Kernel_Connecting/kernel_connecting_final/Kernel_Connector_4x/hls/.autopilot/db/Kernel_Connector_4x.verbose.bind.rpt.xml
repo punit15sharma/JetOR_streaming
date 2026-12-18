@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'Kernel_Connector_4x'" level="0">
-<item name = "Date">Thu Dec 17 11:33:43 2026
+<item name = "Date">Thu Dec 17 20:20:47 2026
 </item>
 <item name = "Version">2024.1 (Build 5069499 on May 21 2024)</item>
 <item name = "Project">Kernel_Connector_4x</item>
@@ -24,18 +24,16 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">?, ?, ?, ?, ?, ?, no</column>
+<column name="">?, ?, ?, ?, ?, ?, dataflow</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_tower_unpack_fu_94">tower_unpack, 2, 8194, 20.000 ns, 81.940 us, 1, 8193, loop auto-rewind stp(delay=0 clock cycles(s))</column>
-<column name="grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1_fu_101">Kernel_Connector_4x_Pipeline_VITIS_LOOP_6_1, 2, 8193, 20.000 ns, 81.930 us, 1, 8192, loop auto-rewind stp(delay=0 clock cycles(s))</column>
-<column name="grp_jetFinder_fu_117">jetFinder, ?, ?, ?, ?, ?, ?, no</column>
-<column name="grp_overlapRemover_fu_144">overlapRemover, ?, ?, ?, ?, ?, ?, no</column>
-<column name="grp_Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1_fu_167">Kernel_Connector_4x_Pipeline_VITIS_LOOP_25_1, ?, ?, ?, ?, 0, 0, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_tower_unpack_fu_82">tower_unpack, 3, 8195, 30.000 ns, 81.950 us, 1, 8193, loop auto-rewind stp(delay=0 clock cycles(s))</column>
+<column name="grp_jetFinder_fu_89">jetFinder, ?, ?, ?, ?, ?, ?, no</column>
+<column name="grp_overlapRemover_fu_109">overlapRemover, ?, ?, ?, ?, ?, ?, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
